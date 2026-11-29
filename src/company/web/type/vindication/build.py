@@ -33,10 +33,11 @@ def consensus(stack):
         keep = order[:max(MINN, int(len(st) * 0.6))]
     return cur[keep].mean(0), len(keep)
 
-def trace(D):
+def trace(D, thr=None):
+    thr = THR if thr is None else thr
     big = cv2.resize(D, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC)
     big = cv2.GaussianBlur(big, (0, 0), 2.0)
-    bm = big > THR
+    bm = big > thr
     # drop specks
     n, lab, stats, _ = cv2.connectedComponentsWithStats(bm.astype(np.uint8), connectivity=8)
     if n <= 1: return None
@@ -74,7 +75,8 @@ for f in sorted(glob.glob(os.path.join(src, 'g_*.npy'))):
     for vcls, vstack in variants:
         if len(vstack) < (2 if vcls[0] in RARE else MINN): continue
         D, n = consensus(vstack)
-        t = trace(D)
+        # Page numbers are inked heavier than the text; trace them lighter to match.
+        t = trace(D, min(0.9, THR + 0.14) if vcls.isdigit() else None)
         if t is None: continue
         glyph[vcls] = dict(D=D, n=n, bm=t[0], x0=t[1], x1=t[2], y0=t[3], y1=t[4])
 
