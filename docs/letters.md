@@ -52,7 +52,8 @@ account that isn't listed is shown its id on the edit page, to add there by
 PR. Account ids are opaque; emails stay out of the repo.
 
 Type into the page. ⌘B / ⌘I for emphasis, ⌘K for a link, Enter for a new
-paragraph, ⌘S to save. Title, flare, date, and Draft/Published sit in the bar
+paragraph, ⌘S to save. A paragraph of just `---` becomes a break when saved: extra
+room with a small lozenge, for the one or two places a letter turns. Title, flare, date, and Draft/Published sit in the bar
 at the bottom. A published save is live on the replica that took it at once,
 on the others within a minute, and at the edge within ~5 minutes.
 

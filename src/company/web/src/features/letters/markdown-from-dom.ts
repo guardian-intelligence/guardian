@@ -85,6 +85,8 @@ function blockOf(el: HTMLElement): string {
         ? blocksOf(el).join("\n\n")
         : escapeBlockStart(inlineOf(el).trim());
     default:
+      // A paragraph of nothing but --- or *** is how a break is typed.
+      if (/^(-{3,}|\*{3,}|\* \* \*)$/.test((el.textContent ?? "").trim())) return "---";
       return escapeBlockStart(inlineOf(el).trim());
   }
 }

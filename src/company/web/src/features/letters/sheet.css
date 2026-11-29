@@ -45,7 +45,11 @@
     serif;
   font-kerning: normal;
   font-variant-ligatures: common-ligatures discretionary-ligatures;
-  background: var(--paper);
+  /* Paper tooth: one small tile of fine grain, rasterised once and repeated.
+     High-frequency only, so it reads as fibre under the ink and never as
+     stains; an image rather than a live filter, so scrolling repaints nothing. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .7' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .34 -.115'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")
+    var(--paper);
 }
 
 .sheet > * {
@@ -164,16 +168,10 @@
   overflow-wrap: break-word;
 }
 
-/* Paragraphs stand apart, with a small lozenge set in the space between
-   them. It is drawn, not typed, so nothing is read aloud or copied. */
-.sheet-text > p + p::before {
-  content: "";
-  display: block;
-  width: 0.3em;
-  height: 0.3em;
-  margin: 1.25em auto;
-  background: currentColor;
-  rotate: 45deg;
+/* Paragraphs stand apart by half a line, the block setting most houses use
+   when they do not indent. */
+.sheet-text > * + p {
+  margin-top: 0.8em;
 }
 
 .sheet-text h2,
@@ -199,11 +197,22 @@
   padding-left: 1.4em;
 }
 
+/* A break in the letter (--- in the text): more room, and a small lozenge
+   set in it, where the subject turns. It is cut a little out of true, with
+   softened corners and ink that thins toward its edges, like a printer's
+   ornament pressed into the sheet rather than a drawn square. */
 .sheet-text hr {
-  width: 30%;
-  margin: 2.2rem auto;
+  width: 0.5em;
+  height: 0.44em;
+  margin: 2.2em auto;
   border: 0;
-  border-top: 1px solid var(--ink);
+  border-radius: 34% 22% 38% 18% / 20% 36% 24% 40%;
+  /* Not currentColor: a rule's own colour is the browser's grey. */
+  background: var(--ink);
+  mask-image: radial-gradient(closest-side, #000 55%, #000c 100%, #0009);
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, #000c 100%, #0009);
+  rotate: 43deg;
+  filter: blur(0.2px);
 }
 
 /* Emphasis the way the period had it: italic, and small capitals for stress.
