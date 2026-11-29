@@ -168,76 +168,15 @@
   overflow-wrap: break-word;
 }
 
-/* Paragraphs stand apart by half a line, the block setting most houses use
-   when they do not indent. */
+/* Paragraphs stand a little apart and open on an indent. The first paragraph,
+   and the one after a heading or a break, starts flush: there is nothing
+   above it to be told apart from. */
 .sheet-text > * + p {
-  margin-top: 0.8em;
+  margin-top: 0.55em;
 }
 
-.sheet-text h2,
-.sheet-text h3 {
-  font-size: 1em;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.14em;
-}
-
-.sheet-text h3 {
-  font-variant-caps: all-small-caps;
-  text-transform: none;
-}
-
-.sheet-text blockquote {
-  margin: 1rem 0 1rem 1.4em;
-  font-size: 0.9em;
-}
-
-.sheet-text ul,
-.sheet-text ol {
-  margin: 1rem 0;
-  padding-left: 1.4em;
-}
-
-/* A break in the letter (--- in the text): more room, and a small lozenge
-   set in it, where the subject turns. It is cut a little out of true, with
-   softened corners and ink that thins toward its edges, like a printer's
-   ornament pressed into the sheet rather than a drawn square. */
-.sheet-text hr {
-  width: 0.5em;
-  height: 0.44em;
-  margin: 2.2em auto;
-  border: 0;
-  border-radius: 34% 22% 38% 18% / 20% 36% 24% 40%;
-  /* Not currentColor: a rule's own colour is the browser's grey. */
-  background: var(--ink);
-  mask-image: radial-gradient(closest-side, #000 55%, #000c 100%, #0009);
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, #000c 100%, #0009);
-  rotate: 43deg;
-  filter: blur(0.2px);
-}
-
-/* Emphasis the way the period had it: italic, and small capitals for stress.
-   No bold face was cut, so none is faked. */
-.sheet-text strong {
-  font-weight: 400;
-  font-variant-caps: small-caps;
-  letter-spacing: 0.05em;
-}
-
-.sheet-text code,
-.sheet-text pre {
-  font:
-    0.8em/1.5 ui-monospace,
-    Menlo,
-    monospace;
-}
-
-.sheet-text pre {
-  overflow-x: auto;
-}
-
-.sheet-text img {
-  max-width: 100%;
-  height: auto;
+.sheet-text > p + p {
+  text-indent: 1.5em;
 }
 
 /* The last two words of a paragraph travel together (document.server.tsx);
