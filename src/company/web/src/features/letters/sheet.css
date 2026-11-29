@@ -147,15 +147,13 @@
   letter-spacing: 0.16em;
 }
 
-/* Text. Paragraphs run on with a first-line indent and no space between
-   them, justified and hyphenated, as the 1792 page is. The hierarchy is by
+/* Text, justified and hyphenated as the 1792 page is. The hierarchy is by
    size alone: a large title, the text, and small capitals for everything
    that is apparatus (running head, dates, imprint). */
 .sheet-text p,
 .sheet-entry p {
   margin: 0;
   text-align: justify;
-  text-indent: 1.4em;
   hyphens: auto;
   -webkit-hyphens: auto;
   /* Break long words only, and never leave a two-letter stub. */
@@ -166,9 +164,16 @@
   overflow-wrap: break-word;
 }
 
-.sheet-text > p:first-child,
-.sheet-text > :not(p) + p {
-  text-indent: 0;
+/* Paragraphs stand apart, with a small lozenge set in the space between
+   them. It is drawn, not typed, so nothing is read aloud or copied. */
+.sheet-text > p + p::before {
+  content: "";
+  display: block;
+  width: 0.3em;
+  height: 0.3em;
+  margin: 1.25em auto;
+  background: currentColor;
+  rotate: 45deg;
 }
 
 .sheet-text h2,
@@ -314,12 +319,18 @@
 
 .sheet-entry p {
   font-size: 0.9em;
-  text-indent: 0;
 }
 
+/* Desktop: the standard print width, 80 characters to the line (measured
+   median for this face at this size, not the ch unit — its old-style zero is
+   narrower than its average letter). */
 @media (min-width: 48rem) {
   .sheet {
     font-size: 1.375rem;
+  }
+
+  .sheet > * {
+    max-width: 40.5rem;
   }
 }
 
