@@ -1,5 +1,4 @@
 import { assertVoice, formatViolation, type VoiceViolation } from "~/brand/voice.ts";
-import { lettersBodyFont } from "~/features/letters/fonts";
 import { WINGS_PADDED_VIEWBOX, WINGS_PATH_D } from "@guardian/brand";
 
 // OG card generator. Produces treatment-specific 1200×630 SVG cards.
@@ -13,8 +12,7 @@ const HEIGHT = 630;
 const IRON = "#0e0e0e";
 const INK = "#0b0b0b";
 const ARGENT = "#FFFFFF";
-// Matches the letters page ground (critical-treatment.ts / letters.css); the
-// card's 28px ruling stays its own illustration-scale choice.
+// The ruled-paper ground of the SVG letters card.
 const PAPER = "#fff6e6";
 const FLARE = "#ccff00";
 const MUTED = "rgba(245,245,245,0.6)";
@@ -297,12 +295,12 @@ function buildLettersCard(spec: OGSpec): string {
   <rect width="${WIDTH}" height="${HEIGHT}" fill="rgba(255,255,255,0.18)"/>
   ${brandMark({ x: 72, y: 32, markFill: INK, wordmarkFill: INK, section: "Letters", chip: true })}
   <line x1="72" y1="126" x2="1128" y2="126" stroke="${INK}" stroke-width="9"/>
-  <text x="72" y="258" font-family="${lettersBodyFont.stack}" font-size="78" font-weight="400" fill="${INK}" letter-spacing="0">
+  <text x="72" y="258" font-family="'Crimson Pro', Georgia, serif" font-size="78" font-weight="400" fill="${INK}" letter-spacing="0">
     ${textLines(salutationLines, 72, 78)}
   </text>
   ${
     bodyLines.length
-      ? `<text x="72" y="${bodyY}" font-family="${lettersBodyFont.stack}" font-size="28" font-weight="500" fill="${STONE_STRONG}" letter-spacing="0" mask="url(#letterBodyFade)">
+      ? `<text x="72" y="${bodyY}" font-family="'Crimson Pro', Georgia, serif" font-size="28" font-weight="500" fill="${STONE_STRONG}" letter-spacing="0" mask="url(#letterBodyFade)">
     ${textLines(bodyLines, 72, 39)}
   </text>`
       : ""

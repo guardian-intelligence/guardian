@@ -1,0 +1,289 @@
+/* The Letters sheet: a page set the way A Vindication of the Rights of Woman
+   (London, 1792) was printed, with a title page after Émile (The Hague, 1762).
+
+   This file is the whole treatment. The public letter pages inline it into a
+   document that carries no script and no other stylesheet; the editor loads
+   the same rules under its own shell. Everything hangs off .sheet so the two
+   cannot drift.
+
+   Vindication is cut from scans of the 1792 edition (type/vindication). Until
+   it arrives the text is set in the platform's old-style serif, and stays
+   that way if it never does. */
+@font-face {
+  font-family: Vindication;
+  src: url("/fonts/Vindication.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Cross-document fade between the contents page and a letter. */
+@view-transition {
+  navigation: auto;
+}
+
+/* iOS tints the status-bar strip from the root background, not theme-color. */
+:root:has(.sheet) {
+  background: #f1ead8;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.sheet {
+  --paper: #f1ead8;
+  --ink: #17130f;
+  box-sizing: border-box;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0 1.75rem;
+  color: var(--ink);
+  font:
+    1.25rem/1.6 Vindication,
+    "Iowan Old Style",
+    "Palatino Linotype",
+    Palatino,
+    Georgia,
+    serif;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  /* Paper tooth: one small tile of fine grain, rasterised once and repeated.
+     High-frequency only, so it reads as fibre under the ink and never as
+     stains; an image rather than a live filter, so scrolling repaints nothing. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .7' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .14 0 0 0 .34 -.115'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")
+    var(--paper);
+}
+
+.sheet > * {
+  box-sizing: border-box;
+  max-width: 31rem;
+  margin-inline: auto;
+}
+
+.sheet a {
+  color: inherit;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.18em;
+}
+
+.sheet a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Running head. */
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  font-size: 0.68em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+}
+
+.sheet-head a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  text-decoration: none;
+}
+
+.sheet-head a[aria-current] {
+  text-decoration: underline;
+}
+
+.sheet-skip {
+  position: absolute;
+  left: -100rem;
+}
+
+.sheet-skip:focus {
+  position: static;
+}
+
+.sheet main {
+  padding: 3.5rem 0 6rem;
+}
+
+/* Title page. */
+.sheet-title {
+  margin-bottom: 3.5rem;
+  text-align: center;
+}
+
+.sheet h1 {
+  margin: 0 0 1.6rem;
+  font-size: clamp(2.1rem, 10.5vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* The small words of a title, set apart on their own line as "OU" is in
+   "ÉMILE, OU DE L'ÉDUCATION". */
+.sheet h1 i {
+  display: block;
+  margin: 0.55em 0 0.45em;
+  font-size: 0.34em;
+  letter-spacing: 0.12em;
+  text-transform: lowercase;
+}
+
+.sheet-title p {
+  margin: 0;
+  font-size: 0.9em;
+  font-style: italic;
+}
+
+.sheet-by span {
+  font-style: normal;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+}
+
+.sheet-date {
+  margin-top: 2.2rem !important;
+  padding: 0.9rem 0;
+  border-block: 1px solid var(--ink);
+  font-size: 0.7em !important;
+  font-style: normal !important;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+}
+
+/* Text, justified and hyphenated as the 1792 page is. The hierarchy is by
+   size alone: a large title, the text, and small capitals for everything
+   that is apparatus (running head, dates, imprint). */
+.sheet-text p,
+.sheet-entry p {
+  margin: 0;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  /* Break long words only, and never leave a two-letter stub. */
+  hyphenate-limit-chars: 7 3 3;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 3;
+  hanging-punctuation: first;
+  overflow-wrap: break-word;
+}
+
+/* Paragraphs stand a little apart and open on an indent. The first paragraph,
+   and the one after a heading or a break, starts flush: there is nothing
+   above it to be told apart from. */
+.sheet-text > * + p {
+  margin-top: 0.55em;
+}
+
+.sheet-text > p + p {
+  text-indent: 1.5em;
+}
+
+/* The last two words of a paragraph travel together (document.server.tsx);
+   text-wrap: pretty would do this, but WebKit stops hyphenating under it. */
+.sheet-tie {
+  white-space: nowrap;
+}
+
+/* A hand the page does not reveal: the name struck out in the letter's ink. */
+.sheet-struck {
+  display: block;
+  width: 8ch;
+  height: 1.3em;
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  background: var(--ink);
+  rotate: -0.5deg;
+}
+
+/* Imprint. */
+.sheet-imprint {
+  margin-top: 4.5rem;
+  font-size: 0.72em;
+  text-align: center;
+}
+
+.sheet-imprint p {
+  margin: 0;
+}
+
+.sheet-imprint .sheet-finis {
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: 1.15em;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.sheet-imprint span {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+}
+
+.sheet-imprint a {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding-block: 0.6rem;
+}
+
+/* Contents. */
+.sheet-contents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-entry {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.sheet-entry:first-child {
+  border-top: 1px solid var(--ink);
+}
+
+.sheet-entry h2 {
+  margin: 0;
+  font-size: 1.55em;
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.sheet-entry h2 a {
+  display: block;
+  padding-block: 0.3rem;
+  text-decoration: none;
+}
+
+.sheet-entry time {
+  display: block;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.7em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+}
+
+.sheet-entry p {
+  font-size: 0.9em;
+}
+
+/* Desktop: the standard print width, 80 characters to the line (measured
+   median for this face at this size, not the ch unit — its old-style zero is
+   narrower than its average letter). */
+@media (min-width: 48rem) {
+  .sheet {
+    font-size: 1.375rem;
+  }
+
+  .sheet > * {
+    max-width: 40.5rem;
+  }
+}
+
+@media print {
+  .sheet {
+    background: none;
+  }
+}

@@ -1,7 +1,6 @@
 import { marked } from "marked";
 import * as v from "valibot";
 import { setResponseHeader } from "@tanstack/react-start/server";
-import { inkWrapHtml } from "~/features/letters/ink";
 import { LetterFrontmatterSchema } from "./letter-schema";
 import type { Letter } from "./letters";
 import { allLetterRecords, type LetterDraft } from "./letters-store.server";
@@ -34,23 +33,7 @@ export function renderLetter(record: LetterDraft): Letter | null {
     );
     return null;
   }
-  const tokens = marked.lexer(record.body);
-  const flowTokens = tokens.filter((token) => token.type !== "space");
-  const [leadToken, ...continuationTokens] = flowTokens;
-  // Every rendered word of the letter wears its own ink (see
-  // features/letters/ink.ts). Word indices count from 0 per fragment; the
-  // index excerpt re-counts the lead's words from 0 at render time, so both
-  // sides of the view transition agree on each word's ink. The full `html`
-  // stays unwrapped: it never renders (LetterBody reads lead/continuation;
-  // the excerpt fallback strips tags).
-  const slug = parsed.output.slug;
-  return {
-    ...parsed.output,
-    bodyHtml: marked.parser(tokens),
-    leadHtml: leadToken ? inkWrapHtml(marked.parser([leadToken]), slug) : "",
-    continuationHtml:
-      continuationTokens.length > 0 ? inkWrapHtml(marked.parser(continuationTokens), slug) : "",
-  };
+  return { ...parsed.output, bodyHtml: marked.parse(record.body, { async: false }) };
 }
 
 async function fetchLetters(): Promise<readonly Letter[]> {
@@ -107,17 +90,6 @@ export async function refreshLetters(): Promise<void> {
 
 export async function publishedLetterBySlug(slug: string): Promise<Letter | undefined> {
   return (await publishedLetters()).find((letter) => letter.slug === slug);
-}
-
-// Origin half of the edge cache: the Cloudflare cache rule for /letters*
-// (guardian-mgmt-edge-policy) runs in respect_origin mode, so this header is
-// what makes the pages cacheable at all. stale-if-error keeps cached readers
-// served through a full origin outage.
-export function setLettersEdgeCacheHeader(): void {
-  setResponseHeader(
-    "cache-control",
-    "public, max-age=60, s-maxage=300, stale-while-revalidate=600, stale-if-error=86400",
-  );
 }
 
 export function setUncacheableHeader(): void {
