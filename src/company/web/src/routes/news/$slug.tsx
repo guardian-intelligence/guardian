@@ -415,6 +415,7 @@ function ReadNext({ slug }: { slug: string }) {
         </Link>
         <Link
           to="/letters"
+          reloadDocument
           className="transition-colors hover:underline hover:underline-offset-4"
           style={{
             fontFamily: "'Geist', sans-serif",

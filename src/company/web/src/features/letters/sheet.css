@@ -1,0 +1,345 @@
+/* The Letters sheet: a page set the way A Vindication of the Rights of Woman
+   (London, 1792) was printed, with a title page after Émile (The Hague, 1762).
+
+   This file is the whole treatment. The public letter pages inline it into a
+   document that carries no script and no other stylesheet; the editor loads
+   the same rules under its own shell. Everything hangs off .sheet so the two
+   cannot drift.
+
+   Vindication is cut from scans of the 1792 edition (type/vindication). Until
+   it arrives the text is set in the platform's old-style serif, and stays
+   that way if it never does. */
+@font-face {
+  font-family: Vindication;
+  src: url("/fonts/Vindication.woff2") format("woff2");
+  font-display: swap;
+}
+
+/* Cross-document fade between the contents page and a letter. */
+@view-transition {
+  navigation: auto;
+}
+
+/* iOS tints the status-bar strip from the root background, not theme-color. */
+:root:has(.sheet) {
+  background: #ece4cc;
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.sheet {
+  --paper: #ece4cc;
+  --ink: #2b1c10;
+  --red: #b4472a;
+  box-sizing: border-box;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0 1.35rem;
+  color: var(--ink);
+  font:
+    1.3125rem/1.42 Vindication,
+    "Iowan Old Style",
+    "Palatino Linotype",
+    Palatino,
+    Georgia,
+    serif;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures discretionary-ligatures;
+  /* The sheet: one seeded noise tile, rasterised once by the browser and
+     repeated, under a faint darkening toward the edges. An image, not a live
+     filter, so scrolling repaints nothing. */
+  background:
+    radial-gradient(150% 80rem at 50% 10rem, #0000 62%, #9a783618),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .009' numOctaves='6' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .3 0 0 0 0 .1 .34 0 0 0 -.13'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+      var(--paper);
+  /* Ink sinks into paper: a hairline halo in the ink's own colour softens
+     every edge the way a pressed sheet does. */
+  text-shadow: 0 0 0.6px color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.sheet > * {
+  box-sizing: border-box;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.sheet a {
+  color: inherit;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.18em;
+}
+
+.sheet a:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* Running head. */
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.1rem;
+  font-size: 0.8em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+}
+
+.sheet-head a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  text-decoration: none;
+}
+
+.sheet-head a[aria-current] {
+  color: var(--red);
+}
+
+.sheet-skip {
+  position: absolute;
+  left: -100rem;
+}
+
+.sheet-skip:focus {
+  position: static;
+}
+
+.sheet main {
+  padding: 1.6rem 0 4rem;
+}
+
+/* Title page. */
+.sheet-title {
+  margin-bottom: 2.4rem;
+  text-align: center;
+}
+
+.sheet h1 {
+  margin: 0 -0.2em 1.1rem 0;
+  color: var(--red);
+  font-size: 1.72em;
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* The small words of a title, set apart on their own line as "OU" is in
+   "ÉMILE, OU DE L'ÉDUCATION". */
+.sheet h1 i {
+  display: block;
+  margin: 0.25em 0;
+  color: var(--ink);
+  font-size: 0.5em;
+  letter-spacing: 0.3em;
+  text-transform: lowercase;
+}
+
+.sheet-title p {
+  margin: 0;
+}
+
+.sheet-by span {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.12em;
+}
+
+.sheet-date {
+  margin-top: 1.1rem !important;
+  padding: 0.8rem 0;
+  border-top: 0.2rem double var(--ink);
+  border-bottom: 1px solid var(--ink);
+  color: var(--red);
+  font-size: 0.86em;
+  letter-spacing: 0.08em;
+}
+
+/* Text. Paragraphs run on with a first-line indent and no space between
+   them, justified and hyphenated, as the 1792 page is. */
+.sheet-text p,
+.sheet-entry p {
+  margin: 0;
+  text-align: justify;
+  text-indent: 1.4em;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hanging-punctuation: first;
+  overflow-wrap: break-word;
+}
+
+.sheet-text > p:first-child,
+.sheet-text > :not(p) + p {
+  text-indent: 0;
+}
+
+.sheet-text > p:first-child::first-line {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.sheet-text h2,
+.sheet-text h3 {
+  margin: 2.2rem 0 1rem;
+  font-size: 1em;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.sheet-text h3 {
+  font-variant-caps: all-small-caps;
+  text-transform: none;
+}
+
+.sheet-text blockquote {
+  margin: 1rem 0 1rem 1.4em;
+  font-size: 0.9em;
+}
+
+.sheet-text ul,
+.sheet-text ol {
+  margin: 1rem 0;
+  padding-left: 1.4em;
+}
+
+.sheet-text hr {
+  width: 38%;
+  margin: 2rem auto;
+  border: 0;
+  border-top: 0.2rem double var(--ink);
+}
+
+/* Emphasis the way the period had it: italic, and small capitals for stress.
+   No bold face was cut, so none is faked. */
+.sheet-text strong {
+  font-weight: 400;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.05em;
+}
+
+.sheet-text code,
+.sheet-text pre {
+  font:
+    0.8em/1.5 ui-monospace,
+    Menlo,
+    monospace;
+  text-shadow: none;
+}
+
+.sheet-text pre {
+  overflow-x: auto;
+}
+
+.sheet-text img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* The last two words of a paragraph travel together (document.server.tsx);
+   text-wrap: pretty would do this, but WebKit stops hyphenating under it. */
+.sheet-tie {
+  white-space: nowrap;
+}
+
+/* A hand the page does not reveal: the name struck out in the letter's ink. */
+.sheet-struck {
+  display: block;
+  width: 8ch;
+  height: 1.3em;
+  margin-top: 0.6rem;
+  border-radius: 2px;
+  background: var(--ink);
+  rotate: -0.5deg;
+}
+
+/* Imprint. */
+.sheet-imprint {
+  margin-top: 2.6rem;
+  text-align: center;
+}
+
+.sheet-imprint p {
+  margin: 0;
+  font-size: 0.86em;
+}
+
+.sheet-imprint .sheet-finis {
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 0.2rem double var(--ink);
+  font-size: 1em;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.sheet-imprint span {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
+}
+
+.sheet-imprint a {
+  display: inline-block;
+  margin-top: 1.2rem;
+  padding-block: 0.6rem;
+}
+
+/* Contents. */
+.sheet-contents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-entry {
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.sheet-entry:first-child {
+  border-top: 0.2rem double var(--ink);
+}
+
+.sheet-entry h2 {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.sheet-entry h2 a {
+  display: block;
+  padding-block: 0.3rem;
+  text-decoration: none;
+}
+
+.sheet-entry time {
+  display: block;
+  margin: 0.2rem 0 0.7rem;
+  color: var(--red);
+  font-size: 0.86em;
+  letter-spacing: 0.08em;
+}
+
+.sheet-entry p {
+  text-indent: 0;
+}
+
+@media (min-width: 48rem) {
+  .sheet {
+    font-size: 1.4375rem;
+  }
+}
+
+@media print {
+  .sheet {
+    background: none;
+    text-shadow: none;
+  }
+}

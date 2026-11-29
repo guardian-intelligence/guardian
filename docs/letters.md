@@ -21,9 +21,14 @@ saving it.
   - Worst case — pod cold start with the database down — /letters fails,
     which the synthetic probes page on.
 - The body is markdown, the only source of the letter's words and structure.
-  The editor renders it exactly as `/letters/<slug>` does (same ink, ruling,
-  sign-off) and turns the edited page back into markdown on save
+  The editor renders it with the same components and stylesheet as
+  `/letters/<slug>` (`features/letters/sheet.tsx`, `sheet.css`) and turns the
+  edited page back into markdown on save
   (`src/company/web/src/features/letters/markdown-from-dom.ts`).
+- `/letters` and `/letters/<slug>` are served as finished documents
+  (`features/letters/document.server.tsx`): one HTML response with its CSS
+  inlined, one font, and no client script but a page-view beacon. They are not
+  client routes; links to them from the rest of the site reload the document.
 - Publishing is gated on `status` (draft/published). Drafts never render on
   the live site; the editor shows them.
 - `description` is the page's meta/OG description and JSON-LD description.
@@ -62,3 +67,31 @@ letters, drafts included, via a port-forward to the products Postgres (needs
 cluster access that can read `Secret/postgres-products-credentials`). Code
 edits hot-reload; letter edits show up within a minute. The live site never
 renders drafts.
+
+## The page
+
+The treatment is a printed page of the 1790s: the type is Vindication, cut
+from scans of the 1792 _Vindication of the Rights of Woman_
+(`src/company/web/type/vindication/README.md`), and the title page follows
+_Émile_ (1762). Paragraph ends are bound so no line holds a single word, and
+quotes are curled at render time; the store keeps what was typed.
+
+```sh
+node perf/letters-budget.mjs http://127.0.0.1:4252   # cost vs the same words as bare HTML
+scripts/ios-shot.sh http://127.0.0.1:4252/letters/<slug> out.png   # Mobile Safari, iOS Simulator
+```
+
+The budget is 2x bare HTML for CPU and for repeat-visit bytes; the font
+(~19 KB, cached) is the only other request a first visit makes.
+
+## Share cards
+
+X and LinkedIn need a raster `og:image`. Each letter's card is the page
+`/letters/<slug>/card`, photographed into
+`src/company/web/public/og-png/letter/<slug>.png`:
+
+```sh
+node scripts/render-letter-og.mjs http://127.0.0.1:4252 [slug ...]
+```
+
+Run it against the preview when a letter is published and commit the PNG.

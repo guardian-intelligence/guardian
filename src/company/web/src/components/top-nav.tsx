@@ -43,6 +43,8 @@ export function TopNav() {
             <Link
               key={item.to}
               to={item.to}
+              // Letters are served as finished documents, not client routes.
+              reloadDocument={item.to === "/letters"}
               aria-current={isActive ? "page" : undefined}
               className="inline-flex min-h-[var(--chrome-lockup-h)] items-center font-mono text-[11px] font-medium uppercase tracking-[0.16em] transition-colors hover:underline hover:underline-offset-4"
               style={{
@@ -104,6 +106,7 @@ function MobileNavPanel({
             <li key={item.to}>
               <Link
                 to={item.to}
+                reloadDocument={item.to === "/letters"}
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => {
                   document.getElementById(id)?.hidePopover();

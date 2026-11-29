@@ -1,6 +1,6 @@
 import type { Letter } from "~/content/letters";
 import { currentNewsroomItem } from "~/content/newsroom";
-import { excerptOf, formatLetterDate, formatLetterSalutation } from "~/features/letters/typography";
+import { excerptOf, formatLetterDate, formatLetterSalutation } from "~/features/letters/format";
 import type { OGSpec } from "./template";
 
 // OG card catalog. Keyed by slug. Every public route looks up its spec by

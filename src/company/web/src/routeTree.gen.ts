@@ -38,6 +38,7 @@ import { Route as WorkshopDesignLettersRouteImport } from './routes/_workshop/de
 import { Route as WorkshopDesignNewsroomRouteImport } from './routes/_workshop/design/newsroom'
 import { Route as WorkshopDesignWorkshopRouteImport } from './routes/_workshop/design/workshop'
 import { Route as WorkshopPostflightDocsRouteImport } from './routes/_workshop/postflight/docs'
+import { Route as LettersSlugCardRouteImport } from './routes/letters/$slug_.card'
 import { Route as LettersSlugEditRouteImport } from './routes/letters/$slug_.edit'
 import { Route as OgLetterSlugRouteImport } from './routes/og/letter/$slug'
 import { Route as PostflightAuthCallbackRouteImport } from './routes/postflight.auth.callback'
@@ -191,6 +192,11 @@ const WorkshopPostflightDocsRoute = WorkshopPostflightDocsRouteImport.update({
   path: '/postflight/docs',
   getParentRoute: () => WorkshopRouteRoute,
 } as any)
+const LettersSlugCardRoute = LettersSlugCardRouteImport.update({
+  id: '/$slug_/card',
+  path: '/$slug/card',
+  getParentRoute: () => LettersRouteRoute,
+} as any)
 const LettersSlugEditRoute = LettersSlugEditRouteImport.update({
   id: '/$slug_/edit',
   path: '/$slug/edit',
@@ -261,6 +267,7 @@ export interface FileRoutesByFullPath {
   '/design/newsroom': typeof WorkshopDesignNewsroomRoute
   '/design/workshop': typeof WorkshopDesignWorkshopRoute
   '/postflight/docs': typeof WorkshopPostflightDocsRoute
+  '/letters/$slug/card': typeof LettersSlugCardRoute
   '/letters/$slug/edit': typeof LettersSlugEditRoute
   '/og/letter/$slug': typeof OgLetterSlugRoute
   '/postflight/auth/callback': typeof PostflightAuthCallbackRoute
@@ -296,6 +303,7 @@ export interface FileRoutesByTo {
   '/design/newsroom': typeof WorkshopDesignNewsroomRoute
   '/design/workshop': typeof WorkshopDesignWorkshopRoute
   '/postflight/docs': typeof WorkshopPostflightDocsRoute
+  '/letters/$slug/card': typeof LettersSlugCardRoute
   '/letters/$slug/edit': typeof LettersSlugEditRoute
   '/og/letter/$slug': typeof OgLetterSlugRoute
   '/postflight/auth/callback': typeof PostflightAuthCallbackRoute
@@ -336,6 +344,7 @@ export interface FileRoutesById {
   '/_workshop/design/newsroom': typeof WorkshopDesignNewsroomRoute
   '/_workshop/design/workshop': typeof WorkshopDesignWorkshopRoute
   '/_workshop/postflight/docs': typeof WorkshopPostflightDocsRoute
+  '/letters/$slug_/card': typeof LettersSlugCardRoute
   '/letters/$slug_/edit': typeof LettersSlugEditRoute
   '/og/letter/$slug': typeof OgLetterSlugRoute
   '/postflight/auth/callback': typeof PostflightAuthCallbackRoute
@@ -376,6 +385,7 @@ export interface FileRouteTypes {
     | '/design/newsroom'
     | '/design/workshop'
     | '/postflight/docs'
+    | '/letters/$slug/card'
     | '/letters/$slug/edit'
     | '/og/letter/$slug'
     | '/postflight/auth/callback'
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
     | '/design/newsroom'
     | '/design/workshop'
     | '/postflight/docs'
+    | '/letters/$slug/card'
     | '/letters/$slug/edit'
     | '/og/letter/$slug'
     | '/postflight/auth/callback'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/_workshop/design/newsroom'
     | '/_workshop/design/workshop'
     | '/_workshop/postflight/docs'
+    | '/letters/$slug_/card'
     | '/letters/$slug_/edit'
     | '/og/letter/$slug'
     | '/postflight/auth/callback'
@@ -683,6 +695,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkshopPostflightDocsRouteImport
       parentRoute: typeof WorkshopRouteRoute
     }
+    '/letters/$slug_/card': {
+      id: '/letters/$slug_/card'
+      path: '/$slug/card'
+      fullPath: '/letters/$slug/card'
+      preLoaderRoute: typeof LettersSlugCardRouteImport
+      parentRoute: typeof LettersRouteRoute
+    }
     '/letters/$slug_/edit': {
       id: '/letters/$slug_/edit'
       path: '/$slug/edit'
@@ -792,12 +811,14 @@ const WorkshopRouteRouteWithChildren = WorkshopRouteRoute._addFileChildren(
 interface LettersRouteRouteChildren {
   LettersSlugRoute: typeof LettersSlugRoute
   LettersIndexRoute: typeof LettersIndexRoute
+  LettersSlugCardRoute: typeof LettersSlugCardRoute
   LettersSlugEditRoute: typeof LettersSlugEditRoute
 }
 
 const LettersRouteRouteChildren: LettersRouteRouteChildren = {
   LettersSlugRoute: LettersSlugRoute,
   LettersIndexRoute: LettersIndexRoute,
+  LettersSlugCardRoute: LettersSlugCardRoute,
   LettersSlugEditRoute: LettersSlugEditRoute,
 }
 

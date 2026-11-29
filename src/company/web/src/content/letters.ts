@@ -9,8 +9,6 @@ import type { LetterFrontmatterSchema } from "./letter-schema";
 
 export type Letter = v.InferOutput<typeof LetterFrontmatterSchema> & {
   readonly bodyHtml: string;
-  readonly leadHtml: string;
-  readonly continuationHtml: string;
 };
 
 export const LETTERS_META = {

@@ -105,12 +105,12 @@ function EditLetter() {
   const result = Route.useLoaderData();
   if (result.kind === "not-editor") {
     return (
-      <main className="mx-auto max-w-xl px-[var(--chrome-inline-gap)] py-24 font-mono text-[12px] leading-relaxed text-[var(--treatment-muted-strong)]">
+      <main className="mx-auto max-w-xl py-24 font-mono text-[12px] leading-relaxed">
         <p>
           Signed in as {result.username}, which is not a letters editor. To grant access, add this
           account id to LETTERS_EDITOR_SUBJECTS:
         </p>
-        <p className="mt-4 select-all text-[var(--treatment-ink)]">{result.subject}</p>
+        <p className="mt-4 select-all">{result.subject}</p>
       </main>
     );
   }
