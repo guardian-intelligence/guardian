@@ -21,7 +21,7 @@ python pick.py 70                                  # leaves rich in rare letters
 #   https://archive.org/download/$ID/page/n<leaf>_w4806.jpg
 python extract.py scans/full s_body                # glyph samples + spacing
 python extract_folio.py scans/full s_folio         # digits, from page numbers
-MINN=4 OPT=1.0 THR=0.62 python build.py s_body out          # out/Vindication.{otf,woff2}, contact.png
+MINN=4 OPT=1.0 THIN=2.4 python build.py s_body out          # out/Vindication.{otf,woff2}, contact.png
 ```
 
 `s_folio` must sit beside `s_body`; `chocr.pkl` beside the scripts.
@@ -46,8 +46,10 @@ MINN=4 OPT=1.0 THR=0.62 python build.py s_body out          # out/Vindication.{o
   kerning takes up what bearings cannot. `f` and `ſ` overhang the next letter
   as they do in the book.
 
-`THR` is the ink threshold the outline is traced at: higher is a lighter
-face. 0.5 matches the weight of the printed page; the site uses 0.62.
+`THIN` (scan pixels per side) takes the microfilm's bloom back off: its stems
+measure about 0.22 of the x-height where a paper copy's are about 0.15, which
+reads as bold on a screen. Strokes are thinned evenly but never below
+`MINHALF`, so hairlines survive. `THIN=0` is the weight of the scan.
 
 ## Known gaps
 

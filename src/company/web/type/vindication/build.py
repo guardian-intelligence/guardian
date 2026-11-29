@@ -1,6 +1,7 @@
 """Average glyph samples, trace outlines, solve spacing, emit OTF + WOFF2."""
 import sys, os, glob, pickle, collections
 import numpy as np, cv2, potrace
+from skimage.morphology import skeletonize
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
@@ -9,6 +10,11 @@ from fontTools.ttLib import TTFont
 src, out = sys.argv[1], sys.argv[2]
 THR = float(os.environ.get('THR', '0.5'))
 MINN = int(os.environ.get('MINN', '6'))
+# Microfilm blooms: its stems measure ~0.22 of the x-height where the paper
+# copy's are ~0.15. THIN (scan px per side) takes the bloom back off; MINHALF
+# is the half-width no stroke may fall below, so hairlines survive it.
+THIN = float(os.environ.get('THIN', '0'))
+MINHALF = float(os.environ.get('MINHALF', '1.9'))
 W, H, BASE, LEFT = 260, 280, 190, 50
 UP = 4
 sp = pickle.load(open(os.path.join(src, 'spacing.pkl'), 'rb'))
@@ -33,11 +39,17 @@ def consensus(stack):
         keep = order[:max(MINN, int(len(st) * 0.6))]
     return cur[keep].mean(0), len(keep)
 
-def trace(D, thr=None):
+def trace(D, thr=None, extra=0.0):
     thr = THR if thr is None else thr
     big = cv2.resize(D, None, fx=UP, fy=UP, interpolation=cv2.INTER_CUBIC)
     big = cv2.GaussianBlur(big, (0, 0), 2.0)
     bm = big > thr
+    if THIN > 0:
+        dist = cv2.distanceTransform(bm.astype(np.uint8), cv2.DIST_L2, 5)
+        k = int(round(MINHALF * UP)) * 2 + 1
+        guard = cv2.dilate(skeletonize(bm).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) > 0
+        thin = ((dist > (THIN + extra) * UP) | (guard & bm)).astype(np.float32)
+        bm = cv2.GaussianBlur(thin, (0, 0), 2.2) > 0.5
     # drop specks
     n, lab, stats, _ = cv2.connectedComponentsWithStats(bm.astype(np.uint8), connectivity=8)
     if n <= 1: return None
@@ -76,7 +88,7 @@ for f in sorted(glob.glob(os.path.join(src, 'g_*.npy'))):
         if len(vstack) < (2 if vcls[0] in RARE else MINN): continue
         D, n = consensus(vstack)
         # Page numbers are inked heavier than the text; trace them lighter to match.
-        t = trace(D, min(0.9, THR + 0.14) if vcls.isdigit() else None)
+        t = trace(D, extra=1.6 if vcls.isdigit() else 0.0)
         if t is None: continue
         glyph[vcls] = dict(D=D, n=n, bm=t[0], x0=t[1], x1=t[2], y0=t[3], y1=t[4])
 
@@ -140,7 +152,7 @@ def gname(cls):
 order = ['.notdef', 'space']; cmap = {32: 'space', 0xA0: 'space'}; charstrings = {}; metrics = {}
 def emptycs(adv):
     pen = T2CharStringPen(adv, None); return pen.getCharString()
-adv_space = round(space_px * S)
+adv_space = round(space_px * S * 0.9)
 charstrings['.notdef'] = emptycs(500); metrics['.notdef'] = (500, 0)
 charstrings['space'] = emptycs(adv_space); metrics['space'] = (adv_space, 0)
 report = []
@@ -155,6 +167,8 @@ for cls in classes:
     if cls == 'j': l = -3.0
     if cls in ('f', 'ſ'): rr = -9.0   # the hook overhangs its neighbour in the original
     used[cls] = (l, rr)
+    # The ink shrank; give back part of it as fit, the rest stays as air.
+    l += THIN * 0.4; rr += THIN * 0.4
     adv = round((l + (g['x1'] - g['x0']) + rr) * S)
     pen = T2CharStringPen(adv, None)
     bmp = potrace.Bitmap(~g['bm'])

@@ -250,7 +250,7 @@ export function letterCardResponse(letter: Letter): Response {
             ".sheet{padding:0;font-size:30px}.sheet-head{display:none}" +
             ".sheet main{display:flex;width:1200px;max-width:none;height:630px;padding:0 90px;" +
             "flex-direction:column;justify-content:center}" +
-            ".sheet-title{margin:0}.sheet h1{font-size:2.05em;line-height:1.22}",
+            ".sheet-title{margin:0}.sheet h1{font-size:92px}",
         }}
       />
       <header className="sheet-title">

@@ -22,14 +22,14 @@
 
 /* iOS tints the status-bar strip from the root background, not theme-color. */
 :root:has(.sheet) {
-  background: #ece4cc;
+  background: #f1ead8;
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 .sheet {
-  --paper: #ece4cc;
+  --paper: #f1ead8;
   --ink: #17130f;
   box-sizing: border-box;
   min-height: 100svh;
@@ -37,7 +37,7 @@
   padding: 0 1.75rem;
   color: var(--ink);
   font:
-    1.3125rem/1.62 Vindication,
+    1.25rem/1.6 Vindication,
     "Iowan Old Style",
     "Palatino Linotype",
     Palatino,
@@ -70,10 +70,10 @@
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  padding-top: 1.1rem;
-  font-size: 0.8em;
+  padding-top: 1rem;
+  font-size: 0.68em;
   font-variant-caps: all-small-caps;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
 }
 
 .sheet-head a {
@@ -96,22 +96,21 @@
 }
 
 .sheet main {
-  padding: 3.2rem 0 6rem;
+  padding: 3.5rem 0 6rem;
 }
 
 /* Title page. */
 .sheet-title {
-  margin-bottom: 3.6rem;
+  margin-bottom: 3.5rem;
   text-align: center;
 }
 
 .sheet h1 {
-  margin: 0 -0.2em 2rem 0;
-  color: var(--ink);
-  font-size: 1.5em;
+  margin: 0 0 1.6rem;
+  font-size: clamp(2.1rem, 10.5vw, 3.5rem);
   font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0.2em;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -120,34 +119,38 @@
    "ÉMILE, OU DE L'ÉDUCATION". */
 .sheet h1 i {
   display: block;
-  margin: 0.25em 0;
-  color: var(--ink);
-  font-size: 0.5em;
-  letter-spacing: 0.3em;
+  margin: 0.55em 0 0.45em;
+  font-size: 0.34em;
+  letter-spacing: 0.12em;
   text-transform: lowercase;
 }
 
 .sheet-title p {
   margin: 0;
+  font-size: 0.9em;
+  font-style: italic;
 }
 
 .sheet-by span {
+  font-style: normal;
   font-variant-caps: small-caps;
-  letter-spacing: 0.12em;
-}
-
-.sheet-date {
-  margin-top: 2rem !important;
-  padding: 1.1rem 0;
-  border-top: 0.2rem double var(--ink);
-  border-bottom: 1px solid var(--ink);
-  color: var(--ink);
-  font-size: 0.86em;
   letter-spacing: 0.08em;
 }
 
+.sheet-date {
+  margin-top: 2.2rem !important;
+  padding: 0.9rem 0;
+  border-block: 1px solid var(--ink);
+  font-size: 0.7em !important;
+  font-style: normal !important;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
+}
+
 /* Text. Paragraphs run on with a first-line indent and no space between
-   them, justified and hyphenated, as the 1792 page is. */
+   them, justified and hyphenated, as the 1792 page is. The hierarchy is by
+   size alone: a large title, the text, and small capitals for everything
+   that is apparatus (running head, dates, imprint). */
 .sheet-text p,
 .sheet-entry p {
   margin: 0;
@@ -155,6 +158,10 @@
   text-indent: 1.4em;
   hyphens: auto;
   -webkit-hyphens: auto;
+  /* Break long words only, and never leave a two-letter stub. */
+  hyphenate-limit-chars: 7 3 3;
+  -webkit-hyphenate-limit-before: 3;
+  -webkit-hyphenate-limit-after: 3;
   hanging-punctuation: first;
   overflow-wrap: break-word;
 }
@@ -164,20 +171,11 @@
   text-indent: 0;
 }
 
-.sheet-text > p:first-child::first-line {
-  font-variant-caps: small-caps;
-  letter-spacing: 0.05em;
-}
-
 .sheet-text h2,
 .sheet-text h3 {
-  margin: 2.2rem 0 1rem;
   font-size: 1em;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-align: center;
-  text-transform: uppercase;
-  text-wrap: balance;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.14em;
 }
 
 .sheet-text h3 {
@@ -197,10 +195,10 @@
 }
 
 .sheet-text hr {
-  width: 38%;
-  margin: 2rem auto;
+  width: 30%;
+  margin: 2.2rem auto;
   border: 0;
-  border-top: 0.2rem double var(--ink);
+  border-top: 1px solid var(--ink);
 }
 
 /* Emphasis the way the period had it: italic, and small capitals for stress.
@@ -248,19 +246,19 @@
 /* Imprint. */
 .sheet-imprint {
   margin-top: 4.5rem;
+  font-size: 0.72em;
   text-align: center;
 }
 
 .sheet-imprint p {
   margin: 0;
-  font-size: 0.86em;
 }
 
 .sheet-imprint .sheet-finis {
-  margin-bottom: 1.4rem;
-  padding-bottom: 1.4rem;
-  border-bottom: 0.2rem double var(--ink);
-  font-size: 1em;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: 1.15em;
   letter-spacing: 0.3em;
   text-transform: uppercase;
 }
@@ -284,21 +282,19 @@
 }
 
 .sheet-entry {
-  padding: 2.6rem 0;
+  padding: 2.4rem 0;
   border-bottom: 1px solid var(--ink);
 }
 
 .sheet-entry:first-child {
-  border-top: 0.2rem double var(--ink);
+  border-top: 1px solid var(--ink);
 }
 
 .sheet-entry h2 {
   margin: 0;
-  font-size: 1.1em;
+  font-size: 1.55em;
   font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -310,19 +306,20 @@
 
 .sheet-entry time {
   display: block;
-  margin: 0.2rem 0 0.7rem;
-  color: var(--ink);
-  font-size: 0.86em;
-  letter-spacing: 0.08em;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.7em;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
 }
 
 .sheet-entry p {
+  font-size: 0.9em;
   text-indent: 0;
 }
 
 @media (min-width: 48rem) {
   .sheet {
-    font-size: 1.4375rem;
+    font-size: 1.375rem;
   }
 }
 
