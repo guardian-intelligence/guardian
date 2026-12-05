@@ -1,7 +1,7 @@
 name: postflight-cli-image
 
 # Edge lane for the postflight CLI: cross-compiles all release targets from a
-# single Linux runner (zig provides the C toolchain for ring on every target),
+# single Linux runner (zig provides the C toolchain for aws-lc-rs on every target),
 # smoke-tests what it built, signs each binary keylessly, and publishes one OCI
 # artifact to ghcr.io/guardian-intelligence/postflight-cli:edge for Kargo to
 # promote through nightly/rc/stable. The smoke certifies every target
@@ -38,10 +38,12 @@ concurrency:
 env:
   IMAGE_REPO: ghcr.io/guardian-intelligence/postflight-cli
   TARGETS: x86_64-unknown-linux-musl aarch64-unknown-linux-musl x86_64-apple-darwin aarch64-apple-darwin
-  ZIG_VERSION: 0.15.2
-  ZIG_SHA256: 02aa270f183da276e5b5920b1dac44a63f1a49e55050ebde3aecc9eb82f93239
-  CARGO_ZIGBUILD_VERSION: v0.23.0
-  CARGO_ZIGBUILD_SHA256: f0aa9cc8220a84788c6e4a9b6d80422f041659227b680fdef982d5a8ddffddb4
+  # zig >= 0.17 is required: 0.15's Mach-O linker exits 1 without a
+  # diagnostic when linking aws-lc-sys into the apple-darwin binaries.
+  ZIG_VERSION: 0.17.1
+  ZIG_SHA256: 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a
+  CARGO_ZIGBUILD_VERSION: v0.24.1
+  CARGO_ZIGBUILD_SHA256: f09b180a517af0e4dd4bffc921bb88e5ab705452a9dd948c61e489b3020c68c2
   CRANE_VERSION: v0.21.7
   CRANE_SHA256: 1a57bc98207fa1c0d04bf760699099e26f8383499bfd55b99c1b919a928a7230
 

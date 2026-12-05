@@ -151,7 +151,7 @@ in the binary.
 
 **edge** is the OCI substrate and is never a user-facing channel. The lane
 cross-compiles all four targets from one Linux runner (zig supplies the C
-toolchain that `ring` needs on every target), smoke-tests what it built (see
+toolchain that `aws-lc-rs` needs on every target), smoke-tests what it built (see
 [the edge smoke gate](#in-lane-the-edge-smoke-gate)), signs each binary, and
 pushes a single OCI artifact to
 `ghcr.io/guardian-intelligence/postflight-cli`. Binaries are
