@@ -1,6 +1,13 @@
-# Cloudflare's PUBLIC origin-pull client CA (developers.cloudflare.com/ssl/
-# static/authenticated_origin_pull_ca.pem, expires 2029-11-01); a Secret only
-# because ingress-nginx auth-tls-secret requires one.
+# The client CAs ingress-nginx's auth-tls gate admits on the product
+# Ingresses (and therefore the CAs whose holders may set x-guardian-client-ip):
+#   1. Cloudflare's PUBLIC origin-pull client CA (developers.cloudflare.com/
+#      ssl/static/authenticated_origin_pull_ca.pem, expires 2029-11-01), for
+#      Cloudflare's direct origin pulls until the public edge Tunnel cutover.
+#   2. The Guardian Public Edge Tunnel CA (base/dns/public-edge-mtls.yaml,
+#      CN "Guardian Public Edge Tunnel CA", SHA-256 7E:B9:3D:4A:...:AB:A5,
+#      expires 2036-12-02), the identity of the Tunnel connector's Envoy.
+# Public material; a Secret only because ingress-nginx auth-tls-secret
+# requires one.
 apiVersion: v1
 kind: Secret
 metadata:
@@ -48,4 +55,15 @@ stringData:
     iYWicn46nPDjgTU0bX1ZPpTpryXbvciVL5RkVBuyX2ntcOLDPlZWgxZCBp96x07F
     AnOzKgZk4RzZPNAxCXERVxajn/FLcOhglVAKo5H0ac+AitlQ0ip55D2/mf8o72tM
     fVQ6VpyjEXdiIXWUq/o=
+    -----END CERTIFICATE-----
+    -----BEGIN CERTIFICATE-----
+    MIIBlzCCATygAwIBAgIUfuKq/b5hS+/TOVSb3Ia4U9RxEUAwCgYIKoZIzj0EAwIw
+    KTEnMCUGA1UEAxMeR3VhcmRpYW4gUHVibGljIEVkZ2UgVHVubmVsIENBMB4XDTI2
+    MTIwNTIwMjcyNloXDTM2MTIwMjIwMjcyNlowKTEnMCUGA1UEAxMeR3VhcmRpYW4g
+    UHVibGljIEVkZ2UgVHVubmVsIENBMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE
+    UqR0CqK14i6dMApPtVcclwUKSqcFKv7b8u+2pITjZuIL1zdwGsDpbv4YLdsUGx0z
+    pe8DOJR4MCPkWc9pazeiGqNCMEAwDgYDVR0PAQH/BAQDAgKkMA8GA1UdEwEB/wQF
+    MAMBAf8wHQYDVR0OBBYEFLeJkCg8N3c0VklkyyD1qohPk50SMAoGCCqGSM49BAMC
+    A0kAMEYCIQCpKrKwK5zo3AN1fyor0YviEi1LRKs6DyvYReEaTDnMEQIhAMM2P3ZX
+    kkfxWBXa2h6/+eT22s1BDhFgThOIurUb07yI
     -----END CERTIFICATE-----
