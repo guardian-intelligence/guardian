@@ -122,6 +122,12 @@ ghcr.io/cloudnative-pg/cloudnative-pg:1.30.0@sha256:a2701eb97cdd2a34b1fdb2cb5198
 ghcr.io/cloudnative-pg/plugin-barman-cloud-sidecar:v0.13.0@sha256:990361af3319f9e23aafa0f6d7981f99bf1f69b4e6a85cf1bc7d71d6f09bb288
 ghcr.io/cloudnative-pg/postgresql:18.1@sha256:cc78f0c280978dd93fa6f49ce6cef60015cf4b56fd0e6a47c8ca49020b875f74
 ghcr.io/cloudnative-pg/postgresql:17.7-standard-trixie@sha256:e079dae5253fa6ed26fc65fda06d515af764dbec392dd4b46b17ab11eebd8131
+# Cozystack 1.7.4 postgres chart: tenant clusters leave the bare 18.1 tag for
+# 18.7-standard-trixie once the pre-upgrade locale check is clean (by tag)
+ghcr.io/cloudnative-pg/postgresql:18.7-standard-trixie@sha256:642f8994614f9cd395c59d29092d2c4b6e8d36694b27c76f16a3a5fecfb0343d
+# Cozystack 1.7.4 postgres chart locale-check hook and collation-repair Job
+# (rendered without a registry host, so declared exactly as the pod spells it)
+clastix/kubectl:v1.32@sha256:b9ef7d8dbe65bcc81a46c09b8dc7543103055021c4f43287bf59e92a8f4fe05c
 ghcr.io/cozystack/cozystack/altinity-clickhouse-backup@sha256:65d15779d062680ddb69210c1dfaf8920ea4be2beb069d028bcb5934870a4d72
 ghcr.io/cozystack/cozystack/altinity-clickhouse-backup@sha256:e890d78cd83968bdff9a36c9ca4312afc05e138af486e476da0a935f81f9b7a7
 ghcr.io/cozystack/cozystack/backup-controller@sha256:11d55b79cf136f9ec161410e2357dde7bc063246f905d5ac962ad8432af04962
