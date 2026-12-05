@@ -1,0 +1,81 @@
+# The public edge Tunnel's origin identity. The connector's Envoy sidecar
+# presents this client certificate to the tenant-root ingress controller, and
+# ingress-nginx's auth-tls gate (the same $ssl_client_verify map that keyed
+# x-guardian-client-ip on Cloudflare Authenticated Origin Pulls) admits it
+# against the CA bundle in deployments/company/prod/cloudflare-origin-pull-ca.yaml.
+#
+# The chain is namespaced on purpose: a ClusterIssuer would let any namespace
+# that may create Certificates mint an identity the ingress trusts. Only this
+# namespace can issue from this CA. The CA certificate is public and pinned
+# in that bundle; rotating the CA (rotationPolicy: Never, ten years) means
+# re-pinning it there before the old one is retired.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: guardian-public-edge-selfsigned
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: guardian-public-edge-ca
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+spec:
+  secretName: guardian-public-edge-ca-tls
+  commonName: Guardian Public Edge Tunnel CA
+  isCA: true
+  duration: 87600h
+  renewBefore: 720h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Never
+  issuerRef:
+    group: cert-manager.io
+    kind: Issuer
+    name: guardian-public-edge-selfsigned
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: guardian-public-edge-ca
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+spec:
+  ca:
+    secretName: guardian-public-edge-ca-tls
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: guardian-public-edge-client
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+spec:
+  secretName: guardian-public-edge-client-tls
+  commonName: guardian-public-edge-tunnel.external-dns
+  duration: 2160h
+  renewBefore: 720h
+  usages:
+    - digital signature
+    - client auth
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  issuerRef:
+    group: cert-manager.io
+    kind: Issuer
+    name: guardian-public-edge-ca

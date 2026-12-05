@@ -329,16 +329,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.0/kubectl-cnpg_1.30.0_linux_x86_64.tar.gz",
-        "sha256": "33784dc3b61edb0ddb1a68db6ef045bd32daace5db2ec1f0a02e0e8185eef7eb",
+        "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_linux_x86_64.tar.gz",
+        "sha256": "a926584a2506f2beff624af03d22eb742d6227e259e364e603ea2f88a791a507",
         "os": "linux",
         "cpu": "x86_64",
         "file": "kubectl-cnpg"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.0/kubectl-cnpg_1.30.0_darwin_arm64.tar.gz",
-        "sha256": "88bb6da8ca5b63b5a4e60dae88b320bdcba3a8843536ad86e0fe077765ff2bbc",
+        "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_darwin_arm64.tar.gz",
+        "sha256": "0861f0176fef5985765c72c5afd25928b335c6aebd3b8b4afce6fb44f2b2fe16",
         "os": "macos",
         "cpu": "arm64",
         "file": "kubectl-cnpg"
@@ -369,16 +369,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/oras-project/oras/releases/download/v1.3.3/oras_1.3.3_linux_amd64.tar.gz",
-        "sha256": "9ce999f8d2de03fc03968b29d743077a58783e545e5eaa53917ca177352d0e59",
+        "url": "https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_amd64.tar.gz",
+        "sha256": "d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1",
         "os": "linux",
         "cpu": "x86_64",
         "file": "oras"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/oras-project/oras/releases/download/v1.3.3/oras_1.3.3_darwin_arm64.tar.gz",
-        "sha256": "f33fc12753c54172b0d0d19eaa0318d3f90fe9b094d96e8b259c881713c92e1c",
+        "url": "https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_darwin_arm64.tar.gz",
+        "sha256": "0a7f499bb28793a97bd0939de8654607e753ff6082fd72697a700868b9cdab53",
         "os": "macos",
         "cpu": "arm64",
         "file": "oras"
@@ -433,15 +433,15 @@
     "binaries": [
       {
         "kind": "file",
-        "url": "https://github.com/regclient/regclient/releases/download/v0.11.5/regctl-linux-amd64",
-        "sha256": "c93aa7638749f5aaac1a8e01787321889c78f0101809bb2880343478d0ba0467",
+        "url": "https://github.com/regclient/regclient/releases/download/v0.11.7/regctl-linux-amd64",
+        "sha256": "3737fbbdd791e04e7a831640b681f3397a376498e80e2ad9b1b2d27296f239bc",
         "os": "linux",
         "cpu": "x86_64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/regclient/regclient/releases/download/v0.11.5/regctl-darwin-arm64",
-        "sha256": "f4d536d64d0c3cc1db7400902175a1c314675991d22e87e15c319501a2676d3f",
+        "url": "https://github.com/regclient/regclient/releases/download/v0.11.7/regctl-darwin-arm64",
+        "sha256": "8ac077a1eeb834d3053714e86ccbd838d0da46567df8cd7c2695d1a19135bf60",
         "os": "macos",
         "cpu": "arm64"
       }

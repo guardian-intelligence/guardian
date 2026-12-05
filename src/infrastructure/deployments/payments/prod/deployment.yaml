@@ -51,7 +51,7 @@ spec:
                 topologyKey: kubernetes.io/hostname
       containers:
         - name: payments
-          image: ghcr.io/guardian-intelligence/payments:edge@sha256:071232ea3a87c3d2367de457397603db05aa68068dfeaafc1252c799f3bffa19 # {"$imagepolicy": "guardian-imageops:payments"}
+          image: ghcr.io/guardian-intelligence/payments:edge@sha256:b9efa0ce04f0e1aae0880201ea8c4d0c5905cf70f7cb278f082bfdbb8944c4f7 # {"$imagepolicy": "guardian-imageops:payments"}
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -216,7 +216,6 @@ spec:
   selector:
     matchLabels:
       app.kubernetes.io/component: payments
-
 ---
 # Flagger is suspended while its fixed-member ledger is parked.
 apiVersion: apps/v1

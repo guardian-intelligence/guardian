@@ -1,0 +1,292 @@
+# The public edge connector: cloudflared carries every proxied product
+# hostname from Cloudflare's edge over a post-quantum tunnel (X25519MLKEM768;
+# --post-quantum refuses a classical fallback), and an Envoy sidecar on
+# loopback forwards each request to the tenant-root ingress controller over
+# mTLS (public-edge.envoy). ingress-nginx stays the router for every Ingress.
+#
+# Separate from the operator Tunnel (codex-cloud-tunnel.yaml) by design: its
+# own Tunnel, config, connectors and DNS, so public traffic and operator
+# access do not share fate. The Tunnel and its routes are declared in
+# bootstrap/guardian-mgmt-dns.
+#
+# The connector token is derived, not relayed: the public Tunnel was created
+# with the operator Tunnel's connector secret, so this ExternalSecret reads
+# the token OpenBao already holds and re-points it at the public Tunnel id
+# (non-secret, from the guardian-mgmt-dns public_edge_tunnel_id output).
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: guardian-public-edge-tunnel
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/secret-scope: external-dns
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: external-dns-openbao
+  target:
+    name: guardian-public-edge-tunnel
+    creationPolicy: Orphan
+    deletionPolicy: Retain
+    template:
+      type: Opaque
+      engineVersion: v2
+      data:
+        token: '{{ $t := .token | trim | b64dec | fromJson }}{{ dict "a" $t.a "s" $t.s "t" "01990d15-6686-4803-897f-8cc433d9ce07" | toJson | b64enc }}'
+  data:
+    - secretKey: token
+      remoteRef:
+        key: guardian/guardian-mgmt/external-dns/codex-cloud-tunnel
+        property: token
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guardian-public-edge-tunnel
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: guardian-public-edge-tunnel
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: guardian-public-edge-tunnel
+        app.kubernetes.io/part-of: guardian
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 45
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: guardian-public-edge-tunnel
+      securityContext:
+        runAsUser: 65532
+        runAsGroup: 65532
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: cloudflared
+          image: docker.io/cloudflare/cloudflared:2026.10.3@sha256:faa8e0a1475f137c910be6025f43c8e4092fdd35461b31e19fd1390657a1ff39
+          args:
+            - tunnel
+            - --no-autoupdate
+            - --protocol
+            - http2
+            - --post-quantum
+            - --grace-period
+            - 30s
+            - --metrics
+            - 0.0.0.0:2000
+            - run
+            - --token-file
+            - /etc/cloudflared/token
+          ports:
+            - name: metrics
+              containerPort: 2000
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: metrics
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /ready
+              port: metrics
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tunnel-token
+              mountPath: /etc/cloudflared
+              readOnly: true
+        - name: envoy
+          image: docker.io/envoyproxy/envoy:distroless-v1.36.4@sha256:2f71c5666a5209d6ee1ec519b17877ccb6d17be4d00e34de10f11e020ea8707a
+          args:
+            - -c
+            - /etc/envoy/envoy.yaml
+            - --log-level
+            - warning
+          ports:
+            - name: envoy-health
+              containerPort: 9902
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: envoy-health
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: envoy-config
+              mountPath: /etc/envoy
+              readOnly: true
+            - name: client-tls
+              mountPath: /tls
+              readOnly: true
+      volumes:
+        - name: tunnel-token
+          secret:
+            secretName: guardian-public-edge-tunnel
+            items:
+              - key: token
+                path: token
+        - name: envoy-config
+          configMap:
+            name: guardian-public-edge-envoy
+        - name: client-tls
+          secret:
+            secretName: guardian-public-edge-client-tls
+            items:
+              - key: tls.crt
+                path: tls.crt
+              - key: tls.key
+                path: tls.key
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: guardian-public-edge-tunnel
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: guardian-public-edge-tunnel
+---
+# Ingress: metrics scrape only; the Envoy origin listens on loopback.
+# Egress: Cloudflare's tunnel edge (TCP 7844, http2 transport), cluster DNS,
+# and the host-networked tenant-root ingress controller on 443, whose
+# post-DNAT identity is host/remote-node.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: guardian-public-edge-tunnel
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: guardian-public-edge-tunnel
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: vmagent
+            k8s:io.kubernetes.pod.namespace: cozy-monitoring
+      toPorts:
+        - ports:
+            - port: "2000"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+    - toEntities:
+        - host
+        - remote-node
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "7844"
+              protocol: TCP
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: guardian-public-edge-tunnel
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: guardian-public-edge-tunnel
+  podMetricsEndpoints:
+    - port: metrics
+      path: /metrics
+      interval: 30s
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: guardian-public-edge-tunnel
+  namespace: external-dns
+  labels:
+    app.kubernetes.io/name: guardian-public-edge-tunnel
+    app.kubernetes.io/part-of: guardian
+spec:
+  groups:
+    - name: guardian-public-edge-tunnel
+      rules:
+        - alert: GuardianPublicEdgeTunnelDown
+          expr: kube_deployment_status_replicas_available{namespace="external-dns",deployment="guardian-public-edge-tunnel"} < 1
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: The public edge Tunnel has no available connectors; every proxied product hostname is down
+        - alert: GuardianPublicEdgeTunnelDegraded
+          expr: kube_deployment_status_replicas_available{namespace="external-dns",deployment="guardian-public-edge-tunnel"} < 2
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: The public edge Tunnel is running on a single connector
