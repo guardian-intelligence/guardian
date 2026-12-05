@@ -95,13 +95,6 @@ spec:
               value: login,logout,code_to_token,client_login
             - name: KC_EVENT_METRICS_USER_TAGS
               value: realm,idp,clientId
-            # TEMPORARY bridge for the 26.8.2 Admin API audience check
-            # (CVE-2026-19688): the realm reconcilers' service accounts
-            # predate the kc-admin-api scope and cannot authenticate to bind
-            # it to themselves while the check is on. Remove once both
-            # reconciler Jobs have completed with the scope self-binding.
-            - name: KC_SPI_ADMIN__AUDIENCE_CHECK_ENABLED
-              value: "false"
             - name: KC_DB
               value: postgres
             - name: KC_DB_URL_HOST
