@@ -6,4 +6,11 @@ resources:
   - external-dns.yaml
   - codex-cloud-tunnel.yaml
   - public-edge-mtls.yaml
+  - public-edge-tunnel.yaml
   - networkpolicy.yaml
+configMapGenerator:
+  - name: guardian-public-edge-envoy
+    namespace: external-dns
+    files:
+      - envoy.yaml=public-edge.envoy
+      - sds-client.yaml=public-edge-sds-client.envoy
