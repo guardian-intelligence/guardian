@@ -3,7 +3,7 @@
 # in plan mode; this Job retires the Cloudflare Load Balancers, pool and
 # monitor and points every proxied product hostname at the public edge
 # Tunnel. v1 retired the Load Balancers and moved the other zones; v2
-# adopts the shadowed pre-Guardian A records (main.tf, retired_origin_records)
+# adopts the shadowed pre-Guardian A records (main.tf, stale_public_edge_a_records)
 # so the remaining guardianintelligence.org CNAMEs can land.
 apiVersion: batch/v1
 kind: Job

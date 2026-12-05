@@ -189,16 +189,16 @@ locals {
     "harbor.${local.cloudflare_zone_name}",
   ]
 
-  # Pre-Guardian DNS-only A records to origins retired since (earth/wind)
-  # that the Cloudflare Load Balancers shadowed; retiring the LBs exposed
-  # them. Each one on a public edge name is adopted below and becomes that
-  # name's Tunnel CNAME. Once replaced, the lookup matches nothing and the
-  # import is a no-op.
-  retired_origin_ipv4s = ["206.223.228.101", "45.250.254.119"]
-  retired_origin_records = {
+  # A public edge name is only ever a Tunnel CNAME, so any A record on one is
+  # stale: the pre-Guardian DNS-only records to the retired earth/wind
+  # origins, shadowed by the Cloudflare Load Balancers until their
+  # retirement exposed them. Each is adopted below and becomes that name's
+  # Tunnel CNAME. Once replaced, the lookup matches nothing and the import
+  # is a no-op.
+  stale_public_edge_a_records = {
     for record in data.cloudflare_dns_records.guardianintelligence_org_a.result :
     record.name => record.id
-    if contains(local.public_edge_guardian_records, record.name) && contains(local.retired_origin_ipv4s, record.content)
+    if contains(local.public_edge_guardian_records, record.name)
   }
 }
 
@@ -209,7 +209,7 @@ data "cloudflare_dns_records" "guardianintelligence_org_a" {
 }
 
 import {
-  for_each = local.retired_origin_records
+  for_each = local.stale_public_edge_a_records
   to       = cloudflare_dns_record.guardian_public_edge[each.key]
   id       = "${data.cloudflare_zone.guardianintelligence_org.id}/${each.value}"
 }
