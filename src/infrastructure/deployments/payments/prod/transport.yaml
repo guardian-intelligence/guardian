@@ -20,9 +20,9 @@ spec:
     - client auth
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   issuerRef:
     group: cert-manager.io
     kind: ClusterIssuer
-    name: guardian-tigerbeetle-ca
+    name: guardian-tigerbeetle-ca-p384

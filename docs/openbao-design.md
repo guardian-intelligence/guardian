@@ -63,8 +63,9 @@ called out explicitly.
 - cert-manager issues **one** cert for the **8200 API listener**:
   `Certificate/guardian-openbao-api` writes `Secret/guardian-openbao-api-tls`.
 - The OpenBao listener certificate is transport identity only. It is issued by
-  `Issuer/guardian-openbao-listener-ca`, backed by
-  `Certificate/guardian-openbao-listener-ca`, and does not depend on OpenBao.
+  `Issuer/guardian-openbao-listener-ca-p384`, backed by
+  `Certificate/guardian-openbao-listener-ca-p384` (ECDSA P-384), and does not
+  depend on OpenBao.
   A wiped OpenBao cluster can start as soon as cert-manager and the static seal
   file are present.
 - This accepts the narrower Kubernetes/cert-manager risk: a compromised cluster
@@ -92,7 +93,11 @@ called out explicitly.
   public bundle: publish an old+new CA bundle, wait for clients to trust both,
   switch the issuer, re-issue leaves node-by-node, retire the old CA last.
   cert-manager's CA issuer does not check whether a leaf outlives the CA; track
-  CA expiry independently.
+  CA expiry independently. While every client is in-cluster and reads `ca.crt`
+  from `guardian-openbao-api-tls` itself (ESO `caProvider`, `bao` in the pods,
+  `openbao_reinit`, `openbao_secret_import`), a CA key change is one
+  downtime-accepted change instead: a fresh-named CA Certificate + Issuer that
+  the leaf re-points at, so the leaf can only be signed by the new CA.
 - **Later option (not now):** OpenBao ≥2.2 native ACME auto-TLS for the 8200 listener could
   retire the mount+SIGHUP pipeline, but needs an external ACME server (e.g. step-ca) as a new
   dependency. Deferred; cert-manager + SIGHUP sidecar is the lower-dependency path.

@@ -233,6 +233,11 @@ spec:
                 address = "[::]:8200"
                 cluster_address = "[::]:8201"
                 tls_disable = false
+                # Every 8200 client is Go (ESO, bao, the raft retry_join
+                # dialer, openbao_reinit/openbao_secret_import), so TLS 1.3
+                # only. Read at process start: OnDelete pods pick it up when
+                # they are rolled.
+                tls_min_version = "tls13"
                 tls_cert_file = "/openbao/tls/tls.crt"
                 tls_key_file = "/openbao/tls/tls.key"
                 tls_client_ca_file = "/openbao/tls/ca.crt"

@@ -358,7 +358,7 @@ spec:
       namespace: cozy-cert-manager
     - apiVersion: cert-manager.io/v1
       kind: Certificate
-      name: guardian-openbao-listener-ca
+      name: guardian-openbao-listener-ca-p384
       namespace: tenant-guardian
     - apiVersion: cert-manager.io/v1
       kind: Certificate
@@ -454,7 +454,7 @@ spec:
       namespace: tenant-guardian-prod
     - apiVersion: cert-manager.io/v1
       kind: Certificate
-      name: spicedb-ca
+      name: spicedb-ca-p384
       namespace: tenant-guardian-prod
     - apiVersion: cert-manager.io/v1
       kind: Certificate
@@ -609,10 +609,10 @@ spec:
   healthChecks:
     - apiVersion: cert-manager.io/v1
       kind: ClusterIssuer
-      name: guardian-tigerbeetle-ca
+      name: guardian-tigerbeetle-ca-p384
     - apiVersion: cert-manager.io/v1
       kind: Certificate
-      name: guardian-tigerbeetle-ca
+      name: guardian-tigerbeetle-ca-p384
       namespace: cozy-cert-manager
     - apiVersion: cert-manager.io/v1
       kind: Certificate

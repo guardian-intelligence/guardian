@@ -11,10 +11,15 @@ metadata:
 spec:
   selfSigned: {}
 ---
+# The CA key spec is part of the Certificate, Secret, and Issuer names. A CA
+# key change ships as a fresh-named CA Certificate + Issuer that the leaves
+# re-point at: a leaf cannot be signed until the new CA Secret exists, so no
+# leaf is ever re-signed by the outgoing CA and left behind it. Every
+# consumer trusts the ca.crt carried in its own leaf Secret.
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: guardian-openbao-listener-ca
+  name: guardian-openbao-listener-ca-p384
   namespace: tenant-guardian
   labels:
     app.kubernetes.io/name: openbao
@@ -22,14 +27,14 @@ metadata:
     guardian.dev/component: secrets
     guardian.dev/tenant-id: gi-guardian
 spec:
-  secretName: guardian-openbao-listener-ca-tls
+  secretName: guardian-openbao-listener-ca-p384-tls
   commonName: Guardian OpenBao Listener CA
   isCA: true
   duration: 87600h
   renewBefore: 720h
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   issuerRef:
     group: cert-manager.io
@@ -39,7 +44,7 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Issuer
 metadata:
-  name: guardian-openbao-listener-ca
+  name: guardian-openbao-listener-ca-p384
   namespace: tenant-guardian
   labels:
     app.kubernetes.io/name: openbao
@@ -48,7 +53,7 @@ metadata:
     guardian.dev/tenant-id: gi-guardian
 spec:
   ca:
-    secretName: guardian-openbao-listener-ca-tls
+    secretName: guardian-openbao-listener-ca-p384-tls
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -71,12 +76,12 @@ spec:
     - server auth
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   issuerRef:
     group: cert-manager.io
     kind: Issuer
-    name: guardian-openbao-listener-ca
+    name: guardian-openbao-listener-ca-p384
   dnsNames:
     - guardian-openbao
     - guardian-openbao.tenant-guardian
