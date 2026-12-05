@@ -85,8 +85,8 @@ catalogs:
       specifier: 3.2.0
       version: 3.2.0
     effect:
-      specifier: 3.22.1
-      version: 3.22.1
+      specifier: 3.22.6
+      version: 3.22.6
     fflate:
       specifier: 0.8.3
       version: 0.8.3
@@ -550,7 +550,7 @@ importers:
         version: 3.0.1
       effect:
         specifier: 'catalog:'
-        version: 3.22.1
+        version: 3.22.6
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
@@ -2418,8 +2418,8 @@ packages:
     resolution: {integrity: sha512-k8DaKGP6r1G30Lx8V4+pCsLzKr8vLmV2paqEj1Y55GdAgJuIqpRp5FfajGF8KtwMxCz9qJc6wUIJnm053d/WCw==}
     engines: {node: '>=12'}
 
-  effect@3.22.1:
-    resolution: {integrity: sha512-TNoXushmPOBAjJlthF5d2QwnX2xBPEtcNJr5XKNKbRLbDvBcOYkXlYDfvGfSA0zriwLFuCll5MDtNMAdZL17PQ==}
+  effect@3.22.6:
+    resolution: {integrity: sha512-9BPRUonaI5QXfm7Ce64XuNtLGuCnOnc/1WtNohCArIPm2MWI9B4X7H4rbcF1hGxRb7pC0l9+7qoftkOfW0zfeg==}
 
   electron-to-chromium@1.5.464:
     resolution: {integrity: sha512-nRa65aFge40viPAKxMKULIY8tcXKwKboJWNn4RoKwyWXJ6SP7BnrDGKUTzc64818jIciH0PK7LSF8QzZes19GA==}
@@ -5109,7 +5109,7 @@ snapshots:
   dotenv@17.4.1:
     optional: true
 
-  effect@3.22.1:
+  effect@3.22.6:
     dependencies:
       '@standard-schema/spec': 1.1.0
       fast-check: 3.23.2
