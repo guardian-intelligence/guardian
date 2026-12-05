@@ -1,17 +1,15 @@
-# One-time, Flux-managed apply that adds the anchore/sbom-action v0.24.4
-# download-syft digest to the repository Actions allowlist (lockstep step 1 of
-# docs/dependency-management.md), ahead of the workflow pin in #1553. Before
-# this PR the live selected-actions policy read back identical to
-# .github/actions-allowlist.json, so the targeted plan's only change is the one
-# added pattern. Keep the scheduled full root in plan mode; the runner applies
-# only its saved targeted tfplan. No TTL: Flux would recreate a deleted
-# completed Job, so remove this manifest through Git after policy readback.
-# The image pin is fixed because a Job's pod template cannot follow image
-# automation in place.
+# One-time, Flux-managed apply that drops the superseded anchore/sbom-action
+# v0.24.0 download-syft digest from the repository Actions allowlist
+# (lockstep step 3 of docs/dependency-management.md) now that no workflow
+# pins it (#1553). The previous targeted apply left live policy equal to the
+# declared file plus this one pattern, so the plan's only change is its
+# removal. Keep the scheduled full root in plan mode; the runner applies only
+# its saved targeted tfplan. No TTL: Flux would recreate a deleted completed
+# Job, so remove this manifest through Git after policy readback.
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: tofu-guardian-github-sbom-action-v0-24-4-apply
+  name: tofu-guardian-github-sbom-action-v0-24-0-retire
   namespace: tofu-system
   labels:
     app.kubernetes.io/name: tofu-runner
