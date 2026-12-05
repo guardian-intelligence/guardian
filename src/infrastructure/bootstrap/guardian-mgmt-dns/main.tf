@@ -174,8 +174,8 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "guardian_public_edge
 # Public product DNS: every proxied hostname is a CNAME to the public edge
 # Tunnel, so Cloudflare reaches the origin only through the connector's
 # post-quantum tunnel and never dials a node IP. The wildcard carries every
-# other guardianintelligence.org name (cms., previews., and api., which the
-# Tunnel refuses); explicit records win over it, so the operator Tunnel's
+# other guardianintelligence.org name (cms., previews.); explicit records
+# win over it, so the operator Tunnel's
 # names are unaffected, as is the DNS-only wt.wakeupmythra.com game plane.
 locals {
   public_edge_tunnel_cname = "${cloudflare_zero_trust_tunnel_cloudflared.guardian_public_edge.id}.cfargotunnel.com"
@@ -187,6 +187,9 @@ locals {
     "grafana.${local.cloudflare_zone_name}",
     "keycloak.${local.cloudflare_zone_name}",
     "harbor.${local.cloudflare_zone_name}",
+    # Refused by the Tunnel (Kubernetes API passthrough); a CNAME here so the
+    # name never dangles at a retired node IP.
+    "api.${local.cloudflare_zone_name}",
   ]
 
   # A public edge name is only ever a Tunnel CNAME, so any A record on one is
