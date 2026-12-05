@@ -51,7 +51,7 @@ spec:
                 topologyKey: kubernetes.io/hostname
       containers:
         - name: payments
-          image: ghcr.io/guardian-intelligence/payments:edge@sha256:4dc9c4b54911af3785dc17eebbc4ef741fb54ac9b2c6e17412b190feb488ffee # {"$imagepolicy": "guardian-imageops:payments"}
+          image: ghcr.io/guardian-intelligence/payments:edge@sha256:5e0be3c2801064d847ddbfafec5ac8ff165687dd0f1676f1a82e4dc810265ef5 # {"$imagepolicy": "guardian-imageops:payments"}
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
