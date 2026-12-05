@@ -825,7 +825,7 @@ func probeKubernetesTLS(ctx context.Context, server, caPath string, timeout time
 	dialer := &tls.Dialer{
 		NetDialer: &net.Dialer{Timeout: timeout},
 		Config: &tls.Config{
-			MinVersion: tls.VersionTLS12,
+			MinVersion: tls.VersionTLS13,
 			RootCAs:    roots,
 			ServerName: u.Hostname(),
 		},

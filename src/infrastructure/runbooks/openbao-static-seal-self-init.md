@@ -78,9 +78,9 @@ OpenBao PKI is not used for OpenBao's own listener certificate.
 Target shape:
 
 - Flux declares `Issuer/guardian-openbao-listener-selfsigned`.
-- Flux declares `Certificate/guardian-openbao-listener-ca`, stored in
-  `Secret/guardian-openbao-listener-ca-tls`.
-- Flux declares `Issuer/guardian-openbao-listener-ca`.
+- Flux declares `Certificate/guardian-openbao-listener-ca-p384`, stored in
+  `Secret/guardian-openbao-listener-ca-p384-tls`.
+- Flux declares `Issuer/guardian-openbao-listener-ca-p384`.
 - Flux declares `Certificate/guardian-openbao-api`, stored in
   `Secret/guardian-openbao-api-tls` and mounted by the OpenBao pod.
 - The listener CA is transport identity only. Kubernetes/cert-manager

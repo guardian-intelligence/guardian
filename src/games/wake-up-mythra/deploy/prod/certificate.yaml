@@ -79,7 +79,7 @@ spec:
     - auth.wakeupmythra.com
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   duration: 2160h # 90d
   renewBefore: 720h # 30d
@@ -103,7 +103,7 @@ spec:
     - wt.wakeupmythra.com
   privateKey:
     algorithm: ECDSA
-    size: 256
+    size: 384
     rotationPolicy: Always
   duration: 2160h # 90d
   renewBefore: 720h # 30d

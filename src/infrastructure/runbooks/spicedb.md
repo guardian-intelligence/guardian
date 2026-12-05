@@ -264,7 +264,10 @@ verification, and require zero incorrect decisions. Remove the rehearsal SAN
 in a follow-up PR; that second issuance proves repeated rotation. A CA
 replacement is a separate migration: introduce overlapping old/new trust,
 issue the new leaf, migrate every client, and only then remove the old root.
-Do not collapse those phases into one change.
+Do not collapse those phases into one change unless downtime is accepted; then
+the cutover is a fresh-named CA Certificate + Issuer that the leaf re-points
+at (see `authorization/data/certificates.yaml`), and the secret reloader rolls
+SpiceDB and its callers onto the new leaf and trust together.
 
 ## Minor upgrade and rollback
 
