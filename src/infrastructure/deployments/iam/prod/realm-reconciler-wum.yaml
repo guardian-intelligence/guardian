@@ -62,6 +62,25 @@ spec:
                 --realm "$realm" \
                 --client wum-realm-reconciler
 
+              # Keycloak 26.8.2 (CVE-2026-19688) rejects Admin REST API
+              # tokens that lack the kc-admin-api audience. The upgrade only
+              # assigns that scope to the built-in admin clients, so this
+              # service account binds it to itself as a default scope before
+              # any other admin call; tokens minted afterwards carry it.
+              admin_scope_id="$("$kcadm" get client-scopes \
+                --config "$config" --realm "$realm" \
+                --fields id,name --format csv --noquotes |
+                awk -F, '$2 == "kc-admin-api" { print $1 }')"
+              if test -z "$admin_scope_id"; then
+                echo "realm $realm has no kc-admin-api client scope" >&2
+                exit 1
+              fi
+              self_id="$("$kcadm" get clients \
+                --config "$config" --realm "$realm" \
+                -q "clientId=wum-realm-reconciler" --fields id --format csv --noquotes)"
+              "$kcadm" update "clients/$self_id/default-client-scopes/$admin_scope_id" \
+                --config "$config" --realm "$realm"
+
               "$kcadm" update "realms/$realm" \
                 --config "$config" \
                 -f "/realm/$realm.json"
