@@ -42,7 +42,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: controlplane
-          image: ghcr.io/guardian-intelligence/postflight-controlplane:edge@sha256:a60f1d0ec60fe02b926c61f8211b0bc6d4be406e2ae5cc4ea9e9fe226de727fa # {"$imagepolicy": "guardian-imageops:postflight-controlplane"}
+          image: ghcr.io/guardian-intelligence/postflight-controlplane:edge@sha256:8da3c8d978d579c535b4e80a7ec420049d4c37a603d90b00eeb856bc15ea5d63 # {"$imagepolicy": "guardian-imageops:postflight-controlplane"}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
