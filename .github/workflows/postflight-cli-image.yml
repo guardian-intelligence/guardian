@@ -1,7 +1,7 @@
 name: postflight-cli-image
 
 # Edge lane for the postflight CLI: cross-compiles all release targets from a
-# single Linux runner (zig provides the C toolchain for ring on every target),
+# single Linux runner (zig provides the C toolchain for aws-lc-rs on every target),
 # smoke-tests what it built, signs each binary keylessly, and publishes one OCI
 # artifact to ghcr.io/guardian-intelligence/postflight-cli:edge for Kargo to
 # promote through nightly/rc/stable. The smoke certifies every target
