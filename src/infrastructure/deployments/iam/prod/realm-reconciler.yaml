@@ -22,10 +22,12 @@ spec:
     metadata:
       annotations:
         checksum/realm-config: f655178edce784d393daa10cc4708f89a2d776494806442c412f3f1bd8bd374f
+      # No app.kubernetes.io/component: iam here: the keycloak-metrics
+      # Service selects on that label, and a Completed reconciler pod would
+      # sit in its endpoints as a dead scrape target (KeycloakScrapeDown).
       labels:
         app.kubernetes.io/name: keycloak-realm-reconciler
         app.kubernetes.io/part-of: guardian
-        app.kubernetes.io/component: iam
         guardian.dev/stage: prod
     spec:
       restartPolicy: OnFailure
