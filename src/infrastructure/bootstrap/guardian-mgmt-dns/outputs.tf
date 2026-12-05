@@ -39,6 +39,11 @@ output "codex_cloud_tunnel_token" {
   sensitive   = true
 }
 
+output "public_edge_tunnel_id" {
+  description = "Public edge Tunnel id, pinned in base/dns/public-edge-tunnel.yaml to derive the connector token."
+  value       = cloudflare_zero_trust_tunnel_cloudflared.guardian_public_edge.id
+}
+
 output "operator_mac_access_credential" {
   description = "Transport-only credential relayed through stdin into this Mac's login Keychain."
   value = {

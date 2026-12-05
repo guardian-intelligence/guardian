@@ -48,6 +48,29 @@ locals {
       title    = "Talos"
     }
   }
+
+  # The public edge Tunnel's routes: every proxied product hostname reaches
+  # the in-cluster connector (base/dns/public-edge-tunnel.yaml), whose Envoy
+  # sidecar on loopback carries the request to the tenant-root ingress
+  # controller over mTLS. The Cloudflare->origin leg is the connector's
+  # post-quantum tunnel; ingress-nginx stays the router for every Ingress.
+  # wt.wakeupmythra.com is not here: the game plane is UDP dialed direct.
+  public_edge_tunnel_origin = "http://localhost:8080"
+  public_edge_tunnel_hostnames = [
+    "guardianintelligence.org",
+    "*.guardianintelligence.org",
+    "anveio.com",
+    "www.anveio.com",
+    "rumi.engineering",
+    "wakeupmythra.com",
+    "auth.wakeupmythra.com",
+  ]
+  # Names the wildcard would otherwise carry but that must not be served:
+  # api. is Cozystack's ssl-passthrough Ingress to the Kubernetes API, which
+  # the operator reaches only through the Access-gated operator Tunnel.
+  public_edge_tunnel_refused_hostnames = [
+    "api.${local.cloudflare_zone_name}",
+  ]
 }
 
 data "cloudflare_zone" "guardianintelligence_org" {
@@ -201,6 +224,55 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "guardian_codex_cloud
 data "cloudflare_zero_trust_tunnel_cloudflared_token" "guardian_codex_cloud" {
   account_id = var.cloudflare_account_id
   tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.guardian_codex_cloud.id
+}
+
+# The public edge Tunnel: a second remotely managed Tunnel, with its own
+# connector Deployment, config and DNS, so public product traffic and the
+# operator routes never share a connector or a config. It is created with
+# the operator Tunnel's connector secret, read here from that Tunnel's
+# token, so the in-cluster ExternalSecret derives this Tunnel's token from
+# the value OpenBao already holds plus the non-secret Tunnel id, and no new
+# secret needs a relay. The cost: the two Tunnels rotate together.
+# Replacing the operator Tunnel changes the secret, and this Tunnel must
+# then be replaced too (its id updated in base/dns/public-edge-tunnel.yaml);
+# ignore_changes keeps that a deliberate step rather than a surprise
+# replacement on the next plan.
+resource "cloudflare_zero_trust_tunnel_cloudflared" "guardian_public_edge" {
+  account_id    = var.cloudflare_account_id
+  name          = "guardian-public-edge"
+  config_src    = "cloudflare"
+  tunnel_secret = jsondecode(base64decode(data.cloudflare_zero_trust_tunnel_cloudflared_token.guardian_codex_cloud.token)).s
+
+  lifecycle {
+    prevent_destroy = true
+    ignore_changes  = [tunnel_secret]
+  }
+}
+
+resource "cloudflare_zero_trust_tunnel_cloudflared_config" "guardian_public_edge" {
+  account_id = var.cloudflare_account_id
+  tunnel_id  = cloudflare_zero_trust_tunnel_cloudflared.guardian_public_edge.id
+  config = {
+    ingress = concat(
+      [
+        for hostname in local.public_edge_tunnel_refused_hostnames : {
+          hostname = hostname
+          service  = "http_status:404"
+        }
+      ],
+      [
+        for hostname in local.public_edge_tunnel_hostnames : {
+          hostname = hostname
+          service  = local.public_edge_tunnel_origin
+        }
+      ],
+      [
+        {
+          service = "http_status:404"
+        },
+      ],
+    )
+  }
 }
 
 # The operator route. Access admits only the founder's identity (Cloudflare

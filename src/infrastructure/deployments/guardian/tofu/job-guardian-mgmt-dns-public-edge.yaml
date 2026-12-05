@@ -1,8 +1,10 @@
-# One-shot application of the reviewed earth/wind origin retirement.
+# One-shot application of the public edge Tunnel (docs: runbooks/
+# tofu-runner-operations.md, "Apply a bounded change once"). The root stays
+# in plan mode; this Job applies only the Tunnel and its remote config.
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: tofu-guardian-mgmt-dns-manual-retire-origins-v2-20261115
+  name: tofu-guardian-mgmt-dns-manual-public-edge-tunnel-v1-20261205
   namespace: tofu-system
   labels:
     app.kubernetes.io/name: tofu-runner
@@ -52,9 +54,8 @@ spec:
         - name: MODE
           value: apply
         - name: TF_CLI_ARGS_plan
-          value: -target=cloudflare_load_balancer_pool.guardian_mgmt_ash -target=cloudflare_dns_record.guardian_mgmt_k8s_api
-            -target=cloudflare_dns_record.wakeupmythra_com_apex -target=cloudflare_dns_record.wakeupmythra_com_auth
-            -target=cloudflare_dns_record.rumi_engineering_apex -target=cloudflare_dns_record.anveio_com_web
+          value: -target=cloudflare_zero_trust_tunnel_cloudflared.guardian_public_edge
+            -target=cloudflare_zero_trust_tunnel_cloudflared_config.guardian_public_edge
         envFrom:
         - secretRef:
             name: tofu-backend-r2

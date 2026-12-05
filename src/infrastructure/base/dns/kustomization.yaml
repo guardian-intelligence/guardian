@@ -5,4 +5,5 @@ resources:
   - secrets.yaml
   - external-dns.yaml
   - codex-cloud-tunnel.yaml
+  - public-edge-mtls.yaml
   - networkpolicy.yaml
