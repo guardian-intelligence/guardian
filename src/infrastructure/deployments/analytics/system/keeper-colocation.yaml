@@ -28,6 +28,9 @@ spec:
               - op: replace
                 path: /spec/templates/podTemplates/0/spec/containers/0/image
                 value: docker.io/clickhouse/clickhouse-keeper:24.9.2.42@sha256:681b4b8c8b3d397174dd32de156ed36e9c206700d27ce7aaed63db54471a9340
+              - op: add
+                path: /spec/taskID
+                value: single-host-colocation-2
 ---
 # Preserve all three Keeper identities while allowing them on one host.
 apiVersion: clickhouse-keeper.altinity.com/v1
@@ -39,6 +42,16 @@ metadata:
     kustomize.toolkit.fluxcd.io/ssa: Override
     kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
+  # Reconcile token: bump it (here AND in the post-render patch above) when a
+  # template change has been recorded in status.normalizedCompleted without
+  # reaching the StatefulSets. The operator (0.25.2) diffs each new generation
+  # against that recorded ancestor and skips equal generations outright; a
+  # change that lands while a previous reconcile is still waiting on a host is
+  # recorded as completed and never applied. That is how the colocated
+  # template (generation 23) stayed off the StatefulSets and replicas 1/2 sat
+  # Pending under the old required anti-affinity, leaving replica 0 without
+  # quorum. A new generation forces a label-based StatefulSet comparison.
+  taskID: single-host-colocation-2
   templates:
     podTemplates:
     - metadata:
