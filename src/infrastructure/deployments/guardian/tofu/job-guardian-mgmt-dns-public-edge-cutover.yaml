@@ -4,11 +4,12 @@
 # monitor and points every proxied product hostname at the public edge
 # Tunnel. v1 retired the Load Balancers and moved the other zones; v2
 # adopts the shadowed pre-Guardian A records (main.tf, stale_public_edge_a_records)
-# so the remaining guardianintelligence.org CNAMEs can land.
+# so the remaining guardianintelligence.org CNAMEs can land; v3 does the
+# same for api.
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: tofu-guardian-mgmt-dns-manual-public-edge-cutover-v2-20261205
+  name: tofu-guardian-mgmt-dns-manual-public-edge-cutover-v3-20261205
   namespace: tofu-system
   labels:
     app.kubernetes.io/name: tofu-runner
