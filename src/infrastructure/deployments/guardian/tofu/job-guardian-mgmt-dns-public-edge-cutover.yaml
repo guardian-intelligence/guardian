@@ -1,10 +1,14 @@
-# One-shot application of the public edge Tunnel (docs: runbooks/
+# One-shot application of the public edge cutover (docs: runbooks/
 # tofu-runner-operations.md, "Apply a bounded change once"). The root stays
-# in plan mode; this Job applies only the Tunnel and its remote config.
+# in plan mode; this Job retires the Cloudflare Load Balancers, pool and
+# monitor and points every proxied product hostname at the public edge
+# Tunnel. If a CNAME create races a not-yet-deleted Load Balancer of the
+# same name, the CronJob's next plan shows the remainder; rerun under a new
+# Job name.
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: tofu-guardian-mgmt-dns-manual-public-edge-tunnel-v1-20261205
+  name: tofu-guardian-mgmt-dns-manual-public-edge-cutover-v1-20261205
   namespace: tofu-system
   labels:
     app.kubernetes.io/name: tofu-runner
@@ -54,8 +58,14 @@ spec:
         - name: MODE
           value: apply
         - name: TF_CLI_ARGS_plan
-          value: -target=cloudflare_zero_trust_tunnel_cloudflared.guardian_public_edge
-            -target=cloudflare_zero_trust_tunnel_cloudflared_config.guardian_public_edge
+          value: -target=cloudflare_load_balancer.guardian_mgmt_public
+            -target=cloudflare_load_balancer_pool.guardian_mgmt_ash
+            -target=cloudflare_load_balancer_monitor.guardian_mgmt_ingress
+            -target=cloudflare_dns_record.guardian_public_edge
+            -target=cloudflare_dns_record.rumi_engineering_apex
+            -target=cloudflare_dns_record.wakeupmythra_com_apex
+            -target=cloudflare_dns_record.wakeupmythra_com_auth
+            -target=cloudflare_dns_record.anveio_com_web
         envFrom:
         - secretRef:
             name: tofu-backend-r2

@@ -114,7 +114,7 @@ each with the guards that make auto-apply safe for it:
   manages, so a bad apply cannot sever its own revert path: the worst case is
   a minutes-long ops-access window while a git revert converges. Zones are
   data sources, not resources. Guards: `lifecycle.prevent_destroy` on the
-  k8s-API records, the LB pool and LBs, and CAA; `check` blocks converted to
+  k8s-API records, the Tunnels and the public edge CNAMEs, and CAA; `check` blocks converted to
   preconditions (checks are warn-only in OpenTofu); the pause procedure in the
   operations runbook; no automerge for Cloudflare provider bumps touching this
   root.

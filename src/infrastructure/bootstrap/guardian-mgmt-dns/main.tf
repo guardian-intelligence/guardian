@@ -1,29 +1,14 @@
 locals {
   cloudflare_zone_name  = "guardianintelligence.org"
   external_dns_owner_id = "guardian-mgmt-ash"
-  # Cost reduction: retire earth/wind; water remains the public ingress.
-  public_ingress_origin_names = [
-    "ash-water",
-  ]
+  # The control-plane node whose public IP carries the DNS-only Kubernetes API
+  # name. Public HTTP no longer reaches any node IP: every proxied product
+  # hostname is a CNAME to the public edge Tunnel (below).
   public_ingress_origins = {
     ash-water = {
       public_ipv4 = "206.223.228.87"
     }
   }
-  public_edge_hostnames = [
-    "*.guardianintelligence.org",
-    "guardianintelligence.org",
-    "api.guardianintelligence.org",
-    "alerta.guardianintelligence.org",
-    "dashboard.guardianintelligence.org",
-    "grafana.guardianintelligence.org",
-    "keycloak.guardianintelligence.org",
-  ]
-
-  public_ingress_ipv4s = [
-    for name in local.public_ingress_origin_names :
-    local.public_ingress_origins[name].public_ipv4
-  ]
 
   # The node whose public IP terminates the WUM game plane (UDP 4433).
   # ash-worker0 hosts chunkies-gateway; the IP matches its Talos declaration
@@ -79,95 +64,6 @@ data "cloudflare_zone" "guardianintelligence_org" {
     account = {
       id = var.cloudflare_account_id
     }
-  }
-}
-
-resource "cloudflare_load_balancer_monitor" "guardian_mgmt_ingress" {
-  account_id       = var.cloudflare_account_id
-  description      = "guardian-mgmt ASH root ingress HTTPS health"
-  type             = "https"
-  method           = "GET"
-  path             = "/"
-  expected_codes   = "200,302"
-  follow_redirects = false
-  interval         = var.cloudflare_lb_monitor_interval_seconds
-  retries          = 1
-  timeout          = 5
-  consecutive_down = 1
-  consecutive_up   = 1
-  probe_zone       = local.cloudflare_zone_name
-
-  header = {
-    Host = [
-      "dashboard.guardianintelligence.org",
-    ]
-  }
-}
-
-resource "cloudflare_load_balancer_pool" "guardian_mgmt_ash" {
-  account_id      = var.cloudflare_account_id
-  name            = "guardian-mgmt-ash"
-  description     = "Guardian management cluster ASH public ingress origins"
-  enabled         = true
-  minimum_origins = 1
-  monitor         = cloudflare_load_balancer_monitor.guardian_mgmt_ingress.id
-  check_regions   = var.cloudflare_lb_check_regions
-
-  # The API returns pool origins sorted by name and origins is an ordered
-  # list, so the config must emit the same order or every plan is a reorder.
-  origins = [
-    for name in sort(local.public_ingress_origin_names) : {
-      name    = name
-      address = local.public_ingress_origins[name].public_ipv4
-      enabled = true
-      weight  = 1
-    }
-  ]
-
-  origin_steering = {
-    policy = "random"
-  }
-
-  # With auto-apply there is no human between merge and execution:
-  # prevent_destroy turns a would-be destroy of the ops-access path into a
-  # failed apply and an alert, and the structural invariants that used to be
-  # warn-only check blocks gate the plan itself here (checks block nothing
-  # in OpenTofu).
-  lifecycle {
-    prevent_destroy = true
-
-    precondition {
-      condition     = length(local.public_edge_hostnames) == 7
-      error_message = "Root public edge hostnames belong to Cloudflare Load Balancing."
-    }
-
-    precondition {
-      condition     = length(local.public_ingress_ipv4s) == 1 && local.public_ingress_ipv4s[0] == "206.223.228.87"
-      error_message = "The cost-reduced public edge must retain ash-water at 206.223.228.87."
-    }
-  }
-}
-
-resource "cloudflare_load_balancer" "guardian_mgmt_public" {
-  for_each = toset(local.public_edge_hostnames)
-
-  zone_id       = data.cloudflare_zone.guardianintelligence_org.id
-  name          = each.value
-  description   = "guardian-mgmt ASH public edge"
-  enabled       = true
-  fallback_pool = cloudflare_load_balancer_pool.guardian_mgmt_ash.id
-  default_pools = [
-    cloudflare_load_balancer_pool.guardian_mgmt_ash.id,
-  ]
-  proxied         = true
-  steering_policy = "off"
-
-  adaptive_routing = {
-    failover_across_pools = false
-  }
-
-  lifecycle {
-    prevent_destroy = true
   }
 }
 
@@ -272,6 +168,40 @@ resource "cloudflare_zero_trust_tunnel_cloudflared_config" "guardian_public_edge
         },
       ],
     )
+  }
+}
+
+# Public product DNS: every proxied hostname is a CNAME to the public edge
+# Tunnel, so Cloudflare reaches the origin only through the connector's
+# post-quantum tunnel and never dials a node IP. The wildcard carries every
+# other guardianintelligence.org name (cms., previews., and api., which the
+# Tunnel refuses); explicit records win over it, so the operator Tunnel's
+# names are unaffected, as is the DNS-only wt.wakeupmythra.com game plane.
+locals {
+  public_edge_tunnel_cname = "${cloudflare_zero_trust_tunnel_cloudflared.guardian_public_edge.id}.cfargotunnel.com"
+  public_edge_guardian_records = [
+    local.cloudflare_zone_name,
+    "*.${local.cloudflare_zone_name}",
+    "alerta.${local.cloudflare_zone_name}",
+    "dashboard.${local.cloudflare_zone_name}",
+    "grafana.${local.cloudflare_zone_name}",
+    "keycloak.${local.cloudflare_zone_name}",
+  ]
+}
+
+resource "cloudflare_dns_record" "guardian_public_edge" {
+  for_each = toset(local.public_edge_guardian_records)
+
+  zone_id = data.cloudflare_zone.guardianintelligence_org.id
+  name    = each.value
+  type    = "CNAME"
+  content = local.public_edge_tunnel_cname
+  ttl     = 1
+  proxied = true
+  comment = "guardian public edge through the post-quantum Tunnel"
+
+  lifecycle {
+    prevent_destroy = true
   }
 }
 
@@ -426,12 +356,8 @@ resource "cloudflare_email_routing_catch_all" "guardianintelligence_org" {
   ]
 }
 
-# rumi.engineering — the PrivateCut product edge. Proxied A records straight to
-# the three ASH origins: no Cloudflare Load Balancer for this zone, so there
-# is no per-request origin health steering — an origin outage surfaces as
-# 1/3 of requests erroring until the record set is amended. Accepted for a
-# free product surface; upgrade to a Load Balancer when the traffic warrants
-# the per-zone spend.
+# rumi.engineering — the PrivateCut product edge, a proxied CNAME to the
+# public edge Tunnel like every other product hostname.
 data "cloudflare_zone" "rumi_engineering" {
   filter = {
     name = "rumi.engineering"
@@ -441,16 +367,19 @@ data "cloudflare_zone" "rumi_engineering" {
   }
 }
 
-resource "cloudflare_dns_record" "rumi_engineering_apex" {
-  for_each = local.public_ingress_origins
+moved {
+  from = cloudflare_dns_record.rumi_engineering_apex["ash-water"]
+  to   = cloudflare_dns_record.rumi_engineering_apex
+}
 
+resource "cloudflare_dns_record" "rumi_engineering_apex" {
   zone_id = data.cloudflare_zone.rumi_engineering.id
   name    = "rumi.engineering"
-  type    = "A"
-  content = each.value.public_ipv4
+  type    = "CNAME"
+  content = local.public_edge_tunnel_cname
   ttl     = 1
   proxied = true
-  comment = "privatecut ${each.key} product edge"
+  comment = "privatecut product edge through the post-quantum Tunnel"
 }
 
 # CAA policy for the zone, owned here rather than inherited from its
@@ -487,28 +416,34 @@ data "cloudflare_zone" "wakeupmythra_com" {
   }
 }
 
-resource "cloudflare_dns_record" "wakeupmythra_com_apex" {
-  for_each = local.public_ingress_origins
+moved {
+  from = cloudflare_dns_record.wakeupmythra_com_apex["ash-water"]
+  to   = cloudflare_dns_record.wakeupmythra_com_apex
+}
 
+resource "cloudflare_dns_record" "wakeupmythra_com_apex" {
   zone_id = data.cloudflare_zone.wakeupmythra_com.id
   name    = "wakeupmythra.com"
-  type    = "A"
-  content = each.value.public_ipv4
+  type    = "CNAME"
+  content = local.public_edge_tunnel_cname
   ttl     = 1
   proxied = true
-  comment = "wake up mythra ${each.key} product edge"
+  comment = "wake up mythra product edge through the post-quantum Tunnel"
+}
+
+moved {
+  from = cloudflare_dns_record.wakeupmythra_com_auth["ash-water"]
+  to   = cloudflare_dns_record.wakeupmythra_com_auth
 }
 
 resource "cloudflare_dns_record" "wakeupmythra_com_auth" {
-  for_each = local.public_ingress_origins
-
   zone_id = data.cloudflare_zone.wakeupmythra_com.id
   name    = "auth.wakeupmythra.com"
-  type    = "A"
-  content = each.value.public_ipv4
+  type    = "CNAME"
+  content = local.public_edge_tunnel_cname
   ttl     = 1
   proxied = true
-  comment = "wake up mythra ${each.key} identity edge (Keycloak realm frontendUrl)"
+  comment = "wake up mythra identity edge (Keycloak realm frontendUrl) through the post-quantum Tunnel"
 }
 
 # The game plane: browsers dial WebTransport/QUIC on this name directly -
@@ -551,10 +486,9 @@ resource "cloudflare_dns_record" "wakeupmythra_com_caa" {
   }
 }
 
-# anveio.com — Shovon's contact card (src/anveio/cal). Proxied A records to
-# the three ASH origins for the apex and www (the origin redirects www to the
-# apex), with the same no-Load-Balancer trade-off as rumi.engineering. The
-# zone's pre-Guardian records were retired; only its Resend/SES mail-sending
+# anveio.com — Shovon's contact card (src/anveio/cal). Proxied CNAMEs to the
+# public edge Tunnel for the apex and www (the origin redirects www to the
+# apex). The zone's pre-Guardian records were retired; only its Resend/SES mail-sending
 # records (send.anveio.com, notify.anveio.com, DKIM, DMARC) remain outside
 # this root.
 data "cloudflare_zone" "anveio_com" {
@@ -566,19 +500,26 @@ data "cloudflare_zone" "anveio_com" {
   }
 }
 
+moved {
+  from = cloudflare_dns_record.anveio_com_web["anveio.com/ash-water"]
+  to   = cloudflare_dns_record.anveio_com_web["anveio.com"]
+}
+
+moved {
+  from = cloudflare_dns_record.anveio_com_web["www.anveio.com/ash-water"]
+  to   = cloudflare_dns_record.anveio_com_web["www.anveio.com"]
+}
+
 resource "cloudflare_dns_record" "anveio_com_web" {
-  for_each = {
-    for pair in setproduct(["anveio.com", "www.anveio.com"], keys(local.public_ingress_origins)) :
-    "${pair[0]}/${pair[1]}" => { name = pair[0], origin = pair[1] }
-  }
+  for_each = toset(["anveio.com", "www.anveio.com"])
 
   zone_id = data.cloudflare_zone.anveio_com.id
-  name    = each.value.name
-  type    = "A"
-  content = local.public_ingress_origins[each.value.origin].public_ipv4
+  name    = each.value
+  type    = "CNAME"
+  content = local.public_edge_tunnel_cname
   ttl     = 1
   proxied = true
-  comment = "anveio ${each.value.origin} product edge"
+  comment = "anveio product edge through the post-quantum Tunnel"
 }
 
 # CAA policy, as for rumi.engineering: Cloudflare edge certificates issue via

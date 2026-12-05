@@ -8,21 +8,6 @@ output "external_dns_owner_id" {
   value       = local.external_dns_owner_id
 }
 
-output "cloudflare_load_balancer_hostnames" {
-  description = "Root public edge hostnames actively served by Cloudflare Load Balancing."
-  value       = local.public_edge_hostnames
-}
-
-output "cloudflare_load_balancer_pool_id" {
-  description = "Cloudflare Load Balancer pool id for guardian-mgmt ASH public origins."
-  value       = cloudflare_load_balancer_pool.guardian_mgmt_ash.id
-}
-
-output "public_ingress_ipv4s" {
-  description = "Latitude public ingress origin IPs published behind Cloudflare Load Balancing."
-  value       = local.public_ingress_ipv4s
-}
-
 output "rumi_engineering_zone_id" {
   description = "Cloudflare zone id for the rumi.engineering product edge."
   value       = data.cloudflare_zone.rumi_engineering.id

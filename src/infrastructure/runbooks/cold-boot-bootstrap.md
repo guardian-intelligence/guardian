@@ -577,8 +577,9 @@ deleted mid-ingest lost zero acknowledged rows). Cold-boot notes:
    `bazelisk run @multitool//tools/tofu:workspace_root -- -chdir=src/infrastructure/bootstrap/guardian-mgmt-dns plan -input=false -var-file=src/infrastructure/bootstrap/backend.tfvars`
    (in steady state, zero changes — node IPs are unchanged). Workload
    DNS records are owned by the in-cluster `external-dns` controller, not
-   this root; this plan covers the Cloudflare Load Balancer pool/monitor
-   objects plus the `k8s.guardianintelligence.org` control-plane A records,
+   this root; this plan covers the two Cloudflare Tunnels (operator and
+   public edge), the public edge CNAMEs, the Access applications, plus the
+   `k8s.guardianintelligence.org` control-plane A records,
    which is why it stays raw OpenTofu rather than an `aspect` subcommand.
    Zone edge policy (AOP, the cache ruleset, bot management) is
    the separate `guardian-mgmt-edge-policy` root, applied with the
