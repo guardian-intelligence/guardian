@@ -131,7 +131,30 @@ static_resources:
         name: envoy.transport_sockets.tls
         typed_config:
           "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext
+          # No session resumption: OpenSSL reports a resumed session's
+          # original SNI, so a session cached for one hostname and resumed on
+          # another makes ingress-nginx answer 421 on every auth-tls host.
+          max_session_keys: 0
           common_tls_context:
+            # Envoy's client defaults omit P-384 signatures, which the
+            # Let's Encrypt ECDSA P-384 certificates (wakeupmythra.com, and
+            # every cert-manager key after the P-384 move) require.
+            tls_params:
+              tls_minimum_protocol_version: TLSv1_2
+              ecdh_curves:
+                - X25519
+                - P-256
+                - P-384
+              signature_algorithms:
+                - ecdsa_secp256r1_sha256
+                - ecdsa_secp384r1_sha384
+                - ecdsa_secp521r1_sha512
+                - rsa_pss_rsae_sha256
+                - rsa_pss_rsae_sha384
+                - rsa_pss_rsae_sha512
+                - rsa_pkcs1_sha256
+                - rsa_pkcs1_sha384
+                - rsa_pkcs1_sha512
             # File-based SDS re-reads the certificate when cert-manager
             # rotates the mounted Secret (a rename in the watched directory).
             tls_certificate_sds_secret_configs:
