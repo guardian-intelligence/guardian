@@ -14,6 +14,7 @@ resources:
   - job-guardian-mgmt-dns-retire-origins.yaml
   - cronjob-guardian-mgmt-cloudflare-tokens.yaml
   - cronjob-guardian-mgmt.yaml
+  - job-guardian-github-sbom-action-apply.yaml
 
 # One copy of the non-secret account id every Cloudflare root's CronJob
 # consumes as TF_VAR_cloudflare_account_id; the workstation twin is
