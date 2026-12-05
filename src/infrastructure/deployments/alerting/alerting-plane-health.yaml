@@ -1,39 +1,14 @@
 # The alerting plane's own instrumentation. Everything else in this directory
 # decides when to page; nothing watched the deciders.
 #
-# Two scrapes were missing entirely. The platform's `monitoring-system` chart
-# ships a VMServiceScrape named `vmalert` selecting
-# `app.kubernetes.io/instance: vmalert`, but the Service that same chart
-# creates is labelled `instance: vmalert-shortterm` — the selector has matched
-# nothing since the cluster was built, so the instance that evaluates every
-# platform VMRule reported no metrics at all. Alertmanager had no scrape under
-# any name. A rule that errors evaluates to nothing and a notification that
-# fails is dropped silently, so both blind spots fail open: the pager goes
-# quiet and looks healthy.
+# vmalert-shortterm is scraped by the platform `monitoring-system` chart's own
+# VMServiceScrape `vmalert` (its selector matches the Service since Cozystack
+# 1.7). Alertmanager has no platform scrape under any name, so it is declared
+# here rather than by patching platform objects, which a chart upgrade
+# replaces wholesale. A rule that errors evaluates to nothing and a
+# notification that fails is dropped silently, so a missing scrape fails open:
+# the pager goes quiet and looks healthy.
 #
-# These are declared here rather than by patching the platform objects, which
-# a chart upgrade replaces wholesale.
-apiVersion: operator.victoriametrics.com/v1beta1
-kind: VMServiceScrape
-metadata:
-  name: vmalert-shortterm
-  namespace: tenant-root
-  labels:
-    app.kubernetes.io/name: vmalert-shortterm
-    app.kubernetes.io/part-of: guardian
-    guardian.dev/component: alerting
-spec:
-  selector:
-    matchLabels:
-      app.kubernetes.io/component: monitoring
-      app.kubernetes.io/instance: vmalert-shortterm
-      app.kubernetes.io/name: vmalert
-      managed-by: vm-operator
-  endpoints:
-    - port: http
-      path: /metrics
-      interval: 30s
----
 # The Service is headless, so this discovers every replica. Alertmanager gossip
 # replicates silences and the notification log but not alerts, so each
 # replica's alert state is only what vmalert sent it. Both evaluators notify
