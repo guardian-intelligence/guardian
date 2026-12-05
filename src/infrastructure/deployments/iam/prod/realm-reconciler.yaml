@@ -63,7 +63,11 @@ spec:
               admin_scope_id="$("$kcadm" get client-scopes \
                 --config "$config" --realm "$realm" \
                 --fields id,name --format csv --noquotes |
-                awk -F, '$2 == "kc-admin-api" { print $1 }')"
+                while IFS=, read -r scope_id scope_name; do
+                  if test "$scope_name" = kc-admin-api; then
+                    echo "$scope_id"
+                  fi
+                done)"
               if test -z "$admin_scope_id"; then
                 echo "realm $realm has no kc-admin-api client scope" >&2
                 exit 1
