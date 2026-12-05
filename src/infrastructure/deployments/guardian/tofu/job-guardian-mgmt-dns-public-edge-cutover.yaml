@@ -2,13 +2,13 @@
 # tofu-runner-operations.md, "Apply a bounded change once"). The root stays
 # in plan mode; this Job retires the Cloudflare Load Balancers, pool and
 # monitor and points every proxied product hostname at the public edge
-# Tunnel. If a CNAME create races a not-yet-deleted Load Balancer of the
-# same name, the CronJob's next plan shows the remainder; rerun under a new
-# Job name.
+# Tunnel. v1 retired the Load Balancers and moved the other zones; v2
+# adopts the shadowed pre-Guardian A records (main.tf, stale_public_edge_a_records)
+# so the remaining guardianintelligence.org CNAMEs can land.
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: tofu-guardian-mgmt-dns-manual-public-edge-cutover-v1-20261205
+  name: tofu-guardian-mgmt-dns-manual-public-edge-cutover-v2-20261205
   namespace: tofu-system
   labels:
     app.kubernetes.io/name: tofu-runner
@@ -58,14 +58,7 @@ spec:
         - name: MODE
           value: apply
         - name: TF_CLI_ARGS_plan
-          value: -target=cloudflare_load_balancer.guardian_mgmt_public
-            -target=cloudflare_load_balancer_pool.guardian_mgmt_ash
-            -target=cloudflare_load_balancer_monitor.guardian_mgmt_ingress
-            -target=cloudflare_dns_record.guardian_public_edge
-            -target=cloudflare_dns_record.rumi_engineering_apex
-            -target=cloudflare_dns_record.wakeupmythra_com_apex
-            -target=cloudflare_dns_record.wakeupmythra_com_auth
-            -target=cloudflare_dns_record.anveio_com_web
+          value: -target=cloudflare_dns_record.guardian_public_edge
         envFrom:
         - secretRef:
             name: tofu-backend-r2

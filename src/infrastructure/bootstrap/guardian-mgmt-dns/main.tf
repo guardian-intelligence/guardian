@@ -186,7 +186,32 @@ locals {
     "dashboard.${local.cloudflare_zone_name}",
     "grafana.${local.cloudflare_zone_name}",
     "keycloak.${local.cloudflare_zone_name}",
+    "harbor.${local.cloudflare_zone_name}",
   ]
+
+  # A public edge name is only ever a Tunnel CNAME, so any A record on one is
+  # stale: the pre-Guardian DNS-only records to the retired earth/wind
+  # origins, shadowed by the Cloudflare Load Balancers until their
+  # retirement exposed them. Each is adopted below and becomes that name's
+  # Tunnel CNAME. Once replaced, the lookup matches nothing and the import
+  # is a no-op.
+  stale_public_edge_a_records = {
+    for record in data.cloudflare_dns_records.guardianintelligence_org_a.result :
+    record.name => record.id
+    if contains(local.public_edge_guardian_records, record.name)
+  }
+}
+
+data "cloudflare_dns_records" "guardianintelligence_org_a" {
+  zone_id   = data.cloudflare_zone.guardianintelligence_org.id
+  type      = "A"
+  max_items = 1000
+}
+
+import {
+  for_each = local.stale_public_edge_a_records
+  to       = cloudflare_dns_record.guardian_public_edge[each.key]
+  id       = "${data.cloudflare_zone.guardianintelligence_org.id}/${each.value}"
 }
 
 resource "cloudflare_dns_record" "guardian_public_edge" {
@@ -199,10 +224,6 @@ resource "cloudflare_dns_record" "guardian_public_edge" {
   ttl     = 1
   proxied = true
   comment = "guardian public edge through the post-quantum Tunnel"
-
-  lifecycle {
-    prevent_destroy = true
-  }
 }
 
 # The operator route. Access admits only the founder's identity (Cloudflare
