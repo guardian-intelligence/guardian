@@ -22,6 +22,9 @@ spec:
     - port: tcp-prometheus-servicemonitor
       path: /metrics
       interval: 60s
+      # certmanager_certificate_* carry the Certificate's own namespace;
+      # without this the target's cozy-cert-manager overwrites it.
+      honorLabels: true
 ---
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMRule
