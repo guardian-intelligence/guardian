@@ -134,7 +134,7 @@ spec:
             # GitHub broker.
             - name: AUTH_KEYCLOAK_PARAMS
               value: 'json:{"kc_idp_hint":"github"}'
-            # The customer realm serves Postflight users too; an SSO login
+            # The customer realm serves other site users too; an SSO login
             # only succeeds for users pre-created in Directus (the scoped
             # letters editor), everyone else is refused.
             - name: AUTH_KEYCLOAK_ALLOW_PUBLIC_REGISTRATION

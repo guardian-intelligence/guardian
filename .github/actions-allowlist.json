@@ -4,10 +4,6 @@
   "patterns_allowed": [
     "sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5",
     "bazelbuild/setup-bazelisk@b39c379c82683a5f25d34f0d062761f62693e0b2",
-    "anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56",
-    "oras-project/setup-oras@1d808f7d7f6995cc68b7bf507bfe5c5446e1dc9d",
-    "rust-lang/crates-io-auth-action@c6f97d42243bad5fab37ca0427f495c86d5b1a18",
-    "guardian-intelligence/guardian/actions/checkout@2b9c745c405ea9de6386db448099c6dd9c79b0f4",
-    "guardian-intelligence/guardian/actions/checkout@9297608734dcb700f0a3bf2bf302453813f5ed57"
+    "oras-project/setup-oras@1d808f7d7f6995cc68b7bf507bfe5c5446e1dc9d"
   ]
 }

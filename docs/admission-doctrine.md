@@ -20,7 +20,7 @@ management cluster; both policy kinds are served at
 
 **2. Combination invariants — Go tests in `src/infrastructure/tests/`.**
 Admission sees one object per request. A test earns its existence only by
-joining things admission cannot: release-manifest digest sets against every
+joining things admission cannot: image-lock digest sets against every
 rendered workload, version-skew coupling across lockfiles, Flux dependency
 graphs, client/server transport pairings, capacity budgets justified by a
 sizing doc. Every surviving test states the cross-resource rationale in its

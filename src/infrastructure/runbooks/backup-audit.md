@@ -13,8 +13,7 @@ wrote the backups (the writer lying to you is the failure mode).
 What this covers: the `guardian-backups` R2 bucket fed by Cozystack's
 backup machinery — the `guardian-r2` BackupClass (CNPG/barman, bzip2 base
 backups; `postgres-backup-restore.md` explains the R2 multipart rule) for
-`tenant-root/postflight-controlplane` and `tenant-guardian-prod/keycloak`
-Postgres (continuous WAL + nightly base), the same class's
+`tenant-guardian-prod/keycloak` Postgres (continuous WAL + nightly base), the same class's
 `guardian-r2-altinity` clickhouse-backup strategy for
 `tenant-root/analytics` (nightly archive), and talos-backup for
 age-encrypted etcd snapshots every six hours (`talos-etcd/` prefix).
@@ -48,7 +47,7 @@ BOTH sides — the CR record and the object store:
 ```sh
 kubectl get backups.backups.cozystack.io -A --sort-by=.metadata.creationTimestamp
 # and per-instance WAL liveness (the real RPO signal for Postgres):
-kubectl exec -n tenant-root postgres-postflight-controlplane-<primary> -c postgres -- \
+kubectl exec -n tenant-guardian-prod postgres-keycloak-<primary> -c postgres -- \
   psql -U postgres -tc "SELECT last_archived_wal, last_archived_time, failed_count FROM pg_stat_archiver;"
 ```
 
@@ -148,8 +147,7 @@ is the alarm, not the absolute):
   fast on an idle database means something is churning (autovacuum
   storms, a runaway writer) — that is a database finding, surfaced by the
   backup audit.
-- **No foreign prefixes.** Only `tenant-root/postflight-controlplane/`,
-  `tenant-guardian-prod/keycloak/`, `tenant-root/analytics/`, `velero/`
+- **No foreign prefixes.** Only `tenant-guardian-prod/keycloak/`, `tenant-root/analytics/`, `velero/`
   (when VMs exist), `talos-etcd/` (age-encrypted etcd snapshots), and
   `probe/` belong in this bucket.
 

@@ -249,7 +249,7 @@ integration secret with its expiry recorded in Git next to its consumer's
 wiring, re-tested against the App write path on GitHub feature
 announcements.
 
-Other App keys (the Kargo promotion bot, the Postflight runner App) follow
+Other App keys (the promotions App behind Flux image automation) follow
 the same handling. New GitHub automation joins `guardian-platform-app`
 rather than registering another identity, unless it genuinely needs a
 distinct installation boundary.

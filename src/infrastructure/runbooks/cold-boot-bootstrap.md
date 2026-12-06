@@ -619,7 +619,7 @@ recovery is finished only when the stateful stores are back from R2:
 1. `backup-audit.md` is the entrypoint: freshness checks against the
    `guardian-backups` bucket, then the restore drills. Its siblings carry
    the mechanics — `postgres-backup-restore.md` (CNPG/barman PITR for
-   `tenant-root/postflight-controlplane` and `tenant-guardian-prod/keycloak`)
+   `tenant-guardian-prod/keycloak`)
    and `analytics-clickhouse.md` (clickhouse-backup, plus the chart bugs
    that bite during restore).
 2. Post-restore re-relays: every analytics ClickHouse user password must be

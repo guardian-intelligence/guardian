@@ -16,9 +16,6 @@ read `docs/engineering-rules.md`, then only what your task routes to below.
   `docs/canaries.md` and `docs/loadtest.md`. Following a user session across
   the stack: `docs/trace-correlation.md`. The substrate docs below matter
   only when deploying or operating the chunkies services in the cluster.
-- **Postflight** — `docs/postflight-architecture.md` is the entry point and
-  names its companions
-  (`postflight-{product,fleet,host,scheduling,storage,security-model,runner-lifecycle,lightning,cli-distribution}.md`).
 - **Company site, letters, PrivateCut** — `docs/letters.md` (letters live
   in the site's Postgres store, not Git, and are edited in place on the
   site), `docs/trace-correlation.md`, `docs/canaries.md`.

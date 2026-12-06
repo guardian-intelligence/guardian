@@ -18,7 +18,7 @@ or explicitly renegotiate it here first.
 Today it is a pull-through mirror of ghcr.io. Node containerd reaches it
 through the MetalLB VIP once the Talos mirror flip lands (separate PR to
 `talm`); manifests keep their `ghcr.io/...` names, so the union lock, the
-provenance VAP, Flux, and Kargo are all unaware the mirror exists. On any
+provenance VAP, and Flux are all unaware the mirror exists. On any
 mirror miss or outage containerd falls back to upstream ghcr implicitly —
 behavior the mirror-flip PR must verify on a live node before the fleet
 depends on it. The mirror must never be listed alongside the upstream
@@ -91,13 +91,7 @@ marketplace among npm/PyPI/crates. Until in-cluster builders exist, GitHub
 publishers keep pushing ghcr first — that is the only place Fulcio
 identities are mintable, so ghcr-as-origin is currently correct, not debt.
 
-The released set is the release manifest
-(`deployments/guardian/system/release-manifest.yaml`), the reviewable
-definition of what Guardian releases — the postflight CLI's release
-channels: promotions bump a lane in the same commit as the channel pin (the
-CLI nightly Kargo stage carries the extra `yaml-update`;
-`TestReleaseManifestCoversReleaseChannels` holds hand-made bumps to the
-same rule). Marketplaces keep their CI-platform OIDC provenance (npm, PyPI
+Marketplaces keep their CI-platform OIDC provenance (npm, PyPI
 keyless publishes); the OCI lane's trust statement is the Fulcio keyless
 signature CI mints at build time (`supply-chain-design.md`).
 

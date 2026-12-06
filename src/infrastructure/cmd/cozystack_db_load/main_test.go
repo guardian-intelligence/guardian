@@ -22,9 +22,9 @@ func TestPostgresJobManifest(t *testing.T) {
 		"namespace: tenant-root\n",
 		"guardian.dev/component: postgres\n",
 		"image: " + postgresBenchImage + "\n",
-		"value: postgres-postflight-controlplane-rw\n",
-		"name: postgres-postflight-controlplane-superuser\n                  key: username\n",
-		"name: postgres-postflight-controlplane-superuser\n                  key: password\n",
+		"value: postgres-guardian-rw\n",
+		"name: postgres-guardian-superuser\n                  key: username\n",
+		"name: postgres-guardian-superuser\n                  key: password\n",
 		"name: HOME\n              value: /tmp\n",
 		"pgbench --initialize --scale \"$PGBENCH_SCALE\"",
 		"pgbench --client \"$PGBENCH_CLIENTS\"",
@@ -117,7 +117,7 @@ func baseConfig(component string) dbLoadConfig {
 	name := "guardian-root-" + component + "-load-test"
 	applicationName := "analytics"
 	if component == "postgres" {
-		applicationName = "postflight-controlplane"
+		applicationName = "guardian"
 	}
 	return dbLoadConfig{
 		Kubectl:                   "/kubectl",

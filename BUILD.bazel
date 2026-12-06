@@ -22,7 +22,6 @@ WORKSPACE_PACKAGES = [
     "src/chunkies/host/ts",
     "src/chunkies/testkit/ts",
     "src/chunkies/transport/ts",
-    "src/postflight/checkout",
     "src/shared/ts/telemetry",
     "src/shared/ts/visual-harness",
     "src/games/wake-up-mythra/client",

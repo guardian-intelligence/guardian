@@ -1,8 +1,7 @@
 """vitest under Bazel.
 
 One test target per workspace package, running the package's own
-`vp test run` inside a scratch copy of the pnpm workspace — the same
-layout `//src/postflight/checkout:generated_bundle` builds in, so a suite
+`vp test run` inside a scratch copy of the pnpm workspace, so a suite
 that passes here passes for `vp test run` at the repo root and vice
 versa. `deps` names the `:node_modules` of every workspace package the
 suite imports (transitively): a `workspace:*` link resolves to that

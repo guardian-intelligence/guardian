@@ -4,8 +4,6 @@ import {
   SESSION_COOKIE,
   beginPostflightLogin,
   completePostflightLogin,
-  deviceContinueRedirect,
-  validUserCode,
   endPostflightSession,
   postflightSessionResponse,
 } from "./postflight-auth";
@@ -50,7 +48,7 @@ describe("Postflight OIDC BFF", () => {
 
   it("uses state, nonce, PKCE S256, a pinned GitHub broker, and an encrypted host-only transaction", async () => {
     const response = await beginPostflightLogin(
-      new Request(`${publicURL}/postflight/auth/login?return_to=/postflight?from=canary`),
+      new Request(`${publicURL}/postflight/auth/login?return_to=/letters/example/edit`),
     );
     const location = new URL(response.headers.get("location") || "");
 
@@ -79,9 +77,7 @@ describe("Postflight OIDC BFF", () => {
     );
 
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe(
-      `${publicURL}/postflight?auth_error=transaction_invalid`,
-    );
+    expect(response.headers.get("location")).toBe(`${publicURL}/?auth_error=transaction_invalid`);
     expect(response.headers.get("set-cookie")).toContain(`${AUTH_TRANSACTION_COOKIE}=`);
     expect(response.headers.get("set-cookie")).toContain("Max-Age=0");
   });
@@ -160,7 +156,7 @@ describe("Postflight OIDC BFF", () => {
       }),
     );
     expect(callbackResponse.status).toBe(303);
-    expect(callbackResponse.headers.get("location")).toBe("/postflight/console");
+    expect(callbackResponse.headers.get("location")).toBe("/");
     const session = cookieFrom(callbackResponse, SESSION_COOKIE);
 
     const sessionResponse = await postflightSessionResponse(
@@ -181,7 +177,7 @@ describe("Postflight OIDC BFF", () => {
       new Request(`${publicURL}/postflight/auth/logout`, {
         headers: {
           cookie: `${SESSION_COOKIE}=${session}`,
-          referer: `${publicURL}/postflight/console`,
+          referer: `${publicURL}/letters`,
         },
       }),
     );
@@ -190,7 +186,7 @@ describe("Postflight OIDC BFF", () => {
     expect(logoutURL.origin + logoutURL.pathname).toBe(`${issuer}/protocol/openid-connect/logout`);
     expect(logoutURL.searchParams.get("id_token_hint")).toBe(idToken);
     expect(logoutURL.searchParams.get("client_id")).toBe("postflight-web");
-    expect(logoutURL.searchParams.get("post_logout_redirect_uri")).toBe(`${publicURL}/postflight`);
+    expect(logoutURL.searchParams.get("post_logout_redirect_uri")).toBe(`${publicURL}/`);
     expect(logoutResponse.headers.get("set-cookie")).toContain(`${SESSION_COOKIE}=`);
     expect(logoutResponse.headers.get("set-cookie")).toContain("Max-Age=0");
   });
@@ -220,12 +216,12 @@ describe("Postflight OIDC BFF", () => {
   it("accepts a same-origin logout navigation from a browser without Fetch Metadata", async () => {
     const response = await endPostflightSession(
       new Request(`${publicURL}/postflight/auth/logout`, {
-        headers: { referer: `${publicURL}/postflight/console` },
+        headers: { referer: `${publicURL}/letters` },
       }),
     );
 
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe(`${publicURL}/postflight`);
+    expect(response.headers.get("location")).toBe(`${publicURL}/`);
   });
 
   it("refuses logout when no browser provenance header is present", async () => {
@@ -251,76 +247,15 @@ describe("Postflight OIDC BFF", () => {
       new Request(`${publicURL}/postflight/auth/logout`, {
         headers: {
           cookie: `${SESSION_COOKIE}=not-a-sealed-session`,
-          referer: `${publicURL}/postflight/console`,
+          referer: `${publicURL}/letters`,
         },
       }),
     );
 
     expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe(`${publicURL}/postflight`);
+    expect(response.headers.get("location")).toBe(`${publicURL}/`);
     expect(response.headers.get("set-cookie")).toContain(`${SESSION_COOKIE}=`);
     expect(response.headers.get("set-cookie")).toContain("Max-Age=0");
-  });
-});
-
-describe("device continue redirect", () => {
-  beforeEach(() => {
-    process.env.POSTFLIGHT_PUBLIC_URL = publicURL;
-    process.env.POSTFLIGHT_OIDC_ISSUER = issuer;
-    process.env.POSTFLIGHT_OIDC_CLIENT_SECRET = "client-secret";
-    process.env.POSTFLIGHT_SESSION_SECRET = "s".repeat(64);
-  });
-
-  afterEach(() => {
-    for (const name of [
-      "POSTFLIGHT_PUBLIC_URL",
-      "POSTFLIGHT_OIDC_ISSUER",
-      "POSTFLIGHT_OIDC_CLIENT_SECRET",
-      "POSTFLIGHT_SESSION_SECRET",
-    ]) {
-      delete process.env[name];
-    }
-  });
-
-  it("forwards to the issuer's device verification with the code attached", () => {
-    const response = deviceContinueRedirect(
-      new Request(`${publicURL}/postflight/device/continue?user_code=wdjb-mjht`),
-    );
-
-    expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe(`${issuer}/device?user_code=WDJB-MJHT`);
-    expect(response.headers.get("cache-control")).toBe("no-store");
-  });
-
-  it("bounces back to the approval page when the code is malformed", () => {
-    const response = deviceContinueRedirect(
-      new Request(
-        `${publicURL}/postflight/device/continue?user_code=${encodeURIComponent("<script>x")}`,
-      ),
-    );
-
-    expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe(`${publicURL}/postflight/device`);
-  });
-
-  it("bounces back to the approval page when no code is supplied", () => {
-    const response = deviceContinueRedirect(new Request(`${publicURL}/postflight/device/continue`));
-
-    expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe(`${publicURL}/postflight/device`);
-  });
-});
-
-describe("validUserCode", () => {
-  it("normalizes well-formed codes to uppercase", () => {
-    expect(validUserCode("wdjb-mjht")).toBe("WDJB-MJHT");
-  });
-
-  it("rejects malformed and missing codes", () => {
-    expect(validUserCode("<script>x")).toBeNull();
-    expect(validUserCode("abc")).toBeNull();
-    expect(validUserCode(null)).toBeNull();
-    expect(validUserCode(undefined)).toBeNull();
   });
 });
 

@@ -21,9 +21,8 @@ for admitted customer value after operational hardening.
 
 ## Control plane
 
-Flux owns every Kubernetes object. Kargo discovers signed payment-service and
-canary images, updates digest pins through reviewed pull requests, and records
-the promoted freight. Flagger controls service rollout and requires:
+Flux owns every Kubernetes object. Flux image automation discovers new
+payment-service and canary images and commits their digest pins. Flagger controls service rollout and requires:
 
 1. PostgreSQL, Stripe-account binding, and TigerBeetle readiness;
 2. a real sandbox Stripe-to-TigerBeetle transaction; and

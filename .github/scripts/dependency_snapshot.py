@@ -18,7 +18,6 @@ MANIFESTS = frozenset(
         "src/tools/hauler/go.mod",
         "pnpm-lock.yaml",
         "src/guardian-bench/uv.lock",
-        "src/postflight/cli/Cargo.lock",
     }
 )
 

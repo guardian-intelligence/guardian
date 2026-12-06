@@ -14,7 +14,7 @@ alert and pages on silence, so "no news" is a detectable state, not a hope.
 Everything below is copy-paste executable with the default kubeconfig
 (the `read` persona OIDC context; `aspect infra auth`
 sets it up). Run it after any change
-to the relay, the Monitoring app values, or the Kargo detection stack —
+to the relay or the Monitoring app values —
 an alerting pipeline without a passing drill is assumed broken.
 
 ## Drill 1 — delivery leg (synthetic critical, ~1 min)
@@ -37,39 +37,6 @@ Machine check (topic URL is in OpenBao at
 
 ```sh
 curl -s "$NTFY_TOPIC_URL/json?poll=1&since=5m" | grep AlertingLoopDrillCritical
-```
-
-## Drill 2 — Kargo detection leg (unhealthy warehouse, ~17 min)
-
-Kargo's admission webhook refuses Promotions whose freight does not resolve
-(the error is a misleading "Stage defines no promotion steps"), so promotion
-failures cannot be injected by reference. The drillable failure — identical
-in signal to expired GitHub credentials — is warehouse discovery:
-
-```sh
-cat <<EOF | kubectl create -f -
-apiVersion: kargo.akuity.io/v1alpha1
-kind: Warehouse
-metadata:
-  name: drill-warehouse-unhealthy
-  namespace: guardian-iam
-spec:
-  interval: 1m0s
-  subscriptions:
-    - image:
-        repoURL: ghcr.io/guardian-intelligence/nonexistent-drill-image
-        semverConstraint: 1.x
-EOF
-```
-
-Within ~90s the Warehouse reports `Healthy=False` ("DENIED: requested access
-to the resource is denied"). `KargoWarehouseNotHealthy` has `for: 15m`, so
-the page lands at ~16–18 min, priority 5.
-
-**Cleanup is part of the drill:**
-
-```sh
-kubectl delete warehouse drill-warehouse-unhealthy -n guardian-iam
 ```
 
 ## Dead-man check (passive)

@@ -6,16 +6,16 @@ package chunkie
 // (WAL replay vs `aspect mythra dump`) is this test writ large.
 
 import (
-	"time"
 	"context"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/guardian-intelligence/guardian/src/chunkies/chunkie/ticklog"
-	"github.com/guardian-intelligence/guardian/src/chunkies/journal"
 	"github.com/guardian-intelligence/guardian/src/chunkies/codec"
-	"github.com/guardian-intelligence/guardian/src/postflight/controlplane/pgtest"
+	"github.com/guardian-intelligence/guardian/src/chunkies/journal"
+	"github.com/guardian-intelligence/guardian/src/shared/go/pgtest"
 )
 
 func TestShadowWALMirrorsJournal(t *testing.T) {

@@ -1,0 +1,2 @@
+# Holds rust.MODULE.bazel, which //:MODULE.bazel includes.
+exports_files(["rust.MODULE.bazel"])

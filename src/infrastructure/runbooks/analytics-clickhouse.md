@@ -25,7 +25,6 @@ first query.
 | ----------------- | ------------------------------------ | --------------------- | --------------------------------------- |
 | `ingest`          | `analytics-ch-ingest`                | `ingest`              | ingest service, OTel collector, DDL Job |
 | `payments_canary` | `payments-checkout-canary`           | `clickhouse_password` | payments checkout canary (readonly)     |
-| `cli_canary`      | `cli-release-canary`                 | `clickhouse_password` | postflight CLI release canaries         |
 
 ```sh
 # guardian-writer-guardian-analytics flow, value never on argv, per property:

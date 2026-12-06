@@ -15,7 +15,6 @@ import { Route as LettersRouteRouteImport } from './routes/letters/route'
 import { Route as LivezRouteImport } from './routes/livez'
 import { Route as MetricsRouteImport } from './routes/metrics'
 import { Route as NewsRouteRouteImport } from './routes/news/route'
-import { Route as PostflightRouteImport } from './routes/postflight'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkshopIndexRouteImport } from './routes/_workshop/index'
 import { Route as WorkshopCareersRouteImport } from './routes/_workshop/careers'
@@ -31,21 +30,16 @@ import { Route as LettersSlugRouteImport } from './routes/letters/$slug'
 import { Route as NewsIndexRouteImport } from './routes/news/index'
 import { Route as NewsSlugRouteImport } from './routes/news/$slug'
 import { Route as OgSlugRouteImport } from './routes/og/$slug'
-import { Route as PostflightConsoleRouteImport } from './routes/postflight_.console'
-import { Route as PostflightDeviceRouteImport } from './routes/postflight_.device'
 import { Route as WorkshopDesignIndexRouteImport } from './routes/_workshop/design/index'
 import { Route as WorkshopDesignLettersRouteImport } from './routes/_workshop/design/letters'
 import { Route as WorkshopDesignNewsroomRouteImport } from './routes/_workshop/design/newsroom'
 import { Route as WorkshopDesignWorkshopRouteImport } from './routes/_workshop/design/workshop'
-import { Route as WorkshopPostflightDocsRouteImport } from './routes/_workshop/postflight/docs'
 import { Route as LettersSlugEditRouteImport } from './routes/letters/$slug_.edit'
 import { Route as OgLetterSlugRouteImport } from './routes/og/letter/$slug'
 import { Route as PostflightAuthCallbackRouteImport } from './routes/postflight.auth.callback'
 import { Route as PostflightAuthLoginRouteImport } from './routes/postflight.auth.login'
 import { Route as PostflightAuthLogoutRouteImport } from './routes/postflight.auth.logout'
 import { Route as PostflightAuthSessionRouteImport } from './routes/postflight.auth.session'
-import { Route as PostflightDeviceContinueRouteImport } from './routes/postflight_.device_.continue'
-import { Route as PostflightDeviceDoneRouteImport } from './routes/postflight_.device_.done'
 
 const WorkshopRouteRoute = WorkshopRouteRouteImport.update({
   id: '/_workshop',
@@ -74,11 +68,6 @@ const MetricsRoute = MetricsRouteImport.update({
 const NewsRouteRoute = NewsRouteRouteImport.update({
   id: '/news',
   path: '/news',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PostflightRoute = PostflightRouteImport.update({
-  id: '/postflight',
-  path: '/postflight',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -156,16 +145,6 @@ const OgSlugRoute = OgSlugRouteImport.update({
   path: '/og/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PostflightConsoleRoute = PostflightConsoleRouteImport.update({
-  id: '/postflight_/console',
-  path: '/postflight/console',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PostflightDeviceRoute = PostflightDeviceRouteImport.update({
-  id: '/postflight_/device',
-  path: '/postflight/device',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WorkshopDesignIndexRoute = WorkshopDesignIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -186,11 +165,6 @@ const WorkshopDesignWorkshopRoute = WorkshopDesignWorkshopRouteImport.update({
   path: '/workshop',
   getParentRoute: () => WorkshopDesignRouteRoute,
 } as any)
-const WorkshopPostflightDocsRoute = WorkshopPostflightDocsRouteImport.update({
-  id: '/postflight/docs',
-  path: '/postflight/docs',
-  getParentRoute: () => WorkshopRouteRoute,
-} as any)
 const LettersSlugEditRoute = LettersSlugEditRouteImport.update({
   id: '/$slug_/edit',
   path: '/$slug/edit',
@@ -202,34 +176,23 @@ const OgLetterSlugRoute = OgLetterSlugRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostflightAuthCallbackRoute = PostflightAuthCallbackRouteImport.update({
-  id: '/auth/callback',
-  path: '/auth/callback',
-  getParentRoute: () => PostflightRoute,
+  id: '/postflight/auth/callback',
+  path: '/postflight/auth/callback',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PostflightAuthLoginRoute = PostflightAuthLoginRouteImport.update({
-  id: '/auth/login',
-  path: '/auth/login',
-  getParentRoute: () => PostflightRoute,
+  id: '/postflight/auth/login',
+  path: '/postflight/auth/login',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PostflightAuthLogoutRoute = PostflightAuthLogoutRouteImport.update({
-  id: '/auth/logout',
-  path: '/auth/logout',
-  getParentRoute: () => PostflightRoute,
+  id: '/postflight/auth/logout',
+  path: '/postflight/auth/logout',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PostflightAuthSessionRoute = PostflightAuthSessionRouteImport.update({
-  id: '/auth/session',
-  path: '/auth/session',
-  getParentRoute: () => PostflightRoute,
-} as any)
-const PostflightDeviceContinueRoute =
-  PostflightDeviceContinueRouteImport.update({
-    id: '/postflight_/device_/continue',
-    path: '/postflight/device/continue',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const PostflightDeviceDoneRoute = PostflightDeviceDoneRouteImport.update({
-  id: '/postflight_/device_/done',
-  path: '/postflight/device/done',
+  id: '/postflight/auth/session',
+  path: '/postflight/auth/session',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -240,7 +203,6 @@ export interface FileRoutesByFullPath {
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
   '/metrics': typeof MetricsRoute
-  '/postflight': typeof PostflightRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/design': typeof WorkshopDesignRouteRouteWithChildren
   '/careers': typeof WorkshopCareersRoute
@@ -253,29 +215,23 @@ export interface FileRoutesByFullPath {
   '/letters/$slug': typeof LettersSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/og/$slug': typeof OgSlugRoute
-  '/postflight/console': typeof PostflightConsoleRoute
-  '/postflight/device': typeof PostflightDeviceRoute
   '/letters/': typeof LettersIndexRoute
   '/news/': typeof NewsIndexRoute
   '/design/letters': typeof WorkshopDesignLettersRoute
   '/design/newsroom': typeof WorkshopDesignNewsroomRoute
   '/design/workshop': typeof WorkshopDesignWorkshopRoute
-  '/postflight/docs': typeof WorkshopPostflightDocsRoute
   '/letters/$slug/edit': typeof LettersSlugEditRoute
   '/og/letter/$slug': typeof OgLetterSlugRoute
   '/postflight/auth/callback': typeof PostflightAuthCallbackRoute
   '/postflight/auth/login': typeof PostflightAuthLoginRoute
   '/postflight/auth/logout': typeof PostflightAuthLogoutRoute
   '/postflight/auth/session': typeof PostflightAuthSessionRoute
-  '/postflight/device/continue': typeof PostflightDeviceContinueRoute
-  '/postflight/device/done': typeof PostflightDeviceDoneRoute
   '/design/': typeof WorkshopDesignIndexRoute
 }
 export interface FileRoutesByTo {
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
   '/metrics': typeof MetricsRoute
-  '/postflight': typeof PostflightRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/careers': typeof WorkshopCareersRoute
   '/changelog': typeof WorkshopChangelogRoute
@@ -287,23 +243,18 @@ export interface FileRoutesByTo {
   '/letters/$slug': typeof LettersSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/og/$slug': typeof OgSlugRoute
-  '/postflight/console': typeof PostflightConsoleRoute
-  '/postflight/device': typeof PostflightDeviceRoute
   '/': typeof WorkshopIndexRoute
   '/letters': typeof LettersIndexRoute
   '/news': typeof NewsIndexRoute
   '/design/letters': typeof WorkshopDesignLettersRoute
   '/design/newsroom': typeof WorkshopDesignNewsroomRoute
   '/design/workshop': typeof WorkshopDesignWorkshopRoute
-  '/postflight/docs': typeof WorkshopPostflightDocsRoute
   '/letters/$slug/edit': typeof LettersSlugEditRoute
   '/og/letter/$slug': typeof OgLetterSlugRoute
   '/postflight/auth/callback': typeof PostflightAuthCallbackRoute
   '/postflight/auth/login': typeof PostflightAuthLoginRoute
   '/postflight/auth/logout': typeof PostflightAuthLogoutRoute
   '/postflight/auth/session': typeof PostflightAuthSessionRoute
-  '/postflight/device/continue': typeof PostflightDeviceContinueRoute
-  '/postflight/device/done': typeof PostflightDeviceDoneRoute
   '/design': typeof WorkshopDesignIndexRoute
 }
 export interface FileRoutesById {
@@ -314,7 +265,6 @@ export interface FileRoutesById {
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
   '/metrics': typeof MetricsRoute
-  '/postflight': typeof PostflightRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_workshop/design': typeof WorkshopDesignRouteRouteWithChildren
   '/_workshop/careers': typeof WorkshopCareersRoute
@@ -327,23 +277,18 @@ export interface FileRoutesById {
   '/letters/$slug': typeof LettersSlugRoute
   '/news/$slug': typeof NewsSlugRoute
   '/og/$slug': typeof OgSlugRoute
-  '/postflight_/console': typeof PostflightConsoleRoute
-  '/postflight_/device': typeof PostflightDeviceRoute
   '/_workshop/': typeof WorkshopIndexRoute
   '/letters/': typeof LettersIndexRoute
   '/news/': typeof NewsIndexRoute
   '/_workshop/design/letters': typeof WorkshopDesignLettersRoute
   '/_workshop/design/newsroom': typeof WorkshopDesignNewsroomRoute
   '/_workshop/design/workshop': typeof WorkshopDesignWorkshopRoute
-  '/_workshop/postflight/docs': typeof WorkshopPostflightDocsRoute
   '/letters/$slug_/edit': typeof LettersSlugEditRoute
   '/og/letter/$slug': typeof OgLetterSlugRoute
   '/postflight/auth/callback': typeof PostflightAuthCallbackRoute
   '/postflight/auth/login': typeof PostflightAuthLoginRoute
   '/postflight/auth/logout': typeof PostflightAuthLogoutRoute
   '/postflight/auth/session': typeof PostflightAuthSessionRoute
-  '/postflight_/device_/continue': typeof PostflightDeviceContinueRoute
-  '/postflight_/device_/done': typeof PostflightDeviceDoneRoute
   '/_workshop/design/': typeof WorkshopDesignIndexRoute
 }
 export interface FileRouteTypes {
@@ -355,7 +300,6 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/livez'
     | '/metrics'
-    | '/postflight'
     | '/sitemap.xml'
     | '/design'
     | '/careers'
@@ -368,29 +312,23 @@ export interface FileRouteTypes {
     | '/letters/$slug'
     | '/news/$slug'
     | '/og/$slug'
-    | '/postflight/console'
-    | '/postflight/device'
     | '/letters/'
     | '/news/'
     | '/design/letters'
     | '/design/newsroom'
     | '/design/workshop'
-    | '/postflight/docs'
     | '/letters/$slug/edit'
     | '/og/letter/$slug'
     | '/postflight/auth/callback'
     | '/postflight/auth/login'
     | '/postflight/auth/logout'
     | '/postflight/auth/session'
-    | '/postflight/device/continue'
-    | '/postflight/device/done'
     | '/design/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/healthz'
     | '/livez'
     | '/metrics'
-    | '/postflight'
     | '/sitemap.xml'
     | '/careers'
     | '/changelog'
@@ -402,23 +340,18 @@ export interface FileRouteTypes {
     | '/letters/$slug'
     | '/news/$slug'
     | '/og/$slug'
-    | '/postflight/console'
-    | '/postflight/device'
     | '/'
     | '/letters'
     | '/news'
     | '/design/letters'
     | '/design/newsroom'
     | '/design/workshop'
-    | '/postflight/docs'
     | '/letters/$slug/edit'
     | '/og/letter/$slug'
     | '/postflight/auth/callback'
     | '/postflight/auth/login'
     | '/postflight/auth/logout'
     | '/postflight/auth/session'
-    | '/postflight/device/continue'
-    | '/postflight/device/done'
     | '/design'
   id:
     | '__root__'
@@ -428,7 +361,6 @@ export interface FileRouteTypes {
     | '/healthz'
     | '/livez'
     | '/metrics'
-    | '/postflight'
     | '/sitemap.xml'
     | '/_workshop/design'
     | '/_workshop/careers'
@@ -441,23 +373,18 @@ export interface FileRouteTypes {
     | '/letters/$slug'
     | '/news/$slug'
     | '/og/$slug'
-    | '/postflight_/console'
-    | '/postflight_/device'
     | '/_workshop/'
     | '/letters/'
     | '/news/'
     | '/_workshop/design/letters'
     | '/_workshop/design/newsroom'
     | '/_workshop/design/workshop'
-    | '/_workshop/postflight/docs'
     | '/letters/$slug_/edit'
     | '/og/letter/$slug'
     | '/postflight/auth/callback'
     | '/postflight/auth/login'
     | '/postflight/auth/logout'
     | '/postflight/auth/session'
-    | '/postflight_/device_/continue'
-    | '/postflight_/device_/done'
     | '/_workshop/design/'
   fileRoutesById: FileRoutesById
 }
@@ -468,14 +395,13 @@ export interface RootRouteChildren {
   HealthzRoute: typeof HealthzRoute
   LivezRoute: typeof LivezRoute
   MetricsRoute: typeof MetricsRoute
-  PostflightRoute: typeof PostflightRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   OgSlugRoute: typeof OgSlugRoute
-  PostflightConsoleRoute: typeof PostflightConsoleRoute
-  PostflightDeviceRoute: typeof PostflightDeviceRoute
   OgLetterSlugRoute: typeof OgLetterSlugRoute
-  PostflightDeviceContinueRoute: typeof PostflightDeviceContinueRoute
-  PostflightDeviceDoneRoute: typeof PostflightDeviceDoneRoute
+  PostflightAuthCallbackRoute: typeof PostflightAuthCallbackRoute
+  PostflightAuthLoginRoute: typeof PostflightAuthLoginRoute
+  PostflightAuthLogoutRoute: typeof PostflightAuthLogoutRoute
+  PostflightAuthSessionRoute: typeof PostflightAuthSessionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -520,13 +446,6 @@ declare module '@tanstack/react-router' {
       path: '/news'
       fullPath: '/news'
       preLoaderRoute: typeof NewsRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/postflight': {
-      id: '/postflight'
-      path: '/postflight'
-      fullPath: '/postflight'
-      preLoaderRoute: typeof PostflightRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -634,20 +553,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OgSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/postflight_/console': {
-      id: '/postflight_/console'
-      path: '/postflight/console'
-      fullPath: '/postflight/console'
-      preLoaderRoute: typeof PostflightConsoleRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/postflight_/device': {
-      id: '/postflight_/device'
-      path: '/postflight/device'
-      fullPath: '/postflight/device'
-      preLoaderRoute: typeof PostflightDeviceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_workshop/design/': {
       id: '/_workshop/design/'
       path: '/'
@@ -676,13 +581,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkshopDesignWorkshopRouteImport
       parentRoute: typeof WorkshopDesignRouteRoute
     }
-    '/_workshop/postflight/docs': {
-      id: '/_workshop/postflight/docs'
-      path: '/postflight/docs'
-      fullPath: '/postflight/docs'
-      preLoaderRoute: typeof WorkshopPostflightDocsRouteImport
-      parentRoute: typeof WorkshopRouteRoute
-    }
     '/letters/$slug_/edit': {
       id: '/letters/$slug_/edit'
       path: '/$slug/edit'
@@ -699,44 +597,30 @@ declare module '@tanstack/react-router' {
     }
     '/postflight/auth/callback': {
       id: '/postflight/auth/callback'
-      path: '/auth/callback'
+      path: '/postflight/auth/callback'
       fullPath: '/postflight/auth/callback'
       preLoaderRoute: typeof PostflightAuthCallbackRouteImport
-      parentRoute: typeof PostflightRoute
+      parentRoute: typeof rootRouteImport
     }
     '/postflight/auth/login': {
       id: '/postflight/auth/login'
-      path: '/auth/login'
+      path: '/postflight/auth/login'
       fullPath: '/postflight/auth/login'
       preLoaderRoute: typeof PostflightAuthLoginRouteImport
-      parentRoute: typeof PostflightRoute
+      parentRoute: typeof rootRouteImport
     }
     '/postflight/auth/logout': {
       id: '/postflight/auth/logout'
-      path: '/auth/logout'
+      path: '/postflight/auth/logout'
       fullPath: '/postflight/auth/logout'
       preLoaderRoute: typeof PostflightAuthLogoutRouteImport
-      parentRoute: typeof PostflightRoute
+      parentRoute: typeof rootRouteImport
     }
     '/postflight/auth/session': {
       id: '/postflight/auth/session'
-      path: '/auth/session'
+      path: '/postflight/auth/session'
       fullPath: '/postflight/auth/session'
       preLoaderRoute: typeof PostflightAuthSessionRouteImport
-      parentRoute: typeof PostflightRoute
-    }
-    '/postflight_/device_/continue': {
-      id: '/postflight_/device_/continue'
-      path: '/postflight/device/continue'
-      fullPath: '/postflight/device/continue'
-      preLoaderRoute: typeof PostflightDeviceContinueRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/postflight_/device_/done': {
-      id: '/postflight_/device_/done'
-      path: '/postflight/device/done'
-      fullPath: '/postflight/device/done'
-      preLoaderRoute: typeof PostflightDeviceDoneRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -769,7 +653,6 @@ interface WorkshopRouteRouteChildren {
   WorkshopPressRoute: typeof WorkshopPressRoute
   WorkshopSolutionsRoute: typeof WorkshopSolutionsRoute
   WorkshopIndexRoute: typeof WorkshopIndexRoute
-  WorkshopPostflightDocsRoute: typeof WorkshopPostflightDocsRoute
 }
 
 const WorkshopRouteRouteChildren: WorkshopRouteRouteChildren = {
@@ -782,7 +665,6 @@ const WorkshopRouteRouteChildren: WorkshopRouteRouteChildren = {
   WorkshopPressRoute: WorkshopPressRoute,
   WorkshopSolutionsRoute: WorkshopSolutionsRoute,
   WorkshopIndexRoute: WorkshopIndexRoute,
-  WorkshopPostflightDocsRoute: WorkshopPostflightDocsRoute,
 }
 
 const WorkshopRouteRouteWithChildren = WorkshopRouteRoute._addFileChildren(
@@ -819,24 +701,6 @@ const NewsRouteRouteWithChildren = NewsRouteRoute._addFileChildren(
   NewsRouteRouteChildren,
 )
 
-interface PostflightRouteChildren {
-  PostflightAuthCallbackRoute: typeof PostflightAuthCallbackRoute
-  PostflightAuthLoginRoute: typeof PostflightAuthLoginRoute
-  PostflightAuthLogoutRoute: typeof PostflightAuthLogoutRoute
-  PostflightAuthSessionRoute: typeof PostflightAuthSessionRoute
-}
-
-const PostflightRouteChildren: PostflightRouteChildren = {
-  PostflightAuthCallbackRoute: PostflightAuthCallbackRoute,
-  PostflightAuthLoginRoute: PostflightAuthLoginRoute,
-  PostflightAuthLogoutRoute: PostflightAuthLogoutRoute,
-  PostflightAuthSessionRoute: PostflightAuthSessionRoute,
-}
-
-const PostflightRouteWithChildren = PostflightRoute._addFileChildren(
-  PostflightRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   WorkshopRouteRoute: WorkshopRouteRouteWithChildren,
   LettersRouteRoute: LettersRouteRouteWithChildren,
@@ -844,14 +708,13 @@ const rootRouteChildren: RootRouteChildren = {
   HealthzRoute: HealthzRoute,
   LivezRoute: LivezRoute,
   MetricsRoute: MetricsRoute,
-  PostflightRoute: PostflightRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   OgSlugRoute: OgSlugRoute,
-  PostflightConsoleRoute: PostflightConsoleRoute,
-  PostflightDeviceRoute: PostflightDeviceRoute,
   OgLetterSlugRoute: OgLetterSlugRoute,
-  PostflightDeviceContinueRoute: PostflightDeviceContinueRoute,
-  PostflightDeviceDoneRoute: PostflightDeviceDoneRoute,
+  PostflightAuthCallbackRoute: PostflightAuthCallbackRoute,
+  PostflightAuthLoginRoute: PostflightAuthLoginRoute,
+  PostflightAuthLogoutRoute: PostflightAuthLogoutRoute,
+  PostflightAuthSessionRoute: PostflightAuthSessionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
