@@ -93,7 +93,6 @@ go_test(
         "//src/infrastructure/deployments/company/prod:manifests",
         "//src/infrastructure/deployments/guardian/flagger:manifests",
         "//src/infrastructure/deployments/guardian/imageops:manifests",
-        "//src/infrastructure/deployments/guardian/promotion:manifests",
         "//src/infrastructure/deployments/guardian/system:manifests",
         "//src/infrastructure/deployments/iam:manifests",
         "//src/infrastructure/deployments/iam/prod:manifests",

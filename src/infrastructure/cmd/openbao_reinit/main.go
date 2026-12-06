@@ -718,15 +718,6 @@ func relayPlan() []relayTarget {
 			MissingHint:       "the chart-generated Secret clickhouse-analytics-credentials key ingest in tenant-root (runbooks/analytics-clickhouse.md)",
 		},
 		{
-			Name:              "postflight control-plane Postgres URI",
-			ConsumerNamespace: "postflight-runner",
-			APIPath:           "kv/data/guardian/guardian-mgmt/postflight-runner/postgres",
-			SourceNamespace:   "tenant-root",
-			SourceSecret:      "postgres-postflight-controlplane-app",
-			Keys:              map[string]string{"uri": "uri"},
-			MissingHint:       "the CNPG-generated app Secret of the postflight-controlplane Postgres app in tenant-root (base/apps/postflight-controlplane-postgres.yaml)",
-		},
-		{
 			Name:              "external-dns Cloudflare token",
 			ConsumerNamespace: "external-dns",
 			APIPath:           "kv/data/guardian/guardian-mgmt/external-dns/cloudflare",

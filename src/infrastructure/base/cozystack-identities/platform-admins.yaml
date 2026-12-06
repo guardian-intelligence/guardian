@@ -248,22 +248,6 @@ rules:
       - get
       - list
       - watch
-  - apiGroups:
-      - kargo.akuity.io
-    resources:
-      - clusterconfigs
-      - clusterpromotiontasks
-      - freights
-      - projectconfigs
-      - projects
-      - promotions
-      - promotiontasks
-      - stages
-      - warehouses
-    verbs:
-      - get
-      - list
-      - watch
 ---
 # Port-forward is a CONNECT verb but a read capability in practice: every
 # observability query in this repo (VictoriaLogs, VictoriaMetrics, ClickHouse)

@@ -15,9 +15,6 @@ ruleset decide every merge:
   first-party workload pins that carry `$imagepolicy` setter markers; it
   commits straight to main as `guardian-promotions[bot]` through the
   ruleset bypass. Never hand-roll a pin bump on a marked line.
-- **Kargo** owns only the postflight CLI release channels
-  (`src/postflight/cli/release/channels.yaml` plus the release
-  manifest's CLI lane). Never hand-roll or duplicate its promotion PRs.
 
 Renovate runs as a `guardian-imageops` CronJob every six hours using a
 short-lived installation token for the `guardian-renovate` App. Its private

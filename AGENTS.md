@@ -10,7 +10,7 @@ The management cluster runs Cozystack, variant `isp-full` with opt-in Gateway AP
 - Roll Forward, not Backward: avoid data corruption/security issues by root-causing issues and rolling the cluster forward to a known good state.
 - Feature Flag client code, not services: it's impossible to reason about how a service will behave with a runtime configuration change. Prefer rolling restarts with a different OCI and direct traffic safely.
 - Traces, Logs, and Metrics describe how the system works, not code. Commit/OCI hashes are useful for orienting yourself in time and space.
-- Secure the Supply Chain - Pin dependencies, regularly accept security patches. Repo uses Renovate + GitHub App integration; Flux image automation moves first-party workload pins, and Kargo runs the postflight CLI release train. Trust tiers, doorbell semantics, the Actions-allowlist lockstep, and per-PR due diligence are in docs/dependency-management.md; policy is renovate.json5.
+- Secure the Supply Chain - Pin dependencies, regularly accept security patches. Repo uses Renovate + GitHub App integration; Flux image automation moves first-party workload pins. Trust tiers, doorbell semantics, the Actions-allowlist lockstep, and per-PR due diligence are in docs/dependency-management.md; policy is renovate.json5.
   </operations_guidelines>
 
 <development_loop>
@@ -33,7 +33,7 @@ Step by step:
 
 1. Branch in a git worktree off `origin/main` and make the planned edits. Run `aspect tidy && bazelisk build //... && bazelisk test //...` to format the repository, build its targets, and run local tests.
 2. Open a PR via `gh` cli, monitor CI, perform adversarial review if needed, address blocking comments if any are posted, and then merge if all green.
-3. Babysit Flux convergence, Kargo promotion, and Flagger deployment rollout. Tools:
+3. Babysit Flux convergence and Flagger deployment rollout. Tools:
    ```sh
    tools/ops/cluster-watch --status --until-ready --revision <merge-commit>
    aspect infra watch                       # live Flux status with repo-pinned kubectl
@@ -47,7 +47,7 @@ Common post-merge issues:
 
 - `KustomizationNotApplied`
 - Flux: `BuildFailed`, `denied by ValidatingAdmissionPolicy ...`, `HealthCheckFailed`, `dependency '...' is not ready`
-- Kargo: runs the postflight CLI release train (nightly, RC, release); cluster workload pins move via Flux image automation (`src/infrastructure/deployments/guardian/imageops`). Check the pipeline under `src/infrastructure/deployments/guardian/promotion` if a CLI promotion fails.
+- Image automation: cluster workload pins move via Flux image automation (`src/infrastructure/deployments/guardian/imageops`); check its ImagePolicies and ImageUpdateAutomation if a pin does not move after merge.
 - Flagger: A failed canary rolls back automatically and pages (Alerta) sometime later.
 - Alerta: typically high signal, if there's unnecessary/unrelated noise, continue to monitor but assume it's your duty to fix noise unless you can make a strong case to flag to the user to fix separately. If it's a small fixup, even if unrelated, just tack on the fix instead of bothering the user. Default `cluster-watch` tails Alerta but alerts take ~15 minutes of sustained failure.
 
@@ -71,7 +71,7 @@ House rules:
   </web_workspace>
 
 <products>
-- Postflight - GitHub App, Blacksmith.sh but using QEMU warm pool, CRIU, on SEV-SNP hardware, ZFS for caching build artifacts and memory snapshots to create a "golden image" per repo. (In Progress)
+- Postflight - discontinued 2026-12-05; its code, workloads, and data were removed from the repository and cluster.
 - "Wake Up, Mythra!" (WUM) - Web game (native mobile apps planned) online cooperative city simulation tied to real-world dog parks.
 </products>
 
