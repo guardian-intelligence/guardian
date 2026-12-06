@@ -1,0 +1,88 @@
+# cert-manager certificate health. Without this scrape no certmanager_*
+# series existed: tenant-root/harbor-guardian-ingress-tls sat expired from
+# 2026-09-30 to 2026-12-05 unnoticed, and SpiceDBCertificateExpiring
+# (authorization/prod/observability.yaml) could never fire.
+# CertManagerMetricsAbsent guards the other rules against going blind.
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
+metadata:
+  name: cert-manager
+  namespace: cozy-cert-manager
+  labels:
+    app.kubernetes.io/name: cert-manager-metrics
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/component: alerting
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/name: cert-manager
+  endpoints:
+    - port: tcp-prometheus-servicemonitor
+      path: /metrics
+      interval: 60s
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMRule
+metadata:
+  name: cert-manager-health
+  namespace: tenant-root
+  labels:
+    app.kubernetes.io/name: cert-manager-health
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/component: alerting
+spec:
+  groups:
+    - name: cert-manager-health.rules
+      interval: 60s
+      rules:
+        - alert: CertManagerMetricsAbsent
+          expr: absent(certmanager_clock_time_seconds)
+          for: 15m
+          labels:
+            severity: warning
+            guardian_component: certificates
+          annotations:
+            summary: "cert-manager metrics absent"
+            description: >-
+              No cert-manager controller metrics for 15 minutes, so
+              CertificateNotReady and CertificateExpiring cannot fire.
+              Check the cozy-cert-manager/cert-manager VMServiceScrape and
+              the controller pod.
+        - alert: CertificateNotReady
+          expr: max by (namespace, name) (certmanager_certificate_ready_status{condition="True"}) == 0
+          for: 2h
+          labels:
+            severity: warning
+            guardian_component: certificates
+          annotations:
+            summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} not Ready"
+            description: >-
+              The Certificate has not been Ready for 2 hours. Inspect its
+              CertificateRequest/Order/Challenge; HTTP-01 challenges
+              traverse the Cloudflare Tunnel to ingress-nginx, so also check
+              the controller for failed reloads.
+        - alert: CertificateExpiring
+          # Let's Encrypt certs renew with 30 days left; under 14 means
+          # renewal has failed for over two weeks.
+          expr: min by (namespace, name) (certmanager_certificate_expiration_timestamp_seconds) - time() < 14 * 86400
+          for: 1h
+          labels:
+            severity: warning
+            guardian_component: certificates
+          annotations:
+            summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} expires within 14 days"
+            description: >-
+              Renewal is not keeping pace. Expiry in {{ $value | humanizeDuration }}.
+        - alert: CertificateExpiryImminent
+          expr: min by (namespace, name) (certmanager_certificate_expiration_timestamp_seconds) - time() < 3 * 86400
+          for: 15m
+          labels:
+            severity: critical
+            guardian_component: certificates
+          annotations:
+            summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} expires within 3 days"
+            description: >-
+              Expiry in {{ $value | humanizeDuration }}; clients will start
+              failing TLS. Re-issue now.
