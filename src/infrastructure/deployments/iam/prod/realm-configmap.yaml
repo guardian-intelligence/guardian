@@ -204,10 +204,8 @@ data:
 # key-provider--<name>.json is one KeyProvider component, created or updated
 # by name, and the reconciler deletes any rsa-generated/rsa-enc-generated
 # provider not declared here. Signing is RSA-4096 (NSA's non-PQ stopgap is
-# RSA-3072+). The 2048-bit rsa-generated/rsa-enc-generated pair is the
-# pre-rotation key, kept at lower priority only so tokens it already signed
-# keep verifying; the realm import leaves keys to Keycloak's defaults, which
-# the first reconcile replaces.
+# RSA-3072+). The realm import leaves keys to Keycloak's defaults, whose
+# 2048-bit rsa-generated/rsa-enc-generated pair the first reconcile deletes.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -273,31 +271,7 @@ data:
         "algorithm": ["RSA-OAEP"]
       }
     }
-  key-provider--rsa-generated.json: |
-    {
-      "name": "rsa-generated",
-      "providerId": "rsa-generated",
-      "providerType": "org.keycloak.keys.KeyProvider",
-      "config": {
-        "priority": ["100"],
-        "enabled": ["true"],
-        "active": ["true"],
-        "keySize": ["2048"],
-        "algorithm": ["RS256"]
-      }
     }
-  key-provider--rsa-enc-generated.json: |
-    {
-      "name": "rsa-enc-generated",
-      "providerId": "rsa-enc-generated",
-      "providerType": "org.keycloak.keys.KeyProvider",
-      "config": {
-        "priority": ["100"],
-        "enabled": ["true"],
-        "active": ["true"],
-        "keySize": ["2048"],
-        "algorithm": ["RSA-OAEP"]
-      }
     }
   up-config.json: |
     {
