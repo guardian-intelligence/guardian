@@ -31,6 +31,13 @@ CronJob's public recipient must equal the identity's `age-keygen -y` output;
 changing an operator identity also requires updating that public pin in IaC.
 Retain older encrypted snapshots when a previous identity is unavailable.
 
+Since 2026-12-06 snapshots are encrypted to a hybrid post-quantum
+(ML-KEM-768 + X25519, `age1pq1…`) recipient, which needs **age >= 1.3** to
+decrypt; the identity is `guardian_etcd_snapshot_age_key`. Snapshots taken
+before then are encrypted to the old X25519 recipient (`age18ykjst8…`); decrypt
+those with `guardian_etcd_snapshot_age_key_x25519_legacy`. The legacy key can
+be dropped once no pre-2026-12-06 snapshot is retained in R2.
+
 ```sh
 # 1. Custody holds both the R2 credential source-of-truth and the age
 #    identity key (custody.env guardian_etcd_snapshot_age_key).

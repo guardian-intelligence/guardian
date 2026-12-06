@@ -60,7 +60,7 @@ spec:
           automountServiceAccountToken: false
           containers:
             - name: talos-backup
-              image: ghcr.io/siderolabs/talos-backup:v0.1.0-beta.3@sha256:05c86663b251a407551dc948097e32e163a345818117eb52c573b0447bd0c7a7
+              image: ghcr.io/siderolabs/talos-backup:v0.1.0@sha256:3635df0be0862d71bba7a34dca3e7f7c790887f5c5d0129002191c4c2d92dd15
               command:
                 - /talos-backup
               workingDir: /tmp
@@ -90,17 +90,22 @@ spec:
                     secretKeyRef:
                       name: guardian-backups-creds
                       key: bucketName
-                # talos-backup v0.1.0-beta.3 parses this inverted
-                # (UsePathStyle = env == "false"); "false" is what yields
-                # path-style requests, which R2 expects.
+                # Path-style requests, which R2 expects. (v0.1.0 fixed the
+                # beta.3 inversion that needed "false" here.)
                 - name: USE_PATH_STYLE
-                  value: "false"
+                  value: "true"
                 - name: CLUSTER_NAME
                   value: guardian-mgmt
                 - name: S3_PREFIX
                   value: talos-etcd/guardian-mgmt
-                - name: AGE_X25519_PUBLIC_KEY
-                  value: age18ykjst8aftuesxn3z68cfjghkpsk5jft9klehlwl47ua5r9mxevqr02ygh
+                # Hybrid post-quantum (ML-KEM-768 + X25519) age recipient, the
+                # only one: a second classical recipient would leave every
+                # snapshot decryptable by X25519 alone. Identity: custody.env
+                # guardian_etcd_snapshot_age_key (age >= 1.3 to decrypt).
+                # Snapshots before 2026-12-06 use the X25519 identity kept as
+                # guardian_etcd_snapshot_age_key_x25519_legacy.
+                - name: AGE_RECIPIENT_PUBLIC_KEY
+                  value: age1pq1jd3mmgqgzfxzk4a9gw2hx9uy66j9yqypghtlfrpck66tnv6fzrxtupgz3qm7j22k8du92qgweqgmdvcht5g2h9wwwy7sxvw8gt3fq2rm5xv0rrqzrxq2rwq0lrxv6kqufh06dvtkrpsky0quhweyhzv2378j9t0tpx6e4fercxcmrnpvzrceq63n0qsx9athakgfkwdh05se5tuyrg2evw3ksen6vgjmps90yamlqjetewyndqdnmp3thzwtcu28uq4kke97p5yn87ry229sg9r3pxqw72a3q5fqwcghtjfux5suk38zquj9tycnempuheth0zvpnvqvwy2t347rzh5sn48m39fy7qjxfx5035t8rda9xmthjeg5y655ljffznzussvsggjdvxg4wny22amydd7zwfycc7urddz2cpv79vq8e3597zvxsqzqcwahfydaszjt70axwnytnw8my2dmk4lsf3q2nkf2sff922q5y0dnhqtm23pvxwk2xc7e238yxy3p9wdzrv78cncx2pxyh6vwgqs0wywscjz5rys9tad8n0j3gjwfxjp4ysp0lq4t9exkptvt0j583nzpd23dhgsytfq2xwd8tyq4cza8z529wjk2nt3tr88lv886dswxrd4ausdzlz48tf3vkzsyh2fm0ge4ftd45z4hxppe4y2dwe745exzfjveaaayp4ppr2aus7gyys9jryssd92fsdlx58jhnvlt6cfj92pf7uzxpm84gnv7d99nsfftu03kfy8r3y4jk6j7t900t4angspf7vcecqe08p8wavzrzqnr3rf8xug9n8jghpeqyj5yda3vfkv2xxze4pn0sc5ds7lkkdk0clg6jym49ady9rl7xry6xyuw2ggs5fhh84gr263hmgnnx7q80mrhu42khe3j5kex02he8w34vx2krgj6n4scdv80cdn79sapmxdmsg4mzaugytz9l3ae9zxdw4a3decjdxqd9pdtsee045ftuuvf4kaf3xrj59wahj6ucpu5ra25tuaeg42p5t55asuxa8ranmqyv08rqwnszg3vqvhqar9khln4ss3tecqpccsp2xk6gfnupfveadvmg2ak3rvua9rz3wkwu298jps60k26gshm32mjplyscs3qfktqytpprqtc6j5hyxtudq94mce8xsf7xcgsg8x0239j5zjzasa4pcumcptgdvq5wakf5eaml5r6rkf0qm0mylxqmqd5gkjfakjmjeqvexjqz09r2k6yycry9qd2gwzysam8zan4zvdgkagc2r8pwsmxrp8fqxqu24zqawyj0dl6qaepfz5cx4tdhwu7krmjsfnvh358n2cvudxhkpyk55phy8rsy9t4fdtlfgpk9fmtxjv5qxd6wcsqvsaxnrqyj8rygefrg8fhngeaxfrlkk96lwet3ykxc3r3f46yhyjk25e9ke9hh0femuvg2ajdwpqd8f6k2jauh7qqwr24khncweuyw2n4kmykvnwfxvemxdrvz3z5k9kutc49jnjneuw6n9ayxylqyuhcheu07tasmg62se54ve8v64s5kkqfcnphexxkvkdcd07jcqlcmtrkj2ecuapgt5apdqfya3zg0hrplwxycycxzj8rz4mkvxtvnfrqa2eusfyr0fxwxsad23s2nfs4rmu5uptj2y27qtyhsctfq3g2s5vx4fr4dlceql7l5euva4mgqp7fmwncqzulzyum6p3rud2sdustua4mh5k50drj798046sgnzgykm3z89rwgjkcjquufaqsmzcj9dgv96vrpy2s9yy42wrj37q66nl325s0x4u6uj7r8tvey94n2gauguc6q77v6elq6ar9n85nulux09zwklt2qwpyf4e38ug7l45h0en9h24ts3uns8yh5vc35hg9v4wx0xf94uutytjyvu8n667s
               resources:
                 requests:
                   cpu: 100m
