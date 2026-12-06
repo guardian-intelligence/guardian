@@ -95,66 +95,6 @@ func TestTalosctlTracksInstallerImage(t *testing.T) {
 	}
 }
 
-// The deep-test runner and the install canary extract their cosign binary
-// from the pinned cosign image; the multitool release binary is that image's
-// trust anchor (verified keyless at adoption) and the declared lock carries
-// what the pods fetch — so every cosign pin moves together: a bump PR for
-// any one of them goes red until the others follow.
-func TestCosignImagePinsMoveTogether(t *testing.T) {
-	manifests := []string{
-		"src/infrastructure/deployments/guardian/promotion/cli-deeptest-runner.yaml",
-		"src/infrastructure/deployments/guardian/promotion/cli-install-canary.yaml",
-	}
-	declaredLock := "src/infrastructure/bootstrap/bundle/images.declared.lock"
-
-	release := regexp.MustCompile(`sigstore/cosign/releases/download/(v\d+\.\d+\.\d+)/cosign-linux-amd64`).
-		FindStringSubmatch(readText(t, runfilePath(toolLockRunfile)))
-	if release == nil {
-		t.Fatalf("%s: no cosign release pin found", toolLockRunfile)
-	}
-	declared := regexp.MustCompile(`ghcr\.io/sigstore/cosign/cosign@(sha256:[a-f0-9]{64})`).
-		FindStringSubmatch(readText(t, runfilePath(declaredLock)))
-	if declared == nil {
-		t.Fatalf("%s: no cosign image digest declared", declaredLock)
-	}
-
-	pinRE := regexp.MustCompile(`ghcr\.io/sigstore/cosign/cosign:(v\d+\.\d+\.\d+)@(sha256:[a-f0-9]{64})`)
-	for _, manifest := range manifests {
-		image := pinRE.FindStringSubmatch(readText(t, runfilePath(manifest)))
-		if image == nil {
-			t.Fatalf("%s: no COSIGN_IMAGE tag@digest pin found", manifest)
-		}
-		if image[1] != release[1] {
-			t.Fatalf("%s COSIGN_IMAGE is %s but the multitool cosign release pin is %s: move them together", manifest, image[1], release[1])
-		}
-		if image[2] != declared[1] {
-			t.Fatalf("%s COSIGN_IMAGE digest %s and the images.declared.lock entry %s differ: the dark haul would carry a different image than the pod fetches", manifest, image[2], declared[1])
-		}
-	}
-}
-
-// TARGETS, BUILD_IDENTITY and ISSUER name what the release cutter signs and
-// under which identity. The install canary re-verifies exactly that set, and
-// a target added to the cutter alone would still be downloaded and
-// checksummed by the canary while never being verify-blob'd or asserted for
-// object format — a green cell over an unverified artifact.
-func TestInstallCanaryReleaseContractMatchesCutter(t *testing.T) {
-	canaryYAML := "src/infrastructure/deployments/guardian/promotion/cli-install-canary.yaml"
-	cutterYAML := ".github/workflows/postflight-cli-release.yml"
-	canary := readText(t, runfilePath(canaryYAML))
-	cutter := readText(t, runfilePath(cutterYAML))
-
-	for _, key := range []string{"TARGETS", "BUILD_IDENTITY", "ISSUER"} {
-		want := scalarValue(t, cutter, cutterYAML, key,
-			regexp.MustCompile(`(?m)^ {2}`+key+`:[ \t]+(\S.*?)[ \t]*$`))
-		got := scalarValue(t, canary, canaryYAML, key,
-			regexp.MustCompile(`(?m)^[ \t]*- name: `+key+`[ \t]*\n[ \t]*value:[ \t]+(\S.*?)[ \t]*$`))
-		if got != want {
-			t.Fatalf("install canary %s = %q but release cutter %s = %q: move them together", key, got, key, want)
-		}
-	}
-}
-
 // The wum-dev stack's ClickHouse server (the multitool clickhouse-server
 // pin, -stable channel) mirrors the Cozystack chart's hard-pinned analytics
 // server so locally validated DDL and queries run the prod server line.
@@ -191,7 +131,7 @@ const (
 )
 
 // Every per-root CronJob pins the tofu-runner image by digest and carries the
-// image-automation marker, so Flux moves all seven to a new digest in one
+// image-automation marker, so Flux moves all six to a new digest in one
 // commit and never leaves a root running a stale runner.
 var tofuRunnerImageRe = regexp.MustCompile(
 	`image:\s*(ghcr\.io/guardian-intelligence/tofu-runner:edge@sha256:[0-9a-f]{64})\s*#\s*\{"\$imagepolicy":\s*"guardian-imageops:tofu-runner"\}`)
@@ -202,8 +142,8 @@ func TestTofuRunnerImagePinsAgree(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(files) != 7 {
-		t.Fatalf("expected 7 tofu-runner CronJob manifests, found %d", len(files))
+	if len(files) != 6 {
+		t.Fatalf("expected 6 tofu-runner CronJob manifests, found %d", len(files))
 	}
 	var want string
 	for _, f := range files {
@@ -264,19 +204,6 @@ func tofuRootNames(t *testing.T) []string {
 		containers := sliceValue(nestedValue(t, doc, "spec", "jobTemplate", "spec", "template", "spec", "containers"))
 		if len(containers) != 1 {
 			t.Fatalf("%s: expected one reconcile container", f)
-		}
-		reconciler := "tofu"
-		for _, raw := range sliceValue(mapValue(containers[0])["env"]) {
-			env := mapValue(raw)
-			if env["name"] == "RECONCILER" {
-				reconciler, _ = env["value"].(string)
-			}
-		}
-		if reconciler == "codeql" {
-			continue // The shared image also runs CodeQL; it has no provider state.
-		}
-		if reconciler != "tofu" {
-			t.Fatalf("%s: unrecognized reconciler %q", f, reconciler)
 		}
 		roots = append(roots, strings.TrimSuffix(strings.TrimPrefix(filepath.Base(f), "cronjob-"), ".yaml"))
 	}
@@ -413,7 +340,7 @@ func TestTofuRunnerProviderMirrorTracksRootLockfiles(t *testing.T) {
 // CronJob count so the manifest add and the rule bump are one PR.
 func TestTofuRootNeverSucceededRuleCountsAllRoots(t *testing.T) {
 	observability := filepath.Join(filepath.Dir(runfilePath(tofuManifestDirRunfile)), "observability.yaml")
-	m := regexp.MustCompile(`count\(kube_cronjob_status_last_successful_time\{namespace="tofu-system", cronjob!="tofu-guardian-codeql"\}\) < ([0-9]+)`).
+	m := regexp.MustCompile(`count\(kube_cronjob_status_last_successful_time\{namespace="tofu-system"\}\) < ([0-9]+)`).
 		FindStringSubmatch(readText(t, observability))
 	if m == nil {
 		t.Fatalf("%s: no TofuRootNeverSucceeded count threshold found", observability)
@@ -443,45 +370,3 @@ func TestTalmChartTalosVersionAgreesWithInstallerImage(t *testing.T) {
 	}
 }
 
-// CodeQL is a separate non-Tofu reconciler in the existing image. Its plan
-// pod must not inherit provider/backend/customer credentials from the root.
-func TestCodeQLCronJobCredentialAndActivationBoundary(t *testing.T) {
-	path := "src/infrastructure/deployments/guardian/tofu/cronjob-guardian-codeql.yaml"
-	doc := singleYAMLDoc(t, runfilePath(path))
-	assertNestedBool(t, doc, false, "spec", "suspend")
-	pod := nestedMap(t, doc, "spec", "jobTemplate", "spec", "template", "spec")
-	assertNestedString(t, pod, "tofu-runner", "serviceAccountName")
-	containers := sliceValue(pod["containers"])
-	if len(containers) != 1 {
-		t.Fatal("CodeQL must have one reconcile container")
-	}
-	container := mapValue(containers[0])
-	if _, exists := container["envFrom"]; exists {
-		t.Fatal("CodeQL must not mount whole credential Secrets")
-	}
-	values := map[string]map[string]interface{}{}
-	secrets := 0
-	for _, raw := range sliceValue(container["env"]) {
-		env := mapValue(raw)
-		name, _ := env["name"].(string)
-		values[name] = env
-		if _, exists := env["valueFrom"]; exists {
-			secrets++
-			if name != "GITHUB_TOKEN" {
-				t.Fatalf("unexpected credential %s", name)
-			}
-			assertNestedString(t, env, "tofu-github", "valueFrom", "secretKeyRef", "name")
-			assertNestedString(t, env, "GITHUB_TOKEN", "valueFrom", "secretKeyRef", "key")
-		}
-	}
-	if secrets != 1 || values["MODE"]["value"] != "plan" || values["RECONCILER"]["value"] != "codeql" {
-		t.Fatal("CodeQL must remain in plan mode with only GITHUB_TOKEN")
-	}
-	for _, raw := range sliceValue(pod["volumes"]) {
-		if _, exists := mapValue(raw)["emptyDir"]; !exists {
-			t.Fatal("CodeQL volumes must not add credentials")
-		}
-	}
-	observability := readText(t, runfilePath("src/infrastructure/deployments/guardian/tofu/observability.yaml"))
-	assertTextContains(t, observability, `kube_cronjob_spec_suspend{namespace="tofu-system", cronjob="tofu-guardian-codeql"} == 0`, "CodeQL never-observed alert suspension gate")
-}

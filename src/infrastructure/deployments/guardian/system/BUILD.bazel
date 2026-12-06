@@ -7,7 +7,6 @@ filegroup(
         "openbao-networkpolicy.yaml",
         "openbao-observability.yaml",
         "openbao-rbac.yaml",
-        "release-manifest.yaml",
         "stage-tenants.yaml",
         "storage-encryption-canary.yaml",
         "vap-denial-canary.yaml",

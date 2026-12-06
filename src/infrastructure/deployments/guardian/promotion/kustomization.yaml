@@ -1,28 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-generatorOptions:
-  # The release-train jobs mount these ConfigMaps by their static names.
-  disableNameSuffixHash: true
-configMapGenerator:
-  # The same pinned Sigstore trusted root the registry lane verifies against,
-  # projected from the bundle into the runner's namespace.
-  - name: sigstore-trusted-root
-    namespace: guardian-analytics
-    files:
-      - ../../../bootstrap/bundle/sigstore-trusted-root.json
-  # The channel lanes the install matrix walks, projected into the canary's
-  # namespace from the one reviewable definition of what Guardian releases.
-  - name: release-manifest
-    namespace: guardian-analytics
-    files:
-      - ../system/release-manifest.yaml
 resources:
   - namespace.yaml
-  - postflight-namespace.yaml
   - kargo-helmrelease.yaml
   - kargo-networkpolicy.yaml
   - kargo-state-metrics.yaml
   - kargo-alerts.yaml
   - remediator.yaml
-  # The Postflight CLI release train is paused with the product. These files
-  # retain the jobs, probes, and policies needed for an explicit restart.

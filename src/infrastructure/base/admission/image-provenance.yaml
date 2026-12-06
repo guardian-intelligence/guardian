@@ -102,5 +102,4 @@ spec:
             - tenant-guardian-previews
             - guardian-analytics
             - guardian-imageops
-            - postflight-runner
             - tofu-system
