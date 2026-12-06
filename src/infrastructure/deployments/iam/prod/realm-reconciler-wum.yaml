@@ -28,7 +28,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/realm-config: 03802c9cc9105ad6f573be28ed611168bd8bfe0924e4798c12e59f4af43d9945
+        checksum/realm-config: 8d0d6120c5b6a72d954efa026aa7fe93efd3e8fcf5fbfd1b36894da4acf09efb
       labels:
         app.kubernetes.io/name: keycloak-realm-reconciler
         app.kubernetes.io/part-of: guardian

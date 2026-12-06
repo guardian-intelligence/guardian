@@ -21,7 +21,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/realm-config: 748c9748ed427dfc260fd6171eca19c70f1c2040b646d0b9b7ecd00fd58ba657
+        checksum/realm-config: ae7a1e10a6aef6009b742ffe6b2cd7dd692153e32248301cd102f0cb637cedd4
       # No app.kubernetes.io/component: iam here: the keycloak-metrics
       # Service selects on that label, and a Completed reconciler pod would
       # sit in its endpoints as a dead scrape target (KeycloakScrapeDown).
