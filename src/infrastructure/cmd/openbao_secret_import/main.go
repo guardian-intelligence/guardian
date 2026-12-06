@@ -243,12 +243,6 @@ func importPlan(env map[string]string) ([]secretWrite, error) {
 		"platform_admin_password",
 		"platform_agent_password",
 		"github_promotions_app_private_key_b64",
-		"github_runner_app_prod_app_id",
-		"github_runner_app_prod_webhook_secret",
-		"github_runner_app_prod_private_key_b64",
-		"github_postflight_canary_loop_app_id",
-		"github_postflight_canary_loop_installation_id",
-		"github_postflight_canary_loop_private_key_b64",
 	}
 	var missing []string
 	for _, key := range required {
@@ -261,14 +255,6 @@ func importPlan(env map[string]string) ([]secretWrite, error) {
 	}
 	// The PEMs travel base64-encoded because the env file is line-oriented.
 	githubAppKey, err := decodePEMEnv(env, "github_promotions_app_private_key_b64")
-	if err != nil {
-		return nil, err
-	}
-	runnerAppKey, err := decodePEMEnv(env, "github_runner_app_prod_private_key_b64")
-	if err != nil {
-		return nil, err
-	}
-	canaryLoopAppKey, err := decodePEMEnv(env, "github_postflight_canary_loop_private_key_b64")
 	if err != nil {
 		return nil, err
 	}
@@ -328,40 +314,11 @@ func importPlan(env map[string]string) ([]secretWrite, error) {
 				"platform-agent": env["platform_agent_password"],
 			},
 		},
-		{
-			APIPath: "kv/data/guardian/guardian-mgmt/guardian-postflight/promotion/github-app",
-			Data: map[string]string{
-				"githubAppPrivateKey": githubAppKey,
-			},
-		},
-		// Same App identity, second consumer namespace: credentials are
-		// namespace-scoped, and the scope model requires each namespace to
-		// read only its own subtree.
+		// The promotions App key, for Flux image automation's pin commits.
 		{
 			APIPath: "kv/data/guardian/guardian-mgmt/guardian-imageops/promotion/github-app",
 			Data: map[string]string{
 				"githubAppPrivateKey": githubAppKey,
-			},
-		},
-		// Postflight Runner GitHub App (prod): webhook HMAC secret and the App
-		// private key that signs the JWTs installation tokens are minted from.
-		// The public App ID rides along because the control plane consumes it.
-		{
-			APIPath: "kv/data/guardian/guardian-mgmt/postflight-runner/github-app",
-			Data: map[string]string{
-				"appId":               env["github_runner_app_prod_app_id"],
-				"webhookSecret":       env["github_runner_app_prod_webhook_secret"],
-				"githubAppPrivateKey": runnerAppKey,
-			},
-		},
-		// The canary controller uses a separate App and installation restricted
-		// to the dedicated Postflight canary repository.
-		{
-			APIPath: "kv/data/guardian/guardian-mgmt/postflight-runner/canary-loop-github-app",
-			Data: map[string]string{
-				"appId":               env["github_postflight_canary_loop_app_id"],
-				"installationId":      env["github_postflight_canary_loop_installation_id"],
-				"githubAppPrivateKey": canaryLoopAppKey,
 			},
 		},
 	}

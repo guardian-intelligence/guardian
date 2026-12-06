@@ -63,9 +63,8 @@ Flagger blue/green service. A release must pass:
    TigerBeetle ledger `2`; and
 3. readiness under rollout load.
 
-Kargo tracks the signed `edge` digests for `payments` and `payments-canary`,
-updates both workload pins and release-manifest entries in one PR, and
-auto-promotes only after repository checks pass. Flagger keeps public traffic
+Flux image automation tracks the `edge` digests for `payments` and
+`payments-canary` and commits both workload pins. Flagger keeps public traffic
 on the primary color unless all rollout gates succeed.
 
 The runtime network policy permits only:
@@ -125,7 +124,7 @@ Treat readiness as six independent tracks:
    amount/currency/fee arithmetic, and deterministic TigerBeetle movements.
 2. Security: sandbox/account binding, restricted keys, OIDC organization
    identity, encrypted storage, immutable journal, and network isolation.
-3. Release safety: signed images, Kargo promotion, Flagger gates, rollback,
+3. Release safety: signed images, Flux image automation, Flagger gates, rollback,
    and public-edge health.
 4. Resilience: three-node TigerBeetle quorum, encrypted CNPG, R2 evidence,
    backup/restore, and complete node-failure drills.

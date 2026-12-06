@@ -868,7 +868,7 @@ spec:
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
       failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')
 ---
-# Postflight IAM prod stage: Keycloak + stage Postgres + ESO wiring + Flagger
+# Customer IAM prod stage: Keycloak + stage Postgres + ESO wiring + Flagger
 # Canary. Depends on guardian-system (OpenBao roles + kv paths from
 # self-init) and guardian-flagger (Canary CRD + controller). The
 # ExternalSecret healthCheckExprs make the wait real: the stage only reports

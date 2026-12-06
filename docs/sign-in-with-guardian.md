@@ -19,16 +19,12 @@ connections to a Guardian account; they are not the account model.
   fails closed on any collision, and sign-out is RP-initiated with
   `id_token_hint` so no confirmation page appears. A sign-out without a
   recoverable ID token (expired or unsealable session cookie) clears the
-  local session and returns to Postflight without visiting Keycloak, because
+  local session and returns to the site without visiting Keycloak, because
   Keycloak demands a confirmation page when the hint is missing.
 - The realm ships the `guardian-bounce` login theme: Keycloak never renders
-  a visible page of its own except the device-flow consent screen, which is
-  Guardian-branded (approving it is what marks the device code approved, so
-  it cannot bounce). Denying the GitHub authorize prompt (or hitting a
-  Keycloak URL without the hint) lands on the themed login page, which
-  bounces straight back to Postflight; the device-flow terminal pages bounce
-  to the product's approval page carrying the outcome
-  (`?error=denied|expired|invalid|failed`), which renders the matching copy.
+  a visible page of its own. Denying the GitHub authorize prompt (or hitting
+  a Keycloak URL without the hint) lands on the themed login page, which
+  bounces straight back to the site.
 - Every web relying party is confidential, uses authorization code flow with
   PKCE S256, an exact callback, a server-side token exchange, and an encrypted
   HttpOnly `Secure` `SameSite=Lax` session cookie.
@@ -40,14 +36,13 @@ connections to a Guardian account; they are not the account model.
 - Provider onboarding is declarative: one identity-provider document and one
   secret projection. Product code contains no provider-specific login path.
 - Production and staging credentials are separate. Beta and gamma are not
-  identity or Postflight application lanes.
+  identity lanes.
 
 ## Product application inventory
 
 | Surface                                | Production                                                                                 | Staging                                                                                      | Boundary                                            |
 | -------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | Sign in with Guardian GitHub OAuth App | Settings ID `3656712`, client ID `Ov23li9wlYzzt3mcfJ7V`                                    | Settings ID `3708383`, client ID `Ov23liQCzyzCZ0Vr8SCf`                                      | GitHub social login for the Guardian realm          |
-| Postflight GitHub App                  | [Postflight by Guardian](https://github.com/apps/postflight-by-guardian), App ID `3370540` | A dedicated `Postflight by Guardian (Staging)` App installed only in the canary organization | Webhooks, Actions API, and runner JIT configuration |
 
 Before production activation:
 
@@ -59,28 +54,25 @@ Before production activation:
   `https://staging.guardianintelligence.org/realms/guardianintelligence.org/broker/github/endpoint`.
 - OAuth App settings ID `3708383` is the only staging registration. Settings
   ID `3708386` is retired.
-- The Postflight staging GitHub App is installed only in the canary
-  organization.
 
 There is no general-purpose Guardian GitHub App in this product boundary.
 Use
 [`configure-guardian-github-oauth`](skills/configure-guardian-github-oauth/SKILL.md)
-and
-[`configure-postflight-github-app`](skills/configure-postflight-github-app/SKILL.md)
-for the browser procedures.
+for the browser procedure.
 
 ## Request path
 
-1. Postflight creates an encrypted ten-minute login transaction containing
+1. The site creates an encrypted ten-minute login transaction containing
    state, nonce, PKCE verifier, and a local return path.
 2. The authorization request pins the GitHub broker with `kc_idp_hint`, so
    Keycloak redirects straight to GitHub without rendering a page. The
    headless first-broker-login flow resolves or creates the Guardian account
    and fails closed on any collision.
-3. The exact Postflight callback exchanges the code from the server, verifies
+3. The exact callback (`/postflight/auth/callback`, a path kept from the
+   retired Postflight product) exchanges the code from the server, verifies
    the ID token signature and claims against Keycloak JWKS, issues a
-   thirty-minute encrypted local session, and lands the browser on the
-   Postflight console at `/postflight/console`.
+   thirty-minute encrypted local session, and returns the browser to the
+   letters editor it came from (or the site root).
 4. Product APIs validate the Guardian issuer and audience. An organization or
    repository action additionally calls the Authorization API with the
    Guardian subject and typed resource permission.
@@ -89,9 +81,9 @@ for the browser procedures.
    same-origin check for browsers that send neither), then sends the stored
    ID token as `id_token_hint` with the registered
    `post_logout_redirect_uri` and `client_id`, so Keycloak ends the SSO
-   session and returns to Postflight without a confirmation page. When no
+   session and returns to the site without a confirmation page. When no
    ID token is recoverable, the endpoint clears the local session and
-   returns straight to Postflight; the orphaned SSO session ends at its
+   returns straight to the site; the orphaned SSO session ends at its
    idle timeout.
 
 ## Realm reconciliation

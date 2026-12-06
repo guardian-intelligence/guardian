@@ -147,11 +147,10 @@ prose mirror of it: its optional Keycloak writes are imported only when the
 env file carries that environment's values, and each entry's comment explains
 its consumer.
 
-GitHub App private keys live in custody as PEM files and travel in the env
-file base64-encoded (the file is line-oriented): the `guardian-promotions`
-key as `github_promotions_app_private_key_b64` and the Postflight Runner key as
-`github_runner_app_prod_private_key_b64`. Build the import file as a working
-copy from custody without printing any value, then pass it via `--env-file`:
+The GitHub App private key lives in custody as a PEM file and travels in the
+env file base64-encoded (the file is line-oriented): the `guardian-promotions`
+key as `github_promotions_app_private_key_b64`. Build the import file as a
+working copy from custody without printing any value, then pass it via `--env-file`:
 
 ```sh
 aspect infra custody --action restore    # plaintext bundle at /dev/shm/guardian-custody
@@ -160,8 +159,6 @@ B=/dev/shm/guardian-custody
 cp "$B/custody.env" "$B/import.env"
 printf 'github_promotions_app_private_key_b64=%s\n' \
   "$(base64 -w0 < "$B/keys/github-promotions-app.private-key.pem")" >> "$B/import.env"
-printf 'github_runner_app_prod_private_key_b64=%s\n' \
-  "$(base64 -w0 < "$B/keys/postflight-runner.private-key.pem")" >> "$B/import.env"
 # then run the import command above with:
 #   --env-file /dev/shm/guardian-custody/import.env -delete-env-file
 aspect infra custody --action wipe       # the moment the import verifies
@@ -185,9 +182,8 @@ Almost every secret change is the routine path. Reinit is rare.
   yet.
 
 The scoped namespaces that already exist (no reinit needed to write into them):
-`external-dns`, `guardian-postflight`, `guardian-imageops`,
-`guardian-analytics`, `postflight-runner`, `tenant-root`, `tenant-guardian`,
-and `tenant-guardian-prod`. The `operator/` subtree is the
+`external-dns`, `guardian-imageops`, `guardian-analytics`, `tenant-root`,
+`tenant-guardian-prod`, and `tofu-system`. The `operator/` subtree is the
 exception: custody reference material the importer writes but no standing
 role can read. Confirm the live list against the self-init block's
 reader/writer pairs (pinned by `TestOpenBaoOperationsInventoryConformance`).
@@ -279,8 +275,6 @@ B=/dev/shm/guardian-custody
 cp "$B/custody.env" "$B/import.env"
 printf 'github_promotions_app_private_key_b64=%s\n' \
   "$(base64 -w0 < "$B/keys/github-promotions-app.private-key.pem")" >> "$B/import.env"
-printf 'github_runner_app_prod_private_key_b64=%s\n' \
-  "$(base64 -w0 < "$B/keys/postflight-runner.private-key.pem")" >> "$B/import.env"
 # The reinit validates the importer's whole plan against import.env BEFORE
 # the raft wipe; a custody.env missing a newer required value (e.g.
 # guardian_alerting_ntfy_url) fails fast here — mint it into custody first
@@ -324,27 +318,25 @@ each gate:
 4. **Custody re-import.** Runs the importer built from this checkout with
    `--delete-env-file`; the importer removes its own one-shot role and policy
    after verified writes.
-5. **Re-relay.** The five generated values the importer does not
+5. **Re-relay.** The four generated values the importer does not
    carry, each written through its own scoped `guardian-writer-<ns>` role and
    sourced from its still-materialized `Orphan`/`Retain` Secret (values stay
    in memory, never printed): analytics ClickHouse `ingest` (Secret
-   `analytics-ch-ingest`, ns `guardian-analytics`), postflight control-plane
-   Postgres `uri` (Secret `postgres-postflight-controlplane-app`, ns
-   `tenant-root`), external-dns `CF_API_TOKEN` (Secret
-   `cloudflare-external-dns`, ns `external-dns`), and the backups R2 keypair
-   (Secret `guardian-backups-creds`, ns `tenant-root`). A missing source
+   `analytics-ch-ingest`, ns `guardian-analytics`), external-dns
+   `CF_API_TOKEN` (Secret `cloudflare-external-dns`, ns `external-dns`), the
+   Codex cloud Tunnel connector `token` (Secret `guardian-codex-cloud-tunnel`,
+   ns `external-dns`), and the backups R2 keypair (Secret
+   `guardian-backups-creds`, ns `tenant-root`). A missing source
    Secret stops the run and names the upstream source of truth (the
    `guardian-mgmt-cloudflare-tokens` tofu outputs for the Cloudflare-lane
    values); an empty value is never written (`test -s` semantics).
 
    The tool relays only the `ingest` property of
    `guardian-analytics/clickhouse`, and a kv write replaces the whole secret,
-   so the other chart-generated ClickHouse users are re-put by hand in the
+   so the other chart-generated ClickHouse user is re-put by hand in the
    same write: `payments_canary` (Secret `payments-checkout-canary` key
-   `clickhouse_password`) and `cli_canary` (Secret `cli-release-canary` key
-   `clickhouse_password`), both ns `guardian-analytics`. Skipping them leaves
-   the payments checkout canary and the postflight CLI release canaries
-   unable to write their events. Per-user sources and the DR-rebuild case are
+   `clickhouse_password`, ns `guardian-analytics`). Skipping it leaves the
+   payments checkout canary unable to write its events. Per-user sources and the DR-rebuild case are
    in `runbooks/analytics-clickhouse.md`.
 
 6. **Convergence.** Force-syncs every ClusterSecretStore/SecretStore and
@@ -392,18 +384,19 @@ aspect infra openbao-drill --kubeconfig=src/infrastructure/talm/kubeconfig
 #    Orphan/Retain Secrets):
 #    - analytics ClickHouse user passwords, ALL in one write (a kv write
 #      replaces the secret) → guardian-analytics/clickhouse properties
-#      ingest (Secret analytics-ch-ingest key ingest), payments_canary
-#      (Secret payments-checkout-canary key clickhouse_password) and
-#      cli_canary (Secret cli-release-canary key clickhouse_password), all
+#      ingest (Secret analytics-ch-ingest key ingest) and payments_canary
+#      (Secret payments-checkout-canary key clickhouse_password), both
 #      ns guardian-analytics
-#    - postflight-controlplane Postgres uri (Secret
-#      postgres-postflight-controlplane-app key uri, ns tenant-root) →
-#      postflight-runner/postgres
 #    - external-dns Cloudflare token (Secret cloudflare-external-dns key
 #      CF_API_TOKEN, ns external-dns; upstream source when missing:
 #      tofu -chdir=src/infrastructure/bootstrap/guardian-mgmt-cloudflare-tokens \
 #        output -raw external_dns_token_value) →
 #      external-dns/cloudflare property CF_API_TOKEN
+#    - Codex cloud Tunnel connector token (Secret guardian-codex-cloud-tunnel
+#      key token, ns external-dns; upstream source when missing:
+#      tofu -chdir=src/infrastructure/bootstrap/guardian-mgmt-dns \
+#        output -raw codex_cloud_tunnel_token) →
+#      external-dns/codex-cloud-tunnel property token
 #    - backups R2 keypair (Secret guardian-backups-creds, ns tenant-root;
 #      upstream outputs r2_backups_access_key_id /
 #      r2_backups_secret_access_key) → tenant-root/backups-r2 flat keys

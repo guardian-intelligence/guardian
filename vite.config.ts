@@ -125,8 +125,6 @@ export default {
       "src/games/wake-up-mythra/client/**/*.test.tsx",
       "src/games/wake-up-mythra/web/**/*.test.ts",
       "src/games/wake-up-mythra/web/**/*.test.tsx",
-      "src/postflight/checkout/**/*.test.ts",
-      "src/postflight/checkout/**/*.test.tsx",
       "src/privatecut/web/**/*.test.ts",
       "src/privatecut/web/**/*.test.tsx",
       "src/shared/ts/brand/**/*.test.ts",

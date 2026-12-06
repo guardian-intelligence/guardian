@@ -82,9 +82,8 @@ tools/ops/cluster-watch --status
 
 Post-restore: anything that changed in the cluster after the snapshot
 timestamp is gone; Flux converges Git-declared state forward again, and
-the gap that matters is undeclared state (Kargo freight since the
-snapshot, cert-manager reissues — both self-heal on their own
-reconcile loops). Wipe custody plaintext when done:
+the gap that matters is undeclared state (cert-manager reissues, which
+self-heal on their own reconcile loop). Wipe custody plaintext when done:
 `aspect infra custody --action wipe`.
 
 ## Retention

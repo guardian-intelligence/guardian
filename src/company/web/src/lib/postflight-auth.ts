@@ -181,19 +181,11 @@ function clearCookie(name: string): string {
   return cookie(name, "", 0);
 }
 
+// The letters editor is the only surface that signs in; anything else lands
+// on the site root.
 function safeReturnTo(value: string | null): string {
-  if (
-    !value ||
-    value.startsWith("//") ||
-    !(
-      value === "/postflight" ||
-      value.startsWith("/postflight/") ||
-      value.startsWith("/postflight?") ||
-      // The letters editor signs in through the same session.
-      /^\/letters\/[a-z0-9-]+\/edit$/.test(value)
-    )
-  ) {
-    return "/postflight/console";
+  if (!value || !/^\/letters\/[a-z0-9-]+\/edit$/.test(value)) {
+    return "/";
   }
   return value;
 }
@@ -212,7 +204,7 @@ function errorRedirect(publicURL: string, code: string): Response {
     status: 303,
     headers: {
       ...securityHeaders(),
-      location: `${publicURL}/postflight?auth_error=${encodeURIComponent(code)}`,
+      location: `${publicURL}/?auth_error=${encodeURIComponent(code)}`,
       "set-cookie": clearCookie(AUTH_TRANSACTION_COOKIE),
     },
   });
@@ -468,12 +460,12 @@ export async function endPostflightSession(request: Request): Promise<Response> 
   // Without an ID token hint Keycloak renders a logout confirmation page
   // whenever an SSO session is still alive, so sign out locally instead;
   // any orphaned SSO session ends at its idle timeout.
-  let location = `${cfg.publicURL}/postflight`;
+  let location = `${cfg.publicURL}/`;
   if (idToken) {
     const logoutURL = new URL(`${cfg.issuer}/protocol/openid-connect/logout`);
     logoutURL.search = new URLSearchParams({
       client_id: cfg.clientID,
-      post_logout_redirect_uri: `${cfg.publicURL}/postflight`,
+      post_logout_redirect_uri: `${cfg.publicURL}/`,
       id_token_hint: idToken,
     }).toString();
     location = logoutURL.toString();
@@ -485,38 +477,5 @@ export async function endPostflightSession(request: Request): Promise<Response> 
       location,
       "set-cookie": clearCookie(SESSION_COOKIE),
     },
-  });
-}
-
-const USER_CODE_PATTERN = /^[A-Z0-9-]{4,32}$/i;
-
-export function validUserCode(value: string | null | undefined): string | null {
-  if (value && USER_CODE_PATTERN.test(value)) {
-    return value.toUpperCase();
-  }
-  return null;
-}
-
-/**
- * /postflight/device/continue — the post-approval hop. The approval page
- * sends the user through the regular hinted sign-in first (return_to lands
- * here), so an SSO session already exists and the issuer's device
- * verification never renders a login page: with the code in the URL it
- * approves directly and hands off to the bounce theme's success redirect.
- */
-export function deviceContinueRedirect(request: Request): Response {
-  const cfg = configuration();
-  const userCode = validUserCode(new URL(request.url).searchParams.get("user_code"));
-  if (!userCode) {
-    return new Response(null, {
-      status: 303,
-      headers: { ...securityHeaders(), location: `${cfg.publicURL}/postflight/device` },
-    });
-  }
-  const target = new URL(`${cfg.issuer}/device`);
-  target.searchParams.set("user_code", userCode);
-  return new Response(null, {
-    status: 303,
-    headers: { ...securityHeaders(), location: target.toString() },
   });
 }

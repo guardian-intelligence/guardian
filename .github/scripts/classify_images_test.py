@@ -89,7 +89,7 @@ class ClassifyImagesTest(unittest.TestCase):
         for path in ["src/alerting/relay/main.go", "src/analytics/ingest/main.go",
                      "src/authorization/main.go", "src/chunkies/gateway/gateway.go",
                      "src/games/wake-up-mythra/client/game.ts", "src/payments/main.go",
-                     "src/postflight/controlplane/main.go", "src/flags/notify/main.go",
+                     "src/flags/notify/main.go",
                      "src/infrastructure/cmd/tofu_runner/main.go", "src/company/web/index.ts",
                      "src/privatecut/web/index.ts", "src/anveio/cal/index.ts",
                      "src/anveio/web/index.ts", "src/shared/ts/brand/index.ts",

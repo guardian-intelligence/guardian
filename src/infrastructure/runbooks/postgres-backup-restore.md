@@ -33,7 +33,7 @@ With gzip, `tarfile.close()` writes the compressed remainder and then the
 8-byte gzip trailer as separate writes, so whenever the remainder tips the
 buffer over `chunk_size` an unaligned part is flushed before the trailer and
 R2 refuses the whole backup. That is a ~20KiB band of compressed sizes per
-21.5MiB of growth: `postflight-controlplane` hit it on 2026-09-04 (parts
+21.5MiB of growth: the former Postflight control-plane database hit it on 2026-09-04 (parts
 21495808 / 21492286 / 8 bytes; `PGBackupFailed`). bzip2 and uncompressed
 tars make one final write after the remainder, so every non-trailing part is
 a whole number of 64KiB blocks by construction.
@@ -63,7 +63,6 @@ calling the CompleteMultipartUpload operation`. The operator also logs
 
 ## In scope
 
-- `tenant-root/postflight-controlplane` — nightly Plan 02:00 UTC (`base/apps/postflight-controlplane-postgres.yaml`)
 - `tenant-guardian-prod/keycloak` — nightly Plan 03:00 UTC (`deployments/iam/prod/postgres.yaml`)
 
 Beta/gamma Keycloak are deliberately out. Adding an instance is:
@@ -120,7 +119,7 @@ EOF
 
 Create an empty scratch Postgres app and point a RestoreJob at it; the
 source keeps running untouched. For the example below, use a BackupJob from
-`tenant-root/postflight-controlplane`. Write a marker row on the source AFTER
+`tenant-guardian-prod/keycloak`. Write a marker row on the source AFTER
 the base backup and force a WAL switch first — the marker can then only
 appear in the restored copy via WAL replay, which proves PITR rather than
 just base-backup restore.
@@ -129,18 +128,18 @@ just base-backup restore.
 kubectl apply -f - <<EOF
 apiVersion: apps.cozystack.io/v1alpha1
 kind: Postgres
-metadata: {name: postflight-controlplane-drill, namespace: tenant-root}
+metadata: {name: keycloak-drill, namespace: tenant-guardian-prod}
 spec: {replicas: 1, size: 10Gi, storageClass: replicated-encrypted, external: false, version: v18}
 ---
 apiVersion: backups.cozystack.io/v1alpha1
 kind: RestoreJob
-metadata: {name: postflight-controlplane-drill-restore, namespace: tenant-root}
+metadata: {name: keycloak-drill-restore, namespace: tenant-guardian-prod}
 spec:
   backupRef: {name: <BackupJob name>}
-  targetApplicationRef: {apiGroup: apps.cozystack.io, kind: Postgres, name: postflight-controlplane-drill}
+  targetApplicationRef: {apiGroup: apps.cozystack.io, kind: Postgres, name: keycloak-drill}
 EOF
-# watch: kubectl -n tenant-root get restorejob <name> -o jsonpath='{.status.phase}'
-# verify marker: kubectl exec postgres-postflight-controlplane-drill-1 -c postgres -- \
+# watch: kubectl -n tenant-guardian-prod get restorejob <name> -o jsonpath='{.status.phase}'
+# verify marker: kubectl -n tenant-guardian-prod exec postgres-keycloak-drill-1 -c postgres -- \
 #   psql -U postgres -c "SELECT * FROM restore_drill_marker ORDER BY id;"
 # teardown: delete the RestoreJob and the scratch Postgres app CR.
 ```

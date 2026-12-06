@@ -13,7 +13,7 @@
 # writes; whenever the remainder pushes the buffer over chunk_size, that
 # unaligned buffer is flushed as a non-trailing part and R2 refuses the
 # upload. Every ~21.5MiB of compressed growth there is a ~20KiB band of sizes
-# that fails; postflight-controlplane landed in it on 2026-09-04 (parts
+# that fails; a since-retired database landed in it on 2026-09-04 (parts
 # 21495808 / 21492286 / 8). bzip2 (and no compression) emit a single final
 # write after the remainder, so every non-trailing part is a whole number of
 # 64KiB blocks and the upload is structurally uniform. Upstream fix pending in

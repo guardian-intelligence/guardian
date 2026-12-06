@@ -40,7 +40,7 @@ saving it.
 ## Editing
 
 Open `/letters/<slug>/edit`. Signing in goes through the site's Guardian
-account (Keycloak, GitHub) — the same session Postflight uses. Editors are
+account (Keycloak, GitHub). Editors are
 the Keycloak account ids listed in `LETTERS_EDITOR_SUBJECTS`
 (`src/infrastructure/deployments/company/prod/web.yaml`); a signed-in
 account that isn't listed is shown its id on the edit page, to add there by

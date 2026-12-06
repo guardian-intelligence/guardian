@@ -262,8 +262,8 @@ func TestCustomerIdentityRealmConformance(t *testing.T) {
 	for _, client := range realm.Clients {
 		importedClients[client.ClientID] = client
 	}
-	if len(importedClients) != 6 || len(clientJSON) != 6 {
-		t.Fatalf("managed clients: import=%d steady-state=%d, want 6", len(importedClients), len(clientJSON))
+	if len(importedClients) != 5 || len(clientJSON) != 5 {
+		t.Fatalf("managed clients: import=%d steady-state=%d, want 5", len(importedClients), len(clientJSON))
 	}
 	for filename, raw := range clientJSON {
 		var desired keycloakClientRepresentation
@@ -431,9 +431,8 @@ func TestCustomerIdentityRealmConformance(t *testing.T) {
 	}
 
 	// The guardian-bounce theme is what closes the GitHub-deny dead end:
-	// Keycloak's login page bounces back to the product surface instead of
-	// rendering as a dead end, and the device-flow terminal pages bounce to
-	// the product's approval surfaces. The realm must keep pinning it —
+	// Keycloak's login page bounces back to the site instead of rendering as
+	// a dead end. The realm must keep pinning it —
 	// removing the theme silently reopens visible Keycloak UI.
 	if !strings.Contains(realmJSON, `"loginTheme": "guardian-bounce"`) {
 		t.Fatal(`the realm must pin "loginTheme": "guardian-bounce": without it Keycloak renders its own pages (GitHub-deny dead end included)`)

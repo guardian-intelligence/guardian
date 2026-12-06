@@ -16,10 +16,10 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"github.com/guardian-intelligence/guardian/src/chunkies/codec"
 	"github.com/guardian-intelligence/guardian/src/chunkies/journal"
 	"github.com/guardian-intelligence/guardian/src/chunkies/trunk"
-	"github.com/guardian-intelligence/guardian/src/chunkies/codec"
-	"github.com/guardian-intelligence/guardian/src/postflight/controlplane/pgtest"
+	"github.com/guardian-intelligence/guardian/src/shared/go/pgtest"
 )
 
 // nextFrame reads session events until one carries a stream frame of the

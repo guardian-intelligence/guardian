@@ -1,8 +1,7 @@
 # privatecut-web's own flows. All media work happens in the visitor's browser;
 # the pod's only outbound need beyond DNS is the /api/resolve hop to X's
 # syndication endpoint. That egress is world:443 rather than a pinned FQDN —
-# a hostname pin would depend on Cilium's DNS proxy for no isolation gain
-# (see postflight-runner/networkpolicy.yaml for the same reasoning).
+# a hostname pin would depend on Cilium's DNS proxy for no isolation gain.
 # Public ingress arrives with node identity (hostNetwork root ingress) and is
 # admitted by the additive CCNP in root-ingress-networkpolicy.yaml; selecting
 # only egress here leaves that admit intact.

@@ -34,6 +34,4 @@ each carries its reasoning so future work can judge the exceptions.
    by known value at the source, and sanitize exports at pipeline choke points
    with industry-standard tooling.
 
-The payments checkout canary lives in `src/payments/canary`; the postflight
-CLI's pre-promotion deep test and post-release install matrix are in
-[postflight-cli-distribution.md](postflight-cli-distribution.md).
+The payments checkout canary lives in `src/payments/canary`.

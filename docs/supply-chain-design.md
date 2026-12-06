@@ -1,11 +1,10 @@
 # Supply-chain design: signing, SBOM, and the trust model
 
 Status: active as of 2026-07-03; reshaped 2026-07-22 — signing follows the
-publication boundary, so only what Guardian releases to users (the
-postflight CLI) is signed; cluster-internal images are governed by the
-merge gate and the admission backstop, not signatures. Complements
-`postflight-cli-distribution.md` (how the signed CLI artifact reaches
-users) and the cold-boot runbook (offline consumption).
+publication boundary, so only what is consumed outside the merge-gate loop
+(the union images lock the dark drive carries) is signed; cluster-internal
+images are governed by the merge gate and the admission backstop, not
+signatures. Complements the cold-boot runbook (offline consumption).
 
 ## The trust model in one paragraph
 
@@ -14,7 +13,7 @@ an `edge` tag on `ghcr.io/guardian-intelligence/*` is a merge to reviewed
 main history (the `images` workflow publishes on main pushes only), and the
 admission backstop requires every image the cluster runs to be digest-pinned
 from an allowlisted registry. Signatures exist where a consumer outside that
-loop needs them — the released postflight CLI: a cosign keyless signature
+loop needs them — the union images lock: a cosign keyless signature
 bound to the GitHub Actions OIDC workload identity via Fulcio and logged in
 Rekor, attesting "the reviewed main history of
 guardian-intelligence/guardian built this". There are no signing keys
@@ -28,12 +27,8 @@ travel with the drive.
 ## Canonical identities
 
 Verifiers MUST pin these exact identity strings (OIDC issuer
-`https://token.actions.githubusercontent.com` for both):
+`https://token.actions.githubusercontent.com`):
 
-- `postflight-cli` binaries, OCI artifact + SBOM attestations:
-  `https://github.com/guardian-intelligence/guardian/.github/workflows/postflight-cli-image.yml@refs/heads/main`
-- `postflight-cli` `install.sh` release asset:
-  `https://github.com/guardian-intelligence/guardian/.github/workflows/postflight-cli-release.yml@refs/heads/main`
 - images.lock signature bundles:
   `https://github.com/guardian-intelligence/guardian/.github/workflows/images-lock-sign.yml@refs/heads/main`
 
@@ -48,7 +43,6 @@ identity can sign more than one artifact family.
 
 | Artifact                                 | Producer                                                                                                               | Signature/attestation                                                                                                                                                                          | Location                                                                                                                                                                                                             |
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `postflight-cli` binaries + OCI artifact | `postflight-cli-image` workflow on main                                                                                | per-binary cosign keyless sign-blob bundles (travel inside the artifact layer), cosign keyless signature + SPDX SBOM attestation on the artifact digest                                        | ghcr.io, attached to the digest; bundles republished with each GitHub Release                                                                                                                                        |
 | union images lock (generated)            | `images-lock-sign` workflow on main pushes touching any union input (declared lock, manifest trees, the imageset tool) | derives the union with `//src/infrastructure/cmd/imageset`, then `cosign sign-blob --bundle` (embeds Fulcio cert + Rekor proof), pushed with `oras push` so the layer carries a filename title | `ghcr.io/guardian-intelligence/supply-chain:images.lock-<sha256>` (one tag per union hash, no floating tag; package stays private — only authenticated drive builds fetch it, dark bring-up reads it from the drive) |
 
 The artifact inventory itself is split and mostly generated:
@@ -110,11 +104,7 @@ through the main-protection ruleset's bypass. Post-push, the conformance
 suite still runs on main (loud-after-merge), the admission policy enforces
 digest pinning at apply time, and Flagger gates the rollout where a Canary
 exists. Third-party workload images are ordinary dependencies: Renovate
-proposes their bumps as reviewed PRs. The one Kargo lane left is the
-postflight CLI release train, whose Stage pushes the channel-pin commit
-straight to main through the same bypass; its channel ladder, the
-rc/stable cut ceremony, and the rule that promotion never re-signs are in
-`postflight-cli-distribution.md`.
+proposes their bumps as reviewed PRs.
 
 The ruleset (required checks + the bot bypass) is the enforcement's
 load-bearing half and lives outside Git — it is described and applied by
@@ -132,18 +122,15 @@ than a violation.
 
 ## Verification
 
-Online (any machine):
+Online (any machine with the checkout and ghcr access):
 
 ```sh
-cosign verify \
-  --certificate-identity "<artifact identity above>" \
+oras pull ghcr.io/guardian-intelligence/supply-chain:images.lock-<sha256>
+cosign verify-blob --bundle images.lock.sigbundle \
+  --certificate-identity "<lock identity above>" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/guardian-intelligence/postflight-cli@sha256:<pinned>
-
-cosign verify-attestation --type spdxjson \
-  --certificate-identity "<artifact identity above>" \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  ghcr.io/guardian-intelligence/postflight-cli@sha256:<pinned>
+  --trusted-root src/infrastructure/bootstrap/bundle/sigstore-trusted-root.json \
+  images.lock.union
 ```
 
 Offline (dark drive): the sign-blob bundle JSON embeds the certificate and
@@ -162,7 +149,7 @@ Git-side enforcement covers what the repo renders; the in-cluster backstop
 covers what actually reaches the apiserver. `guardian-image-provenance`
 (base/admission/image-provenance.yaml) requires every container
 image in the rendered workload namespaces (tenant-guardian*,
-guardian-analytics, postflight-runner) to be digest-pinned and to start with
+guardian-analytics) to be digest-pinned and to start with
 an allowlisted registry prefix (param ConfigMap
 `tenant-guardian/guardian-image-provenance-params`; extending it is a
 supply-chain decision made in its own reviewed PR). It matches workload

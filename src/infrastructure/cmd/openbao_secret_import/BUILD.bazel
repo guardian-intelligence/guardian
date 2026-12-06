@@ -7,7 +7,6 @@ go_library(
     visibility = ["//visibility:private"],
     deps = [
         "@com_github_openbao_openbao_api_v2//:api",
-        "@org_golang_x_crypto//bcrypt",
     ],
 )
 

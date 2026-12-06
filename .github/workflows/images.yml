@@ -2,8 +2,7 @@
 # image: on pushes to main it rebuilds and pushes exactly the images whose
 # inputs changed. Images are not signed — provenance enforcement is the
 # digest-pinning admission policy plus the reviewed-main-only path to `edge`
-# (docs/supply-chain-design.md). The released postflight CLI keeps its own
-# signed lane (postflight-cli-image.yml).
+# (docs/supply-chain-design.md).
 name: images
 
 on:
@@ -27,7 +26,6 @@ on:
       - "src/analytics/**"
       - "src/company/**"
       - "src/privatecut/**"
-      - "src/postflight/**"
       - "src/shared/ts/**"
       # The pnpm workspace root moved to the repo root; a lockfile or
       # catalog change still has to rebuild every web image.

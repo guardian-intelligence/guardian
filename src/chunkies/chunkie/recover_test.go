@@ -21,7 +21,7 @@ import (
 	"github.com/guardian-intelligence/guardian/src/chunkies/chunkie/ticklog"
 	"github.com/guardian-intelligence/guardian/src/chunkies/codec"
 	"github.com/guardian-intelligence/guardian/src/chunkies/journal"
-	"github.com/guardian-intelligence/guardian/src/postflight/controlplane/pgtest"
+	"github.com/guardian-intelligence/guardian/src/shared/go/pgtest"
 )
 
 type builtWorld struct {

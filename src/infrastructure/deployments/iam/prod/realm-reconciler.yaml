@@ -21,7 +21,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/realm-config: ae7a1e10a6aef6009b742ffe6b2cd7dd692153e32248301cd102f0cb637cedd4
+        checksum/realm-config: a2de73526cc883ac34c2f7429c4f48165c200d8f5d1e9c00ce7d6352d4eb9c4c
       # No app.kubernetes.io/component: iam here: the keycloak-metrics
       # Service selects on that label, and a Completed reconciler pod would
       # sit in its endpoints as a dead scrape target (KeycloakScrapeDown).
@@ -176,6 +176,19 @@ spec:
                 else
                   "$kcadm" create clients \
                     --config "$config" --realm "$realm" -f "$client"
+                fi
+              done
+
+              # The loop above only upserts, so a client removed from Git is
+              # deleted here by clientId: postflight-cli, the Postflight CLI
+              # device client, retired with Postflight on 2026-12-05.
+              for client_id in postflight-cli; do
+                internal_id="$("$kcadm" get clients \
+                  --config "$config" --realm "$realm" \
+                  -q "clientId=$client_id" --fields id --format csv --noquotes)"
+                if test -n "$internal_id"; then
+                  "$kcadm" delete "clients/$internal_id" \
+                    --config "$config" --realm "$realm"
                 fi
               done
 

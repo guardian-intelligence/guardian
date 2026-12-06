@@ -32,7 +32,7 @@ spec:
           # and the custody x509 kubeconfig becomes breakglass-only. The public
           # admin surface is shadowed by
           # ../cozystack-identities/keycloak-admin-guard.yaml. The per-stage
-          # Postflight Keycloaks under deployments/iam/ are a separate
+          # customer Keycloaks under deployments/iam/ are a separate
           # product-facing system and stay headless.
           oidc:
             enabled: true
