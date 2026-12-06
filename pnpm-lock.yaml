@@ -154,7 +154,7 @@ overrides:
   postcss@<8.5.23: 8.5.23
   browserslist@<4.28.7: 4.28.7
   source-map-js@<1.2.2: 1.2.2
-  baseline-browser-mapping@<2.11.0: 2.11.0
+  baseline-browser-mapping@<2.11.0: 2.11.41
 
 packageExtensionsChecksum: sha256-I0lv5QXNkaT7B6m7ZhbYI1GanfJSdtbNa5fDNaoJsVw=
 
@@ -2214,8 +2214,8 @@ packages:
   babel-dead-code-elimination@1.0.12:
     resolution: {integrity: sha512-GERT7L2TiYcYDtYk1IpD+ASAYXjKbLTDPhBtYj7X1NuRMDTMtAx9kyBenub1Ev41lo91OHCKdmP+egTDmfQ7Ig==}
 
-  baseline-browser-mapping@2.11.0:
-    resolution: {integrity: sha512-oCu2wfipvX3AePSgmOuKkIywOu+8n9psz7hXYmk56ghpu3+7KzNIBopaOs4c9BrtdnTtW30unG9GTfHo7EwERQ==}
+  baseline-browser-mapping@2.11.41:
+    resolution: {integrity: sha512-yjL/sZCpbpL0ocwmrUe1YFUelyMcifcByF4UYCBDyubFXQRs3lUjo9VoPKdjoFFhmzLAAGNJb1GBBCQJ6B4eyg==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -4911,7 +4911,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  baseline-browser-mapping@2.11.0: {}
+  baseline-browser-mapping@2.11.41: {}
 
   better-path-resolve@1.0.0:
     dependencies:
@@ -4923,7 +4923,7 @@ snapshots:
 
   browserslist@4.28.7:
     dependencies:
-      baseline-browser-mapping: 2.11.0
+      baseline-browser-mapping: 2.11.41
       caniuse-lite: 1.0.30001819
       electron-to-chromium: 1.5.464
       node-releases: 2.0.60
