@@ -1,0 +1,100 @@
+# Signing and encryption keys of the platform `cozy` realm, the issuer
+# behind every kubectl OIDC persona. Cozystack's keycloak-configure chart
+# leaves keys to Keycloak's defaults (RSA-2048); NSA's stopgap for non
+# post-quantum signatures is RSA-3072+, so the realm signs with RSA-4096.
+#
+# The EDP keycloak-operator resolves each component by name: it creates a
+# missing one, updates an existing one in place (an update keeps the stored
+# key pair unless keySize changes), and deletes it by name when the CR is
+# deleted. The 2048-bit rsa-generated/rsa-enc-generated pair is the
+# pre-rotation key, adopted here at lower priority only so ID tokens it
+# already signed (300s) keep verifying; deleting those two CRs retires it.
+# Refresh and offline tokens are HS512 (the realm HMAC key) and are not
+# affected by either change.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmComponent
+metadata:
+  name: cozy-rsa-4096-generated
+  namespace: tenant-root
+  labels:
+    app.kubernetes.io/name: platform-signing-keys
+    app.kubernetes.io/part-of: guardian
+spec:
+  realmRef:
+    kind: ClusterKeycloakRealm
+    name: keycloakrealm-cozy
+  name: rsa-4096-generated
+  providerId: rsa-generated
+  providerType: org.keycloak.keys.KeyProvider
+  config:
+    priority: ["200"]
+    enabled: ["true"]
+    active: ["true"]
+    keySize: ["4096"]
+    algorithm: ["RS256"]
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmComponent
+metadata:
+  name: cozy-rsa-enc-4096-generated
+  namespace: tenant-root
+  labels:
+    app.kubernetes.io/name: platform-signing-keys
+    app.kubernetes.io/part-of: guardian
+spec:
+  realmRef:
+    kind: ClusterKeycloakRealm
+    name: keycloakrealm-cozy
+  name: rsa-enc-4096-generated
+  providerId: rsa-enc-generated
+  providerType: org.keycloak.keys.KeyProvider
+  config:
+    priority: ["200"]
+    enabled: ["true"]
+    active: ["true"]
+    keySize: ["4096"]
+    algorithm: ["RSA-OAEP"]
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmComponent
+metadata:
+  name: cozy-rsa-generated
+  namespace: tenant-root
+  labels:
+    app.kubernetes.io/name: platform-signing-keys
+    app.kubernetes.io/part-of: guardian
+spec:
+  realmRef:
+    kind: ClusterKeycloakRealm
+    name: keycloakrealm-cozy
+  name: rsa-generated
+  providerId: rsa-generated
+  providerType: org.keycloak.keys.KeyProvider
+  config:
+    priority: ["100"]
+    enabled: ["true"]
+    active: ["true"]
+    keySize: ["2048"]
+    algorithm: ["RS256"]
+---
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmComponent
+metadata:
+  name: cozy-rsa-enc-generated
+  namespace: tenant-root
+  labels:
+    app.kubernetes.io/name: platform-signing-keys
+    app.kubernetes.io/part-of: guardian
+spec:
+  realmRef:
+    kind: ClusterKeycloakRealm
+    name: keycloakrealm-cozy
+  name: rsa-enc-generated
+  providerId: rsa-enc-generated
+  providerType: org.keycloak.keys.KeyProvider
+  config:
+    priority: ["100"]
+    enabled: ["true"]
+    active: ["true"]
+    keySize: ["2048"]
+    algorithm: ["RSA-OAEP"]
