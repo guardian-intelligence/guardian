@@ -6,11 +6,9 @@
 # The EDP keycloak-operator resolves each component by name: it creates a
 # missing one, updates an existing one in place (an update keeps the stored
 # key pair unless keySize changes), and deletes it by name when the CR is
-# deleted. The 2048-bit rsa-generated/rsa-enc-generated pair is the
-# pre-rotation key, adopted here at lower priority only so ID tokens it
-# already signed (300s) keep verifying; deleting those two CRs retires it.
-# Refresh and offline tokens are HS512 (the realm HMAC key) and are not
-# affected by either change.
+# deleted. The realm's original 2048-bit rsa-generated/rsa-enc-generated
+# pair was retired that way on 2026-12-06. Refresh and offline tokens are
+# HS512 (the realm HMAC key) and are unaffected by signing-key rotation.
 apiVersion: v1.edp.epam.com/v1
 kind: KeycloakRealmComponent
 metadata:
@@ -53,48 +51,4 @@ spec:
     enabled: ["true"]
     active: ["true"]
     keySize: ["4096"]
-    algorithm: ["RSA-OAEP"]
----
-apiVersion: v1.edp.epam.com/v1
-kind: KeycloakRealmComponent
-metadata:
-  name: cozy-rsa-generated
-  namespace: tenant-root
-  labels:
-    app.kubernetes.io/name: platform-signing-keys
-    app.kubernetes.io/part-of: guardian
-spec:
-  realmRef:
-    kind: ClusterKeycloakRealm
-    name: keycloakrealm-cozy
-  name: rsa-generated
-  providerId: rsa-generated
-  providerType: org.keycloak.keys.KeyProvider
-  config:
-    priority: ["100"]
-    enabled: ["true"]
-    active: ["true"]
-    keySize: ["2048"]
-    algorithm: ["RS256"]
----
-apiVersion: v1.edp.epam.com/v1
-kind: KeycloakRealmComponent
-metadata:
-  name: cozy-rsa-enc-generated
-  namespace: tenant-root
-  labels:
-    app.kubernetes.io/name: platform-signing-keys
-    app.kubernetes.io/part-of: guardian
-spec:
-  realmRef:
-    kind: ClusterKeycloakRealm
-    name: keycloakrealm-cozy
-  name: rsa-enc-generated
-  providerId: rsa-enc-generated
-  providerType: org.keycloak.keys.KeyProvider
-  config:
-    priority: ["100"]
-    enabled: ["true"]
-    active: ["true"]
-    keySize: ["2048"]
     algorithm: ["RSA-OAEP"]
