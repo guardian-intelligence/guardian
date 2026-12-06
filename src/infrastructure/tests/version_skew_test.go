@@ -369,4 +369,3 @@ func TestTalmChartTalosVersionAgreesWithInstallerImage(t *testing.T) {
 		t.Fatalf("talm Chart.yaml talosVersion v%s and the Talos installer image v%s state different substrate versions: they move together in the Talos upgrade runbook", chart, installer)
 	}
 }
-
