@@ -35,11 +35,6 @@ first query.
 # force-sync the consumer ExternalSecrets.
 ```
 
-A `cli_canary` that has drifted is visible rather than silent:
-`GuardianCliDeeptestEventWriteFailing` fires off
-`guardian_cli_deeptest_event_write` when the deep-test runner's INSERT is
-rejected.
-
 ## Backups (guardian-r2 Plan, guardian-r2-altinity strategy)
 
 Nightly `Plan` `analytics-clickhouse-nightly` at 05:00 UTC in tenant-root
