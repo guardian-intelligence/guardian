@@ -291,19 +291,19 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/grafana/k6/releases/download/v1.8.1/k6-v1.8.1-linux-amd64.tar.gz",
-        "sha256": "b02cd649a0e391576909502e9b7760d3fb9e1fd14d179e3da18ee4a185f4c583",
+        "url": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-linux-amd64.tar.gz",
+        "sha256": "c4f9525c6fbd544a27e9bd72edbb318627ecdb16a4b9cd0ffd8b6ea1006bd8a3",
         "os": "linux",
         "cpu": "x86_64",
-        "file": "k6-v1.8.1-linux-amd64/k6"
+        "file": "k6-v1.8.3-linux-amd64/k6"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/grafana/k6/releases/download/v1.8.1/k6-v1.8.1-macos-arm64.zip",
-        "sha256": "2a4f3cb7ee083677dd563d4d3e309e1ea2274a948325791239507f9fb5343811",
+        "url": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-macos-arm64.zip",
+        "sha256": "ca33d6435a410f7c90e77bd345b2e71bb46fdbf1c1dfefcc3ab9c27ee62ad3da",
         "os": "macos",
         "cpu": "arm64",
-        "file": "k6-v1.8.1-macos-arm64/k6"
+        "file": "k6-v1.8.3-macos-arm64/k6"
       }
     ]
   },
