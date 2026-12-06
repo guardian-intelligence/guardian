@@ -4,3 +4,4 @@ resources:
   - keycloak-admin-guard.yaml
   - kubernetes-device-client.yaml
   - platform-admins.yaml
+  - platform-signing-keys.yaml
