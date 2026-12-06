@@ -120,6 +120,14 @@ data:
 # Startup import creates the complete realm on an empty database; the
 # settings document is the steady-state Admin REST payload because a realm
 # update does not reconcile its nested clients or users.
+# Realm signing and encryption keys are steady-state too: each
+# key-provider--<name>.json is one KeyProvider component, created or updated
+# by name, and the reconciler deletes any rsa-generated/rsa-enc-generated
+# provider not declared here. Signing is RSA-4096 (NSA's non-PQ stopgap is
+# RSA-3072+). The 2048-bit rsa-generated/rsa-enc-generated pair is the
+# pre-rotation key, kept at lower priority only so tokens it already signed
+# keep verifying; the realm import leaves keys to Keycloak's defaults, which
+# the first reconcile replaces.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -160,6 +168,58 @@ data:
       "adminEventsDetailsEnabled": true,
       "attributes": {
         "frontendUrl": "https://auth.wakeupmythra.com"
+      }
+    }
+  key-provider--rsa-4096-generated.json: |
+    {
+      "name": "rsa-4096-generated",
+      "providerId": "rsa-generated",
+      "providerType": "org.keycloak.keys.KeyProvider",
+      "config": {
+        "priority": ["200"],
+        "enabled": ["true"],
+        "active": ["true"],
+        "keySize": ["4096"],
+        "algorithm": ["RS256"]
+      }
+    }
+  key-provider--rsa-enc-4096-generated.json: |
+    {
+      "name": "rsa-enc-4096-generated",
+      "providerId": "rsa-enc-generated",
+      "providerType": "org.keycloak.keys.KeyProvider",
+      "config": {
+        "priority": ["200"],
+        "enabled": ["true"],
+        "active": ["true"],
+        "keySize": ["4096"],
+        "algorithm": ["RSA-OAEP"]
+      }
+    }
+  key-provider--rsa-generated.json: |
+    {
+      "name": "rsa-generated",
+      "providerId": "rsa-generated",
+      "providerType": "org.keycloak.keys.KeyProvider",
+      "config": {
+        "priority": ["100"],
+        "enabled": ["true"],
+        "active": ["true"],
+        "keySize": ["2048"],
+        "algorithm": ["RS256"]
+      }
+    }
+  key-provider--rsa-enc-generated.json: |
+    {
+      "name": "rsa-enc-generated",
+      "providerId": "rsa-enc-generated",
+      "providerType": "org.keycloak.keys.KeyProvider",
+      "config": {
+        "priority": ["100"],
+        "enabled": ["true"],
+        "active": ["true"],
+        "keySize": ["2048"],
+        "algorithm": ["RSA-OAEP"]
       }
     }
 ---

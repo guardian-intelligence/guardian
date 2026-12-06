@@ -28,7 +28,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/realm-config: d3e427c33546559610d918c5418d4334fd33a286444a242eb3607fd8346d5003
+        checksum/realm-config: 03802c9cc9105ad6f573be28ed611168bd8bfe0924e4798c12e59f4af43d9945
       labels:
         app.kubernetes.io/name: keycloak-realm-reconciler
         app.kubernetes.io/part-of: guardian
@@ -88,6 +88,49 @@ spec:
               "$kcadm" update "realms/$realm" \
                 --config "$config" \
                 -f "/realm/$realm.json"
+
+              # Key providers are components, which a realm update never
+              # touches, so each declared provider is created or updated by
+              # name. An update keeps the stored key pair unless keySize
+              # changes, so reruns never rotate. Generated RSA providers that
+              # are no longer declared are deleted after the declared ones
+              # exist, which is how a superseded key is retired; HMAC and AES
+              # providers are left to Keycloak.
+              key_type=org.keycloak.keys.KeyProvider
+              desired_keys=""
+              for key_provider in /realm/key-provider--*.json; do
+                key_name="${key_provider##*/key-provider--}"
+                key_name="${key_name%.json}"
+                desired_keys="$desired_keys $key_name"
+                key_id="$("$kcadm" get components \
+                  --config "$config" --realm "$realm" \
+                  -q "type=$key_type" -q "name=$key_name" \
+                  --fields id --format csv --noquotes)"
+                if test -n "$key_id"; then
+                  "$kcadm" update "components/$key_id" \
+                    --config "$config" --realm "$realm" -f "$key_provider"
+                else
+                  "$kcadm" create components \
+                    --config "$config" --realm "$realm" -f "$key_provider"
+                fi
+              done
+              # Listed into a variable first: a failed listing must stop the
+              # Job, not feed an empty prune loop.
+              key_rows="$("$kcadm" get components \
+                --config "$config" --realm "$realm" -q "type=$key_type" \
+                --fields id,name,providerId --format csv --noquotes)"
+              printf '%s\n' "$key_rows" |
+                while IFS=, read -r key_id key_name key_provider_id; do
+                  case "$key_provider_id" in
+                    rsa-generated|rsa-enc-generated) ;;
+                    *) continue ;;
+                  esac
+                  case " $desired_keys " in
+                    *" $key_name "*) ;;
+                    *) "$kcadm" delete "components/$key_id" \
+                      --config "$config" --realm "$realm" ;;
+                  esac
+                done
 
               # A realm update binds flows by alias but never creates them,
               # and the broker update below rejects an unresolved
