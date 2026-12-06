@@ -49,7 +49,20 @@ spec:
           # x-guardian-* headers exist only on AOP-verified connections
           # ($ssl_client_verify=SUCCESS); empty elsewhere, and proxy_set_header
           # with an empty value strips client-supplied values.
+          #
+          # This value replaces Cozystack's cloudflareProxy http-snippet whole,
+          # but its server-snippet (`if ($cozy_cf_reject = 1) { return 403; }`)
+          # still renders, so the snippet must define $cozy_cf_reject or every
+          # nginx reload fails. Cozystack's map rejects a CF-Connecting-IP
+          # header whose TCP (or PROXY-protocol) peer is outside Cloudflare's
+          # ranges. Behind the public-edge Tunnel every request's peer is the
+          # connector's Envoy pod, never a Cloudflare address, so that map
+          # would answer 403 to all public traffic. Never reject; the edge's
+          # trust boundary is the node firewall plus the Envoy mTLS identity.
           http-snippet: |
+            map $http_cf_connecting_ip $cozy_cf_reject {
+              default 0;
+            }
             map $ssl_client_verify $guardian_client_ip_source {
               "SUCCESS" "cloudflare";
               default "";
