@@ -94,35 +94,6 @@ spec:
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
 metadata:
-  name: postflight-controlplane
-  namespace: guardian-imageops
-  labels:
-    app.kubernetes.io/part-of: guardian
-spec:
-  image: ghcr.io/guardian-intelligence/postflight-controlplane
-  interval: 1m0s
----
-apiVersion: image.toolkit.fluxcd.io/v1
-kind: ImagePolicy
-metadata:
-  name: postflight-controlplane
-  namespace: guardian-imageops
-  labels:
-    app.kubernetes.io/part-of: guardian
-spec:
-  imageRepositoryRef:
-    name: postflight-controlplane
-  filterTags:
-    pattern: "^edge$"
-  policy:
-    alphabetical:
-      order: asc
-  digestReflectionPolicy: Always
-  interval: 1m0s
----
-apiVersion: image.toolkit.fluxcd.io/v1
-kind: ImageRepository
-metadata:
   name: privatecut-web
   namespace: guardian-imageops
   labels:

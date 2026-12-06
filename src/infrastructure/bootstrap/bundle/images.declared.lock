@@ -65,16 +65,6 @@ registry.k8s.io/coredns/coredns:v1.14.2@sha256:e7e6440cfd1e919280958f5b5a6ab2b18
 ghcr.io/cloudnative-pg/postgresql@sha256:6f64c83d80def98ab5b61bf36b1bbecea01dede382eef781dd9d1638b0d840c8
 docker.io/clickhouse/clickhouse-server@sha256:cc8c5bf275148b2de01a31e8fd6b55ba1ba2b0d3d08c23fafcb25b06e3c5dec5
 
-# --- fetched-not-run artifacts (pinned in manifest env values, which the ---
-# --- extractor cannot see; declared here so the dark haul carries them)  ---
-# The cosign binary source for every manifest carrying a COSIGN_IMAGE env pin:
-# cli-deeptest-runner.yaml and cli-install-canary.yaml today — `grep -rl
-# COSIGN_IMAGE src/infrastructure/deployments` is the live index. All of them
-# move together, and on the same release as the multitool cosign pin. Never
-# admitted as a pod image: its layers are fetched by digest and verified
-# against it before the binary is extracted.
-ghcr.io/sigstore/cosign/cosign@sha256:9e5c2f2edc34351160407ca3416c61855bdf9403c3c5936e0f0be7fc261611b8
-
 # --- operator-spawned workload images (baseline: live audit 2026-07-27,
 # post-Cozystack-v1.6.0 upgrade): what Cozystack/app operators run that no repo
 # manifest names. Entries duplicating the drill/bench section above are
