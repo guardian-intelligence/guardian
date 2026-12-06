@@ -19,6 +19,7 @@ resources:
   - alerting-plane-health.yaml
   - audit-alerts.yaml
   - blackbox-exporter.yaml
+  - cert-manager-alerts.yaml
   - cilium-drop-metrics.yaml
   - clickhouse-backup-alerts.yaml
   - core-metrics-wiring.yaml
