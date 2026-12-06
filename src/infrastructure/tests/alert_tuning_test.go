@@ -104,10 +104,9 @@ func TestPostgresInstancesCarryTheOperationalStamp(t *testing.T) {
 		"max_slot_wal_keep_size":              "4GB",
 	}
 	instances := map[string]string{
-		"src/company/deploy/cms/postgres.yaml":                               "products",
-		"src/infrastructure/base/apps/postflight-controlplane-postgres.yaml": "postflight-controlplane",
-		"src/infrastructure/deployments/authorization/data/postgres.yaml":    "spicedb",
-		"src/infrastructure/deployments/iam/prod/postgres.yaml":              "keycloak",
+		"src/company/deploy/cms/postgres.yaml":                            "products",
+		"src/infrastructure/deployments/authorization/data/postgres.yaml": "spicedb",
+		"src/infrastructure/deployments/iam/prod/postgres.yaml":           "keycloak",
 	}
 	for path, name := range instances {
 		postgres := findDoc(t, yamlDocs(t, runfilePath(path)), "Postgres", name)

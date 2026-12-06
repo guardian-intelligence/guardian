@@ -56,8 +56,7 @@ spec:
             digest: sha256:bbf959d58586b403b2a67167042e90a36c941665478ffba67afd7cdfbb571572
         # The chart renders no securityContext at all; the flagger namespace
         # enforces PodSecurity restricted, which requires these fields
-        # declared (same fix applied to Kargo's Deployment in
-        # ../promotion/kargo-helmrelease.yaml).
+        # declared.
         patches:
           - target:
               kind: Deployment

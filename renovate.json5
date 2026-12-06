@@ -2,9 +2,10 @@
 // runtime image: the host-CLI lockfile (src/tools/multitool.lock.json), the
 // bespoke tool archives (src/tools/*/*.MODULE.bazel), bazel_dep and oci.pull
 // in MODULE.bazel, go.mod, the pnpm catalog, GitHub Actions digests, and
-// tofu provider pins. Rendered runtime images are Kargo's territory
-// (Warehouse → pin-bump PR); Renovate must never touch those paths. Both
-// proposers are untrusted: CI + branch protection decide every merge.
+// tofu provider pins. First-party rendered runtime images are Flux image
+// automation's territory (deployments/guardian/imageops); Renovate must never
+// touch those paths. Both proposers are untrusted: CI + branch protection
+// decide every merge.
 //
 // Trust tiers (operating manual: docs/dependency-management.md):
 //   first-party actions        — no cooldown
@@ -66,7 +67,7 @@
 
   // These managers extract image refs from the rendered manifest trees
   // (src/infrastructure/base, helm values, kustomizations). That plane is
-  // owned by the generated union lock + Kargo Warehouses + the provenance
+  // owned by the generated union lock + Flux image automation + the provenance
   // VAP, and each ref there is digest-pinned deliberately — Renovate must
   // not be a second proposer for it.
   "helm-values": { enabled: false },

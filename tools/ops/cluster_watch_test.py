@@ -1,4 +1,3 @@
-import datetime
 import importlib.machinery
 import importlib.util
 import os
@@ -21,7 +20,6 @@ def load_cluster_watch():
 
 
 cluster_watch = load_cluster_watch()
-NOW = datetime.datetime(2026, 7, 13, 12, tzinfo=datetime.timezone.utc)
 
 
 def condition(condition_type, status, reason="Reconciled"):
@@ -46,7 +44,7 @@ def fake_get(objects):
 
 
 class ClusterWatchStatusTest(unittest.TestCase):
-    def test_idle_kargo_stage_and_converged_rollouts_are_healthy(self):
+    def test_converged_rollouts_are_healthy(self):
         objects = {
             "kustomizations.kustomize.toolkit.fluxcd.io": [resource(
                 "guardian-system",
@@ -59,37 +57,18 @@ class ClusterWatchStatusTest(unittest.TestCase):
             "helmreleases.helm.toolkit.fluxcd.io": [resource(
                 "flagger", status={"conditions": [condition("Ready", "True")]},
             )],
-            "stages.kargo.akuity.io": [resource(
-                "prod", status={
-                    "conditions": [condition("Healthy", "Unknown", "NoFreight")],
-                },
-            )],
-            "warehouses.kargo.akuity.io": [resource(
-                "company-site", status={"conditions": [
-                    condition("Ready", "True"),
-                    condition("Healthy", "True"),
-                ]},
-            )],
-            "promotions.kargo.akuity.io": [resource(
-                "prod.completed",
-                spec={"stage": "prod"},
-                status={"phase": "Succeeded"},
-            )],
             "canaries.flagger.app": [resource(
                 "company-site", status={"phase": "Succeeded"},
             )],
         }
-        objects["promotions.kargo.akuity.io"][0]["metadata"]["creationTimestamp"] = (
-            "2026-07-13T11:00:00Z"
-        )
 
         findings = cluster_watch.collect_status(
-            "abc123", NOW, fake_get(objects),
+            "abc123", fake_get(objects),
         )
 
         self.assertEqual([], findings)
 
-    def test_revision_promotion_and_canary_block_convergence(self):
+    def test_revision_and_canary_block_convergence(self):
         objects = {
             "kustomizations.kustomize.toolkit.fluxcd.io": [resource(
                 "guardian-system",
@@ -100,27 +79,17 @@ class ClusterWatchStatusTest(unittest.TestCase):
                 },
             )],
             "helmreleases.helm.toolkit.fluxcd.io": [],
-            "stages.kargo.akuity.io": [],
-            "warehouses.kargo.akuity.io": [],
-            "promotions.kargo.akuity.io": [resource(
-                "prod.running",
-                spec={"stage": "prod"},
-                status={"phase": "Running"},
-            )],
             "canaries.flagger.app": [resource(
                 "company-site", status={"phase": "Failed"},
             )],
         }
-        objects["promotions.kargo.akuity.io"][0]["metadata"]["creationTimestamp"] = (
-            "2026-07-13T11:30:00Z"
-        )
 
         findings = cluster_watch.collect_status(
-            "new", NOW, fake_get(objects),
+            "new", fake_get(objects),
         )
 
         self.assertEqual(
-            {"RevisionPending", "Running", "Failed"},
+            {"RevisionPending", "Failed"},
             {item["reason"] for item in findings},
         )
 
@@ -136,15 +105,12 @@ class ClusterWatchStatusTest(unittest.TestCase):
         objects = {
             "kustomizations.kustomize.toolkit.fluxcd.io": [kustomization],
             "helmreleases.helm.toolkit.fluxcd.io": [],
-            "stages.kargo.akuity.io": [],
-            "warehouses.kargo.akuity.io": [],
-            "promotions.kargo.akuity.io": [],
             "canaries.flagger.app": [],
         }
         reached = set()
 
         first = cluster_watch.collect_status(
-            "requested", NOW, fake_get(objects), reached,
+            "requested", fake_get(objects), reached,
         )
         self.assertEqual({"Progressing"}, {item["reason"] for item in first})
         self.assertEqual({"test/guardian-system"}, reached)
@@ -154,29 +120,9 @@ class ClusterWatchStatusTest(unittest.TestCase):
             "lastAppliedRevision": "main@sha1:newer",
         }
         second = cluster_watch.collect_status(
-            "requested", NOW, fake_get(objects), reached,
+            "requested", fake_get(objects), reached,
         )
         self.assertEqual([], second)
-
-    def test_old_failed_promotion_does_not_block_forever(self):
-        promotion = resource(
-            "prod.failed",
-            spec={"stage": "prod"},
-            status={"phase": "Failed"},
-        )
-        promotion["metadata"]["creationTimestamp"] = "2026-07-13T01:00:00Z"
-        objects = {
-            "kustomizations.kustomize.toolkit.fluxcd.io": [],
-            "helmreleases.helm.toolkit.fluxcd.io": [],
-            "stages.kargo.akuity.io": [],
-            "warehouses.kargo.akuity.io": [],
-            "promotions.kargo.akuity.io": [promotion],
-            "canaries.flagger.app": [],
-        }
-
-        findings = cluster_watch.collect_status("", NOW, fake_get(objects))
-
-        self.assertEqual([], findings)
 
 
 if __name__ == "__main__":

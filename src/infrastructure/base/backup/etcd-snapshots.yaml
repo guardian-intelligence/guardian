@@ -1,6 +1,6 @@
 # Scheduled etcd snapshots to R2. Git + custody can rebuild the declared
-# cluster, but etcd also holds state that is declared nowhere: Kargo
-# freight/promotion status, Flagger canary state, cert-manager-issued
+# cluster, but etcd also holds state that is declared nowhere: Flagger
+# canary state, cert-manager-issued
 # secrets, leases. A snapshot every six hours makes "restore yesterday's
 # cluster" possible without a full re-bootstrap and re-convergence.
 #

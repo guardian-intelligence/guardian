@@ -2166,7 +2166,7 @@ watch = task(
     implementation = _watch_impl,
     name = "watch",
     group = ["infra"],
-    summary = "Watch live Flux, Kargo, and Flagger rollout status with repo-pinned kubectl; exit on a stable revision with --until-ready; stream ntfy alerts with --mode=stream or --mode=convergence.",
+    summary = "Watch live Flux and Flagger rollout status with repo-pinned kubectl; exit on a stable revision with --until-ready; stream ntfy alerts with --mode=stream or --mode=convergence.",
     args = {
         "grep": args.string(default = "", description = "Alert stream substring filter. Applies to --mode=stream and --mode=convergence."),
         "interval": args.string(default = "5", description = "Live status refresh seconds."),
