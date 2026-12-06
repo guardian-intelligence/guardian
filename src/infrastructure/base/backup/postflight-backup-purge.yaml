@@ -1,0 +1,149 @@
+# One-shot purge of the decommissioned Postflight control-plane backups
+# (decision 2026-12-05: decommission Postflight and delete its data). The
+# Cozystack Postgres app and its CNPG cluster are already gone; this Job
+# deletes what they left in R2: every base backup and WAL segment under
+# s3://<bucket>/tenant-root/postflight-controlplane/. It logs the object
+# count and byte total before deleting, then fails unless the prefix lists
+# empty afterwards, so the Job's log is the deletion record.
+#
+# Retire this file (and its kustomization entry) once the Job has completed;
+# Flux prune then removes the Job and its policy.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postflight-backup-purge
+  namespace: tenant-root
+  labels:
+    app.kubernetes.io/name: postflight-backup-purge
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/component: backup
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 1800
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: postflight-backup-purge
+        app.kubernetes.io/part-of: guardian
+        guardian.dev/component: backup
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: purge
+          image: docker.io/alpine/k8s:1.33.4@sha256:b0523f0a244ddc4c8e055aa335c040d3d78b3ead5528f4544395f7f9f69c7b68
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              case "$ENDPOINT" in
+                http://*|https://*) ;;
+                *) ENDPOINT="https://$ENDPOINT" ;;
+              esac
+              target="s3://$BUCKET/$PREFIX"
+              summary() {
+                aws --endpoint-url "$ENDPOINT" s3 ls "$target" --recursive --summarize |
+                  grep -E 'Total (Objects|Size):' | tr '\n' ' '
+              }
+              echo "before: $target $(summary)"
+              aws --endpoint-url "$ENDPOINT" s3 rm "$target" --recursive --only-show-errors
+              after="$(summary)"
+              echo "after: $target $after"
+              case "$after" in
+                *"Total Objects: 0 "*) echo "purged $target" ;;
+                *) echo "objects remain under $target" >&2; exit 1 ;;
+              esac
+          env:
+            - name: PREFIX
+              value: tenant-root/postflight-controlplane/
+            - name: HOME
+              value: /tmp
+            # R2 rejects the CRC checksum headers newer botocore sends by
+            # default (same knob the barman-cloud sidecars carry).
+            - name: AWS_REQUEST_CHECKSUM_CALCULATION
+              value: when_required
+            - name: AWS_RESPONSE_CHECKSUM_VALIDATION
+              value: when_required
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  name: guardian-backups-creds
+                  key: accessKey
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: guardian-backups-creds
+                  key: secretKey
+            - name: AWS_DEFAULT_REGION
+              valueFrom:
+                secretKeyRef:
+                  name: guardian-backups-creds
+                  key: region
+            - name: ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: guardian-backups-creds
+                  key: endpoint
+            - name: BUCKET
+              valueFrom:
+                secretKeyRef:
+                  name: guardian-backups-creds
+                  key: bucketName
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - mountPath: /tmp
+              name: tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+# Egress: DNS for the R2 endpoint hostname and R2 over 443 (the endpoint is
+# config from OpenBao, so world:443 is the honest scope — same reasoning as
+# talos-backup in etcd-snapshots.yaml).
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: postflight-backup-purge
+  namespace: tenant-root
+  labels:
+    app.kubernetes.io/name: postflight-backup-purge
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/component: backup
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: postflight-backup-purge
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
