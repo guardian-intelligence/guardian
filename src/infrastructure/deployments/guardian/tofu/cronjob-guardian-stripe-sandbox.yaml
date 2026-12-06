@@ -44,7 +44,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: tofu
-              image: ghcr.io/guardian-intelligence/tofu-runner:edge@sha256:d4ad2575dc8f802a953721aca74ff14b771f0957bd04424beba6b2384bc8ee40 # {"$imagepolicy": "guardian-imageops:tofu-runner"}
+              image: ghcr.io/guardian-intelligence/tofu-runner:edge@sha256:893d5957f666ed71603f61ff734012443b3cb39af42a27485603c83aa9e26e94 # {"$imagepolicy": "guardian-imageops:tofu-runner"}
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true
