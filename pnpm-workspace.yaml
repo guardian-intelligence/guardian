@@ -36,7 +36,7 @@ catalog:
   # that image carries, and Playwright refuses mismatched browser revisions.
   "@playwright/test": 1.62.1
   "@resvg/resvg-js": 2.6.2
-  "@sigstore/bundle": 5.0.0
+  "@sigstore/bundle": 5.0.1
   "@tailwindcss/vite": ^4
   # OpenFeature client stack, exact pins moved as a reviewed set: these run
   # in every product page and hold a long-lived subscription to the flag
