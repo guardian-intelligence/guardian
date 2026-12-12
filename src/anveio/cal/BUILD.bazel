@@ -72,6 +72,8 @@ cd "$$work/src/anveio/cal"
 test -s dist/index.html
 test -s dist/oauth/google.html
 test -s dist/privacy.html
+test -s dist/coset/index.html
+test -s dist/coset/evidence.json
 # The image is the static output plus the dependency-free server that
 # serves it: /app/dist and /app/server/index.mjs.
 stage="$$work/stage"

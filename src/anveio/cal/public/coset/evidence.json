@@ -1,0 +1,2230 @@
+{
+  "scope": "Experimental Python checker against Coset 0.1 Python replay, first pilot. These are verification times, not application runtime. Warm rows exclude parsing. Cold rows include Python process startup.",
+  "method": "Five paired blocks per size per worker in randomized order with pre-parsed inputs. Three fresh workers. Per-worker speedup is the ratio of the two medians. The site reports the median of these ratios. Cold results are medians of five pairs.",
+  "timing": {
+    "summary": {
+      "32": {
+        "median_full_ns": 68270.8359375,
+        "median_tile_ns": 28776.6953125,
+        "ratios": [
+          2.372434888583074,
+          2.416829030488589,
+          2.3501052470780897
+        ],
+        "median_ratio": 2.372434888583074
+      },
+      "256": {
+        "median_full_ns": 539026.0625,
+        "median_tile_ns": 29274.09375,
+        "ratios": [
+          18.673253087046245,
+          18.091718390086058,
+          18.84487670946261
+        ],
+        "median_ratio": 18.673253087046245
+      },
+      "2048": {
+        "median_full_ns": 4907562.5,
+        "median_tile_ns": 29345.703125,
+        "ratios": [
+          170.90268634050128,
+          165.01705477537436,
+          164.1000240859487
+        ],
+        "median_ratio": 165.01705477537436
+      },
+      "16384": {
+        "median_full_ns": 39250208.0,
+        "median_tile_ns": 29690.4296875,
+        "ratios": [
+          1310.1584048942539,
+          1384.188383073207,
+          1313.553716845488
+        ],
+        "median_ratio": 1313.553716845488
+      },
+      "61440": {
+        "median_full_ns": 150070291.0,
+        "median_tile_ns": 29085.9375,
+        "ratios": [
+          5101.4055925557905,
+          5162.133633802817,
+          5159.548011818426
+        ],
+        "median_ratio": 5159.548011818426
+      }
+    },
+    "cold": {
+      "raw": [
+        {
+          "order": [
+            "tile",
+            "full"
+          ],
+          "tile": {
+            "ns": 27213292,
+            "batch": 1,
+            "ns_per_verification": 27213292
+          },
+          "full": {
+            "ns": 189616875,
+            "batch": 1,
+            "ns_per_verification": 189616875
+          }
+        },
+        {
+          "order": [
+            "tile",
+            "full"
+          ],
+          "tile": {
+            "ns": 27729375,
+            "batch": 1,
+            "ns_per_verification": 27729375
+          },
+          "full": {
+            "ns": 191864416,
+            "batch": 1,
+            "ns_per_verification": 191864416
+          }
+        },
+        {
+          "order": [
+            "full",
+            "tile"
+          ],
+          "full": {
+            "ns": 192859416,
+            "batch": 1,
+            "ns_per_verification": 192859416
+          },
+          "tile": {
+            "ns": 28412167,
+            "batch": 1,
+            "ns_per_verification": 28412167
+          }
+        },
+        {
+          "order": [
+            "tile",
+            "full"
+          ],
+          "tile": {
+            "ns": 27884625,
+            "batch": 1,
+            "ns_per_verification": 27884625
+          },
+          "full": {
+            "ns": 203974833,
+            "batch": 1,
+            "ns_per_verification": 203974833
+          }
+        },
+        {
+          "order": [
+            "full",
+            "tile"
+          ],
+          "full": {
+            "ns": 199788417,
+            "batch": 1,
+            "ns_per_verification": 199788417
+          },
+          "tile": {
+            "ns": 29264875,
+            "batch": 1,
+            "ns_per_verification": 29264875
+          }
+        }
+      ],
+      "summary": {
+        "full_ns": 192859416,
+        "tile_ns": 27884625,
+        "ratio": 6.916335292298175,
+        "median_pair_ratio": 6.919175639551919
+      },
+      "decision": [
+        "accept",
+        {
+          "code_bytes": 72,
+          "instructions": 61442,
+          "read_bytes": 491520,
+          "stack_bytes": 0,
+          "write_bytes": 491520
+        }
+      ]
+    },
+    "warm": [
+      {
+        "32": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3684417,
+                "batch": 128,
+                "ns_per_verification": 28784.5078125
+              },
+              "full": {
+                "ns": 9195917,
+                "batch": 128,
+                "ns_per_verification": 71843.1015625
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 10111458,
+                "batch": 128,
+                "ns_per_verification": 78995.765625
+              },
+              "tile": {
+                "ns": 3836625,
+                "batch": 128,
+                "ns_per_verification": 29973.6328125
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3623875,
+                "batch": 128,
+                "ns_per_verification": 28311.5234375
+              },
+              "full": {
+                "ns": 8513167,
+                "batch": 128,
+                "ns_per_verification": 66509.1171875
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8453541,
+                "batch": 128,
+                "ns_per_verification": 66043.2890625
+              },
+              "tile": {
+                "ns": 3680291,
+                "batch": 128,
+                "ns_per_verification": 28752.2734375
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8738667,
+                "batch": 128,
+                "ns_per_verification": 68270.8359375
+              },
+              "tile": {
+                "ns": 3683417,
+                "batch": 128,
+                "ns_per_verification": 28776.6953125
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 68270.8359375,
+            "tile_ns": 28776.6953125,
+            "ratio": 2.372434888583074,
+            "median_pair_ratio": 2.372434888583074
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 256,
+              "write_bytes": 256,
+              "stack_bytes": 0,
+              "instructions": 34,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "2048": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 4175917,
+                "batch": 128,
+                "ns_per_verification": 32624.3515625
+              },
+              "full": {
+                "ns": 9875083,
+                "batch": 2,
+                "ns_per_verification": 4937541.5
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3625667,
+                "batch": 128,
+                "ns_per_verification": 28325.5234375
+              },
+              "full": {
+                "ns": 9988625,
+                "batch": 2,
+                "ns_per_verification": 4994312.5
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 9778000,
+                "batch": 2,
+                "ns_per_verification": 4889000.0
+              },
+              "tile": {
+                "ns": 3650125,
+                "batch": 128,
+                "ns_per_verification": 28516.6015625
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3852292,
+                "batch": 128,
+                "ns_per_verification": 30096.03125
+              },
+              "full": {
+                "ns": 9931625,
+                "batch": 2,
+                "ns_per_verification": 4965812.5
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3698042,
+                "batch": 128,
+                "ns_per_verification": 28890.953125
+              },
+              "full": {
+                "ns": 9521792,
+                "batch": 2,
+                "ns_per_verification": 4760896.0
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 4937541.5,
+            "tile_ns": 28890.953125,
+            "ratio": 170.90268634050128,
+            "median_pair_ratio": 164.99891493168224
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 16384,
+              "write_bytes": 16384,
+              "stack_bytes": 0,
+              "instructions": 2050,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "16384": {
+          "raw": [
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 41179542,
+                "batch": 1,
+                "ns_per_verification": 41179542.0
+              },
+              "tile": {
+                "ns": 3800375,
+                "batch": 128,
+                "ns_per_verification": 29690.4296875
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3827333,
+                "batch": 128,
+                "ns_per_verification": 29901.0390625
+              },
+              "full": {
+                "ns": 38484500,
+                "batch": 1,
+                "ns_per_verification": 38484500.0
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 38899166,
+                "batch": 1,
+                "ns_per_verification": 38899166.0
+              },
+              "tile": {
+                "ns": 3707000,
+                "batch": 128,
+                "ns_per_verification": 28960.9375
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3649667,
+                "batch": 128,
+                "ns_per_verification": 28513.0234375
+              },
+              "full": {
+                "ns": 40565625,
+                "batch": 1,
+                "ns_per_verification": 40565625.0
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3822417,
+                "batch": 128,
+                "ns_per_verification": 29862.6328125
+              },
+              "full": {
+                "ns": 38702125,
+                "batch": 1,
+                "ns_per_verification": 38702125.0
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 38899166.0,
+            "tile_ns": 29690.4296875,
+            "ratio": 1310.1584048942539,
+            "median_pair_ratio": 1343.1597647693552
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 131072,
+              "write_bytes": 131072,
+              "stack_bytes": 0,
+              "instructions": 16386,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "61440": {
+          "raw": [
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 157780750,
+                "batch": 1,
+                "ns_per_verification": 157780750.0
+              },
+              "tile": {
+                "ns": 4007583,
+                "batch": 128,
+                "ns_per_verification": 31309.2421875
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 157147167,
+                "batch": 1,
+                "ns_per_verification": 157147167.0
+              },
+              "tile": {
+                "ns": 4077791,
+                "batch": 128,
+                "ns_per_verification": 31857.7421875
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 159193375,
+                "batch": 1,
+                "ns_per_verification": 159193375.0
+              },
+              "tile": {
+                "ns": 3958083,
+                "batch": 128,
+                "ns_per_verification": 30922.5234375
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3768250,
+                "batch": 128,
+                "ns_per_verification": 29439.453125
+              },
+              "full": {
+                "ns": 157748334,
+                "batch": 1,
+                "ns_per_verification": 157748334.0
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 154414292,
+                "batch": 1,
+                "ns_per_verification": 154414292.0
+              },
+              "tile": {
+                "ns": 3733417,
+                "batch": 128,
+                "ns_per_verification": 29167.3203125
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 157748334.0,
+            "tile_ns": 30922.5234375,
+            "ratio": 5101.4055925557905,
+            "median_pair_ratio": 5148.136610576383
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 491520,
+              "write_bytes": 491520,
+              "stack_bytes": 0,
+              "instructions": 61442,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "256": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3654208,
+                "batch": 128,
+                "ns_per_verification": 28548.5
+              },
+              "full": {
+                "ns": 8438458,
+                "batch": 16,
+                "ns_per_verification": 527403.625
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3666708,
+                "batch": 128,
+                "ns_per_verification": 28646.15625
+              },
+              "full": {
+                "ns": 8635834,
+                "batch": 16,
+                "ns_per_verification": 539739.625
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3821500,
+                "batch": 128,
+                "ns_per_verification": 29855.46875
+              },
+              "full": {
+                "ns": 8624417,
+                "batch": 16,
+                "ns_per_verification": 539026.0625
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8553792,
+                "batch": 16,
+                "ns_per_verification": 534612.0
+              },
+              "tile": {
+                "ns": 3789584,
+                "batch": 128,
+                "ns_per_verification": 29606.125
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3694875,
+                "batch": 128,
+                "ns_per_verification": 28866.2109375
+              },
+              "full": {
+                "ns": 8765750,
+                "batch": 16,
+                "ns_per_verification": 547859.375
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 539026.0625,
+            "tile_ns": 28866.2109375,
+            "ratio": 18.673253087046245,
+            "median_pair_ratio": 18.473952221657882
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 2048,
+              "write_bytes": 2048,
+              "stack_bytes": 0,
+              "instructions": 258,
+              "code_bytes": 72
+            }
+          ]
+        }
+      },
+      {
+        "32": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3686166,
+                "batch": 128,
+                "ns_per_verification": 28798.171875
+              },
+              "full": {
+                "ns": 9108459,
+                "batch": 128,
+                "ns_per_verification": 71159.8359375
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3766708,
+                "batch": 128,
+                "ns_per_verification": 29427.40625
+              },
+              "full": {
+                "ns": 9998958,
+                "batch": 128,
+                "ns_per_verification": 78116.859375
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3643958,
+                "batch": 128,
+                "ns_per_verification": 28468.421875
+              },
+              "full": {
+                "ns": 8678167,
+                "batch": 128,
+                "ns_per_verification": 67798.1796875
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8791291,
+                "batch": 128,
+                "ns_per_verification": 68681.9609375
+              },
+              "tile": {
+                "ns": 3810958,
+                "batch": 128,
+                "ns_per_verification": 29773.109375
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8908833,
+                "batch": 128,
+                "ns_per_verification": 69600.2578125
+              },
+              "tile": {
+                "ns": 3654375,
+                "batch": 128,
+                "ns_per_verification": 28549.8046875
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 69600.2578125,
+            "tile_ns": 28798.171875,
+            "ratio": 2.416829030488589,
+            "median_pair_ratio": 2.4378540790148793
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 256,
+              "write_bytes": 256,
+              "stack_bytes": 0,
+              "instructions": 34,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "256": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3795625,
+                "batch": 128,
+                "ns_per_verification": 29653.3203125
+              },
+              "full": {
+                "ns": 8472292,
+                "batch": 16,
+                "ns_per_verification": 529518.25
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8776625,
+                "batch": 16,
+                "ns_per_verification": 548539.0625
+              },
+              "tile": {
+                "ns": 3764833,
+                "batch": 128,
+                "ns_per_verification": 29412.7578125
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8537500,
+                "batch": 16,
+                "ns_per_verification": 533593.75
+              },
+              "tile": {
+                "ns": 3679416,
+                "batch": 128,
+                "ns_per_verification": 28745.4375
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8427708,
+                "batch": 16,
+                "ns_per_verification": 526731.75
+              },
+              "tile": {
+                "ns": 3775208,
+                "batch": 128,
+                "ns_per_verification": 29493.8125
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3790208,
+                "batch": 128,
+                "ns_per_verification": 29611.0
+              },
+              "full": {
+                "ns": 8579125,
+                "batch": 16,
+                "ns_per_verification": 536195.3125
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 533593.75,
+            "tile_ns": 29493.8125,
+            "ratio": 18.091718390086058,
+            "median_pair_ratio": 18.10797718753166
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 2048,
+              "write_bytes": 2048,
+              "stack_bytes": 0,
+              "instructions": 258,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "16384": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3629583,
+                "batch": 128,
+                "ns_per_verification": 28356.1171875
+              },
+              "full": {
+                "ns": 39250208,
+                "batch": 1,
+                "ns_per_verification": 39250208.0
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 41108625,
+                "batch": 1,
+                "ns_per_verification": 41108625.0
+              },
+              "tile": {
+                "ns": 3767917,
+                "batch": 128,
+                "ns_per_verification": 29436.8515625
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3599833,
+                "batch": 128,
+                "ns_per_verification": 28123.6953125
+              },
+              "full": {
+                "ns": 39113167,
+                "batch": 1,
+                "ns_per_verification": 39113167.0
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 38849833,
+                "batch": 1,
+                "ns_per_verification": 38849833.0
+              },
+              "tile": {
+                "ns": 3597333,
+                "batch": 128,
+                "ns_per_verification": 28104.1640625
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 41154000,
+                "batch": 1,
+                "ns_per_verification": 41154000.0
+              },
+              "tile": {
+                "ns": 3814083,
+                "batch": 128,
+                "ns_per_verification": 29797.5234375
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 39250208.0,
+            "tile_ns": 28356.1171875,
+            "ratio": 1384.188383073207,
+            "median_pair_ratio": 1384.188383073207
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 131072,
+              "write_bytes": 131072,
+              "stack_bytes": 0,
+              "instructions": 16386,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "2048": {
+          "raw": [
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 9492708,
+                "batch": 2,
+                "ns_per_verification": 4746354.0
+              },
+              "tile": {
+                "ns": 3756292,
+                "batch": 128,
+                "ns_per_verification": 29346.03125
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 9685083,
+                "batch": 2,
+                "ns_per_verification": 4842541.5
+              },
+              "tile": {
+                "ns": 3879792,
+                "batch": 128,
+                "ns_per_verification": 30310.875
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3756250,
+                "batch": 128,
+                "ns_per_verification": 29345.703125
+              },
+              "full": {
+                "ns": 9749083,
+                "batch": 2,
+                "ns_per_verification": 4874541.5
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 9598375,
+                "batch": 2,
+                "ns_per_verification": 4799187.5
+              },
+              "tile": {
+                "ns": 3654209,
+                "batch": 128,
+                "ns_per_verification": 28548.5078125
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 9849541,
+                "batch": 2,
+                "ns_per_verification": 4924770.5
+              },
+              "tile": {
+                "ns": 3726166,
+                "batch": 128,
+                "ns_per_verification": 29110.671875
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 4842541.5,
+            "tile_ns": 29345.703125,
+            "ratio": 165.01705477537436,
+            "median_pair_ratio": 166.1075040266223
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 16384,
+              "write_bytes": 16384,
+              "stack_bytes": 0,
+              "instructions": 2050,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "61440": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3769750,
+                "batch": 128,
+                "ns_per_verification": 29451.171875
+              },
+              "full": {
+                "ns": 149973209,
+                "batch": 1,
+                "ns_per_verification": 149973209.0
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 148579125,
+                "batch": 1,
+                "ns_per_verification": 148579125.0
+              },
+              "tile": {
+                "ns": 3853500,
+                "batch": 128,
+                "ns_per_verification": 30105.46875
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 149295667,
+                "batch": 1,
+                "ns_per_verification": 149295667.0
+              },
+              "tile": {
+                "ns": 3691000,
+                "batch": 128,
+                "ns_per_verification": 28835.9375
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3692000,
+                "batch": 128,
+                "ns_per_verification": 28843.75
+              },
+              "full": {
+                "ns": 148895292,
+                "batch": 1,
+                "ns_per_verification": 148895292.0
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3635125,
+                "batch": 128,
+                "ns_per_verification": 28399.4140625
+              },
+              "full": {
+                "ns": 147804084,
+                "batch": 1,
+                "ns_per_verification": 147804084.0
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 148895292.0,
+            "tile_ns": 28843.75,
+            "ratio": 5162.133633802817,
+            "median_pair_ratio": 5162.133633802817
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 491520,
+              "write_bytes": 491520,
+              "stack_bytes": 0,
+              "instructions": 61442,
+              "code_bytes": 72
+            }
+          ]
+        }
+      },
+      {
+        "2048": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3941792,
+                "batch": 128,
+                "ns_per_verification": 30795.25
+              },
+              "full": {
+                "ns": 10251291,
+                "batch": 2,
+                "ns_per_verification": 5125645.5
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3827958,
+                "batch": 128,
+                "ns_per_verification": 29905.921875
+              },
+              "full": {
+                "ns": 9815125,
+                "batch": 2,
+                "ns_per_verification": 4907562.5
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 9696084,
+                "batch": 2,
+                "ns_per_verification": 4848042.0
+              },
+              "tile": {
+                "ns": 3756833,
+                "batch": 128,
+                "ns_per_verification": 29350.2578125
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 9971250,
+                "batch": 2,
+                "ns_per_verification": 4985625.0
+              },
+              "tile": {
+                "ns": 3769209,
+                "batch": 128,
+                "ns_per_verification": 29446.9453125
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 9452375,
+                "batch": 2,
+                "ns_per_verification": 4726187.5
+              },
+              "tile": {
+                "ns": 3892583,
+                "batch": 128,
+                "ns_per_verification": 30410.8046875
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 4907562.5,
+            "tile_ns": 29905.921875,
+            "ratio": 164.1000240859487,
+            "median_pair_ratio": 165.17885570106523
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 16384,
+              "write_bytes": 16384,
+              "stack_bytes": 0,
+              "instructions": 2050,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "256": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3687125,
+                "batch": 128,
+                "ns_per_verification": 28805.6640625
+              },
+              "full": {
+                "ns": 8826667,
+                "batch": 16,
+                "ns_per_verification": 551666.6875
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8841333,
+                "batch": 16,
+                "ns_per_verification": 552583.3125
+              },
+              "tile": {
+                "ns": 3771000,
+                "batch": 128,
+                "ns_per_verification": 29460.9375
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8692708,
+                "batch": 16,
+                "ns_per_verification": 543294.25
+              },
+              "tile": {
+                "ns": 3747084,
+                "batch": 128,
+                "ns_per_verification": 29274.09375
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3950208,
+                "batch": 128,
+                "ns_per_verification": 30861.0
+              },
+              "full": {
+                "ns": 8979250,
+                "batch": 16,
+                "ns_per_verification": 561203.125
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3704042,
+                "batch": 128,
+                "ns_per_verification": 28937.828125
+              },
+              "full": {
+                "ns": 8581667,
+                "batch": 16,
+                "ns_per_verification": 536354.1875
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 551666.6875,
+            "tile_ns": 29274.09375,
+            "ratio": 18.84487670946261,
+            "median_pair_ratio": 18.558875114622463
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 2048,
+              "write_bytes": 2048,
+              "stack_bytes": 0,
+              "instructions": 258,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "16384": {
+          "raw": [
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 41695083,
+                "batch": 1,
+                "ns_per_verification": 41695083.0
+              },
+              "tile": {
+                "ns": 4021583,
+                "batch": 128,
+                "ns_per_verification": 31418.6171875
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3917083,
+                "batch": 128,
+                "ns_per_verification": 30602.2109375
+              },
+              "full": {
+                "ns": 39684541,
+                "batch": 1,
+                "ns_per_verification": 39684541.0
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3707833,
+                "batch": 128,
+                "ns_per_verification": 28967.4453125
+              },
+              "full": {
+                "ns": 39655958,
+                "batch": 1,
+                "ns_per_verification": 39655958.0
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 40829416,
+                "batch": 1,
+                "ns_per_verification": 40829416.0
+              },
+              "tile": {
+                "ns": 3867083,
+                "batch": 128,
+                "ns_per_verification": 30211.5859375
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3780708,
+                "batch": 128,
+                "ns_per_verification": 29536.78125
+              },
+              "full": {
+                "ns": 39214125,
+                "batch": 1,
+                "ns_per_verification": 39214125.0
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 39684541.0,
+            "tile_ns": 30211.5859375,
+            "ratio": 1313.553716845488,
+            "median_pair_ratio": 1327.6370457596831
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 131072,
+              "write_bytes": 131072,
+              "stack_bytes": 0,
+              "instructions": 16386,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "61440": {
+          "raw": [
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 150827750,
+                "batch": 1,
+                "ns_per_verification": 150827750.0
+              },
+              "tile": {
+                "ns": 3730542,
+                "batch": 128,
+                "ns_per_verification": 29144.859375
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3751875,
+                "batch": 128,
+                "ns_per_verification": 29311.5234375
+              },
+              "full": {
+                "ns": 150382542,
+                "batch": 1,
+                "ns_per_verification": 150382542.0
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3723000,
+                "batch": 128,
+                "ns_per_verification": 29085.9375
+              },
+              "full": {
+                "ns": 150070291,
+                "batch": 1,
+                "ns_per_verification": 150070291.0
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 148846459,
+                "batch": 1,
+                "ns_per_verification": 148846459.0
+              },
+              "tile": {
+                "ns": 3658500,
+                "batch": 128,
+                "ns_per_verification": 28582.03125
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3685834,
+                "batch": 128,
+                "ns_per_verification": 28795.578125
+              },
+              "full": {
+                "ns": 149134375,
+                "batch": 1,
+                "ns_per_verification": 149134375.0
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 150070291.0,
+            "tile_ns": 29085.9375,
+            "ratio": 5159.548011818426,
+            "median_pair_ratio": 5175.106459061445
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 491520,
+              "write_bytes": 491520,
+              "stack_bytes": 0,
+              "instructions": 61442,
+              "code_bytes": 72
+            }
+          ]
+        },
+        "32": {
+          "raw": [
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3833958,
+                "batch": 128,
+                "ns_per_verification": 29952.796875
+              },
+              "full": {
+                "ns": 8721208,
+                "batch": 128,
+                "ns_per_verification": 68134.4375
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8503792,
+                "batch": 128,
+                "ns_per_verification": 66435.875
+              },
+              "tile": {
+                "ns": 3623625,
+                "batch": 128,
+                "ns_per_verification": 28309.5703125
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8584542,
+                "batch": 128,
+                "ns_per_verification": 67066.734375
+              },
+              "tile": {
+                "ns": 3755792,
+                "batch": 128,
+                "ns_per_verification": 29342.125
+              }
+            },
+            {
+              "order": [
+                "tile",
+                "full"
+              ],
+              "tile": {
+                "ns": 3652833,
+                "batch": 128,
+                "ns_per_verification": 28537.7578125
+              },
+              "full": {
+                "ns": 8654125,
+                "batch": 128,
+                "ns_per_verification": 67610.3515625
+              }
+            },
+            {
+              "order": [
+                "full",
+                "tile"
+              ],
+              "full": {
+                "ns": 8524458,
+                "batch": 128,
+                "ns_per_verification": 66597.328125
+              },
+              "tile": {
+                "ns": 3582667,
+                "batch": 128,
+                "ns_per_verification": 27989.5859375
+              }
+            }
+          ],
+          "summary": {
+            "full_ns": 67066.734375,
+            "tile_ns": 28537.7578125,
+            "ratio": 2.3501052470780897,
+            "median_pair_ratio": 2.346763806961261
+          },
+          "decision": [
+            "accept",
+            {
+              "read_bytes": 256,
+              "write_bytes": 256,
+              "stack_bytes": 0,
+              "instructions": 34,
+              "code_bytes": 72
+            }
+          ]
+        }
+      }
+    ],
+    "criteria": {
+      "cold": true,
+      "warm": true,
+      "development_cases": true
+    },
+    "environment": {
+      "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+      "os": "Darwin",
+      "release": "27.2.0",
+      "machine": "arm64",
+      "repeat_worker": 3,
+      "number_pairs": 5,
+      "seed": 53505
+    },
+    "sources": {
+      "Coset/checker.py": "35af3ef538d7280ea3b03f9201d34a7ecf5f69a4d7048ad05b02830210d4c9f5",
+      "Coset/encode.py": "a61602b0d8cb340ae97c74c5ad60b4fffdf5ba2dc4afcfa8014f7ae63c364568",
+      "Coset/language.py": "a8c076983e7bfa0dc7ca2a154da3d7376f6b18e259275b66e7bf709162bf0f2c",
+      "protocol/01.md": "2f6ab2e751e294fe2e96874d580d173e28b9c0fe2c4e512dfc067f9fd6d66943",
+      "results/d1-correctness.json": "cc07c07770ff08a4a3b62183bca1e9609934a3fa64f7fed50a543a61249d0a4f",
+      "study/cases.py": "4cbad03e82c27e1b952bf460c97fbef8a6633ffc143b2d98f162b36a5542916d",
+      "study/cold.py": "c54641ca4a81e42a5bae13797b230769b995dbb5f15a8b848e7f6eb187ef59b6",
+      "study/pilot.py": "ce152276316405a81367e194f3f9d1f71b1d25e208c955063d0c1d7607df2521",
+      "study/tile.py": "f05cc0107083053eda23ce47fb8621c5ad67cbb1d4408523d19198db9d871fbd"
+    },
+    "protocol": {
+      "sha256": "2f6ab2e751e294fe2e96874d580d173e28b9c0fe2c4e512dfc067f9fd6d66943",
+      "timestamp": "2026-12-12T04:03:15.924769+00:00"
+    }
+  },
+  "correctness": {
+    "captured_entries": [
+      {
+        "cost": {
+          "code_bytes": 76,
+          "instructions": 53765,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "outcome": "over",
+        "sample": "butterfly",
+        "schedule": "coset_entry",
+        "sha256": "65405d8e64f5442fb07a1e5579ad91d92ba2f2bd39fe33da4d870235259994ee"
+      },
+      {
+        "cost": {
+          "code_bytes": 80,
+          "instructions": 34562,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "outcome": "accept",
+        "sample": "butterfly",
+        "schedule": "coset_offset_16",
+        "sha256": "8c2ebe2156e2f7410dec0b264688a3d9d685b6a2b1c410adb7e75b6bfe28534f"
+      },
+      {
+        "cost": {
+          "code_bytes": 80,
+          "instructions": 34562,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "outcome": "accept",
+        "sample": "butterfly",
+        "schedule": "coset_pair_16",
+        "sha256": "65e90a452773a9645d4c09ee6eec6b1139d1d9320b70427859e408dfa519db3f"
+      },
+      {
+        "cost": {
+          "code_bytes": 144,
+          "instructions": 32642,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "outcome": "over",
+        "sample": "butterfly",
+        "schedule": "coset_pair_32",
+        "sha256": "6fe1e64c39756a06f24ab85c1f0db3941dd1fb479cc373458bcdfa2862618cc2"
+      },
+      {
+        "cost": {
+          "code_bytes": 48,
+          "instructions": 38402,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "outcome": "over",
+        "sample": "butterfly",
+        "schedule": "coset_pair_8",
+        "sha256": "62a8a4a11acf9bc470ddb66730c0e0ab3bc970b426166ddbcd070da1944ec468"
+      },
+      {
+        "cost": {
+          "code_bytes": 72,
+          "instructions": 30722,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "outcome": "accept",
+        "sample": "butterfly",
+        "schedule": "coset_wide_16",
+        "sha256": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418"
+      },
+      {
+        "cost": {
+          "code_bytes": 128,
+          "instructions": 28802,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "outcome": "over",
+        "sample": "butterfly",
+        "schedule": "coset_wide_32",
+        "sha256": "4df953975862460364992826928de0c7d890070fd878e5870bddf091dd7c76c3"
+      },
+      {
+        "cost": {
+          "code_bytes": 68,
+          "instructions": 23045,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 122880
+        },
+        "outcome": "accept",
+        "sample": "chain",
+        "schedule": "coset_entry",
+        "sha256": "c200778c3ea47c0d0ebeb3e1d08a65d640870a8932cf9a8371bd6f6508c99158"
+      },
+      {
+        "cost": {
+          "code_bytes": 56,
+          "instructions": 23042,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 122880
+        },
+        "outcome": "accept",
+        "sample": "chain",
+        "schedule": "coset_offset_16",
+        "sha256": "8daf2aeada5ee99fcde0c404142b876573d72c7c79841d3c9072eb822cfd568f"
+      },
+      {
+        "cost": {
+          "code_bytes": 56,
+          "instructions": 23042,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 122880
+        },
+        "outcome": "accept",
+        "sample": "chain",
+        "schedule": "coset_pair_16",
+        "sha256": "727d715e2cc2b8a853202b1f59dbbe822a7be720496da1be09bb718f5a240a35"
+      },
+      {
+        "cost": {
+          "code_bytes": 96,
+          "instructions": 21122,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 122880
+        },
+        "outcome": "over",
+        "sample": "chain",
+        "schedule": "coset_pair_32",
+        "sha256": "8fa7706971acb9508f81a21aa857ffc3663abbc859ba72da930c7d2d13f8f54d"
+      },
+      {
+        "cost": {
+          "code_bytes": 36,
+          "instructions": 26882,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 122880
+        },
+        "outcome": "over",
+        "sample": "chain",
+        "schedule": "coset_pair_8",
+        "sha256": "713c85882b29abc2b81921d8fb9ea465bc34e994f469487af812200ca47a018c"
+      },
+      {
+        "cost": {
+          "code_bytes": 48,
+          "instructions": 19202,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 122880
+        },
+        "outcome": "accept",
+        "sample": "chain",
+        "schedule": "coset_wide_16",
+        "sha256": "1907a2657da407a7ed15d2b1991a2ac5bf0730a7015a582900361456c1566aba"
+      },
+      {
+        "cost": {
+          "code_bytes": 80,
+          "instructions": 17282,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 122880
+        },
+        "outcome": "accept",
+        "sample": "chain",
+        "schedule": "coset_wide_32",
+        "sha256": "e81e8e09f10a89e18d1e93b2903b75f388cb230607a978216a5185d699329d48"
+      }
+    ],
+    "fixtures": [
+      {
+        "allowlist": true,
+        "replay": "accept",
+        "sha256": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+        "tile": "accept",
+        "tile_detail": {
+          "code_bytes": 72,
+          "instructions": 30722,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": true,
+        "variant": "wide"
+      },
+      {
+        "allowlist": true,
+        "replay": "accept",
+        "sha256": "65e90a452773a9645d4c09ee6eec6b1139d1d9320b70427859e408dfa519db3f",
+        "tile": "accept",
+        "tile_detail": {
+          "code_bytes": 80,
+          "instructions": 34562,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": true,
+        "variant": "pair"
+      },
+      {
+        "allowlist": true,
+        "replay": "accept",
+        "sha256": "8c2ebe2156e2f7410dec0b264688a3d9d685b6a2b1c410adb7e75b6bfe28534f",
+        "tile": "accept",
+        "tile_detail": {
+          "code_bytes": 80,
+          "instructions": 34562,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": true,
+        "variant": "offset"
+      },
+      {
+        "allowlist": false,
+        "replay": "accept",
+        "sha256": "7593792031fdec1caf1f90ee811c073c18d9bde44f80f21775d288e65dc9635a",
+        "tile": "accept",
+        "tile_detail": {
+          "code_bytes": 72,
+          "instructions": 30722,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": true,
+        "variant": "load order"
+      },
+      {
+        "allowlist": false,
+        "replay": "accept",
+        "sha256": "2906330ce6b59336097120b04f97fd2558e05dda670ed1e096008185ec14c9bc",
+        "tile": "accept",
+        "tile_detail": {
+          "code_bytes": 72,
+          "instructions": 30722,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": true,
+        "variant": "arithmetic order"
+      },
+      {
+        "allowlist": false,
+        "replay": "accept",
+        "sha256": "bd26f7600fa7be53fd3125433e2565de2c179351c533a82d764786d359b71e0b",
+        "tile": "accept",
+        "tile_detail": {
+          "code_bytes": 72,
+          "instructions": 30722,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": true,
+        "variant": "commute"
+      },
+      {
+        "allowlist": false,
+        "replay": "accept",
+        "sha256": "5e3a3a2f9ce285f68d33c8e7c0a45a48028fdb11afdb4779678d5e2da36c027b",
+        "tile": "accept",
+        "tile_detail": {
+          "code_bytes": 72,
+          "instructions": 30722,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": true,
+        "variant": "register"
+      },
+      {
+        "allowlist": false,
+        "replay": "accept",
+        "sha256": "7777fa675ad91856847f429674a8aece70813e7e3a0931e356e44db01fe6305f",
+        "tile": "accept",
+        "tile_detail": {
+          "code_bytes": 76,
+          "instructions": 30723,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": true,
+        "variant": "redundant initializer"
+      },
+      {
+        "allowlist": false,
+        "replay": "unknown",
+        "sha256": "639dcc91020c1e25361ac45871cfaef41c0fe78a1674d823779eb08529d50971",
+        "tile": "accept",
+        "tile_detail": {
+          "code_bytes": 76,
+          "instructions": 30723,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": true,
+        "variant": "prefix nop"
+      },
+      {
+        "allowlist": false,
+        "replay": "over",
+        "sha256": "62a8a4a11acf9bc470ddb66730c0e0ab3bc970b426166ddbcd070da1944ec468",
+        "tile": "over",
+        "tile_detail": {
+          "code_bytes": 48,
+          "instructions": 38402,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": false,
+        "variant": "instruction excess"
+      },
+      {
+        "allowlist": false,
+        "replay": "over",
+        "sha256": "4df953975862460364992826928de0c7d890070fd878e5870bddf091dd7c76c3",
+        "tile": "over",
+        "tile_detail": {
+          "code_bytes": 128,
+          "instructions": 28802,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "valid_under_caps": false,
+        "variant": "text excess"
+      },
+      {
+        "allowlist": false,
+        "replay": "over",
+        "sha256": "3949fc6753aeafe742572d17ca5a74556fabc7039241e7c46036964b574446a5",
+        "tile": "unknown",
+        "tile_detail": "unmodeled prologue",
+        "valid_under_caps": false,
+        "variant": "prefix load"
+      },
+      {
+        "allowlist": false,
+        "replay": "declined",
+        "sha256": "6c9269b841804c7d6fd4e95167d8ace221bfbf00a6e0876ab3f8c6f3cbaeb45a",
+        "tile": "wrong",
+        "tile_detail": "wrong output term at tile word 1",
+        "valid_under_caps": false,
+        "variant": "reversed subtraction"
+      },
+      {
+        "allowlist": false,
+        "replay": "declined",
+        "sha256": "e82e4bee8b361ac3ac3be01f4036a414aafbfba722f086078c07eedfbb64c4eb",
+        "tile": "wrong",
+        "tile_detail": "wrong output term at tile word 0",
+        "valid_under_caps": false,
+        "variant": "misordered stores"
+      }
+    ],
+    "flips": 4416,
+    "injected_composition_error": [
+      "unknown",
+      "noncontiguous or repeated input"
+    ],
+    "mutations_tile_accepted": 0,
+    "tile_vs_replay": {
+      "unknown / declined": 708,
+      "unknown / unknown": 3081,
+      "wrong / declined": 627
+    },
+    "wrong_stride": [
+      "unknown",
+      "pointer does not advance one tile"
+    ]
+  },
+  "demo_kernel": {
+    "input": "// Modular views are read-only. Each put is an exclusive loan of its image.\nkernel butterfly(x: &[u32; 30720], y: &[u32; 30720], out: &mut [u32; 61440]) {\n    let a = view(x, 257, 13)\n    let b = view(y, 257, 13)\n    put(514, 26) = a +% b\n    put(514, 27) = a -% b\n\n    max read_bytes 245760\n    max write_bytes 245760\n    max stack_bytes 0\n    max instructions 35000\n    max code_bytes 80\n}\n",
+    "measurements": {
+      "coset_entry": {
+        "calibration_median_ns": 4590.625,
+        "holdout_median_ns": 4566.25,
+        "holdout_q1_ns": 4522.91,
+        "holdout_q3_ns": 4721.67
+      },
+      "coset_offset_16": {
+        "calibration_median_ns": 4592.5,
+        "holdout_median_ns": 4606.25,
+        "holdout_q1_ns": 4506.67,
+        "holdout_q3_ns": 4743.33
+      },
+      "coset_pair_16": {
+        "calibration_median_ns": 4545.625,
+        "holdout_median_ns": 4592.91,
+        "holdout_q1_ns": 4489.59,
+        "holdout_q3_ns": 4747.08
+      },
+      "coset_pair_32": {
+        "calibration_median_ns": 5243.125,
+        "holdout_median_ns": 5239.58,
+        "holdout_q1_ns": 5193.33,
+        "holdout_q3_ns": 5364.16
+      },
+      "coset_pair_8": {
+        "calibration_median_ns": 4666.88,
+        "holdout_median_ns": 4577.5,
+        "holdout_q1_ns": 4449.58,
+        "holdout_q3_ns": 4749.17
+      },
+      "coset_wide_16": {
+        "calibration_median_ns": 4816.04,
+        "holdout_median_ns": 4606.25,
+        "holdout_q1_ns": 4536.25,
+        "holdout_q3_ns": 4773.75
+      },
+      "coset_wide_32": {
+        "calibration_median_ns": 5180.415,
+        "holdout_median_ns": 5177.08,
+        "holdout_q1_ns": 5035.0,
+        "holdout_q3_ns": 5276.25
+      },
+      "rust_source": {
+        "calibration_median_ns": 63427.705,
+        "holdout_median_ns": 62737.08,
+        "holdout_q1_ns": 61359.17,
+        "holdout_q3_ns": 64507.08
+      }
+    },
+    "implementations": {
+      "coset_entry": {
+        "code_hex": "08400091498000912a4000910b008f5200857fad428d7fad4484a04e0584a26e2c8100d18489004c6484a14e2584a36e2489004c08810091290101914a8100916b2100f161feff54c0035fd6",
+        "cost": {
+          "code_bytes": 76,
+          "instructions": 53765,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "over": [
+          "instructions 53765 > 35000"
+        ]
+      },
+      "coset_offset_16": {
+        "code_hex": "08008f52020c41ad261c41ad0004c2ac2414c2ac1084a44e1184a46e3284a54e3384a56e5484a64e5584a66e7684a74e7784a76e50889f4c52889f4c54889f4c56889f4c084100f1e1fdff54c0035fd6",
+        "cost": {
+          "code_bytes": 80,
+          "instructions": 34562,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "over": []
+      },
+      "coset_pair_16": {
+        "code_hex": "08008f520004c1ac2414c1ac020cc1ac261cc1ac1084a44e1184a46e3284a54e3384a56e5484a64e5584a66e7684a74e7784a76e50889f4c52889f4c54889f4c56889f4c084100f1e1fdff54c0035fd6",
+        "cost": {
+          "code_bytes": 80,
+          "instructions": 34562,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "over": []
+      },
+      "coset_pair_32": {
+        "code_hex": "08008f520004c1ac2414c1ac020cc1ac261cc1ac1084a44e1184a46e3284a54e3384a56e5484a64e5584a66e7684a74e7784a76e50889f4c52889f4c54889f4c56889f4c0004c1ac2414c1ac020cc1ac261cc1ac1084a44e1184a46e3284a54e3384a56e5484a64e5584a66e7684a74e7784a76e50889f4c52889f4c54889f4c56889f4c088100f1e1fbff54c0035fd6",
+        "cost": {
+          "code_bytes": 144,
+          "instructions": 32642,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "over": [
+          "code_bytes 144 > 80"
+        ]
+      },
+      "coset_pair_8": {
+        "code_hex": "08008f520004c1ac2414c1ac1084a44e1184a46e3284a54e3384a56e50889f4c52889f4c082100f1e1feff54c0035fd6",
+        "cost": {
+          "code_bytes": 48,
+          "instructions": 38402,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "over": [
+          "instructions 38402 > 35000"
+        ]
+      },
+      "coset_wide_16": {
+        "code_hex": "08008f520028df4c2428df4c1084a44e1184a46e3284a54e3384a56e5484a64e5584a66e7684a74e7784a76e50889f4c52889f4c54889f4c56889f4c084100f121feff54c0035fd6",
+        "cost": {
+          "code_bytes": 72,
+          "instructions": 30722,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "over": []
+      },
+      "coset_wide_32": {
+        "code_hex": "08008f520028df4c2428df4c1084a44e1184a46e3284a54e3384a56e5484a64e5584a66e7684a74e7784a76e50889f4c52889f4c54889f4c56889f4c0028df4c2428df4c1084a44e1184a46e3284a54e3384a56e5484a64e5584a66e7684a74e7784a76e50889f4c52889f4c54889f4c56889f4c088100f161fcff54c0035fd6",
+        "cost": {
+          "code_bytes": 128,
+          "instructions": 28802,
+          "read_bytes": 245760,
+          "stack_bytes": 0,
+          "write_bytes": 245760
+        },
+        "over": [
+          "code_bytes 128 > 80"
+        ]
+      }
+    }
+  }
+}

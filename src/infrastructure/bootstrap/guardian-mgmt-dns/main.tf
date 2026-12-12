@@ -49,6 +49,7 @@ locals {
     "rumi.engineering",
     "wakeupmythra.com",
     "auth.wakeupmythra.com",
+    "coset.anveio.com",
   ]
   # Names the wildcard would otherwise carry but that must not be served:
   # api. is Cozystack's ssl-passthrough Ingress to the Kubernetes API, which
@@ -511,8 +512,8 @@ resource "cloudflare_dns_record" "wakeupmythra_com_caa" {
 }
 
 # anveio.com — Shovon's contact card (src/anveio/cal). Proxied CNAMEs to the
-# public edge Tunnel for the apex and www (the origin redirects www to the
-# apex). The zone's pre-Guardian records were retired; only its Resend/SES mail-sending
+# public edge Tunnel for the apex, www and Coset (the origin redirects
+# www to the apex). The zone's pre-Guardian records were retired; only its Resend/SES mail-sending
 # records (send.anveio.com, notify.anveio.com, DKIM, DMARC) remain outside
 # this root.
 data "cloudflare_zone" "anveio_com" {
@@ -535,7 +536,7 @@ moved {
 }
 
 resource "cloudflare_dns_record" "anveio_com_web" {
-  for_each = toset(["anveio.com", "www.anveio.com"])
+  for_each = toset(["anveio.com", "www.anveio.com", "coset.anveio.com"])
 
   zone_id = data.cloudflare_zone.anveio_com.id
   name    = each.value
