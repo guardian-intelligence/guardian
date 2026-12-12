@@ -19,3 +19,4 @@ docker.io/envoyproxy/
 docker.io/library/postgres
 ghcr.io/siderolabs/talos-backup
 cr.fluentbit.io/fluent/fluent-bit
+docker.io/library/python:3.14-trixie@sha256:66092eb6ee511638a8923191cfb9e508740ab7c40c2b38e34e00d3b890ff2947
