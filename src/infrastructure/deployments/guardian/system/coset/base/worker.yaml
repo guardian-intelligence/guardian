@@ -96,6 +96,12 @@ spec:
             - name: kit
               mountPath: /kit
               readOnly: true
+            # The emptyDir root is group-writable under fsGroup. Expose the
+            # private 0700 subdirectory under / for Dropbear's parent checks.
+            - name: kit
+              mountPath: /auth
+              subPath: auth
+              readOnly: true
             - name: work
               mountPath: /tmp
       volumes:
