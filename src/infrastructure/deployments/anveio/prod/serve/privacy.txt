@@ -1,0 +1,26 @@
+Anveio | Coset inference pilot | Data handling
+
+Use this public research service with non-sensitive text. No end-user account
+is required. Do not send credentials, personal data or confidential content.
+
+A request is processed on a single server in Ashburn, Virginia, United States.
+Cloudflare terminates public TLS. Routing to the comparison endpoint is
+explicit. We do not mirror prompts to the other endpoint. We do not use
+prompts or completions for training. The inference application does not
+intentionally log or persist prompt or completion text. It releases the
+request context after processing. This is not a secure erasure guarantee.
+
+For abuse control, the application holds a short-lived keyed digest of the
+source address and usage counters in memory. The quota window lasts one
+minute. Live jobs can also hold that digest until they finish. A maximum
+of 15 minutes of aggregate token, completion, energy and temperature
+measurements is retained in the process. This buffer contains no prompt,
+completion text or IP address.
+
+Routing, monitoring and security infrastructure can record connection data
+such as IP addresses, paths, time and status. Guardian configures its
+general log store for three months. Cloudflare and any upstream API provider
+also process data under their own policies. Do not put private text in URLs.
+This pilot makes no end-to-end zero-retention claim.
+
+Contact shovon@anveio.com for data questions or concerns.

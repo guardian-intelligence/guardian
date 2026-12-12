@@ -1,0 +1,392 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coset-serve
+  namespace: tenant-guardian-prod
+  labels: &labels
+    app.kubernetes.io/name: coset-serve
+    app.kubernetes.io/part-of: guardian
+    app.kubernetes.io/component: coset-inference
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  # The budget and in-flight slot ledger are local to a single process.
+  replicas: 1
+  revisionHistoryLimit: 2
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: coset-serve
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      priorityClassName: guardian-standard
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: coset-inference
+              topologyKey: kubernetes.io/hostname
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: install
+          image: &image docker.io/library/python:3.14-trixie@sha256:66092eb6ee511638a8923191cfb9e508740ab7c40c2b38e34e00d3b890ff2947
+          command: ["python3", "-B", "/app/install.py"]
+          securityContext: &restricted
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources: &budget
+            requests:
+              cpu: 500m
+              memory: 4Gi
+              ephemeral-storage: 6Gi
+            limits:
+              cpu: "3"
+              memory: 6Gi
+              ephemeral-storage: 10Gi
+          volumeMounts:
+            - &app
+              name: code
+              mountPath: /app
+              readOnly: true
+            - name: kit
+              mountPath: /kit
+            - &tmp
+              name: tmp
+              mountPath: /tmp
+      containers:
+        - name: server
+          image: *image
+          command: ["python3", "-B", "/app/launch.py", "weighted"]
+          env:
+            - name: LD_LIBRARY_PATH
+              value: /kit/lib
+            - name: PYTHONPATH
+              value: /kit/packages
+          securityContext: *restricted
+          resources: *budget
+          ports:
+            - name: http
+              containerPort: 8080
+          startupProbe:
+            httpGet: &health
+              path: /health
+              port: http
+            timeoutSeconds: 3
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: *health
+            timeoutSeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: *health
+            timeoutSeconds: 5
+            periodSeconds: 20
+            failureThreshold: 4
+          volumeMounts:
+            - *app
+            - name: kit
+              mountPath: /kit
+              readOnly: true
+            - *tmp
+      volumes:
+        - name: code
+          configMap:
+            name: coset-serve-code
+        - name: kit
+          emptyDir:
+            sizeLimit: 8Gi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: coset-serve
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: coset-serve
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: coset-serve
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coset-baseline
+  namespace: tenant-guardian-prod
+  labels: &labels
+    app.kubernetes.io/name: coset-baseline
+    app.kubernetes.io/part-of: guardian
+    app.kubernetes.io/component: coset-inference
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  # The budget and in-flight slot ledger are local to a single process.
+  replicas: 1
+  revisionHistoryLimit: 2
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: coset-baseline
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      priorityClassName: guardian-standard
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: coset-inference
+              topologyKey: kubernetes.io/hostname
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: install
+          image: &image docker.io/library/python:3.14-trixie@sha256:66092eb6ee511638a8923191cfb9e508740ab7c40c2b38e34e00d3b890ff2947
+          command: ["python3", "-B", "/app/install.py"]
+          securityContext: &restricted
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources: &budget
+            requests:
+              cpu: 500m
+              memory: 4Gi
+              ephemeral-storage: 6Gi
+            limits:
+              cpu: "3"
+              memory: 6Gi
+              ephemeral-storage: 10Gi
+          volumeMounts:
+            - &app
+              name: code
+              mountPath: /app
+              readOnly: true
+            - name: kit
+              mountPath: /kit
+            - &tmp
+              name: tmp
+              mountPath: /tmp
+      containers:
+        - name: server
+          image: *image
+          command: ["python3", "-B", "/app/launch.py", "native"]
+          env:
+            - name: LD_LIBRARY_PATH
+              value: /kit/lib
+            - name: PYTHONPATH
+              value: /kit/packages
+          securityContext: *restricted
+          resources: *budget
+          ports:
+            - name: http
+              containerPort: 8080
+          startupProbe:
+            httpGet: &health
+              path: /health
+              port: http
+            timeoutSeconds: 3
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: *health
+            timeoutSeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: *health
+            timeoutSeconds: 5
+            periodSeconds: 20
+            failureThreshold: 4
+          volumeMounts:
+            - *app
+            - name: kit
+              mountPath: /kit
+              readOnly: true
+            - *tmp
+      volumes:
+        - name: code
+          configMap:
+            name: coset-serve-code
+        - name: kit
+          emptyDir:
+            sizeLimit: 8Gi
+        - name: tmp
+          emptyDir:
+            sizeLimit: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: coset-baseline
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: coset-baseline
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: coset-baseline
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+# The installer requires public HTTPS. The pod shares this egress policy
+# for its lifetime. The root ingress policy admits only HTTP on port 8080.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: coset-inference
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/component: coset-inference
+  enableDefaultDeny:
+    ingress: true
+    egress: true
+  ingressDeny:
+    - fromEntities: [all]
+      toPorts:
+        - ports:
+            - port: "9090"
+              protocol: TCP
+  egressDeny:
+    - toCIDR:
+        - 10.0.0.0/8
+        - 100.64.0.0/10
+        - 169.254.0.0/16
+        - 172.16.0.0/12
+        - 192.168.0.0/16
+        - fc00::/7
+        - fe80::/10
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+    - toEntities: [world]
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: coset-inference
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: coset-inference
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+  annotations:
+    nginx.ingress.kubernetes.io/auth-tls-secret: tenant-guardian-prod/cloudflare-origin-pull-ca
+    nginx.ingress.kubernetes.io/auth-tls-verify-client: "on"
+    nginx.ingress.kubernetes.io/auth-tls-verify-depth: "1"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-body-size: "16k"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "120"
+spec:
+  ingressClassName: tenant-root
+  tls:
+    - hosts:
+        - coset.anveio.com
+      secretName: anveio-origin-tls
+  rules:
+    - host: coset.anveio.com
+      http:
+        paths:
+          - path: /v1/models
+            pathType: Exact
+            backend: &weighted
+              service:
+                name: coset-serve
+                port:
+                  number: 80
+          - path: /v1/chat/completions
+            pathType: Exact
+            backend: *weighted
+          - path: /v1/health
+            pathType: Exact
+            backend: *weighted
+          - path: /models
+            pathType: Exact
+            backend: *weighted
+          - path: /chat/completions
+            pathType: Exact
+            backend: *weighted
+          - path: /inference-privacy
+            pathType: Exact
+            backend: *weighted
+          - path: /baseline/v1/models
+            pathType: Exact
+            backend: &baseline
+              service:
+                name: coset-baseline
+                port:
+                  number: 80
+          - path: /baseline/v1/chat/completions
+            pathType: Exact
+            backend: *baseline
+          - path: /baseline/v1/health
+            pathType: Exact
+            backend: *baseline
