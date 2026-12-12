@@ -36,7 +36,7 @@ def check(base, streaming):
 
 
 def main():
-    origin = 'https://coset.anveio.com'
+    origin = 'https://anveio.com'
     with urlopen(origin+'/models',timeout=10) as r:
         if json.load(r)['data'][0]['id'] != MODEL:
             raise RuntimeError('Wrong provider feed')

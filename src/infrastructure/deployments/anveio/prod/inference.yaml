@@ -349,10 +349,10 @@ spec:
   ingressClassName: tenant-root
   tls:
     - hosts:
-        - coset.anveio.com
+        - anveio.com
       secretName: anveio-origin-tls
   rules:
-    - host: coset.anveio.com
+    - host: anveio.com
       http:
         paths:
           - path: /v1/models

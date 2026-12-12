@@ -1,6 +1,7 @@
 # Anveio inference pilot
 
-The existing Coset host routes exact API paths to two one-replica deployments.
+The Anveio apex routes nine exact paths to two one-replica deployments.
+The site, contact flow, privacy page and Coset research subdomain are unchanged.
 They must run on distinct nodes. Both use the same pinned Qwen 4B image and
 CPU engine, no prompt cache, greedy sampling, two private contexts and the
 same 512-token window. The only experimental variable is how the admission and
@@ -8,7 +9,7 @@ token scheduling decisions are evaluated. The baseline runs direct Python
 conditions. The main endpoint evaluates the sparse integer network embedded in
 the GGUF. Neither endpoint forwards requests to the other.
 
-| Endpoint under https://coset.anveio.com | Purpose |
+| Endpoint under https://anveio.com | Purpose |
 | --- | --- |
 | /v1/chat/completions, /v1/models, /v1/health | Weighted controller |
 | /baseline/v1/chat/completions, /baseline/v1/models, /baseline/v1/health | Direct reference |
