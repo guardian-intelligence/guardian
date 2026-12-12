@@ -1,6 +1,15 @@
 filegroup(
     name = "manifests",
     srcs = [
+        "coset/authorized_keys",
+        "coset/base/kustomization.yaml",
+        "coset/base/worker.yaml",
+        "coset/kustomization.yaml",
+        "coset/passwd",
+        "coset/policy.yaml",
+        "coset/setup.sh",
+        "coset/small/kustomization.yaml",
+        "coset/start.sh",
         "kustomization.yaml",
         "openbao-helmrelease.yaml",
         "openbao-listener-tls.yaml",

@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coset
+  namespace: coset-compute
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: coset
+      coset-pool: worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: coset
+        coset-pool: worker
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: ash-worker0
+        kubernetes.io/arch: amd64
+      tolerations:
+        - key: guardian.dev/dedicated
+          operator: Equal
+          value: wum
+          effect: NoSchedule
+      priorityClassName: coset-background
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: toolchain
+          image: &image docker.io/library/python:3.14-trixie@sha256:66092eb6ee511638a8923191cfb9e508740ab7c40c2b38e34e00d3b890ff2947
+          command: ["/bin/sh", "/config/setup.sh"]
+          securityContext: &restricted
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+              ephemeral-storage: 4Gi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+              ephemeral-storage: 6Gi
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+            - name: kit
+              mountPath: /kit
+            - name: work
+              mountPath: /tmp
+      containers:
+        - name: worker
+          image: *image
+          command: ["/bin/sh", "/config/start.sh"]
+          securityContext: *restricted
+          # 127.0.0.1:2222, TCP_LISTEN. Avoid opening a noisy SSH session per probe.
+          readinessProbe:
+            exec:
+              command:
+                - grep
+                - -Eq
+                - "0100007F:08AE [^ ]+ 0A "
+                - /proc/net/tcp
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 250m
+              memory: 1Gi
+              ephemeral-storage: 5Gi
+            limits:
+              cpu: "16"
+              memory: 64Gi
+              ephemeral-storage: 32Gi
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+            - name: config
+              mountPath: /etc/passwd
+              subPath: passwd
+              readOnly: true
+            - name: kit
+              mountPath: /kit
+              readOnly: true
+            - name: work
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: coset-setup
+        - name: kit
+          emptyDir:
+            sizeLimit: 5Gi
+        - name: work
+          emptyDir:
+            sizeLimit: 24Gi
