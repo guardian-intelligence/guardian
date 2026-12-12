@@ -13,7 +13,7 @@ class Readings(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         self.now = 0
-        self.t = Telemetry(self.root, lambda: self.now)
+        self.t = Telemetry(self.root, lambda: self.now, lambda: self.now * 10**9)
 
     def write(self, path, data):
         p = self.root / path
@@ -79,7 +79,7 @@ class Readings(unittest.TestCase):
             self.assertEqual(s["samples"][-1]["joules"], 0.5)
             self.assertIsNone(s["joules"])
             self.assertEqual(s["energy_status"], "incomplete")
-            self.t = Telemetry(self.root, lambda: self.now)
+            self.t = Telemetry(self.root, lambda: self.now, lambda: self.now * 10**9)
 
     def test_invalid_gap_and_restore(self):
         self.package(0, 4_000)
@@ -101,6 +101,10 @@ class Readings(unittest.TestCase):
             self.t.sample()
         s = self.t.snapshot()
         self.assertEqual((len(s["samples"]),s["seconds"],s["tokens"]), (180,900,540))
+        self.assertEqual((s["samples"][0]["start_ms"], s["samples"][-1]["end_ms"],
+                          s["captured_ms"]), (50_000, 950_000, 950_000))
+        self.assertTrue(all(a["end_ms"] == b["start_ms"]
+                            for a,b in zip(s["samples"], s["samples"][1:])))
         self.now += 901
         s = self.t.snapshot()
         self.assertEqual(s["samples"], [])

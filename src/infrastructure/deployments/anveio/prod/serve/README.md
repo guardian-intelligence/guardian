@@ -50,6 +50,11 @@ native engine are trusted. The strict fixture is test-only. The production
 init container packs normal.weights and validates the base model digest.
 Stock llama.cpp cannot enforce the policy by itself.
 
+The tenant image inventory must include the exact Python runtime from #1697.
+Init uses bounded downloads and verifies the archive and checkpoint. A corrupt
+model cache is discarded before a retry. Check init logs if either pod fails
+to become ready within the ten-minute Flux timeout.
+
 After Flux convergence run `python3 -B smoke.py` once. This sends two
 synthetic requests per endpoint in opposite order, checking JSON, SSE
 termination, the known answer, output parity and token accounting.
@@ -67,7 +72,10 @@ kubectl -n tenant-guardian-prod port-forward deployment/coset-baseline 19091:909
 ```
 
 The sampler keeps up to 180 completed five-second intervals and expires
-observations older than 15 minutes. It reads only CPU package energy and
+observations older than 15 minutes. Each closed interval includes UTC Unix
+millisecond boundaries. The snapshot includes its capture timestamp. Compare
+wall times against the independent monotonic duration to detect clock steps.
+It reads only CPU package energy and
 thermal sensors already available to an unprivileged container. Missing,
 reset or ambiguous counters give null energy. Never substitute CPU time or
 temperature for joules. A separate host meter may be required. Completions

@@ -23,15 +23,15 @@ MODEL = f"https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:{image.BASE_S
 H11 = "h11==0.16.0 --hash=sha256:63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
 
 
-def download(url, destination, max_bytes):
+def download(url, destination, max_bytes, timeout):
     subprocess.run(
         [
             "curl", "--disable", "--fail", "--silent", "--show-error", "--location",
             "--proto", "=https", "--proto-redir", "=https", "--retry", "3",
-            "--retry-all-errors", "--connect-timeout", "15", "--max-time", "1800",
+            "--retry-all-errors", "--connect-timeout", "15", "--max-time", str(timeout),
             "--max-filesize", str(max_bytes), "--output", str(destination), url,
         ],
-        check=True,
+        check=True, timeout=timeout,
     )
 
 
@@ -55,6 +55,14 @@ def libraries(archive, out):
         raise ValueError("Missing llama.cpp CPU libraries")
 
 
+def verified_cache(target, weights):
+    try:
+        recovered = image.read(target)
+    except (FileNotFoundError, ValueError):
+        return False
+    return recovered == weights.read_bytes()
+
+
 def install():
     if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
         raise RuntimeError("This init container requires Linux x86_64")
@@ -75,11 +83,11 @@ def install():
                 "--no-compile", "--only-binary=:all:", "--no-deps", "--require-hashes",
                 "-r", str(requirement),
             ],
-            check=True,
+            check=True, timeout=45,
         )
         print("Preparing llama.cpp b12638 CPU", flush=True)
         archive = staging / "llama.tar.gz"
-        download(RELEASE, archive, 512 << 20)
+        download(RELEASE, archive, 512 << 20, timeout=60)
         libraries(archive, KIT / "lib")
         # Detect missing dependencies or an unsupported CPU before fetching 2.5 GB.
         subprocess.run(
@@ -90,13 +98,13 @@ def install():
         )
         target = KIT / "model.gguf"
         weights = APP / "normal.weights"
-        if target.exists() and image.read(target) == weights.read_bytes():
+        if verified_cache(target, weights):
             print("Reusing verified model", flush=True)
             return
         target.unlink(missing_ok=True)
         print("Preparing pinned Qwen3 4B and controller", flush=True)
         raw = staging / "base.gguf"
-        download(MODEL, raw, image.BASE_SIZE)
+        download(MODEL, raw, image.BASE_SIZE, timeout=390)
         # pack verifies the full base digest before publishing a complete file.
         packed = staging / "model.gguf"
         image.pack(raw, weights, packed)

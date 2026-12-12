@@ -1,7 +1,7 @@
 """Single event-loop sampler. Host CPU counters and local completion counts have different scopes."""
 from collections import deque
 from pathlib import Path
-from time import monotonic
+from time import monotonic, time_ns
 
 
 def _read(path):
@@ -73,8 +73,9 @@ def _delta(before, after, dt):
 class Telemetry:
     """Call sample once at startup and every five seconds. Only closed intervals are published."""
 
-    def __init__(self, root=Path("/sys/class"), clock=monotonic):
+    def __init__(self, root=Path("/sys/class"), clock=monotonic, wall_ns=time_ns):
         self.root, self.clock = root, clock
+        self.wall_ns, self.last_ms = wall_ns, None
         self.rows = deque(maxlen=180)
         self.previous, self.last = {}, None
         self.energy_status = self.temperature_status = "unsampled"
@@ -95,19 +96,21 @@ class Telemetry:
         if self.last is not None and now <= self.last:
             return
         self._trim(now)
+        wall_ms = self.wall_ns() // 1_000_000
         values, status = _energy(self.root)
         self.temperature, self.temperature_status = _temperature(self.root)
         dt = now - self.last if self.last is not None else 0
         joules, self.energy_status = _delta(self.previous, values, dt) if values else (None, status)
         if 0 < dt <= 900:
             self.rows.append((self.last, dict(
+                start_ms=self.last_ms, end_ms=wall_ms,
                 seconds=round(dt, 6), completions=self.count, prompt_tokens=self.prompt,
                 generated_tokens=self.generated, tokens=self.prompt + self.generated,
                 joules=joules, energy_status=self.energy_status,
                 temperature_c=self.temperature, temperature_status=self.temperature_status,
             )))
         self.count = self.prompt = self.generated = 0
-        self.last, self.previous = now, values
+        self.last, self.last_ms, self.previous = now, wall_ms, values
 
     def snapshot(self):
         now = self.clock()
@@ -121,6 +124,7 @@ class Telemetry:
         totals = {k: sum(s[k] for s in samples) for k in (
             "completions", "prompt_tokens", "generated_tokens", "tokens")}
         return dict(
+            captured_ms=self.wall_ns() // 1_000_000,
             scope="Shared visible host CPU packages and sensors. Counts are local completed responses.",
             seconds=round(sum(s["seconds"] for s in samples), 6), **totals,
             energy_status=status,
