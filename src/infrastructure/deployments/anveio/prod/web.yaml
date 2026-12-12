@@ -50,7 +50,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/guardian-intelligence/anveio-cal:edge@sha256:1e0126e6cd91d191d5c13d5eb9d823b231536e4d8b4c2dfb67eacaf569ca3683 # {"$imagepolicy": "guardian-imageops:anveio-cal"}
+          image: ghcr.io/guardian-intelligence/anveio-cal:edge@sha256:4676d248cdd4cdf20c23a1b45c2d3c146cc45c89366fc919bb531ef096bb2cd3 # {"$imagepolicy": "guardian-imageops:anveio-cal"}
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
