@@ -632,6 +632,19 @@
           scroll-behavior: auto;
         }
       }
+      #gates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 32px;
+      }
+      #audit details {
+        margin-top: 24px;
+      }
+      #insight {
+        margin: 26px 0;
+        line-height: 1.55;
+      }
     </style>
   </head>
   <body>
@@ -654,7 +667,7 @@
           ><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#mark" /></svg>Coset</a
         >
         <div class="links">
-          <a href="#method">How it works</a><a href="#evidence">Benchmarks</a
+          <a href="#audit">Flip one bit</a><a href="#evidence">Benchmarks</a
           ><a href="evidence.json" class="raw">Raw data</a>
         </div>
       </nav>
@@ -898,6 +911,78 @@
             </p>
           </details>
         </section>
+        <section class="block" id="audit">
+          <small>04 &nbsp; / &nbsp; Self-verification</small>
+          <div class="head">
+            <h2>One bit.<br />63 false approvals.</h2>
+            <p>
+              A checker can approve its own mistake. Flip the comparison for a proposed “yes”
+              against a required “no” and see what happens to all 4,096 policy signatures.
+            </p>
+          </div>
+          <div id="gates" aria-label="Comparison outputs" role="group">
+            <button type="button">No / No</button>
+            <button type="button">No / Yes</button>
+            <button type="button">Yes / No</button>
+            <button type="button">Yes / Yes</button>
+          </div>
+          <p class="note">
+            Each pair shows proposed / required. Toggle a result to change the checker.
+          </p>
+          <div class="mechanism" aria-live="polite">
+            <div>
+              <small>Checker judges itself</small>
+              <h3 id="self"></h3>
+            </div>
+            <div>
+              <small>Trusted checker judges it</small>
+              <h3 id="root"></h3>
+            </div>
+            <div>
+              <small>Policies approved</small>
+              <h3 id="approved"></h3>
+            </div>
+          </div>
+          <p id="insight"></p>
+          <button type="button" id="restore">Restore equality</button>
+          <button type="button" id="bias">Flip one bit</button>
+          <details>
+            <summary>Why trust the second checker?</summary>
+            <p>
+              Lean fixes the meaning of each gate separately. Four Coset programs supply the logic.
+              A trusted checker can certify a replacement by examining 16 Boolean answers. Any sound
+              decision tree using only these answers must ask all 16 to accept the original checker.
+              The old audit compared 48 answers and could reject correct replacements over inputs
+              outside the gate contract.
+            </p>
+            <p>
+              The policy describes 32 banks holding 32 core values and two substitutes. Readers
+              request the core or swap out any two positions. They must see a complete old or new
+              result during one edit. At three writes, 94 cells are necessary and sufficient. The
+              faulty comparison lets an always-yes policy approve 93.
+            </p>
+            <p>
+              This browser simulation counts distinct 12-bit signatures for a policy covering many
+              bank counts and budgets. Only 0xe62 is correct. Lean supplies the evaluator and final
+              reduction in the proof. The browser and native compiler are outside it.
+            </p>
+          </details>
+          <details>
+            <summary>258× smaller routing metadata in Rust. What did it cost?</summary>
+            <p>
+              Computing addresses cut the static plan from 33,568 to 130 bytes. Both versions used
+              the same 94-byte payload and agreed on all 993 request vectors. Safe Rust 1.99.1
+              handled both without compiler changes. This comparison excludes code, stack and
+              handles.
+            </p>
+            <p>
+              The smaller plan was slower. Median read times for lookup versus computation were 58.0
+              vs 145.7 ns, then 20.0 vs 34.2 ns in a repeat. Each local Apple ARM64 run used 11
+              alternating batches per plan with 512,000 reads per batch. Timing varied too much to
+              infer a stable ratio.
+            </p>
+          </details>
+        </section>
       </main>
       <footer>
         <a class="brand" href="#home"
@@ -958,6 +1043,47 @@
         }),
       );
       choose();
+      (() => {
+        const switches = [...document.querySelectorAll("#gates button")];
+        const pairs = switches.map((b) => b.textContent);
+        let mask = 9;
+        function show(next) {
+          mask = next;
+          const compare = (x, y) => Boolean(mask & (1 << (2 * x + y)));
+          switches.forEach((b, i) => {
+            const ok = Boolean(mask & (1 << i));
+            b.textContent = pairs[i] + (ok ? " · Pass" : " · Fail");
+            b.setAttribute("aria-pressed", String(ok));
+          });
+          const expected = [3, 8, 14, 9];
+          const self = [3, 8, 14, mask].every((word, i) =>
+            switches.every((_, j) => compare((word >> j) & 1, (expected[i] >> j) & 1)),
+          );
+          let count = 0;
+          let correct = false;
+          for (let word = 0; word < 4096; word++) {
+            let pass = true;
+            for (let j = 0; j < 12 && pass; j++) pass = compare((word >> j) & 1, (0xe62 >> j) & 1);
+            if (pass) count++;
+            if (word === 0xe62) correct = pass;
+          }
+          el("self").textContent = self ? "Pass" : "Fail";
+          el("root").textContent = mask === 9 ? "Pass" : "Fail";
+          el("approved").textContent = fmt(count) + " / 4,096";
+          el("insight").textContent =
+            mask === 13
+              ? "The checker passes itself. It approves the correct policy and 63 others, including one that admits a layout one cell short."
+              : mask === 9
+                ? "Only the correct policy passes. The checker agrees with all 16 independently specified gate answers."
+                : fmt(count - Number(correct)) +
+                  " incorrect policies pass. The correct policy " +
+                  (correct ? "passes." : "fails.");
+        }
+        switches.forEach((b, i) => b.addEventListener("click", () => show(mask ^ (1 << i))));
+        el("restore").addEventListener("click", () => show(9));
+        el("bias").addEventListener("click", () => show(13));
+        show(13);
+      })();
     </script>
     <script>
       // A (2,3) torus knot, sampled as a stack of circular sections.
