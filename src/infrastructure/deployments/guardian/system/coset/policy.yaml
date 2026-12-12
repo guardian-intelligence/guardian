@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: coset-compute
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+# Spare cycles only. Neither pool can preempt Guardian workloads.
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: coset-background
+value: -10
+preemptionPolicy: Never
+description: Best-effort research builds that yield to normal workloads.
+---
+# No Service or inbound connections. The listener is on pod loopback only.
+# Bootstrap downloads need public HTTPS. Never grant access to cluster services
+# or private ranges apart from DNS. The chained CNI cannot use L7 DNS rules.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: coset
+  namespace: coset-compute
+spec:
+  endpointSelector: {}
+  enableDefaultDeny:
+    ingress: true
+    egress: true
+  ingressDeny:
+    - fromEntities: [all]
+  egressDeny:
+    - toCIDR:
+        - 10.0.0.0/8
+        - 100.64.0.0/10
+        - 169.254.0.0/16
+        - 172.16.0.0/12
+        - 192.168.0.0/16
+        - fc00::/7
+        - fe80::/10
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+    - toEntities: [world]
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
