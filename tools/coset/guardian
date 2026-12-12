@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Run Coset work on Guardian using the current, uncommitted source tree."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from coset_snapshot import pack
+
+
+def execute(ssh, root, options, includes, verbose):
+    script = (HERE / "coset_worker.py").read_text()
+    cmd = shlex.join(["python3", "-I", "-c", script, json.dumps(options)])
+    with subprocess.Popen([*ssh, cmd], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as job:
+        try:
+            line = job.stdout.readline()
+            if not line:
+                return job.wait() or 1
+            keep = []
+            with tempfile.SpooledTemporaryFile(max_size=8 << 20) as data:
+                count, _ = pack(root, data, includes, cached=json.loads(line), keep=keep)
+                if verbose:
+                    print(f"guardian: {count - len(keep)}/{count} files sent, "
+                          f"{data.tell():,} compressed bytes", file=sys.stderr)
+                job.stdin.write(json.dumps(keep).encode() + b"\n")
+                data.seek(0)
+                shutil.copyfileobj(data, job.stdin)
+            job.stdin.close()
+            while chunk := job.stdout.read1(65536):
+                sys.stdout.buffer.write(chunk)
+                sys.stdout.buffer.flush()
+            return job.wait()
+        except BaseException:
+            job.kill()
+            raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--small", action="store_true", help="use ash-water for small checks (3 CPUs, 8 GiB)")
+    parser.add_argument("-C", "--directory", default=".", help="working directory, relative to your current directory")
+    parser.add_argument("--include", action="append", default=[], help="add a repo-relative file/directory")
+    parser.add_argument("--fresh", action="store_true", help="start without remote build caches")
+    parser.add_argument("--timeout", type=int, default=3600, metavar="SECONDS", help="wall time limit (default 3600)")
+    parser.add_argument("-v", "--verbose", action="store_true", help="show the target and sync size")
+    parser.add_argument("cmd", nargs=argparse.REMAINDER, help="command and arguments (default lake build)")
+    args = parser.parse_args()
+    command = args.cmd[1:] if args.cmd[:1] == ["--"] else args.cmd
+    root = HERE.parent if (HERE.parent / "lean-toolchain").is_file() else Path.cwd()
+    if not (root / "lean-toolchain").is_file():
+        parser.error("run this client from a Lean workspace with a lean-toolchain file")
+    work = Path(args.directory).resolve()
+    if not work.is_dir() or not work.is_relative_to(root):
+        parser.error("select a directory inside the Coset workspace")
+    pin = next((p / "lean-toolchain" for p in (work, *work.parents)
+                if p.is_relative_to(root) and (p / "lean-toolchain").is_file()), None)
+    if pin and pin.read_text().strip() != "leanprover/lean4:v4.36.0":
+        parser.error(f"{pin} does not match the worker toolchain (Lean 4.36.0)")
+    if args.timeout < 1:
+        parser.error("timeout must be positive")
+    includes = list(args.include)
+    if (root / "tools/asset-work-context/bin/asset-work-context").is_file():
+        includes.append("tools/asset-work-context")
+    pool, host, threads = ("small", "ash-water", 3) if args.small else ("worker", "ash-worker0", 16)
+    session = os.environ.get("CODEX_THREAD_ID", "terminal")
+    options = dict(owner=hashlib.sha256(f"{root}:{session}".encode()).hexdigest(),
+                   cwd=str(work.relative_to(root)), fresh=args.fresh, threads=threads,
+                   timeout=args.timeout, cmd=command or ["lake", "build"])
+    if args.verbose:
+        print(f"guardian: {host}  {options['cwd']}  {shlex.join(options['cmd'])}", file=sys.stderr)
+    from coset_transport import ssh_command
+    return execute(ssh_command(pool), root, options, includes, args.verbose)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        sys.exit(130)
+    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+        sys.exit(f"guardian: {exc}")

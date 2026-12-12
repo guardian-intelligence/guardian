@@ -2,7 +2,8 @@
 set -eu
 mkdir -p /kit/release /kit/auth
 cp /config/authorized_keys /kit/auth/authorized_keys
-chmod 700 /kit/auth
+# Clear the setgid bit inherited from the fsGroup volume as well.
+chmod 00700 /kit/auth
 chmod 600 /kit/auth/authorized_keys
 cd /kit/release
 fetch() {

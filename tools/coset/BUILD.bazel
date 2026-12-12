@@ -1,0 +1,32 @@
+load("@rules_python//python:defs.bzl", "py_test")
+
+py_test(
+    name = "test_coset_snapshot",
+    srcs = [
+        "coset_snapshot.py",
+        "test_coset_snapshot.py",
+    ],
+    imports = ["."],
+    python_version = "3.12",
+)
+
+py_test(
+    name = "test_coset_transport",
+    srcs = [
+        "coset_transport.py",
+        "test_coset_transport.py",
+    ],
+    imports = ["."],
+    python_version = "3.12",
+)
+
+py_test(
+    name = "test_coset_worker",
+    srcs = [
+        "coset_snapshot.py",
+        "coset_worker.py",
+        "test_coset_worker.py",
+    ],
+    imports = ["."],
+    python_version = "3.12",
+)
