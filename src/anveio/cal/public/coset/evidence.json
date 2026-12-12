@@ -6,61 +6,38 @@
       "32": {
         "median_full_ns": 68270.8359375,
         "median_tile_ns": 28776.6953125,
-        "ratios": [
-          2.372434888583074,
-          2.416829030488589,
-          2.3501052470780897
-        ],
+        "ratios": [2.372434888583074, 2.416829030488589, 2.3501052470780897],
         "median_ratio": 2.372434888583074
       },
       "256": {
         "median_full_ns": 539026.0625,
         "median_tile_ns": 29274.09375,
-        "ratios": [
-          18.673253087046245,
-          18.091718390086058,
-          18.84487670946261
-        ],
+        "ratios": [18.673253087046245, 18.091718390086058, 18.84487670946261],
         "median_ratio": 18.673253087046245
       },
       "2048": {
         "median_full_ns": 4907562.5,
         "median_tile_ns": 29345.703125,
-        "ratios": [
-          170.90268634050128,
-          165.01705477537436,
-          164.1000240859487
-        ],
+        "ratios": [170.90268634050128, 165.01705477537436, 164.1000240859487],
         "median_ratio": 165.01705477537436
       },
       "16384": {
         "median_full_ns": 39250208.0,
         "median_tile_ns": 29690.4296875,
-        "ratios": [
-          1310.1584048942539,
-          1384.188383073207,
-          1313.553716845488
-        ],
+        "ratios": [1310.1584048942539, 1384.188383073207, 1313.553716845488],
         "median_ratio": 1313.553716845488
       },
       "61440": {
         "median_full_ns": 150070291.0,
         "median_tile_ns": 29085.9375,
-        "ratios": [
-          5101.4055925557905,
-          5162.133633802817,
-          5159.548011818426
-        ],
+        "ratios": [5101.4055925557905, 5162.133633802817, 5159.548011818426],
         "median_ratio": 5159.548011818426
       }
     },
     "cold": {
       "raw": [
         {
-          "order": [
-            "tile",
-            "full"
-          ],
+          "order": ["tile", "full"],
           "tile": {
             "ns": 27213292,
             "batch": 1,
@@ -73,10 +50,7 @@
           }
         },
         {
-          "order": [
-            "tile",
-            "full"
-          ],
+          "order": ["tile", "full"],
           "tile": {
             "ns": 27729375,
             "batch": 1,
@@ -89,10 +63,7 @@
           }
         },
         {
-          "order": [
-            "full",
-            "tile"
-          ],
+          "order": ["full", "tile"],
           "full": {
             "ns": 192859416,
             "batch": 1,
@@ -105,10 +76,7 @@
           }
         },
         {
-          "order": [
-            "tile",
-            "full"
-          ],
+          "order": ["tile", "full"],
           "tile": {
             "ns": 27884625,
             "batch": 1,
@@ -121,10 +89,7 @@
           }
         },
         {
-          "order": [
-            "full",
-            "tile"
-          ],
+          "order": ["full", "tile"],
           "full": {
             "ns": 199788417,
             "batch": 1,
@@ -159,10 +124,7 @@
         "32": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3684417,
                 "batch": 128,
@@ -175,10 +137,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 10111458,
                 "batch": 128,
@@ -191,10 +150,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3623875,
                 "batch": 128,
@@ -207,10 +163,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8453541,
                 "batch": 128,
@@ -223,10 +176,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8738667,
                 "batch": 128,
@@ -259,10 +209,7 @@
         "2048": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 4175917,
                 "batch": 128,
@@ -275,10 +222,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3625667,
                 "batch": 128,
@@ -291,10 +235,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 9778000,
                 "batch": 2,
@@ -307,10 +248,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3852292,
                 "batch": 128,
@@ -323,10 +261,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3698042,
                 "batch": 128,
@@ -359,10 +294,7 @@
         "16384": {
           "raw": [
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 41179542,
                 "batch": 1,
@@ -375,10 +307,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3827333,
                 "batch": 128,
@@ -391,10 +320,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 38899166,
                 "batch": 1,
@@ -407,10 +333,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3649667,
                 "batch": 128,
@@ -423,10 +346,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3822417,
                 "batch": 128,
@@ -459,10 +379,7 @@
         "61440": {
           "raw": [
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 157780750,
                 "batch": 1,
@@ -475,10 +392,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 157147167,
                 "batch": 1,
@@ -491,10 +405,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 159193375,
                 "batch": 1,
@@ -507,10 +418,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3768250,
                 "batch": 128,
@@ -523,10 +431,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 154414292,
                 "batch": 1,
@@ -559,10 +464,7 @@
         "256": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3654208,
                 "batch": 128,
@@ -575,10 +477,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3666708,
                 "batch": 128,
@@ -591,10 +490,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3821500,
                 "batch": 128,
@@ -607,10 +503,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8553792,
                 "batch": 16,
@@ -623,10 +516,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3694875,
                 "batch": 128,
@@ -661,10 +551,7 @@
         "32": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3686166,
                 "batch": 128,
@@ -677,10 +564,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3766708,
                 "batch": 128,
@@ -693,10 +577,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3643958,
                 "batch": 128,
@@ -709,10 +590,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8791291,
                 "batch": 128,
@@ -725,10 +603,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8908833,
                 "batch": 128,
@@ -761,10 +636,7 @@
         "256": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3795625,
                 "batch": 128,
@@ -777,10 +649,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8776625,
                 "batch": 16,
@@ -793,10 +662,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8537500,
                 "batch": 16,
@@ -809,10 +675,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8427708,
                 "batch": 16,
@@ -825,10 +688,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3790208,
                 "batch": 128,
@@ -861,10 +721,7 @@
         "16384": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3629583,
                 "batch": 128,
@@ -877,10 +734,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 41108625,
                 "batch": 1,
@@ -893,10 +747,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3599833,
                 "batch": 128,
@@ -909,10 +760,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 38849833,
                 "batch": 1,
@@ -925,10 +773,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 41154000,
                 "batch": 1,
@@ -961,10 +806,7 @@
         "2048": {
           "raw": [
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 9492708,
                 "batch": 2,
@@ -977,10 +819,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 9685083,
                 "batch": 2,
@@ -993,10 +832,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3756250,
                 "batch": 128,
@@ -1009,10 +845,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 9598375,
                 "batch": 2,
@@ -1025,10 +858,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 9849541,
                 "batch": 2,
@@ -1061,10 +891,7 @@
         "61440": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3769750,
                 "batch": 128,
@@ -1077,10 +904,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 148579125,
                 "batch": 1,
@@ -1093,10 +917,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 149295667,
                 "batch": 1,
@@ -1109,10 +930,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3692000,
                 "batch": 128,
@@ -1125,10 +943,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3635125,
                 "batch": 128,
@@ -1163,10 +978,7 @@
         "2048": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3941792,
                 "batch": 128,
@@ -1179,10 +991,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3827958,
                 "batch": 128,
@@ -1195,10 +1004,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 9696084,
                 "batch": 2,
@@ -1211,10 +1017,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 9971250,
                 "batch": 2,
@@ -1227,10 +1030,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 9452375,
                 "batch": 2,
@@ -1263,10 +1063,7 @@
         "256": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3687125,
                 "batch": 128,
@@ -1279,10 +1076,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8841333,
                 "batch": 16,
@@ -1295,10 +1089,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8692708,
                 "batch": 16,
@@ -1311,10 +1102,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3950208,
                 "batch": 128,
@@ -1327,10 +1115,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3704042,
                 "batch": 128,
@@ -1363,10 +1148,7 @@
         "16384": {
           "raw": [
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 41695083,
                 "batch": 1,
@@ -1379,10 +1161,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3917083,
                 "batch": 128,
@@ -1395,10 +1174,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3707833,
                 "batch": 128,
@@ -1411,10 +1187,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 40829416,
                 "batch": 1,
@@ -1427,10 +1200,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3780708,
                 "batch": 128,
@@ -1463,10 +1233,7 @@
         "61440": {
           "raw": [
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 150827750,
                 "batch": 1,
@@ -1479,10 +1246,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3751875,
                 "batch": 128,
@@ -1495,10 +1259,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3723000,
                 "batch": 128,
@@ -1511,10 +1272,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 148846459,
                 "batch": 1,
@@ -1527,10 +1285,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3685834,
                 "batch": 128,
@@ -1563,10 +1318,7 @@
         "32": {
           "raw": [
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3833958,
                 "batch": 128,
@@ -1579,10 +1331,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8503792,
                 "batch": 128,
@@ -1595,10 +1344,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8584542,
                 "batch": 128,
@@ -1611,10 +1357,7 @@
               }
             },
             {
-              "order": [
-                "tile",
-                "full"
-              ],
+              "order": ["tile", "full"],
               "tile": {
                 "ns": 3652833,
                 "batch": 128,
@@ -1627,10 +1370,7 @@
               }
             },
             {
-              "order": [
-                "full",
-                "tile"
-              ],
+              "order": ["full", "tile"],
               "full": {
                 "ns": 8524458,
                 "batch": 128,
@@ -2072,20 +1812,14 @@
       }
     ],
     "flips": 4416,
-    "injected_composition_error": [
-      "unknown",
-      "noncontiguous or repeated input"
-    ],
+    "injected_composition_error": ["unknown", "noncontiguous or repeated input"],
     "mutations_tile_accepted": 0,
     "tile_vs_replay": {
       "unknown / declined": 708,
       "unknown / unknown": 3081,
       "wrong / declined": 627
     },
-    "wrong_stride": [
-      "unknown",
-      "pointer does not advance one tile"
-    ]
+    "wrong_stride": ["unknown", "pointer does not advance one tile"]
   },
   "demo_kernel": {
     "input": "// Modular views are read-only. Each put is an exclusive loan of its image.\nkernel butterfly(x: &[u32; 30720], y: &[u32; 30720], out: &mut [u32; 61440]) {\n    let a = view(x, 257, 13)\n    let b = view(y, 257, 13)\n    put(514, 26) = a +% b\n    put(514, 27) = a -% b\n\n    max read_bytes 245760\n    max write_bytes 245760\n    max stack_bytes 0\n    max instructions 35000\n    max code_bytes 80\n}\n",
@@ -2149,9 +1883,7 @@
           "stack_bytes": 0,
           "write_bytes": 245760
         },
-        "over": [
-          "instructions 53765 > 35000"
-        ]
+        "over": ["instructions 53765 > 35000"]
       },
       "coset_offset_16": {
         "code_hex": "08008f52020c41ad261c41ad0004c2ac2414c2ac1084a44e1184a46e3284a54e3384a56e5484a64e5584a66e7684a74e7784a76e50889f4c52889f4c54889f4c56889f4c084100f1e1fdff54c0035fd6",
@@ -2184,9 +1916,7 @@
           "stack_bytes": 0,
           "write_bytes": 245760
         },
-        "over": [
-          "code_bytes 144 > 80"
-        ]
+        "over": ["code_bytes 144 > 80"]
       },
       "coset_pair_8": {
         "code_hex": "08008f520004c1ac2414c1ac1084a44e1184a46e3284a54e3384a56e50889f4c52889f4c082100f1e1feff54c0035fd6",
@@ -2197,9 +1927,7 @@
           "stack_bytes": 0,
           "write_bytes": 245760
         },
-        "over": [
-          "instructions 38402 > 35000"
-        ]
+        "over": ["instructions 38402 > 35000"]
       },
       "coset_wide_16": {
         "code_hex": "08008f520028df4c2428df4c1084a44e1184a46e3284a54e3384a56e5484a64e5584a66e7684a74e7784a76e50889f4c52889f4c54889f4c56889f4c084100f121feff54c0035fd6",
@@ -2221,10 +1949,5018 @@
           "stack_bytes": 0,
           "write_bytes": 245760
         },
-        "over": [
-          "code_bytes 128 > 80"
-        ]
+        "over": ["code_bytes 128 > 80"]
       }
     }
+  },
+  "build": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+    "python": "3.13.7",
+    "arch": "arm64",
+    "warmup": [
+      {
+        "arm": "link",
+        "link_ns": 172996333,
+        "check_ns": 0,
+        "total_ns": 172996333,
+        "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+        "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+        "checked_words": 61440
+      },
+      {
+        "arm": "induction",
+        "link_ns": 163402375,
+        "check_ns": 1457125,
+        "total_ns": 164859500,
+        "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+        "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+        "checked_words": 61440
+      },
+      {
+        "arm": "replay",
+        "link_ns": 165718833,
+        "check_ns": 90626375,
+        "total_ns": 256345208,
+        "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+        "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+        "checked_words": 61440
+      }
+    ],
+    "blocks": [
+      [
+        {
+          "arm": "induction",
+          "link_ns": 167448000,
+          "check_ns": 2033208,
+          "total_ns": 169481208,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "replay",
+          "link_ns": 170334625,
+          "check_ns": 92936916,
+          "total_ns": 263271541,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "link",
+          "link_ns": 170775625,
+          "check_ns": 0,
+          "total_ns": 170775625,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "replay",
+          "link_ns": 170531709,
+          "check_ns": 96088375,
+          "total_ns": 266620084,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "induction",
+          "link_ns": 174256459,
+          "check_ns": 1579666,
+          "total_ns": 175836125,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "link",
+          "link_ns": 169996625,
+          "check_ns": 0,
+          "total_ns": 169996625,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "induction",
+          "link_ns": 176859041,
+          "check_ns": 1850834,
+          "total_ns": 178709875,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "link",
+          "link_ns": 173911708,
+          "check_ns": 0,
+          "total_ns": 173911708,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "replay",
+          "link_ns": 169498167,
+          "check_ns": 94396166,
+          "total_ns": 263894333,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "induction",
+          "link_ns": 176874958,
+          "check_ns": 1662083,
+          "total_ns": 178537041,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "replay",
+          "link_ns": 168658542,
+          "check_ns": 96846375,
+          "total_ns": 265504917,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "link",
+          "link_ns": 162831458,
+          "check_ns": 0,
+          "total_ns": 162831458,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "link",
+          "link_ns": 169654875,
+          "check_ns": 0,
+          "total_ns": 169654875,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "replay",
+          "link_ns": 161903583,
+          "check_ns": 94164334,
+          "total_ns": 256067917,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "induction",
+          "link_ns": 162241666,
+          "check_ns": 1842625,
+          "total_ns": 164084291,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "link",
+          "link_ns": 163834667,
+          "check_ns": 0,
+          "total_ns": 163834667,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "replay",
+          "link_ns": 161424541,
+          "check_ns": 89957250,
+          "total_ns": 251381791,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "induction",
+          "link_ns": 160484541,
+          "check_ns": 1662000,
+          "total_ns": 162146541,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "replay",
+          "link_ns": 174713833,
+          "check_ns": 98940334,
+          "total_ns": 273654167,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "induction",
+          "link_ns": 167590000,
+          "check_ns": 1602208,
+          "total_ns": 169192208,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "link",
+          "link_ns": 164174750,
+          "check_ns": 0,
+          "total_ns": 164174750,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "induction",
+          "link_ns": 161726834,
+          "check_ns": 1643000,
+          "total_ns": 163369834,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "link",
+          "link_ns": 170959917,
+          "check_ns": 0,
+          "total_ns": 170959917,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "replay",
+          "link_ns": 173604125,
+          "check_ns": 97223375,
+          "total_ns": 270827500,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "replay",
+          "link_ns": 169008208,
+          "check_ns": 102200584,
+          "total_ns": 271208792,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "link",
+          "link_ns": 165545917,
+          "check_ns": 0,
+          "total_ns": 165545917,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "induction",
+          "link_ns": 165240792,
+          "check_ns": 1646208,
+          "total_ns": 166887000,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "replay",
+          "link_ns": 171296834,
+          "check_ns": 94232333,
+          "total_ns": 265529167,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "link",
+          "link_ns": 172047709,
+          "check_ns": 0,
+          "total_ns": 172047709,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "induction",
+          "link_ns": 172482416,
+          "check_ns": 1896292,
+          "total_ns": 174378708,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "link",
+          "link_ns": 162310750,
+          "check_ns": 0,
+          "total_ns": 162310750,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "induction",
+          "link_ns": 161747208,
+          "check_ns": 1686625,
+          "total_ns": 163433833,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "replay",
+          "link_ns": 161497042,
+          "check_ns": 94011583,
+          "total_ns": 255508625,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ],
+      [
+        {
+          "arm": "link",
+          "link_ns": 162184834,
+          "check_ns": 0,
+          "total_ns": 162184834,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "induction",
+          "link_ns": 162739584,
+          "check_ns": 1658750,
+          "total_ns": 164398334,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        },
+        {
+          "arm": "replay",
+          "link_ns": 162577708,
+          "check_ns": 95026083,
+          "total_ns": 257603791,
+          "image": "483cda68a3001b88e9b4c235f1ca92cfe4531cc24ba973cad1c88dbd2297643f",
+          "code": "65ea25c046ad25d703d699a7372022468991c9d78971ac820a470963d762a418",
+          "checked_words": 61440
+        }
+      ]
+    ],
+    "negative_checks": ["E0502", "30721 vs 30722", "stale source x2", "stale code x2"],
+    "summary": {
+      "link": {
+        "median_total_ms": 167.600396,
+        "median_gate_ms": 0.0,
+        "paired_ratio": 1.0,
+        "interval": [1.0, 1.0]
+      },
+      "induction": {
+        "median_total_ms": 168.039604,
+        "median_gate_ms": 1.6620415,
+        "paired_ratio": 1.0108247673361677,
+        "interval": [0.9910582628158788, 1.0290756816179727]
+      },
+      "replay": {
+        "median_total_ms": 264.699625,
+        "median_gate_ms": 94.7111245,
+        "paired_ratio": 1.5712893361193276,
+        "interval": [1.5379925518965254, 1.6094425786648117]
+      }
+    }
+  },
+  "build_method": "Three arms, 12 blocks after one warmup, each permutation twice. Compiler control ends at link. Checked builds include linked symbol extraction, identity checks, source and cost verification, image hashing and receipt serialization. Marginal gate costs are direct medians. Whole-build overhead uses the median of paired ratios. Pre-generated Rust library source, one 30,720-pair kernel, warm driver.",
+  "cache": {
+    "summary": {
+      "seen-256": {
+        "d1": 30211.42578125,
+        "hybrid": 893.2265625,
+        "closed": 912.109375
+      },
+      "seen-61440": {
+        "d1": 30094.890625,
+        "hybrid": 885.7421875,
+        "closed": 899.578125
+      },
+      "half": {
+        "d1": 29874.18359375,
+        "hybrid": 15623.046875,
+        "closed": 668.62109375
+      },
+      "unseen": {
+        "d1": 29671.55078125,
+        "hybrid": 30545.0859375,
+        "closed": 374.51171875
+      },
+      "seen-16384": {
+        "d1": 29462.2421875,
+        "hybrid": 932.12890625,
+        "closed": 940.59375
+      },
+      "seen-2048": {
+        "d1": 29623.53515625,
+        "hybrid": 920.41015625,
+        "closed": 906.25
+      },
+      "seen-32": {
+        "d1": 29771.484375,
+        "hybrid": 935.3828125,
+        "closed": 902.1796875
+      },
+      "enrollment": {
+        "reenroll": 857104.25
+      }
+    },
+    "fresh_ns": {
+      "d1": 31705000.0,
+      "hybrid": 32477333.0,
+      "closed": 32392583.0,
+      "reenroll": 50244208.0
+    },
+    "workers": [
+      {
+        "seen-256": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 30211.42578125,
+            "hybrid": 858.72265625,
+            "closed": 912.109375
+          },
+          "raw": [
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7634375,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 233916,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 219750,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7716209,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 230250,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 231125,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7752458,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 231375,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 219666,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 234584,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 219833,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7793708,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 233500,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 221458,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7734125,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-61440": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 30094.890625,
+            "hybrid": 946.6171875,
+            "closed": 902.671875
+          },
+          "raw": [
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 219958,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 218833,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7784750,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7646250,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 241042,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 222041,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7717584,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 245875,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 231084,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 242334,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 220208,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7704292,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 246334,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7697875,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 245875,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "half": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 4
+          },
+          "ns_per_call": {
+            "d1": 29874.18359375,
+            "hybrid": 15742.0234375,
+            "closed": 679.52734375
+          },
+          "raw": [
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 3983417,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 173875,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7440917,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 4029958,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 165166,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7679000,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 3989958,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7740958,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 173959,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 176000,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 4039542,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7552666,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7647791,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 179042,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 4102292,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "unseen": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 0
+          },
+          "ns_per_call": {
+            "d1": 29651.53125,
+            "hybrid": 30545.0859375,
+            "closed": 355.796875
+          },
+          "raw": [
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 7860667,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7646458,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 97833,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 7819542,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7553750,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 100334,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 7853042,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 90666,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7570042,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7590792,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 7669208,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 91084,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 90708,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 7810417,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7632958,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-16384": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29642.578125,
+            "hybrid": 936.19921875,
+            "closed": 940.59375
+          },
+          "raw": [
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 227417,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7554333,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 261875,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 240792,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7588500,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 230167,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 252833,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 239667,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7572167,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7724792,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 243958,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 244875,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 228417,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 216208,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7621208,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-2048": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 30089.03125,
+            "hybrid": 894.37109375,
+            "closed": 906.25
+          },
+          "raw": [
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7699083,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 219458,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 222250,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7764125,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 243959,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 232000,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 222791,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 223834,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7776542,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7595667,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 267292,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 228959,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 231209,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7702792,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 259250,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-32": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29771.484375,
+            "hybrid": 935.3828125,
+            "closed": 902.1796875
+          },
+          "raw": [
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7594667,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 251209,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 255250,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 219000,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7599416,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 260792,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 253333,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7621500,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 239458,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7754916,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 224042,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 230958,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 215125,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 226042,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7697209,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "enrollment": {
+          "ns_per_call": {
+            "reenroll": 830062.5
+          },
+          "raw": [
+            {
+              "reenroll": {
+                "ns": 7045500,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 6576584,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 8080875,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 6640500,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 6585583,
+                "calls": 8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seen-256": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29570.9609375,
+            "hybrid": 893.2265625,
+            "closed": 868.9765625
+          },
+          "raw": [
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 221625,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 254166,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7584875,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 222458,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 219083,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7570166,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 216917,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 212167,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7508208,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 281458,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 304500,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7158250,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 228666,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 243750,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7762583,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-61440": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29879.72265625,
+            "hybrid": 885.7421875,
+            "closed": 899.578125
+          },
+          "raw": [
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7884084,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 230292,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 215458,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 216167,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 216042,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7649209,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 233208,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7613833,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 237958,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7721125,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 233250,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 226291,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 232125,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 226750,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7639042,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "half": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 4
+          },
+          "ns_per_call": {
+            "d1": 29489.58203125,
+            "hybrid": 15346.03125,
+            "closed": 668.62109375
+          },
+          "raw": [
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 158292,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7549333,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 3928584,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7516334,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 192791,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 3924625,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 169417,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 4206667,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7264667,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 4026667,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7578000,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 171167,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 3861375,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 8096792,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 172000,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "unseen": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 0
+          },
+          "ns_per_call": {
+            "d1": 30198.078125,
+            "hybrid": 30624.3515625,
+            "closed": 390.953125
+          },
+          "raw": [
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 7839834,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7391750,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 94417,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 7673708,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 100084,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7730708,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 8088375,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 97375,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7882750,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 8087584,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7559916,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 108083,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7770708,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 116500,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 7782125,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-32": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29742.0234375,
+            "hybrid": 848.14453125,
+            "closed": 880.6953125
+          },
+          "raw": [
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7521541,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 222875,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 231541,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 222667,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 216292,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7613958,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7667917,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 236500,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 225458,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 227916,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7493917,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 217125,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 212875,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7688584,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 226458,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-16384": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29462.2421875,
+            "hybrid": 900.390625,
+            "closed": 949.0546875
+          },
+          "raw": [
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 237167,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7513375,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 242958,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 225917,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 238417,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7665541,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7723375,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 245959,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 226542,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 235750,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7542334,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 230500,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 234666,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7516375,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 283708,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-2048": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29623.53515625,
+            "hybrid": 971.35546875,
+            "closed": 916.015625
+          },
+          "raw": [
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 228041,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 234500,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7727250,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7530708,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 248667,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 258083,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7583625,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 217542,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 213333,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 213666,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7287542,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 253333,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 249792,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7690792,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 241333,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "enrollment": {
+          "ns_per_call": {
+            "reenroll": 858979.25
+          },
+          "raw": [
+            {
+              "reenroll": {
+                "ns": 6763709,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 6871834,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 8371625,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 6789333,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 7090500,
+                "calls": 8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "seen-2048": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29509.27734375,
+            "hybrid": 920.41015625,
+            "closed": 869.140625
+          },
+          "raw": [
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7554375,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 235208,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 219041,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 222500,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 242167,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7600500,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 222333,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7481458,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 227375,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 221958,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7676541,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 245333,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 226958,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7428833,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 235625,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-16384": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29280.11328125,
+            "hybrid": 932.12890625,
+            "closed": 865.72265625
+          },
+          "raw": [
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 251875,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 226708,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7549167,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7495709,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 238625,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 221208,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7467250,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 245542,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 224500,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7607250,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 231042,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 221625,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7430000,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 222292,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 219125,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-61440": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 30150.23046875,
+            "hybrid": 877.9296875,
+            "closed": 890.13671875
+          },
+          "raw": [
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 227750,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7718459,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 227875,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 221834,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 222792,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7763208,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 238833,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 221875,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7724167,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 244708,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7549875,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 226542,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 224750,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 222250,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7713583,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "half": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 4
+          },
+          "ns_per_call": {
+            "d1": 29957.6796875,
+            "hybrid": 15623.046875,
+            "closed": 667.15625
+          },
+          "raw": [
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7674750,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 3931583,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 164375,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 174708,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7569208,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 3960125,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "d1", "closed"],
+              "hybrid": {
+                "ns": 4035833,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7669166,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 170792,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7646667,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 4106458,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 174292,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7741500,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 169834,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 3999500,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "unseen": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 0
+          },
+          "ns_per_call": {
+            "d1": 29671.55078125,
+            "hybrid": 30466.796875,
+            "closed": 374.51171875
+          },
+          "raw": [
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 111458,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 7904959,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7705667,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 7874708,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 95875,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7704458,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7595917,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 94875,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 7799500,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7587209,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 7713000,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 98375,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 7586084,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 88750,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7589292,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-32": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 29962.40234375,
+            "hybrid": 957.68359375,
+            "closed": 918.45703125
+          },
+          "raw": [
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 224083,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 222333,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7746000,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 247375,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 213042,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7717083,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "hybrid", "closed"],
+              "d1": {
+                "ns": 7552959,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 248667,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 243333,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 235125,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 245167,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7670375,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 240958,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 227500,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7617583,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "seen-256": {
+          "coverage_per_eight": {
+            "d1": 8,
+            "hybrid": 8,
+            "closed": 8
+          },
+          "ns_per_call": {
+            "d1": 30340.49609375,
+            "hybrid": 908.36328125,
+            "closed": 928.55078125
+          },
+          "raw": [
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 219583,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 219292,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7770875,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "hybrid", "d1"],
+              "closed": {
+                "ns": 245542,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 232541,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7734750,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["hybrid", "closed", "d1"],
+              "hybrid": {
+                "ns": 236458,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 224667,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7868083,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["d1", "closed", "hybrid"],
+              "d1": {
+                "ns": 7767167,
+                "calls": 256
+              },
+              "closed": {
+                "ns": 249042,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 232917,
+                "calls": 256
+              }
+            },
+            {
+              "order": ["closed", "d1", "hybrid"],
+              "closed": {
+                "ns": 237709,
+                "calls": 256
+              },
+              "d1": {
+                "ns": 7630000,
+                "calls": 256
+              },
+              "hybrid": {
+                "ns": 230542,
+                "calls": 256
+              }
+            }
+          ]
+        },
+        "enrollment": {
+          "ns_per_call": {
+            "reenroll": 857104.25
+          },
+          "raw": [
+            {
+              "reenroll": {
+                "ns": 7148916,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 6856834,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 8099917,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 6807667,
+                "calls": 8
+              }
+            },
+            {
+              "reenroll": {
+                "ns": 6633375,
+                "calls": 8
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "fresh": {
+      "ns_per_call": {
+        "d1": 31705000.0,
+        "hybrid": 32477333.0,
+        "closed": 32392583.0,
+        "reenroll": 50244208.0
+      },
+      "raw": [
+        {
+          "order": ["closed", "d1", "reenroll", "hybrid"],
+          "closed": {
+            "ns": 30659334,
+            "calls": 1
+          },
+          "d1": {
+            "ns": 31705000,
+            "calls": 1
+          },
+          "reenroll": {
+            "ns": 46973708,
+            "calls": 1
+          },
+          "hybrid": {
+            "ns": 31086375,
+            "calls": 1
+          }
+        },
+        {
+          "order": ["hybrid", "d1", "closed", "reenroll"],
+          "hybrid": {
+            "ns": 30716875,
+            "calls": 1
+          },
+          "d1": {
+            "ns": 30092167,
+            "calls": 1
+          },
+          "closed": {
+            "ns": 32392583,
+            "calls": 1
+          },
+          "reenroll": {
+            "ns": 50244208,
+            "calls": 1
+          }
+        },
+        {
+          "order": ["hybrid", "closed", "reenroll", "d1"],
+          "hybrid": {
+            "ns": 32477333,
+            "calls": 1
+          },
+          "closed": {
+            "ns": 33636584,
+            "calls": 1
+          },
+          "reenroll": {
+            "ns": 50602833,
+            "calls": 1
+          },
+          "d1": {
+            "ns": 31112083,
+            "calls": 1
+          }
+        },
+        {
+          "order": ["closed", "reenroll", "hybrid", "d1"],
+          "closed": {
+            "ns": 31921458,
+            "calls": 1
+          },
+          "reenroll": {
+            "ns": 49888834,
+            "calls": 1
+          },
+          "hybrid": {
+            "ns": 33988000,
+            "calls": 1
+          },
+          "d1": {
+            "ns": 33825250,
+            "calls": 1
+          }
+        },
+        {
+          "order": ["d1", "closed", "reenroll", "hybrid"],
+          "d1": {
+            "ns": 33583125,
+            "calls": 1
+          },
+          "closed": {
+            "ns": 36462334,
+            "calls": 1
+          },
+          "reenroll": {
+            "ns": 50934584,
+            "calls": 1
+          },
+          "hybrid": {
+            "ns": 35301541,
+            "calls": 1
+          }
+        }
+      ]
+    },
+    "protocol": {
+      "sha256": "61bf69e959fa629fade081bf7de33f160bfc3d1f87320733a371f147298bc8e7",
+      "timestamp": "2026-12-12T04:17:13.799023+00:00"
+    },
+    "signatures": {
+      "gate.py": "8932f0ce85565ef30fdecb217504745958969948ede5fbf48b580fc5b05527d5",
+      "controls.py": "a5e357bcdf89e501309ac3f4475b1ac86cfc0576092d2ec69af8dae74396b43d",
+      "cache.rs": "9b4aba76ecba10889eb8cd319da3f60560978d0b2ef9a4f7df24419991cf58c2",
+      "approved.rs": "e194b2e8cc4c8604a6ca954be07c2437ce77b67f903c608a780ed2bc9cea94ee",
+      "approved.json": "3cff4488d43ab24e6cffb017b946b4e2d701d724829c8021a520b56588efa56f",
+      "enroll.py": "2ae95b8b24e0a1c038368868ff1bfc240d1ca3983016ddc4d2b7c75263b574bf",
+      "controls.json": "d36e6656742ee2b69bdd18d7ed6830af6577dd4e92e513a012537339654e2675",
+      "Protocol.md": "61bf69e959fa629fade081bf7de33f160bfc3d1f87320733a371f147298bc8e7",
+      "timing.py": "446ab2cf9f39191b04d48219da416a03e10a7a1eca3c0f3725452eb4643a30ad",
+      "launch.py": "d1acaf1983b81cb954e46b3c2c62088c91062d5b46baa0d8fd56732645489ef7"
+    },
+    "python": "3.13.7 (v3.13.7:bcee1c32211, Aug 14 2025, 19:10:51) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "seed": 53762,
+    "host": "darwin"
+  },
+  "cache_method": "Separate warm experiment. Three workers, five randomized blocks, 256 repeats per method. Six pre-enrolled templates. Compare median worker medians on a fixed synthetic sum/difference. Report startup separately.",
+  "cache_controls": {
+    "rustc": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "rust_matches": 101,
+    "rejected_stale_malformed_python": 8,
+    "counts": {
+      "closed": {
+        "accept": 35,
+        "unknown": 51,
+        "over": 15
+      },
+      "hybrid": {
+        "accept": 55,
+        "over": 15,
+        "wrong": 15,
+        "unknown": 16
+      },
+      "d1": {
+        "accept": 55,
+        "over": 15,
+        "wrong": 15,
+        "unknown": 16
+      }
+    },
+    "rows": [
+      {
+        "n": 32,
+        "name": "coset_pair_8",
+        "closed": [
+          "accept",
+          {
+            "instructions": 42,
+            "code_bytes": 48,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 42,
+            "code_bytes": 48,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 42,
+            "code_bytes": 48,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "coset_pair_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 38,
+            "code_bytes": 80,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 38,
+            "code_bytes": 80,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 38,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "coset_offset_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 38,
+            "code_bytes": 80,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 38,
+            "code_bytes": 80,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 38,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "coset_wide_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "coset_wide_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 32,
+            "code_bytes": 128,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 32,
+            "code_bytes": 128,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 32,
+            "code_bytes": 128,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "coset_pair_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 36,
+            "code_bytes": 144,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 36,
+            "code_bytes": 144,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 36,
+            "code_bytes": 144,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "unseen0",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "unseen1",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "unseen2",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "unseen3",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "cap-tight",
+        "closed": [
+          "over",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "exact",
+        "closed": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "traffic",
+        "closed": [
+          "over",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "code size",
+        "closed": [
+          "over",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "read_bytes": 256,
+            "write_bytes": 256,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 34,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 256,
+            "write_bytes": 256
+          }
+        ]
+      },
+      {
+        "n": 32,
+        "name": "wrong subtraction",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 32,
+        "name": "changed op",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 32,
+        "name": "unsupported",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "unknown operation"],
+        "d1": ["unknown", "unknown operation"]
+      },
+      {
+        "n": 32,
+        "name": "wrong immediate",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "trip count"],
+        "d1": ["unknown", "trip count"]
+      },
+      {
+        "n": 32,
+        "name": "reordered stores",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 0"],
+        "d1": ["wrong", "wrong output term at tile word 0"]
+      },
+      {
+        "n": 32,
+        "name": "changed lane",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "noncontiguous or repeated input"],
+        "d1": ["unknown", "noncontiguous or repeated input"]
+      },
+      {
+        "n": 256,
+        "name": "coset_pair_8",
+        "closed": [
+          "accept",
+          {
+            "instructions": 322,
+            "code_bytes": 48,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 322,
+            "code_bytes": 48,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 322,
+            "code_bytes": 48,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "coset_pair_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 290,
+            "code_bytes": 80,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 290,
+            "code_bytes": 80,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 290,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "coset_offset_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 290,
+            "code_bytes": 80,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 290,
+            "code_bytes": 80,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 290,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "coset_wide_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "coset_wide_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 242,
+            "code_bytes": 128,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 242,
+            "code_bytes": 128,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 242,
+            "code_bytes": 128,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "coset_pair_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 274,
+            "code_bytes": 144,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 274,
+            "code_bytes": 144,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 274,
+            "code_bytes": 144,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "unseen0",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "unseen1",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "unseen2",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "unseen3",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "cap-tight",
+        "closed": [
+          "over",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "exact",
+        "closed": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "traffic",
+        "closed": [
+          "over",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "code size",
+        "closed": [
+          "over",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "read_bytes": 2048,
+            "write_bytes": 2048,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 258,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 2048,
+            "write_bytes": 2048
+          }
+        ]
+      },
+      {
+        "n": 256,
+        "name": "wrong subtraction",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 256,
+        "name": "changed op",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 256,
+        "name": "unsupported",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "unknown operation"],
+        "d1": ["unknown", "unknown operation"]
+      },
+      {
+        "n": 256,
+        "name": "wrong immediate",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "trip count"],
+        "d1": ["unknown", "trip count"]
+      },
+      {
+        "n": 256,
+        "name": "reordered stores",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 0"],
+        "d1": ["wrong", "wrong output term at tile word 0"]
+      },
+      {
+        "n": 256,
+        "name": "changed lane",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "noncontiguous or repeated input"],
+        "d1": ["unknown", "noncontiguous or repeated input"]
+      },
+      {
+        "n": 2048,
+        "name": "coset_pair_8",
+        "closed": [
+          "accept",
+          {
+            "instructions": 2562,
+            "code_bytes": 48,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2562,
+            "code_bytes": 48,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2562,
+            "code_bytes": 48,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "coset_pair_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 2306,
+            "code_bytes": 80,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2306,
+            "code_bytes": 80,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2306,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "coset_offset_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 2306,
+            "code_bytes": 80,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2306,
+            "code_bytes": 80,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2306,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "coset_wide_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "coset_wide_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 1922,
+            "code_bytes": 128,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 1922,
+            "code_bytes": 128,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 1922,
+            "code_bytes": 128,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "coset_pair_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 2178,
+            "code_bytes": 144,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2178,
+            "code_bytes": 144,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2178,
+            "code_bytes": 144,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "unseen0",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "unseen1",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "unseen2",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "unseen3",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "cap-tight",
+        "closed": [
+          "over",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "exact",
+        "closed": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "traffic",
+        "closed": [
+          "over",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "code size",
+        "closed": [
+          "over",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "read_bytes": 16384,
+            "write_bytes": 16384,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 2050,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 16384,
+            "write_bytes": 16384
+          }
+        ]
+      },
+      {
+        "n": 2048,
+        "name": "wrong subtraction",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 2048,
+        "name": "changed op",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 2048,
+        "name": "unsupported",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "unknown operation"],
+        "d1": ["unknown", "unknown operation"]
+      },
+      {
+        "n": 2048,
+        "name": "wrong immediate",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "trip count"],
+        "d1": ["unknown", "trip count"]
+      },
+      {
+        "n": 2048,
+        "name": "reordered stores",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 0"],
+        "d1": ["wrong", "wrong output term at tile word 0"]
+      },
+      {
+        "n": 2048,
+        "name": "changed lane",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "noncontiguous or repeated input"],
+        "d1": ["unknown", "noncontiguous or repeated input"]
+      },
+      {
+        "n": 16384,
+        "name": "coset_pair_8",
+        "closed": [
+          "accept",
+          {
+            "instructions": 20482,
+            "code_bytes": 48,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 20482,
+            "code_bytes": 48,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 20482,
+            "code_bytes": 48,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "coset_pair_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 18434,
+            "code_bytes": 80,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 18434,
+            "code_bytes": 80,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 18434,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "coset_offset_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 18434,
+            "code_bytes": 80,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 18434,
+            "code_bytes": 80,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 18434,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "coset_wide_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "coset_wide_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 15362,
+            "code_bytes": 128,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 15362,
+            "code_bytes": 128,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 15362,
+            "code_bytes": 128,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "coset_pair_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 17410,
+            "code_bytes": 144,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 17410,
+            "code_bytes": 144,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 17410,
+            "code_bytes": 144,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "unseen0",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "unseen1",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "unseen2",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "unseen3",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "cap-tight",
+        "closed": [
+          "over",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "exact",
+        "closed": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "traffic",
+        "closed": [
+          "over",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "code size",
+        "closed": [
+          "over",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "read_bytes": 131072,
+            "write_bytes": 131072,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 16386,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 131072,
+            "write_bytes": 131072
+          }
+        ]
+      },
+      {
+        "n": 16384,
+        "name": "wrong subtraction",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 16384,
+        "name": "changed op",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 16384,
+        "name": "unsupported",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "unknown operation"],
+        "d1": ["unknown", "unknown operation"]
+      },
+      {
+        "n": 16384,
+        "name": "wrong immediate",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "trip count"],
+        "d1": ["unknown", "trip count"]
+      },
+      {
+        "n": 16384,
+        "name": "reordered stores",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 0"],
+        "d1": ["wrong", "wrong output term at tile word 0"]
+      },
+      {
+        "n": 16384,
+        "name": "changed lane",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "noncontiguous or repeated input"],
+        "d1": ["unknown", "noncontiguous or repeated input"]
+      },
+      {
+        "n": 61440,
+        "name": "coset_pair_8",
+        "closed": [
+          "accept",
+          {
+            "instructions": 76802,
+            "code_bytes": 48,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 76802,
+            "code_bytes": 48,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 76802,
+            "code_bytes": 48,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "coset_pair_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 69122,
+            "code_bytes": 80,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 69122,
+            "code_bytes": 80,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 69122,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "coset_offset_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 69122,
+            "code_bytes": 80,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 69122,
+            "code_bytes": 80,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 69122,
+            "code_bytes": 80,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "coset_wide_16",
+        "closed": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "coset_wide_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 57602,
+            "code_bytes": 128,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 57602,
+            "code_bytes": 128,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 57602,
+            "code_bytes": 128,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "coset_pair_32",
+        "closed": [
+          "accept",
+          {
+            "instructions": 65282,
+            "code_bytes": 144,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 65282,
+            "code_bytes": 144,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 65282,
+            "code_bytes": 144,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "unseen0",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "unseen1",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "unseen2",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "unseen3",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "cap-tight",
+        "closed": [
+          "over",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "exact",
+        "closed": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "accept",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "traffic",
+        "closed": [
+          "over",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "code size",
+        "closed": [
+          "over",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "hybrid": [
+          "over",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "read_bytes": 491520,
+            "write_bytes": 491520,
+            "stack_bytes": 0
+          }
+        ],
+        "d1": [
+          "over",
+          {
+            "instructions": 61442,
+            "code_bytes": 72,
+            "stack_bytes": 0,
+            "read_bytes": 491520,
+            "write_bytes": 491520
+          }
+        ]
+      },
+      {
+        "n": 61440,
+        "name": "wrong subtraction",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 61440,
+        "name": "changed op",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 1"],
+        "d1": ["wrong", "wrong output term at tile word 1"]
+      },
+      {
+        "n": 61440,
+        "name": "unsupported",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "unknown operation"],
+        "d1": ["unknown", "unknown operation"]
+      },
+      {
+        "n": 61440,
+        "name": "wrong immediate",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "trip count"],
+        "d1": ["unknown", "trip count"]
+      },
+      {
+        "n": 61440,
+        "name": "reordered stores",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["wrong", "wrong output term at tile word 0"],
+        "d1": ["wrong", "wrong output term at tile word 0"]
+      },
+      {
+        "n": 61440,
+        "name": "changed lane",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "noncontiguous or repeated input"],
+        "d1": ["unknown", "noncontiguous or repeated input"]
+      },
+      {
+        "n": 40,
+        "name": "partial",
+        "closed": ["unknown", "outside template set"],
+        "hybrid": ["unknown", "partial tile"],
+        "d1": ["unknown", "partial tile"]
+      }
+    ]
   }
 }

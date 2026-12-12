@@ -1,248 +1,1052 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coset — Performance budgets for Rust kernels</title>
-<meta name="description" content="Check a loop once. Enforce instruction, memory traffic and size limits on compiled AArch64 kernels. Explore the Coset research prototype and its measurements.">
-<meta name="theme-color" content="#0b0d0e">
-<link rel="canonical" href="https://coset.anveio.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b0d0e'/%3E%3Cpath stroke='%23c0fc65' fill='none' stroke-width='4' d='M32 12a14 14 0 1 0 0 16M27 15a8 8 0 1 0 0 10'/%3E%3C/svg%3E">
-<style>
-:root{color-scheme:dark;--bg:#0b0d0e;--ink:#f4f5ee;--dim:#a2a8a8;--line:#2b2e30;--lime:#bdfa66;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
-*{box-sizing:border-box}
-html{scroll-padding-top:24px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button,input{font:inherit}a,button{touch-action:manipulation}button{cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:5px}
-::selection{background:var(--lime);color:#111}
-.wrap{width:min(1240px,89%);margin:auto}
-nav,footer,.row,.head,.go,.brand,.links,.tags{display:flex;align-items:center}
-nav,footer,.row,.head{justify-content:space-between}
-nav{height:82px;border-bottom:1px solid var(--line)}
-.brand{gap:10px;font-size:26px;font-weight:620;letter-spacing:-.055em}
-.brand svg{width:34px;color:var(--lime)}
-.links,.go{gap:34px;font-size:14px;font-weight:500}
-.links>a,.quiet{color:#c1c6c4}
-.links>a:hover,.quiet:hover,footer a:hover{color:var(--lime)}
-.links .raw{border-left:1px solid #404245;padding-left:30px;color:var(--lime)}
-.raw:after{content:' ↗'}
-.hero{position:relative;display:grid;grid-template-columns:53% 47%;align-items:center;min-height:clamp(500px,43vw,630px);padding:50px 0}
-.copy{z-index:1;position:relative}
-.kicker,small,label,.caption,th,.chip{font:500 11px/1.55 var(--mono);letter-spacing:.105em;text-transform:uppercase}
-.kicker,.caption,small,label,th{color:var(--dim)}
-.kicker{display:flex;align-items:center;gap:12px}
-.kicker:before{content:"";background:var(--lime);width:7px;height:7px;box-shadow:0 0 13px #bdfa6647;border-radius:50%}
-h1,h2,h3,p,figure,dl,dd{margin:0}
-h1,h2,h3{font-weight:535;letter-spacing:-.063em;line-height:1.02;text-wrap:balance}
-h1{font-size:clamp(58px,6.32vw,90px);margin:23px 0 24px}
-em{color:var(--lime);font-style:normal}
-p{color:#afb5b5}
-.copy p{font-size:clamp(17px,1.43vw,20px);max-width:470px;line-height:1.48;letter-spacing:-.016em}
-.go{margin-top:34px;gap:27px;flex-wrap:wrap}
-.cta{padding:13px 19px;background:var(--lime);color:#0b120b;border-radius:7px;font-weight:600;display:inline-flex;gap:23px;align-items:center}
-.cta:hover{background:#d2ff8e}
-.go svg{width:16px}
-.art{position:relative;margin:-5% -5% -5% -8%;aspect-ratio:1.2;background:radial-gradient(ellipse,#7aae3210,transparent 65%)}
-canvas{width:100%;height:100%;position:absolute;inset:0}
-.corner{position:absolute;width:11px;height:11px;border-color:#545c56;border-style:solid;border-width:1px 0 0 1px;top:6%;left:5%}
-.corner.b{left:auto;right:5%;transform:rotate(90deg)}
-.corner.c{top:auto;bottom:6%;transform:rotate(-90deg)}
-.corner.d{top:auto;bottom:6%;left:auto;right:5%;transform:rotate(180deg)}
-.caption{position:absolute;bottom:4.5%;left:10%;font-size:10px;color:#88928b}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);padding:37px 0 41px;border-block:1px solid var(--line)}
-.strip div{padding:0 12%}
-.strip div:first-child{padding-left:0}
-.strip div+div{border-left:1px solid var(--line)}
-dt{font-size:clamp(36px,4.1vw,56px);line-height:1.1;letter-spacing:-.054em;font-variant-numeric:tabular-nums}
-dd{font-size:14px;line-height:1.45;margin-top:11px;color:#abb2b0}
-dd strong{display:block;color:#e9eae4;font-weight:500;margin-bottom:3px}
-section.block{padding:clamp(66px,8vw,112px) 0;border-bottom:1px solid var(--line)}
-h2{font-size:clamp(39px,4.25vw,64px)}h3{font-size:25px;letter-spacing:-.032em}
-.head{gap:35px;margin:20px 0 40px;align-items:end}
-.head p{max-width:435px;font-size:17px}
-small{color:var(--lime)}.lab{display:grid;grid-template-columns:1fr 1fr;border:1px solid #34383a;border-radius:12px;background:#111416;overflow:hidden}
-.lab>div{padding:clamp(22px,3.3vw,48px);min-width:0}
-.lab>div+div{border-left:1px solid #34383a;background:#15191a}
-.controls{display:grid;gap:29px}
-label,.row output{font-size:13px;letter-spacing:.02em;text-transform:none}
-.row output{font:500 16px var(--mono);color:var(--ink)}
-input{display:block;width:100%;height:22px;margin:10px 0 0;accent-color:var(--lime);cursor:pointer}
-.tags{gap:7px;flex-wrap:wrap}
-button{border-radius:5px;padding:8px 11px;color:#b9beba;background:none;border:1px solid #383f40;font-size:13px}
-button:hover,button[aria-pressed=true]{border-color:#a5cb71;color:var(--lime)}
-.chip{display:inline-flex;gap:8px;color:var(--lime);letter-spacing:.06em;background:#bdfa6610;padding:6px 10px;border-radius:4px}
-[data-state=fail] .chip,[data-state=fail] em{color:#ffad89;background:#ff886611}
-.result h3{margin:24px 0 12px}
-.result p{font-size:15px;min-height:4.65em}
-code,.result pre{font:14px/1.65 var(--mono)}
-pre{overflow-wrap:anywhere;margin:22px 0 0;padding-top:16px;border-top:1px solid #34383a;white-space:pre-wrap}
-.note{font-size:13px;color:#989f9f;margin-top:17px}
-.mechanism{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin-top:53px}
-.mechanism div{border-top:1px solid var(--line);padding-top:20px}
-.mechanism h3{margin:23px 0 12px}
-table{width:100%;border-collapse:collapse;font:14px/1.5 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
-th,td{padding:17px 0;border-bottom:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}
-td:last-child{color:var(--lime)}
-tr:last-child{background:linear-gradient(90deg,transparent,#bdfa6609 55%,transparent)}
-details{border-bottom:1px solid var(--line);padding:22px 0}
-summary{cursor:pointer;color:#eff1ee;font-size:17px}
-details p{max-width:800px;margin-top:13px}
-details a{color:var(--lime)}
-footer{padding:35px 0;color:var(--dim);font-size:13px;gap:20px}
-footer .brand{font-size:20px;color:white}
-footer .brand svg{width:25px}
-@media(max-width:960px){.hero{min-height:480px}.copy h1{font-size:6.5vw}.copy p{max-width:360px}.strip div{padding:0 8%}.strip div:last-child{padding-right:0}.head{display:block}.head p{margin-top:18px;max-width:600px}.mechanism{gap:3%}.go{gap:16px}.links{gap:22px}}
-@media(max-width:740px){.wrap{width:89%}nav{height:68px}.links{gap:16px;font-size:13px}.links a:first-child{display:none}.links .raw{padding-left:13px}.brand{font-size:23px;gap:6px}.brand svg{width:29px}
-.hero{display:block;padding:50px 0 34px}.copy h1{font-size:clamp(46px,12vw,74px);margin:20px 0}.copy p{max-width:490px}.go{margin-top:26px;gap:20px;font-size:13px}.cta{padding:12px 15px;gap:11px}.art{max-width:510px;margin:10px auto -7px}.strip{grid-template-columns:1fr;padding:9px 0}.strip div,.strip div:first-child{display:grid;align-items:center;grid-template-columns:40% 60%;padding:22px 0}.strip div+div{border-left:0;border-top:1px solid var(--line)}dd{margin:0;font-size:13px}dt{font-size:clamp(25px,7.7vw,41px)}
-.lab,.mechanism{grid-template-columns:1fr}.lab>div+div{border-left:0;border-top:1px solid #34383a}.mechanism{gap:27px;margin-top:31px}.mechanism h3{margin:12px 0 10px}.caption{font-size:9px}.head{margin-bottom:27px}.head p{font-size:16px}table{font-size:12px}th{font-size:10px;letter-spacing:.01em}td,th{padding:14px 0}footer{flex-wrap:wrap;font-size:12px}footer .brand{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="mark" viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="3.2"><path d="M35 10a18 18 0 1 0 0 20M30 13a12 12 0 1 0 0 14M25 16a6.4 6.4 0 1 0 0 8"/></g></symbol></svg>
-<div class="wrap">
-<nav aria-label="Main"><a class="brand" href="#home"><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#mark"/></svg>Coset</a><div class="links"><a href="#method">How it works</a><a href="#evidence">Benchmarks</a><a href="evidence.json" class="raw">Raw data</a></div></nav>
-<main id="home">
-<section class="hero">
-<div class="copy">
-<div class="kicker">Research preview &nbsp; / &nbsp; AArch64</div>
-<h1>Check once.<br><em>Prove the loop.</em></h1>
-<p>Coset is a language for array kernels you call from Rust. Set hard limits on instructions and bytes read or written. If the machine code exceeds them, the build fails.</p>
-<div class="go"><a class="cta" href="#budget">Try a budget <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 1v15m-7-7 7 7 7-7"/></svg></a><a class="quiet" href="#evidence">See the measurements ↘</a></div>
-</div>
-<figure class="art" aria-label="Illustration of a loop formed by repeated cross sections"><canvas aria-hidden="true" id="orbit"></canvas><i class="corner"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i><figcaption class="caption">Fig. 01 &nbsp; / &nbsp; Repeated structure</figcaption></figure>
-</section>
-<dl class="strip" aria-label="Pilot results for a 61,440-item array kernel">
-<div><dt>5,160<em>×</em></dt><dd><strong>Faster in-process verification</strong>61,440 input pairs vs. full replay</dd></div>
-<div><dt>3,840 <em>→</em> 1</dt><dd><strong>Loop iterations examined</strong>One repeating block covers them all</dd></div>
-<div><dt>6.92<em>×</em></dt><dd><strong>Faster with startup included</strong>193 ms to 28 ms per check</dd></div>
-</dl>
-<section class="block" id="budget">
-<small>01 &nbsp; / &nbsp; Interactive example</small>
-<div class="head"><h2>One instruction over?<br>Build rejected.</h2><p>This kernel turns 30,720 pairs of numbers into 30,720 sums and 30,720 differences. Coset must find machine code that fits both limits.</p></div>
-<div class="lab">
-<div class="controls">
-<div><div class="row"><label for="steps">Instruction limit</label><output id="count" for="steps">35,000</output></div><input type="range" id="steps" min="28000" max="40000" value="35000" step="1"></div>
-<div><div class="row"><label for="size">Code size limit</label><output for="size" id="bytes">80 B</output></div><input type="range" id="size" min="44" max="144" value="80" step="4"></div>
-<div class="tags"><button type="button" data-limits="35000,80">Default</button><button type="button" data-limits="30721,80">One short</button><button type="button" data-limits="30721,128">Allow 128 B</button></div>
-</div>
-<div class="result" aria-live="polite"><span class="chip" id="outcome">Within budget</span><h3 id="choice">Wide loads × 16</h3><p id="detail">30,722 instructions and 72 bytes of machine code. The kernel reads each input once and writes every output exactly once.</p><pre><span id="countline">30,722 instructions</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Coset — Performance budgets for Rust kernels</title>
+    <meta
+      name="description"
+      content="Check a loop once. Enforce instruction, memory traffic and size limits on compiled AArch64 kernels. Explore the Coset research prototype and its measurements."
+    />
+    <meta name="theme-color" content="#0b0d0e" />
+    <link rel="canonical" href="https://coset.anveio.com/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b0d0e'/%3E%3Cpath stroke='%23c0fc65' fill='none' stroke-width='4' d='M32 12a14 14 0 1 0 0 16M27 15a8 8 0 1 0 0 10'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0d0e;
+        --ink: #f4f5ee;
+        --dim: #a2a8a8;
+        --line: #2b2e30;
+        --lime: #bdfa66;
+        --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 24px;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        font:
+          16px/1.55 -apple-system,
+          BlinkMacSystemFont,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      a,
+      button {
+        touch-action: manipulation;
+      }
+      button {
+        cursor: pointer;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 5px;
+      }
+      ::selection {
+        background: var(--lime);
+        color: #111;
+      }
+      .wrap {
+        width: min(1240px, 89%);
+        margin: auto;
+      }
+      nav,
+      footer,
+      .row,
+      .head,
+      .go,
+      .brand,
+      .links,
+      .tags {
+        display: flex;
+        align-items: center;
+      }
+      nav,
+      footer,
+      .row,
+      .head {
+        justify-content: space-between;
+      }
+      nav {
+        height: 82px;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        gap: 10px;
+        font-size: 26px;
+        font-weight: 620;
+        letter-spacing: -0.055em;
+      }
+      .brand svg {
+        width: 34px;
+        color: var(--lime);
+      }
+      .links,
+      .go {
+        gap: 34px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .links > a,
+      .quiet {
+        color: #c1c6c4;
+      }
+      .links > a:hover,
+      .quiet:hover,
+      footer a:hover {
+        color: var(--lime);
+      }
+      .links .raw {
+        border-left: 1px solid #404245;
+        padding-left: 30px;
+        color: var(--lime);
+      }
+      .raw:after {
+        content: " ↗";
+      }
+      .hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: 53% 47%;
+        align-items: center;
+        min-height: clamp(500px, 43vw, 630px);
+        padding: 50px 0;
+      }
+      .copy {
+        z-index: 1;
+        position: relative;
+      }
+      .kicker,
+      small,
+      label,
+      .caption,
+      th,
+      .chip {
+        font: 500 11px/1.55 var(--mono);
+        letter-spacing: 0.105em;
+        text-transform: uppercase;
+      }
+      .kicker,
+      .caption,
+      small,
+      label,
+      th {
+        color: var(--dim);
+      }
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .kicker:before {
+        content: "";
+        background: var(--lime);
+        width: 7px;
+        height: 7px;
+        box-shadow: 0 0 13px #bdfa6647;
+        border-radius: 50%;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure,
+      dl,
+      dd {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 535;
+        letter-spacing: -0.063em;
+        line-height: 1.02;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(58px, 6.32vw, 90px);
+        margin: 23px 0 24px;
+      }
+      em {
+        color: var(--lime);
+        font-style: normal;
+      }
+      p {
+        color: #afb5b5;
+      }
+      .copy p {
+        font-size: clamp(17px, 1.43vw, 20px);
+        max-width: 470px;
+        line-height: 1.48;
+        letter-spacing: -0.016em;
+      }
+      .go {
+        margin-top: 34px;
+        gap: 27px;
+        flex-wrap: wrap;
+      }
+      .cta {
+        padding: 13px 19px;
+        background: var(--lime);
+        color: #0b120b;
+        border-radius: 7px;
+        font-weight: 600;
+        display: inline-flex;
+        gap: 23px;
+        align-items: center;
+      }
+      .cta:hover {
+        background: #d2ff8e;
+      }
+      .go svg {
+        width: 16px;
+      }
+      .art {
+        position: relative;
+        margin: -5% -5% -5% -8%;
+        aspect-ratio: 1.2;
+        background: radial-gradient(ellipse, #7aae3210, transparent 65%);
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+      }
+      .corner {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border-color: #545c56;
+        border-style: solid;
+        border-width: 1px 0 0 1px;
+        top: 6%;
+        left: 5%;
+      }
+      .corner.b {
+        left: auto;
+        right: 5%;
+        transform: rotate(90deg);
+      }
+      .corner.c {
+        top: auto;
+        bottom: 6%;
+        transform: rotate(-90deg);
+      }
+      .corner.d {
+        top: auto;
+        bottom: 6%;
+        left: auto;
+        right: 5%;
+        transform: rotate(180deg);
+      }
+      .caption {
+        position: absolute;
+        bottom: 4.5%;
+        left: 10%;
+        font-size: 10px;
+        color: #88928b;
+      }
+      .strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 37px 0 41px;
+        border-block: 1px solid var(--line);
+      }
+      .strip div {
+        padding: 0 12%;
+      }
+      .strip div:first-child {
+        padding-left: 0;
+      }
+      .strip div + div {
+        border-left: 1px solid var(--line);
+      }
+      dt {
+        font-size: clamp(36px, 4.1vw, 56px);
+        line-height: 1.1;
+        letter-spacing: -0.054em;
+        font-variant-numeric: tabular-nums;
+      }
+      dd {
+        font-size: 14px;
+        line-height: 1.45;
+        margin-top: 11px;
+        color: #abb2b0;
+      }
+      dd strong {
+        display: block;
+        color: #e9eae4;
+        font-weight: 500;
+        margin-bottom: 3px;
+      }
+      section.block {
+        padding: clamp(66px, 8vw, 112px) 0;
+        border-bottom: 1px solid var(--line);
+      }
+      h2 {
+        font-size: clamp(39px, 4.25vw, 64px);
+      }
+      h3 {
+        font-size: 25px;
+        letter-spacing: -0.032em;
+      }
+      .head {
+        gap: 35px;
+        margin: 20px 0 40px;
+        align-items: end;
+      }
+      .head p {
+        max-width: 435px;
+        font-size: 17px;
+      }
+      small {
+        color: var(--lime);
+      }
+      .lab {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border: 1px solid #34383a;
+        border-radius: 12px;
+        background: #111416;
+        overflow: hidden;
+      }
+      .lab > div {
+        padding: clamp(22px, 3.3vw, 48px);
+        min-width: 0;
+      }
+      .lab > div + div {
+        border-left: 1px solid #34383a;
+        background: #15191a;
+      }
+      .controls {
+        display: grid;
+        gap: 29px;
+      }
+      label,
+      .row output {
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        text-transform: none;
+      }
+      .row output {
+        font: 500 16px var(--mono);
+        color: var(--ink);
+      }
+      input {
+        display: block;
+        width: 100%;
+        height: 22px;
+        margin: 10px 0 0;
+        accent-color: var(--lime);
+        cursor: pointer;
+      }
+      .tags {
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      button {
+        border-radius: 5px;
+        padding: 8px 11px;
+        color: #b9beba;
+        background: none;
+        border: 1px solid #383f40;
+        font-size: 13px;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        border-color: #a5cb71;
+        color: var(--lime);
+      }
+      .chip {
+        display: inline-flex;
+        gap: 8px;
+        color: var(--lime);
+        letter-spacing: 0.06em;
+        background: #bdfa6610;
+        padding: 6px 10px;
+        border-radius: 4px;
+      }
+      [data-state="fail"] .chip,
+      [data-state="fail"] em {
+        color: #ffad89;
+        background: #ff886611;
+      }
+      .result h3 {
+        margin: 24px 0 12px;
+      }
+      .result p {
+        font-size: 15px;
+        min-height: 4.65em;
+      }
+      code,
+      .result pre {
+        font: 14px/1.65 var(--mono);
+      }
+      pre {
+        overflow-wrap: anywhere;
+        margin: 22px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid #34383a;
+        white-space: pre-wrap;
+      }
+      .note {
+        font-size: 13px;
+        color: #989f9f;
+        margin-top: 17px;
+      }
+      .mechanism {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6%;
+        margin-top: 53px;
+      }
+      .mechanism div {
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+      }
+      .mechanism h3 {
+        margin: 23px 0 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font: 14px/1.5 var(--mono);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        padding: 17px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td:last-child {
+        color: var(--lime);
+      }
+      tr:last-child {
+        background: linear-gradient(90deg, transparent, #bdfa6609 55%, transparent);
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+        padding: 22px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: #eff1ee;
+        font-size: 17px;
+      }
+      details p {
+        max-width: 800px;
+        margin-top: 13px;
+      }
+      details a {
+        color: var(--lime);
+      }
+      footer {
+        padding: 35px 0;
+        color: var(--dim);
+        font-size: 13px;
+        gap: 20px;
+      }
+      footer .brand {
+        font-size: 20px;
+        color: white;
+      }
+      footer .brand svg {
+        width: 25px;
+      }
+      @media (max-width: 960px) {
+        .hero {
+          min-height: 480px;
+        }
+        .copy h1 {
+          font-size: 6.5vw;
+        }
+        .copy p {
+          max-width: 360px;
+        }
+        .strip div {
+          padding: 0 8%;
+        }
+        .strip div:last-child {
+          padding-right: 0;
+        }
+        .head {
+          display: block;
+        }
+        .head p {
+          margin-top: 18px;
+          max-width: 600px;
+        }
+        .mechanism {
+          gap: 3%;
+        }
+        .go {
+          gap: 16px;
+        }
+        .links {
+          gap: 22px;
+        }
+      }
+      @media (max-width: 740px) {
+        .wrap {
+          width: 89%;
+        }
+        nav {
+          height: 68px;
+        }
+        .links {
+          gap: 16px;
+          font-size: 13px;
+        }
+        .links a:first-child {
+          display: none;
+        }
+        .links .raw {
+          padding-left: 13px;
+        }
+        .brand {
+          font-size: 23px;
+          gap: 6px;
+        }
+        .brand svg {
+          width: 29px;
+        }
+        .hero {
+          display: block;
+          padding: 50px 0 34px;
+        }
+        .copy h1 {
+          font-size: clamp(46px, 12vw, 74px);
+          margin: 20px 0;
+        }
+        .copy p {
+          max-width: 490px;
+        }
+        .go {
+          margin-top: 26px;
+          gap: 20px;
+          font-size: 13px;
+        }
+        .cta {
+          padding: 12px 15px;
+          gap: 11px;
+        }
+        .art {
+          max-width: 510px;
+          margin: 10px auto -7px;
+        }
+        .strip {
+          grid-template-columns: 1fr;
+          padding: 9px 0;
+        }
+        .strip div,
+        .strip div:first-child {
+          display: grid;
+          align-items: center;
+          grid-template-columns: 40% 60%;
+          padding: 22px 0;
+        }
+        .strip div + div {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        dd {
+          margin: 0;
+          font-size: 13px;
+        }
+        dt {
+          font-size: clamp(25px, 7.7vw, 41px);
+        }
+        .lab,
+        .mechanism {
+          grid-template-columns: 1fr;
+        }
+        .lab > div + div {
+          border-left: 0;
+          border-top: 1px solid #34383a;
+        }
+        .mechanism {
+          gap: 27px;
+          margin-top: 31px;
+        }
+        .mechanism h3 {
+          margin: 12px 0 10px;
+        }
+        .caption {
+          font-size: 9px;
+        }
+        .head {
+          margin-bottom: 27px;
+        }
+        .head p {
+          font-size: 16px;
+        }
+        table {
+          font-size: 12px;
+        }
+        th {
+          font-size: 10px;
+          letter-spacing: 0.01em;
+        }
+        td,
+        th {
+          padding: 14px 0;
+        }
+        footer {
+          flex-wrap: wrap;
+          font-size: 12px;
+        }
+        footer .brand {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="mark" viewBox="0 0 40 40">
+        <g fill="none" stroke="currentColor" stroke-width="3.2">
+          <path d="M35 10a18 18 0 1 0 0 20M30 13a12 12 0 1 0 0 14M25 16a6.4 6.4 0 1 0 0 8" />
+        </g>
+      </symbol>
+    </svg>
+    <div class="wrap">
+      <nav aria-label="Main">
+        <a class="brand" href="#home"
+          ><svg aria-hidden="true" viewBox="0 0 40 40"><use href="#mark" /></svg>Coset</a
+        >
+        <div class="links">
+          <a href="#method">How it works</a><a href="#evidence">Benchmarks</a
+          ><a href="evidence.json" class="raw">Raw data</a>
+        </div>
+      </nav>
+      <main id="home">
+        <section class="hero">
+          <div class="copy">
+            <div class="kicker">Research preview &nbsp; / &nbsp; AArch64</div>
+            <h1>Check once.<br /><em>Prove the loop.</em></h1>
+            <p>
+              Coset is a language for array kernels you call from Rust. Set hard limits on
+              instructions and bytes read or written. If the machine code exceeds them, the build
+              fails.
+            </p>
+            <div class="go">
+              <a class="cta" href="#budget"
+                >Try a budget
+                <svg
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  aria-hidden="true"
+                >
+                  <path d="M9 1v15m-7-7 7 7 7-7" /></svg></a
+              ><a class="quiet" href="#evidence">See the measurements ↘</a>
+            </div>
+          </div>
+          <figure class="art" aria-label="Illustration of a loop formed by repeated cross sections">
+            <canvas aria-hidden="true" id="orbit"></canvas><i class="corner"></i
+            ><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i>
+            <figcaption class="caption">Fig. 01 &nbsp; / &nbsp; Repeated structure</figcaption>
+          </figure>
+        </section>
+        <dl class="strip" aria-label="Pilot results for a 61,440-item array kernel">
+          <div>
+            <dt>5,160<em>×</em></dt>
+            <dd>
+              <strong>Faster in-process verification</strong>61,440 input pairs vs. full replay
+            </dd>
+          </div>
+          <div>
+            <dt>3,840 <em>→</em> 1</dt>
+            <dd><strong>Loop iterations examined</strong>One repeating block covers them all</dd>
+          </div>
+          <div>
+            <dt>6.92<em>×</em></dt>
+            <dd><strong>Faster with startup included</strong>193 ms to 28 ms per check</dd>
+          </div>
+        </dl>
+        <section class="block" id="budget">
+          <small>01 &nbsp; / &nbsp; Interactive example</small>
+          <div class="head">
+            <h2>One instruction over?<br />Build rejected.</h2>
+            <p>
+              This kernel turns 30,720 pairs of numbers into 30,720 sums and 30,720 differences.
+              Coset must find machine code that fits both limits.
+            </p>
+          </div>
+          <div class="lab">
+            <div class="controls">
+              <div>
+                <div class="row">
+                  <label for="steps">Instruction limit</label
+                  ><output id="count" for="steps">35,000</output>
+                </div>
+                <input type="range" id="steps" min="28000" max="40000" value="35000" step="1" />
+              </div>
+              <div>
+                <div class="row">
+                  <label for="size">Code size limit</label
+                  ><output for="size" id="bytes">80 B</output>
+                </div>
+                <input type="range" id="size" min="44" max="144" value="80" step="4" />
+              </div>
+              <div class="tags">
+                <button type="button" data-limits="35000,80">Default</button
+                ><button type="button" data-limits="30721,80">One short</button
+                ><button type="button" data-limits="30721,128">Allow 128 B</button>
+              </div>
+            </div>
+            <div class="result" aria-live="polite">
+              <span class="chip" id="outcome">Within budget</span>
+              <h3 id="choice">Wide loads × 16</h3>
+              <p id="detail">
+                30,722 instructions and 72 bytes of machine code. The kernel reads each input once
+                and writes every output exactly once.
+              </p>
+              <pre><span id="countline">30,722 instructions</span>
 <span id="sizeline">72 bytes of code</span>
-<em id="footline">0 bytes of stack</em></pre></div>
-</div>
-<p class="note">This demo filters six previously checked AArch64 implementations. No native code runs in your browser.</p>
-</section>
-<section class="block" id="method">
-<small>02 &nbsp; / &nbsp; How it works</small>
-<div class="head"><h2>One block speaks<br>for the rest.</h2><p>For a counted loop with a regular memory layout, the verifier can show why every trip through the loop does the same work on different data.</p></div>
-<div class="mechanism">
-<div><small>01 &nbsp; / &nbsp; Ownership</small><h3>Rule out collisions.</h3><p>Two writers can share a buffer when their addresses never overlap. Coset checks the index arithmetic and rejects a pair that can write the same word.</p></div>
-<div><small>02 &nbsp; / &nbsp; Machine code</small><h3>Check one block.</h3><p>The verifier follows symbolic inputs through one block of instructions. It checks the value and address of every store, then checks exactly how far each pointer advances.</p></div>
-<div><small>03 &nbsp; / &nbsp; Induction</small><h3>Account for every trip.</h3><p>If the next block starts in the same state at the next slice, the check repeats by induction. Multiply the cost by the trip count and add setup and return.</p></div>
-</div>
-</section>
-<section class="block" id="evidence">
-<small>03 &nbsp; / &nbsp; Pilot measurements</small>
-<div class="head"><h2>More data.<br>Same check.</h2><p>Full replay visits every output. The new verifier stays near 29 microseconds across these five input sizes. The kernel itself runs identical machine code in both tests.</p></div>
-<table aria-label="Verification time by input length">
-<thead><tr><th>Items</th><th>Full replay</th><th>One block</th><th>Speedup</th></tr></thead>
-<tbody>
-<tr><td>32</td><td>68.27 µs</td><td>28.78 µs</td><td>2.37×</td></tr>
-<tr><td>256</td><td>539.03 µs</td><td>29.27 µs</td><td>18.7×</td></tr>
-<tr><td>2,048</td><td>4.91 ms</td><td>29.35 µs</td><td>165×</td></tr>
-<tr><td>16,384</td><td>39.25 ms</td><td>29.69 µs</td><td>1,314×</td></tr>
-<tr><td>61,440</td><td>150.07 ms</td><td>29.09 µs</td><td>5,160×</td></tr>
-</tbody></table>
-<p class="note">One synthetic kernel · Apple silicon · Python 3.13.7 · AArch64 · Median ratios across three processes · Rounded</p>
-<details><summary>What did we measure?</summary><p>We compared two Python checkers using the same compiled bytes. The original Coset 0.1 verifier replays each iteration. The experimental verifier checks a 16-item block and proves that the loop advances by one block. Both agreed on all five resource counts across 14 captured implementations.</p><p>The table excludes parsing and startup. Each process ran five paired timing blocks per size in randomized order. Times are medians of process medians. Speedups are medians of per-process ratios. At 61,440 items, starting a fresh Python process for each check reduced the speedup to 6.92×. <a class="raw" href="evidence.json">Inspect the raw measurements</a></p></details>
-<details><summary>Does the kernel run faster than Rust?</summary><p>Our tests show no general speed advantage. On a separate 30,720-item example, Coset took 4.61 µs and reordered Rust took 4.57 µs. The benefit here is checking what the compiled code will do before it ships.</p></details>
-<details><summary>What can Coset guarantee today?</summary><p>The prototype covers a narrow set of fixed-size unsigned 32-bit array operations and AArch64 instructions. It checks architectural loads, stores, instruction counts, stack use and code size for the kernel itself. Unsupported code stays unverified. Wall-clock time and cache behavior remain outside the contract. The checker is experimental and has not been formally verified.</p></details>
-</section>
-</main>
-<footer><a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>Coset</a><span>Research by <a href="https://anveio.com">Anveio ↗</a></span><a href="#home">Back to top ↑</a></footer>
-</div>
-<script>
-const el = id => document.getElementById(id);
-const limits = [el("steps"),el("size")];
-const versions = [
-  ["Wide loads × 32",28802,128],["Wide loads × 16",30722,72],
-  ["Paired loads × 32",32642,144],["Paired loads × 16",34562,80],
-  ["Offset loads × 16",34562,80],["Paired loads × 8",38402,48]
-];
-const presets = document.querySelectorAll("[data-limits]");
-const fmt = number => number.toLocaleString("en-US");
-function choose(){
- const [n,b]=limits.map(t=>Number(t.value));
- el("count").textContent=fmt(n);el("bytes").textContent=b+" B";
- presets.forEach(t=>t.setAttribute("aria-pressed",String(t.dataset.limits===[n,b].join(","))));
- const fit=versions.find(([,s,z])=>s<=n&&z<=b);
- const cheapest=versions.find(([,s,z])=>z<=b);
- el("outcome").parentElement.dataset.state=fit?"ok":"fail";
- el("outcome").textContent=fit?"✓ Within budget":"× Build rejected";
- el("choice").textContent=fit?fit[0]:"No implementation fits";
- el("detail").textContent=fit?"The kernel reads each input once and writes every output exactly once. Both limits hold.":cheapest?"The best candidate within "+b+" bytes needs "+fmt(cheapest[1]-n)+" more instruction"+(cheapest[1]-n===1?"":"s")+". Increase a limit to admit another schedule.":"The smallest candidate needs 48 bytes. Increase the code size limit.";
- el("countline").textContent=fit?fmt(fit[1])+" instructions used":"Instruction limit   "+fmt(n);
- el("sizeline").textContent=fit?fit[2]+" bytes of code":"Code size limit     "+b+" B";
- el("footline").textContent=fit?"0 bytes of stack":"0 of 6 candidates fit";
-}
-limits.forEach(t=>t.addEventListener("input",choose));
-presets.forEach(t=>t.addEventListener("click",()=>{t.dataset.limits.split(",").forEach((v,i)=>limits[i].value=v);choose()}));
-choose();
-</script>
-<script>
-// A (2,3) torus knot, sampled as a stack of circular sections.
-const canvas = el("orbit");
-const ctx = canvas.getContext("2d");
-const {cos,sin,PI,hypot} = Math;
-function point(t){
- const r=2.14+0.9*cos(3*t), a=2*t-0.26;
- const x=r*cos(a),y=r*sin(a),z=1.35*sin(3*t);
- return [x*.949+z*.315,y*.924+x*.12-z*.363,z*.877-x*.291+y*.381];
-}
-function unit(v){const n=hypot(...v);return v.map(x=>x/n)}
-function cross([a,b,c],[x,y,z]){return [b*z-c*y,c*x-a*z,a*y-b*x]}
-function draw(){
- const width=Math.min(1600,Math.round(canvas.clientWidth*Math.min(devicePixelRatio||1,2)));
- if(!ctx||!width||canvas.width===width&&canvas.height===Math.round(width/1.2))return;
- canvas.width=width;canvas.height=Math.round(width/1.2);
- ctx.setTransform(width/600,0,0,width/600,0,0);
- ctx.fillStyle="#394139";
- for(let y=54;y<452;y+=24)for(let x=48;x<565;x+=24)ctx.fillRect(x,y,1,1);
- const loops=[];
- let xmin=Infinity,ymin=Infinity,xmax=-Infinity,ymax=-Infinity;
- for(let k=0;k<276;k++){
-   const t=k*2*PI/276,p=point(t),d=unit(point(t+.0001).map((v,i)=>v-p[i]));
-   const u=unit(cross(d,[0,0,1])),v=cross(d,u);
-   const radius=.55+.12*cos(3*t+.52);
-   const ring=[];
-   for(let j=0;j<72;j++){
-     const phi=2*PI*j/72;
-     const x=p[0]+radius*(cos(phi)*u[0]+sin(phi)*v[0]);
-     const y=p[1]+radius*(cos(phi)*u[1]+sin(phi)*v[1]);
-     xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);
-     ring.push([x,y]);
-   }
-   loops.push({ring,z:p[2]});
- }
- const scale=Math.min(499/(xmax-xmin),421/(ymax-ymin));
- ctx.translate(300-(xmax+xmin)*scale/2,242-(ymax+ymin)*scale/2);
- loops.sort((a,b)=>a.z-b.z);
- for(const {ring,z} of loops){
-   const light=Math.min(1,Math.max(.1,.58+z*.24));
-   ctx.beginPath();
-   for(const [x,y] of ring)ctx.lineTo(x*scale,y*scale);
-   ctx.closePath();
-   ctx.fillStyle="rgba(11,13,14,.125)";ctx.fill();
-   ctx.lineWidth=1.1;
-   ctx.strokeStyle="rgba("+Math.round(80+117*light)+","+Math.round(135+120*light)+","+Math.round(98+6*light)+","+(.42+light*.55)+")";
-   ctx.stroke();
- }
-}
-draw();
-if(window.ResizeObserver)new ResizeObserver(draw).observe(canvas);
-
-</script>
-</body>
+<em id="footline">0 bytes of stack</em></pre>
+            </div>
+          </div>
+          <p class="note">
+            This demo filters six previously checked AArch64 implementations. No native code runs in
+            your browser.
+          </p>
+        </section>
+        <section class="block" id="method">
+          <small>02 &nbsp; / &nbsp; How it works</small>
+          <div class="head">
+            <h2>One block speaks<br />for the rest.</h2>
+            <p>
+              For a counted loop with a regular memory layout, the verifier can show why every trip
+              through the loop does the same work on different data.
+            </p>
+          </div>
+          <div class="mechanism">
+            <div>
+              <small>01 &nbsp; / &nbsp; Ownership</small>
+              <h3>Rule out collisions.</h3>
+              <p>
+                Two writers can share a buffer when their addresses never overlap. Coset checks the
+                index arithmetic and rejects a pair that can write the same word.
+              </p>
+            </div>
+            <div>
+              <small>02 &nbsp; / &nbsp; Machine code</small>
+              <h3>Check one block.</h3>
+              <p>
+                The verifier follows symbolic inputs through one block of instructions. It checks
+                the value and address of every store, then checks exactly how far each pointer
+                advances.
+              </p>
+            </div>
+            <div>
+              <small>03 &nbsp; / &nbsp; Induction</small>
+              <h3>Account for every trip.</h3>
+              <p>
+                If the next block starts in the same state at the next slice, the check repeats by
+                induction. Multiply the cost by the trip count and add setup and return.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="block" id="evidence">
+          <small>03 &nbsp; / &nbsp; Pilot measurements</small>
+          <div class="head">
+            <h2>More data.<br />Same check.</h2>
+            <p>
+              Full replay visits every output. The new verifier stays near 29 microseconds across
+              these five input sizes. The kernel itself runs identical machine code in both tests.
+            </p>
+          </div>
+          <table aria-label="Verification time by input length">
+            <thead>
+              <tr>
+                <th>Items</th>
+                <th>Full replay</th>
+                <th>One block</th>
+                <th>Speedup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>32</td>
+                <td>68.27 µs</td>
+                <td>28.78 µs</td>
+                <td>2.37×</td>
+              </tr>
+              <tr>
+                <td>256</td>
+                <td>539.03 µs</td>
+                <td>29.27 µs</td>
+                <td>18.7×</td>
+              </tr>
+              <tr>
+                <td>2,048</td>
+                <td>4.91 ms</td>
+                <td>29.35 µs</td>
+                <td>165×</td>
+              </tr>
+              <tr>
+                <td>16,384</td>
+                <td>39.25 ms</td>
+                <td>29.69 µs</td>
+                <td>1,314×</td>
+              </tr>
+              <tr>
+                <td>61,440</td>
+                <td>150.07 ms</td>
+                <td>29.09 µs</td>
+                <td>5,160×</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note">
+            One synthetic kernel · Apple silicon · Python 3.13.7 · AArch64 · Median ratios across
+            three processes · Rounded
+          </p>
+          <details>
+            <summary>What did we measure?</summary>
+            <p>
+              We compared two Python checkers using the same compiled bytes. The original Coset 0.1
+              verifier replays each iteration. The experimental verifier checks a 16-item block and
+              proves that the loop advances by one block. Both agreed on all five resource counts
+              across 14 captured implementations.
+            </p>
+            <p>
+              The table excludes parsing and startup. Each process ran five paired timing blocks per
+              size in randomized order. Times are medians of process medians. Speedups are medians
+              of per-process ratios. At 61,440 items, starting a fresh Python process for each check
+              reduced the speedup to 6.92×.
+              <a class="raw" href="evidence.json">Inspect the raw measurements</a>
+            </p>
+          </details>
+          <details>
+            <summary>What does it cost on a real build?</summary>
+            <p>
+              We compiled and linked a small Rust client against a pre-generated Coset kernel. The
+              new check took 1.66 ms at the median, including reading the executable and writing a
+              receipt. Full replay took 94.71 ms. Across 12 paired rounds with rustc 1.99.1, the new
+              check added 1.1% to total build time. That estimate covers one client on one machine.
+            </p>
+          </details>
+          <details>
+            <summary>Could you just cache the result?</summary>
+            <p>
+              Yes. For a familiar 61,440-pair loop, a Python cache checked the template and new
+              limits in 0.89 µs. Fresh verification took 30.1 µs in that experiment. Its advantage
+              is handling legal code changes. A closed cache admitted 35 of 55 valid examples.
+              Falling back to the verifier admitted all 55. Starting a fresh Python process erased
+              the cache speedup.
+            </p>
+          </details>
+          <details>
+            <summary>Does the kernel run faster than Rust?</summary>
+            <p>
+              Our tests show no general speed advantage. On a separate 30,720-item example, Coset
+              took 4.61 µs and reordered Rust took 4.57 µs. The benefit here is checking what the
+              compiled code will do before it ships.
+            </p>
+          </details>
+          <details>
+            <summary>What can Coset guarantee today?</summary>
+            <p>
+              The prototype covers a narrow set of fixed-size unsigned 32-bit array operations and
+              AArch64 instructions. It checks architectural loads, stores, instruction counts, stack
+              use and code size for the kernel itself. Unsupported code stays unverified. Wall-clock
+              time and cache behavior remain outside the contract. The checker is experimental and
+              has not been formally verified.
+            </p>
+          </details>
+        </section>
+      </main>
+      <footer>
+        <a class="brand" href="#home"
+          ><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark" /></svg>Coset</a
+        ><span>Research by <a href="https://anveio.com">Anveio ↗</a></span
+        ><a href="#home">Back to top ↑</a>
+      </footer>
+    </div>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const limits = [el("steps"), el("size")];
+      const versions = [
+        ["Wide loads × 32", 28802, 128],
+        ["Wide loads × 16", 30722, 72],
+        ["Paired loads × 32", 32642, 144],
+        ["Paired loads × 16", 34562, 80],
+        ["Offset loads × 16", 34562, 80],
+        ["Paired loads × 8", 38402, 48],
+      ];
+      const presets = document.querySelectorAll("[data-limits]");
+      const fmt = (number) => number.toLocaleString("en-US");
+      function choose() {
+        const [n, b] = limits.map((t) => Number(t.value));
+        el("count").textContent = fmt(n);
+        el("bytes").textContent = b + " B";
+        presets.forEach((t) =>
+          t.setAttribute("aria-pressed", String(t.dataset.limits === [n, b].join(","))),
+        );
+        const fit = versions.find(([, s, z]) => s <= n && z <= b);
+        const cheapest = versions.find(([, s, z]) => z <= b);
+        el("outcome").parentElement.dataset.state = fit ? "ok" : "fail";
+        el("outcome").textContent = fit ? "✓ Within budget" : "× Build rejected";
+        el("choice").textContent = fit ? fit[0] : "No implementation fits";
+        el("detail").textContent = fit
+          ? "The kernel reads each input once and writes every output exactly once. Both limits hold."
+          : cheapest
+            ? "The best candidate within " +
+              b +
+              " bytes needs " +
+              fmt(cheapest[1] - n) +
+              " more instruction" +
+              (cheapest[1] - n === 1 ? "" : "s") +
+              ". Increase a limit to admit another schedule."
+            : "The smallest candidate needs 48 bytes. Increase the code size limit.";
+        el("countline").textContent = fit
+          ? fmt(fit[1]) + " instructions used"
+          : "Instruction limit   " + fmt(n);
+        el("sizeline").textContent = fit
+          ? fit[2] + " bytes of code"
+          : "Code size limit     " + b + " B";
+        el("footline").textContent = fit ? "0 bytes of stack" : "0 of 6 candidates fit";
+      }
+      limits.forEach((t) => t.addEventListener("input", choose));
+      presets.forEach((t) =>
+        t.addEventListener("click", () => {
+          t.dataset.limits.split(",").forEach((v, i) => (limits[i].value = v));
+          choose();
+        }),
+      );
+      choose();
+    </script>
+    <script>
+      // A (2,3) torus knot, sampled as a stack of circular sections.
+      const canvas = el("orbit");
+      const ctx = canvas.getContext("2d");
+      const { cos, sin, PI, hypot } = Math;
+      function point(t) {
+        const r = 2.14 + 0.9 * cos(3 * t),
+          a = 2 * t - 0.26;
+        const x = r * cos(a),
+          y = r * sin(a),
+          z = 1.35 * sin(3 * t);
+        return [
+          x * 0.949 + z * 0.315,
+          y * 0.924 + x * 0.12 - z * 0.363,
+          z * 0.877 - x * 0.291 + y * 0.381,
+        ];
+      }
+      function unit(v) {
+        const n = hypot(...v);
+        return v.map((x) => x / n);
+      }
+      function cross([a, b, c], [x, y, z]) {
+        return [b * z - c * y, c * x - a * z, a * y - b * x];
+      }
+      function draw() {
+        const width = Math.min(
+          1600,
+          Math.round(canvas.clientWidth * Math.min(devicePixelRatio || 1, 2)),
+        );
+        if (!ctx || !width || (canvas.width === width && canvas.height === Math.round(width / 1.2)))
+          return;
+        canvas.width = width;
+        canvas.height = Math.round(width / 1.2);
+        ctx.setTransform(width / 600, 0, 0, width / 600, 0, 0);
+        ctx.fillStyle = "#394139";
+        for (let y = 54; y < 452; y += 24)
+          for (let x = 48; x < 565; x += 24) ctx.fillRect(x, y, 1, 1);
+        const loops = [];
+        let xmin = Infinity,
+          ymin = Infinity,
+          xmax = -Infinity,
+          ymax = -Infinity;
+        for (let k = 0; k < 276; k++) {
+          const t = (k * 2 * PI) / 276,
+            p = point(t),
+            d = unit(point(t + 0.0001).map((v, i) => v - p[i]));
+          const u = unit(cross(d, [0, 0, 1])),
+            v = cross(d, u);
+          const radius = 0.55 + 0.12 * cos(3 * t + 0.52);
+          const ring = [];
+          for (let j = 0; j < 72; j++) {
+            const phi = (2 * PI * j) / 72;
+            const x = p[0] + radius * (cos(phi) * u[0] + sin(phi) * v[0]);
+            const y = p[1] + radius * (cos(phi) * u[1] + sin(phi) * v[1]);
+            xmin = Math.min(xmin, x);
+            xmax = Math.max(xmax, x);
+            ymin = Math.min(ymin, y);
+            ymax = Math.max(ymax, y);
+            ring.push([x, y]);
+          }
+          loops.push({ ring, z: p[2] });
+        }
+        const scale = Math.min(499 / (xmax - xmin), 421 / (ymax - ymin));
+        ctx.translate(300 - ((xmax + xmin) * scale) / 2, 242 - ((ymax + ymin) * scale) / 2);
+        loops.sort((a, b) => a.z - b.z);
+        for (const { ring, z } of loops) {
+          const light = Math.min(1, Math.max(0.1, 0.58 + z * 0.24));
+          ctx.beginPath();
+          for (const [x, y] of ring) ctx.lineTo(x * scale, y * scale);
+          ctx.closePath();
+          ctx.fillStyle = "rgba(11,13,14,.125)";
+          ctx.fill();
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle =
+            "rgba(" +
+            Math.round(80 + 117 * light) +
+            "," +
+            Math.round(135 + 120 * light) +
+            "," +
+            Math.round(98 + 6 * light) +
+            "," +
+            (0.42 + light * 0.55) +
+            ")";
+          ctx.stroke();
+        }
+      }
+      draw();
+      if (window.ResizeObserver) new ResizeObserver(draw).observe(canvas);
+    </script>
+  </body>
 </html>
