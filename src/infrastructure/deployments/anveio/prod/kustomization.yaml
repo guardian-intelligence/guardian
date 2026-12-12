@@ -6,3 +6,19 @@ resources:
   - secrets.yaml
   - networkpolicy.yaml
   - root-ingress-networkpolicy.yaml
+  - inference.yaml
+configMapGenerator:
+  - name: coset-serve-code
+    namespace: tenant-guardian-prod
+    files:
+      - serve/backend.py
+      - serve/catalog.py
+      - serve/controller.py
+      - serve/dispatch.py
+      - serve/image.py
+      - serve/install.py
+      - serve/launch.py
+      - serve/normal.weights
+      - serve/privacy.txt
+      - serve/server.py
+      - serve/telemetry.py
