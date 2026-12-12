@@ -1,8 +1,8 @@
-// anveio.com/agent's origin: serves the `vp build` output in ../dist with no
+// Origin for anveio.com/agent and coset.anveio.com. It serves the `vp build` output in ../dist with no
 // dependencies beyond node: builtins. The ingress sends it /agent/**, the
 // Google sign-in landing page under /oauth/ (its registered redirect URI stays
 // at the site root), /privacy, /cal and the whole www host; the home page is
-// anveio-web's. Every file is read into memory at
+// anveio-web's. Coset serves two files on its own host. Every file is read into memory at
 // startup and requests are answered from that table only, so no request path
 // ever reaches the filesystem and traversal has nothing to escape into.
 import { createHash } from "node:crypto";
@@ -113,13 +113,18 @@ function resolve(path) {
   const rest = path.slice(BASE.length) || "/";
   if (rest === "/") return index;
   // The sign-in landing page has one URL, the registered one.
-  if (rest.startsWith("/oauth/")) return undefined;
+  if (rest.startsWith("/oauth/") || rest.startsWith("/coset/")) return undefined;
   const file = files.get(rest);
   if (file) return file;
   // Client-side routes have no extension; anything with one is a real miss.
   const last = rest.slice(rest.lastIndexOf("/") + 1);
   return last.includes(".") ? undefined : index;
 }
+
+const cosetFiles = new Map([
+  ["/", files.get("/coset/index.html")],
+  ["/evidence.json", files.get("/coset/evidence.json")],
+]);
 
 let draining = false;
 
@@ -144,11 +149,14 @@ const server = createServer((req, res) => {
   if (reqHost === `www.${canonicalHost}`) {
     return redirect(req, res, `https://${canonicalHost}${path}${url.search}`);
   }
+  const coset = reqHost === "coset.anveio.com";
   // The prototype lived at /cal, then at the site root, before /agent.
-  if (path === "/cal" || path.startsWith("/cal/"))
+  if (!coset && (path === "/cal" || path.startsWith("/cal/")))
     return redirect(req, res, `${BASE}${url.search}`);
 
-  const file = resolve(path);
+  // The standalone Coset origin has its own exact file allowlist. Never serve
+  // the contact card, client-side fallback, or OAuth return page on it.
+  const file = coset ? cosetFiles.get(path) : resolve(path);
   if (!file) return text(req, res, 404, "Not found");
 
   const headers = {
