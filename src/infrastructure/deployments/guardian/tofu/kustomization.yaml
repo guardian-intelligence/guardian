@@ -10,6 +10,7 @@ resources:
   - cronjob-guardian-mgmt-edge-policy.yaml
   - cronjob-guardian-github.yaml
   - cronjob-guardian-mgmt-dns.yaml
+  - job-guardian-mgmt-dns-coset.yaml
   - job-guardian-mgmt-dns-public-edge-cutover.yaml
   - cronjob-guardian-mgmt-cloudflare-tokens.yaml
   - cronjob-guardian-mgmt.yaml
