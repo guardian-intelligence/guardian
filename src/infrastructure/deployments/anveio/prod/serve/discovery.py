@@ -13,8 +13,7 @@ from catalog import MODEL, provider_models
 import smoke
 
 ROOT = Path(__file__).parent
-ORIGIN = "https://anveio.com"
-ARMS = {"weighted": ORIGIN + "/v1", "baseline": ORIGIN + "/baseline/v1"}
+ARMS = dict(zip(("weighted", "baseline"), smoke.BASES, strict=True))
 CTYPE = "application/json"
 PLAIN = "text/plain; charset=utf-8"
 
@@ -35,11 +34,11 @@ def probe(publish, pause=sleep, attempts=16):
     # Once per discovery pod, wait for each route before spending inference
     # tokens. No retries after either POST. A failed check needs investigation.
     states = {name: "waiting" for name in ARMS}
-    results = {}
+    results, issues = {}, {}
 
     def snapshot():
         publish(encode(dict(model=MODEL, checked_at=datetime.now(timezone.utc).isoformat(),
-                            synthetic=True, endpoints=states,
+                            synthetic=True, endpoints=states, probe_errors=issues,
                             json_and_stream_match_across_hosts=(
                                 results["weighted"] == results["baseline"]
                                 if len(results) == len(ARMS) else None))))
@@ -50,10 +49,12 @@ def probe(publish, pause=sleep, attempts=16):
                 continue
             try:
                 smoke.available(base)
-            except Exception:
+            except Exception as e:
+                issues[arm] = str(e) if isinstance(e, smoke.ProbeError) else "invalid_catalog"
                 if i == attempts-1:
-                    states[arm] = "not_ready"
+                    states[arm] = "probe_unavailable"
                 continue
+            issues.pop(arm,None)
             states[arm] = "testing"
             snapshot()
             try:
@@ -63,7 +64,8 @@ def probe(publish, pause=sleep, attempts=16):
                     raise ValueError("Mismatched responses")
                 results[arm] = normal
                 states[arm] = "passed"
-            except Exception:
+            except Exception as e:
+                issues[arm] = str(e) if isinstance(e, smoke.ProbeError) else "invalid_response"
                 states[arm] = "failed"
         snapshot()
         if "waiting" not in states.values():
