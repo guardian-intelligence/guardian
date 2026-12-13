@@ -27,6 +27,7 @@ spec:
           - anveio-web-primary
           - coset-serve
           - coset-baseline
+          - coset-discovery
   ingress:
     - fromEntities:
         - host

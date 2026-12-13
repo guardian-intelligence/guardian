@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coset-discovery
+  namespace: tenant-guardian-prod
+  labels: &labels
+    app.kubernetes.io/name: coset-discovery
+    app.kubernetes.io/part-of: guardian
+    app.kubernetes.io/component: coset-discovery
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: coset-discovery
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      priorityClassName: guardian-standard
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: discovery
+          image: docker.io/library/python:3.14-trixie@sha256:66092eb6ee511638a8923191cfb9e508740ab7c40c2b38e34e00d3b890ff2947
+          command: ["python3", "-B", "/app/discovery.py"]
+          workingDir: /app
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 64Mi
+              ephemeral-storage: 16Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+              ephemeral-storage: 64Mi
+          readinessProbe:
+            httpGet: &health
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: *health
+            periodSeconds: 20
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: code
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: code
+          configMap:
+            name: coset-discovery-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: coset-discovery
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: coset-discovery
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: coset-discovery
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
