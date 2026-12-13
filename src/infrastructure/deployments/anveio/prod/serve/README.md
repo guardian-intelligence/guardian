@@ -3,7 +3,9 @@
 The Anveio apex routes exact paths to two inference deployments and a small
 document service. Each runs one replica.
 The site, contact flow, privacy page and Coset research subdomain are unchanged.
-The inference pods must run on distinct nodes. Both use the same pinned Qwen 4B image and
+The inference pods must run on distinct nodes. The weighted arm shares the
+existing Coset worker at background priority. The baseline runs on the
+management host. Neither host is reserved for this experiment. Both use the same pinned Qwen 4B image and
 CPU engine, no prompt cache, greedy sampling, two private contexts and the
 same 512-token window. The only experimental variable is how the admission and
 token scheduling decisions are evaluated. The baseline runs direct Python

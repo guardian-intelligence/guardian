@@ -24,9 +24,17 @@ spec:
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
-      priorityClassName: guardian-standard
+      # The only other active node is the shared Coset and game worker.
+      # Follow the proof worker's placement and non-preempting class.
+      priorityClassName: coset-background
       nodeSelector:
         kubernetes.io/arch: amd64
+        kubernetes.io/hostname: ash-worker0
+      tolerations:
+        - key: guardian.dev/dedicated
+          operator: Equal
+          value: wum
+          effect: NoSchedule
       affinity:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
