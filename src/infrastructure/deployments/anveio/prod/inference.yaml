@@ -24,9 +24,17 @@ spec:
     spec:
       automountServiceAccountToken: false
       enableServiceLinks: false
-      priorityClassName: guardian-standard
+      # The only other active node is the shared Coset and game worker.
+      # Follow the proof worker's placement and non-preempting class.
+      priorityClassName: coset-background
       nodeSelector:
         kubernetes.io/arch: amd64
+        kubernetes.io/hostname: ash-worker0
+      tolerations:
+        - key: guardian.dev/dedicated
+          operator: Equal
+          value: wum
+          effect: NoSchedule
       affinity:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -272,8 +280,8 @@ spec:
       port: 80
       targetPort: http
 ---
-# The installer requires public HTTPS. The pod shares this egress policy
-# for its lifetime. The root ingress policy admits only HTTP on port 8080.
+# The installer and the discovery canary require public HTTPS. Each pod
+# shares this egress policy for its lifetime. Root ingress uses port 8080.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -285,8 +293,12 @@ metadata:
     guardian.dev/stage: prod
 spec:
   endpointSelector:
-    matchLabels:
-      app.kubernetes.io/component: coset-inference
+    matchExpressions:
+      - key: app.kubernetes.io/component
+        operator: In
+        values:
+          - coset-inference
+          - coset-discovery
   enableDefaultDeny:
     ingress: true
     egress: true
@@ -370,13 +382,23 @@ spec:
             backend: *weighted
           - path: /models
             pathType: Exact
-            backend: *weighted
+            backend: &discovery
+              service:
+                name: coset-discovery
+                port:
+                  number: 80
           - path: /chat/completions
             pathType: Exact
             backend: *weighted
           - path: /inference-privacy
             pathType: Exact
-            backend: *weighted
+            backend: *discovery
+          - path: /inference-terms
+            pathType: Exact
+            backend: *discovery
+          - path: /inference-check
+            pathType: Exact
+            backend: *discovery
           - path: /baseline/v1/models
             pathType: Exact
             backend: &baseline

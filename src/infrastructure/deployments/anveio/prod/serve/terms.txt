@@ -1,0 +1,17 @@
+Anveio Foundation | Inference pilot terms
+
+This free experimental service provides text generation for testing and
+research. We do not guarantee uptime, capacity or correct answers. Check
+outputs before relying on them.
+
+Submit only non-sensitive text that you have permission to share. Do not
+send secrets, personal information or confidential material. Do not misuse
+the service, disrupt it, evade limits or try to access other users' data.
+
+We limit requests, tokens and concurrent jobs. Requests may be refused,
+including when the service is busy. We may pause or end the pilot.
+
+The inference privacy policy explains how we handle requests and data.
+https://anveio.com/inference-privacy
+
+Contact shovon@anveio.com about this pilot.

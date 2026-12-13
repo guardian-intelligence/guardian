@@ -1,8 +1,11 @@
 # Anveio inference pilot
 
-The Anveio apex routes nine exact paths to two one-replica deployments.
+The Anveio apex routes exact paths to two inference deployments and a small
+document service. Each runs one replica.
 The site, contact flow, privacy page and Coset research subdomain are unchanged.
-They must run on distinct nodes. Both use the same pinned Qwen 4B image and
+The inference pods must run on distinct nodes. The weighted arm shares the
+existing Coset worker at background priority. The baseline runs on the
+management host. Neither host is reserved for this experiment. Both use the same pinned Qwen 4B image and
 CPU engine, no prompt cache, greedy sampling, two private contexts and the
 same 512-token window. The only experimental variable is how the admission and
 token scheduling decisions are evaluated. The baseline runs direct Python
@@ -14,7 +17,8 @@ the GGUF. Neither endpoint forwards requests to the other.
 | /v1/chat/completions, /v1/models, /v1/health | Weighted controller |
 | /baseline/v1/chat/completions, /baseline/v1/models, /baseline/v1/health | Direct reference |
 | /models, /chat/completions | Provider feed and chat route |
-| /inference-privacy | Plain-text pilot policy |
+| /inference-privacy, /inference-terms | Pilot data policy and terms |
+| /inference-check | Last synthetic startup result, no live traffic data |
 
 The provider feed is free and marked unready until onboarding and capacity
 testing. Both public paths require the authenticated ingress to set the
@@ -56,7 +60,14 @@ Init uses bounded downloads and verifies the archive and checkpoint. A corrupt
 model cache is discarded before a retry. Check init logs if either pod fails
 to become ready within the ten-minute Flux timeout.
 
-After Flux convergence run `python3 -B smoke.py` once. This sends two
+The discovery pod serves the provider catalog and policies even while the
+inference pods are unavailable. On startup it polls each public models route
+up to 16 times, 45 seconds apart, and submits at most one fixed JSON request
+and one fixed stream request per available endpoint. A read of the report
+cannot trigger any work. It reports startup observations only. Check the
+health routes for current readiness. Exclude startup checks from energy runs.
+
+To repeat the canary manually run `python3 -B smoke.py` once. This sends two
 synthetic requests per endpoint in opposite order, checking JSON, SSE
 termination, the known answer, output parity and token accounting.
 

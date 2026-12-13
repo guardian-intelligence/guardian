@@ -7,6 +7,7 @@ resources:
   - networkpolicy.yaml
   - root-ingress-networkpolicy.yaml
   - inference.yaml
+  - discovery.yaml
 configMapGenerator:
   - name: coset-serve-code
     namespace: tenant-guardian-prod
@@ -22,3 +23,12 @@ configMapGenerator:
       - serve/privacy.txt
       - serve/server.py
       - serve/telemetry.py
+  - name: coset-discovery-code
+    namespace: tenant-guardian-prod
+    files:
+      - serve/catalog.py
+      - serve/discovery.py
+      - serve/privacy.txt
+      - serve/smoke.py
+      - serve/terms.txt
+      - serve/wire.py
