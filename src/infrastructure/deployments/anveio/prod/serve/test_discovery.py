@@ -1,5 +1,4 @@
 """Discovery and bounded probing tests without public requests."""
-from io import BytesIO
 import json
 import socket
 from types import SimpleNamespace
@@ -46,7 +45,7 @@ class Public(TestCase):
                 smoke,'check',return_value=('Paris','stop',{})) as run:
             discovery.probe(publish,lambda n:None,3)
         self.assertEqual((seen.call_count,run.call_count),(4,2))
-        self.assertEqual(reports[-1]['endpoints'],dict(weighted='not_ready',baseline='passed'))
+        self.assertEqual(reports[-1]['endpoints'],dict(weighted='probe_unavailable',baseline='passed'))
         self.assertIsNone(reports[-1]['json_and_stream_match_across_hosts'])
         with patch.object(smoke,'available'), patch.object(smoke,'check',side_effect=ValueError) as run:
             discovery.probe(publish,lambda n:None,3)
@@ -55,25 +54,36 @@ class Public(TestCase):
 
     def test_real_parsers(self):
         replies = []
-        usage = dict(prompt_tokens=29,completion_tokens=2,total_tokens=31)
+        usage = dict(prompt_tokens=27,completion_tokens=5,total_tokens=32)
         common = dict(model='coset/qwen3-4b',id='fixed')
-        item = dict(**common,choices=[dict(message=dict(content='Paris'),finish_reason='stop')],usage=usage)
-        chunks = [dict(**common,choices=[dict(delta=dict(content='Paris'),finish_reason=None)]),
+        item = dict(**common,choices=[dict(message=dict(content='Hello, world!'),finish_reason='stop')],usage=usage)
+        chunks = [dict(**common,choices=[dict(delta=dict(content='Hello, world!'),finish_reason=None)]),
                   dict(**common,choices=[dict(delta={},finish_reason='stop')]),
                   dict(**common,choices=[],usage=usage)]
         stream = b''.join(b'data: '+json.dumps(c).encode()+b'\n\n' for c in chunks)
-        def send(request,timeout):
-            if isinstance(request,str):
-                return BytesIO(discovery.DOCUMENTS['/models'][1])
-            self.assertIn(request.full_url,[a+'/chat/completions' for a in discovery.ARMS.values()])
-            payload=json.loads(request.data)
-            self.assertEqual(payload['max_tokens'],8)
-            if payload['stream']:
-                return BytesIO(stream+b'data: [DONE]\n\n')
-            return BytesIO(json.dumps(item).encode())
-        with patch.object(smoke,'urlopen',side_effect=send):
+        def send(cmd, input, capture_output, timeout):
+            url = cmd[-1]
+            body = discovery.DOCUMENTS['/models'][1]
+            if input:
+                self.assertIn(url,[a+'/chat/completions' for a in discovery.ARMS.values()])
+                payload = json.loads(input)
+                self.assertEqual(payload['max_tokens'],8)
+                body = stream+b'data: [DONE]\n\n' if payload['stream'] else json.dumps(item).encode()
+            return SimpleNamespace(stdout=body+b'\n200',returncode=0)
+        with patch.object(smoke.subprocess,'run',side_effect=send):
             discovery.probe(replies.append)
         self.assertTrue(json.loads(replies[-1])['json_and_stream_match_across_hosts'])
-        with patch.object(smoke,'urlopen',return_value=BytesIO(stream)):
-            with self.assertRaises(RuntimeError):
+        with patch.object(smoke,'fetch',return_value=stream):
+            with self.assertRaises(smoke.ProbeError):
                 smoke.check(discovery.ARMS['weighted'],True)
+
+    def test_only_failure_categories_escape(self):
+        reports = []
+        for rc,label in [(0,'http_503'),(6,'dns'),(28,'timeout'),(60,'tls')]:
+            error = SimpleNamespace(stdout=b'private detail\n503',returncode=rc)
+            with patch.object(smoke.subprocess,'run',return_value=error):
+                discovery.probe(reports.append,attempts=1)
+            self.assertNotIn(b'private detail',reports[-1])
+            self.assertEqual(json.loads(reports[-1])['probe_errors']['weighted'],label)
+        with self.assertRaises(ValueError):
+            smoke.fetch('https://example.invalid/models')

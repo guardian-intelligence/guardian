@@ -65,7 +65,11 @@ inference pods are unavailable. On startup it polls each public models route
 up to 16 times, 45 seconds apart, and submits at most one fixed JSON request
 and one fixed stream request per available endpoint. A read of the report
 cannot trigger any work. It reports startup observations only. Check the
-health routes for current readiness. Exclude startup checks from energy runs.
+health routes for current readiness. The probe compares the exact text
+`Hello, world!`, finish reason and 27 input / 5 output tokens in both modes.
+`probe_unavailable` describes a failed check from inside the cluster. It
+does not establish that the public service is down. Only bounded error
+categories and HTTP status codes are exposed. Exclude startup checks from energy runs.
 
 To repeat the canary manually run `python3 -B smoke.py` once. This sends two
 synthetic requests per endpoint in opposite order, checking JSON, SSE
