@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#122e36" />
+    <title>Breakwater · Tidal Baths</title>
+    <link rel="canonical" href="https://anveio.com/afterlight-clone-named-by-astra-6-3" />
+    <meta
+      name="description"
+      content="Explore a seaside pool at sunset. Jump from ten metres, swim with the fish, or change your mind halfway up a ladder."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Breakwater · Tidal Baths" />
+    <meta
+      property="og:description"
+      content="Dive from the ten-metre board and climb back out. Play in your browser with a keyboard or touch controls."
+    />
+    <meta property="og:url" content="https://anveio.com/afterlight-clone-named-by-astra-6-3" />
+    <meta property="og:image" content="https://anveio.com/breakwater/terrace.jpg" />
+    <meta
+      property="og:image:alt"
+      content="A sunset over Breakwater’s tidal pool, lighthouse and diving platform."
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/breakwater/style.css?v=1.3" />
+    <script type="module" src="/breakwater/game.js?v=1.3"></script>
+  </head>
+  <body>
+    <noscript>Breakwater needs JavaScript and WebGL 2. Please enable JavaScript to play.</noscript>
+    <canvas
+      id="world"
+      aria-label="Breakwater, a sea bathing terrace at sunset"
+      tabindex="0"
+    ></canvas>
+    <div id="veil"></div>
+    <header id="top" hidden>
+      <div class="mark">
+        <svg viewBox="0 0 48 36" aria-hidden="true">
+          <path
+            d="M6 18a18 18 0 0 1 36 0M2 20q6-4 11 0t11 0t11 0t11 0M2 26q6-4 11 0t11 0t11 0t11 0M2 32q6-4 11 0t11 0t11 0t11 0"
+          /></svg
+        >Tidal Baths
+      </div>
+      <div class="actions">
+        <button class="round" id="headset" hidden title="Enter VR" aria-label="Enter VR">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 6h14q2 0 2 2v8q0 2-2 2h-3l-3-3h-2l-3 3H5q-2 0-2-2V8q0-2 2-2Z" />
+            <circle cx="8" cy="11" r="1.3" />
+            <circle cx="16" cy="11" r="1.3" />
+          </svg>
+        </button>
+        <button id="compare" title="Compare the ladder exits (X)">Compare climbs</button>
+        <button
+          class="round"
+          id="sound"
+          title="Toggle ocean sound"
+          aria-label="Ocean sound"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-5v16l-5-5H3z" />
+            <path id="soundIcon" d="M16 10l5 5m-5 0l5-5" />
+          </svg>
+        </button>
+        <button class="round" id="tune" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h4m4 0h10M3 17h10m4 0h4" />
+            <circle cx="9" cy="7" r="2.4" />
+            <circle cx="15" cy="17" r="2.4" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="intro" hidden>
+      <div>
+        <h1>Breakwater</h1>
+        <div class="row">
+          <button class="play" id="start">
+            <svg viewBox="0 0 20 20"><path d="m4 3 12 7-12 7z" /></svg>Explore
+          </button>
+          <div class="pick">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.7" /></svg
+            ><select id="arrival" aria-label="Starting point"></select
+            ><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          </div>
+        </div>
+      </div>
+      <div class="keys">
+        <span><kbd>WASD</kbd> Move</span><span><kbd>Mouse</kbd> Look</span
+        ><span><kbd>7</kbd> High dive</span><span><kbd>Space</kbd> Jump</span
+        ><span><kbd>C</kbd> Dive</span><span><kbd>Esc</kbd> Pause</span>
+      </div>
+    </main>
+    <section id="comparison" aria-label="Ladder comparison" hidden>
+      <b>Before</b><b id="after">After</b>
+      <button class="round" id="leave" aria-label="Leave comparison">
+        <svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" /></svg>
+      </button>
+      <div>
+        <span id="press"><kbd>E</kbd> Climb</span
+        ><button class="play" id="tryClimb">Try it yourself</button>
+      </div>
+    </section>
+    <div id="walk" hidden>
+      <button class="round" id="pause" aria-label="Pause">
+        <svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3" /></svg>
+      </button>
+      <i id="aim"></i>
+      <div><button id="ladderHint" hidden></button></div>
+      <div id="touch">
+        <div id="pad"><div id="stick"></div></div>
+        <div class="row">
+          <button id="sink" class="round" aria-label="Dive">Dive</button
+          ><button id="rise" class="round" aria-label="Jump or surface">Up</button
+          ><button class="round" id="light" aria-label="Flashlight">
+            <svg viewBox="0 0 24 24"><path d="M5 3h14v4l-4 5v9H9v-9L5 7zM5 7h14m-7 6v2" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <section id="panel" hidden aria-label="Camera and lighting">
+      <header>
+        <h2 id="panelTitle">Settings</h2>
+        <button class="round" id="close" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" /></svg>
+        </button>
+      </header>
+      <label
+        >Resolution<select id="scale">
+          <option value=".5">Performance</option>
+          <option value=".64">Smooth</option>
+          <option value=".76" selected>Balanced</option>
+          <option value="1">Native</option>
+          <option value="1.5">Supersample</option>
+        </select></label
+      >
+      <div id="graphicsInfo"></div>
+      <div id="settings"></div>
+      <p>
+        Move with WASD and look with the mouse, drag or arrow keys. Hold Shift to run, C to crouch
+        or dive, and Space to jump, surface or climb out. E climbs or descends a nearby ladder.
+        Press E again to reverse. F toggles the flashlight. G toggles bounced light. P saves a
+        still. Press 6 to return to the West ladder. Press 7 then Space for the high dive. Press 0
+        then E to ride the lift. M toggles sound. On the title screen, X compares both climbs.
+      </p>
+      <footer>
+        <button id="home">Start over</button><button id="save">Save still</button
+        ><button class="play" id="resume">Resume</button>
+      </footer>
+    </section>
+    <div role="status" id="notice" hidden></div>
+    <div id="load">Preparing the terrace…</div>
+  </body>
+</html>

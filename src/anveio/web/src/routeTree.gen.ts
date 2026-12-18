@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AfterlightCloneNamedByAstra63RouteImport } from './routes/afterlight-clone-named-by-astra-6-3'
 import { Route as DeckRouteImport } from './routes/deck'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as HealthzRouteImport } from './routes/healthz'
@@ -23,6 +24,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AfterlightCloneNamedByAstra63Route =
+  AfterlightCloneNamedByAstra63RouteImport.update({
+    id: '/afterlight-clone-named-by-astra-6-3',
+    path: '/afterlight-clone-named-by-astra-6-3',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DeckRoute = DeckRouteImport.update({
   id: '/deck',
   path: '/deck',
@@ -61,6 +68,7 @@ const UploadApiOpRoute = UploadApiOpRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/afterlight-clone-named-by-astra-6-3': typeof AfterlightCloneNamedByAstra63Route
   '/deck': typeof DeckRoute
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
@@ -71,6 +79,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/afterlight-clone-named-by-astra-6-3': typeof AfterlightCloneNamedByAstra63Route
   '/deck': typeof DeckRoute
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
@@ -82,6 +91,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/afterlight-clone-named-by-astra-6-3': typeof AfterlightCloneNamedByAstra63Route
   '/deck': typeof DeckRoute
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/afterlight-clone-named-by-astra-6-3'
     | '/deck'
     | '/design'
     | '/healthz'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/afterlight-clone-named-by-astra-6-3'
     | '/deck'
     | '/design'
     | '/healthz'
@@ -114,6 +126,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/afterlight-clone-named-by-astra-6-3'
     | '/deck'
     | '/design'
     | '/healthz'
@@ -125,6 +138,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AfterlightCloneNamedByAstra63Route: typeof AfterlightCloneNamedByAstra63Route
   DeckRoute: typeof DeckRoute
   DesignRoute: typeof DesignRoute
   HealthzRoute: typeof HealthzRoute
@@ -141,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/afterlight-clone-named-by-astra-6-3': {
+      id: '/afterlight-clone-named-by-astra-6-3'
+      path: '/afterlight-clone-named-by-astra-6-3'
+      fullPath: '/afterlight-clone-named-by-astra-6-3'
+      preLoaderRoute: typeof AfterlightCloneNamedByAstra63RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/deck': {
@@ -197,6 +218,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AfterlightCloneNamedByAstra63Route: AfterlightCloneNamedByAstra63Route,
   DeckRoute: DeckRoute,
   DesignRoute: DesignRoute,
   HealthzRoute: HealthzRoute,
