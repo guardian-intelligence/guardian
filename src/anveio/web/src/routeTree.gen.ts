@@ -14,6 +14,7 @@ import { Route as DeckRouteImport } from './routes/deck'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as LivezRouteImport } from './routes/livez'
+import { Route as ContactOpRouteImport } from './routes/contact.$op'
 import { Route as UploadIndexRouteImport } from './routes/upload/index'
 import { Route as UploadApiOpRouteImport } from './routes/upload/api.$op'
 
@@ -42,6 +43,11 @@ const LivezRoute = LivezRouteImport.update({
   path: '/livez',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactOpRoute = ContactOpRouteImport.update({
+  id: '/contact/$op',
+  path: '/contact/$op',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UploadIndexRoute = UploadIndexRouteImport.update({
   id: '/upload/',
   path: '/upload/',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
+  '/contact/$op': typeof ContactOpRoute
   '/upload/': typeof UploadIndexRoute
   '/upload/api/$op': typeof UploadApiOpRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
+  '/contact/$op': typeof ContactOpRoute
   '/upload': typeof UploadIndexRoute
   '/upload/api/$op': typeof UploadApiOpRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
+  '/contact/$op': typeof ContactOpRoute
   '/upload/': typeof UploadIndexRoute
   '/upload/api/$op': typeof UploadApiOpRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/design'
     | '/healthz'
     | '/livez'
+    | '/contact/$op'
     | '/upload/'
     | '/upload/api/$op'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/design'
     | '/healthz'
     | '/livez'
+    | '/contact/$op'
     | '/upload'
     | '/upload/api/$op'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/design'
     | '/healthz'
     | '/livez'
+    | '/contact/$op'
     | '/upload/'
     | '/upload/api/$op'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   DesignRoute: typeof DesignRoute
   HealthzRoute: typeof HealthzRoute
   LivezRoute: typeof LivezRoute
+  ContactOpRoute: typeof ContactOpRoute
   UploadIndexRoute: typeof UploadIndexRoute
   UploadApiOpRoute: typeof UploadApiOpRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LivezRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact/$op': {
+      id: '/contact/$op'
+      path: '/contact/$op'
+      fullPath: '/contact/$op'
+      preLoaderRoute: typeof ContactOpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/upload/': {
       id: '/upload/'
       path: '/upload'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   DesignRoute: DesignRoute,
   HealthzRoute: HealthzRoute,
   LivezRoute: LivezRoute,
+  ContactOpRoute: ContactOpRoute,
   UploadIndexRoute: UploadIndexRoute,
   UploadApiOpRoute: UploadApiOpRoute,
 }

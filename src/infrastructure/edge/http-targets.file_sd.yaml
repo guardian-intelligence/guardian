@@ -9,7 +9,7 @@
   labels:
     guardian_surface: company-site
     guardian_stage: prod
-    guardian_expected_statuses: "2xx"
+    guardian_expected_statuses: "308"
 - targets:
     - https://dashboard.guardianintelligence.org/
   labels:
