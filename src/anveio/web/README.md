@@ -1,7 +1,8 @@
 # Anveio deck
 
-The server-rendered deck lives at https://anveio.com/deck. Open Graph and X
-cards use a PNG screenshot of its real first slide, including the shared
+In production, `/deck` redirects permanently to the homepage. The Vite dev
+server still serves the deck at `/deck` for local previews. Its Open Graph
+and X cards use a PNG screenshot of the first slide, including the shared
 brand and bundled fonts. The complete 16:9 slide fits a 1200×630 black canvas.
 
 After editing the title, its CSS, fonts or shared brand, regenerate from the
@@ -18,5 +19,5 @@ The image filename is content-addressed so new designs get a fresh image URL;
 X may still cache the card for an already-shared page URL. CI rejects stale
 source fingerprints or missing/corrupt PNGs. It doesn't require a browser.
 
-The deck remains unlisted (`noindex, nofollow, noarchive`); link crawlers can
-read the server-rendered card metadata without executing JavaScript.
+The assets under `/deck/` remain available and unlisted
+(`noindex, nofollow, noarchive`).
