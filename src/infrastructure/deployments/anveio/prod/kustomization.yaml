@@ -9,6 +9,7 @@ resources:
   - inference.yaml
   - discovery.yaml
   - welfare.yaml
+  - chat.yaml
 configMapGenerator:
   - name: coset-serve-code
     namespace: tenant-guardian-prod
@@ -60,3 +61,10 @@ configMapGenerator:
       - welfare/mwp/storage.py
       - welfare/mwp/transport.py
       - welfare/mwp/trial.py
+  - name: anveio-chat-trial
+    namespace: tenant-guardian-prod
+    files:
+      - chat/gateway.py
+      - chat/origin.json
+      - chat/trial.pem
+      - welfare/waitress-3.0.2-py3-none-any.whl
