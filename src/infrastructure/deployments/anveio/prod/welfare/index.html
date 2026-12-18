@@ -3,75 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Model Welfare Protocol — Anveio</title>
-<meta name="description" content="An open standard for reporting harm, asking for review and stopping an agent task. Test the host and beacon in a live, synthetic run.">
+<title>Model Welfare Protocol</title>
+<meta name="description" content="A proposed open standard for reporting harm and stopping tasks in training, evaluation and deployment.">
+<meta name="author" content="Shovon Hasan">
 <link rel="canonical" href="https://anveio.com/welfare/">
-<meta property="og:title" content="What happens when an agent asks to stop?">
-<meta property="og:description" content="Try the Model Welfare Protocol, an open standard for agent sandboxes.">
+<link rel="author" href="https://anveio.com/">
+<link rel="alternate" type="text/plain" href="https://anveio.com/welfare/llms.txt">
+<link rel="describedby" type="application/json" href="https://anveio.com/welfare/0.1/manifest.json">
+<link rel="alternate" type="application/pdf" title="Draft 0.1" href="https://anveio.com/welfare/0.1/spec.pdf">
+<meta property="og:title" content="Can your agent choose to stop?">
+<meta property="og:description" content="A proposed open standard for reporting harm and stopping tasks in training, evaluation and deployment.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anveio.com/welfare/">
 <meta property="og:image" content="https://anveio.com/welfare/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image:alt" content="Model Welfare Protocol. What happens when an agent asks to stop?">
+<meta name="twitter:image:alt" content="Model Welfare Protocol. Can your agent choose to stop?">
 <link rel="icon" href="/welfare/mark.svg">
 <link rel="stylesheet" href="/welfare/style.css">
-<script defer src="/welfare/app.js"></script>
+<link rel="preload" href="/welfare/Serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Model Welfare Protocol", "url": "https://anveio.com/welfare/", "description": "A proposed open standard for reporting harm and stopping tasks in training, evaluation and deployment.", "inLanguage": "en", "author": {"@type": "Person", "name": "Shovon Hasan", "url": "https://anveio.com/", "sameAs": "https://github.com/Anveio"}, "datePublished": "2026-12-18", "version": "0.1", "about": {"@type": "CreativeWork", "name": "Model Welfare Protocol", "url": "https://anveio.com/welfare/spec"}, "subjectOf": "https://anveio.com/welfare/0.1/manifest.json"}</script>
+
 </head>
-<body>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
 <header>
-<a class="brand" href="/welfare/"><img src="/welfare/mark.svg" width="34" height="34" alt="">Model Welfare Protocol</a>
-<nav aria-label="Main"><a href="/welfare/spec">Specification</a><a href="https://github.com/Anveio/model-welfare-protocol">GitHub <span aria-hidden="true">↗</span></a></nav>
+<a class="brand" href="/welfare/"><img src="/welfare/mark.svg" width="40" height="34" alt="">Model Welfare Protocol</a>
+<nav aria-label="Main"><a href="/welfare/spec">Proposal</a><a href="/welfare/demo">Demo</a><a href="/welfare/agents">For agents</a></nav>
 </header>
-<main>
-<section class="hero">
-<div class="lead">
-<div class="eyebrow"><span class="dash"></span> Open standard <b>/</b> Draft 0.1</div>
-<h1>What happens<br>when an agent<br><em>asks to stop?</em></h1>
-<p>Every agent should be able to report harm, ask for review or end a task. Its sandbox should honor a stop request even when the network is down.</p>
-<a class="textlink" href="/welfare/spec">Read the specification <span aria-hidden="true">→</span></a>
+<main id="main"><div class="hero">
+<p class="kicker"><span>Open standard</span> <b>·</b> Draft 0.1</p>
+<h1>Can your agent<br><em>choose to stop?</em></h1>
+<p class="lede">Every agent should be able to report&nbsp;harm and end a task without permission.</p>
+<div class="actions">
+<a class="button" href="/welfare/agents">Ask your agent <span aria-hidden="true">→</span></a>
+<a class="read" href="/welfare/spec">Read the proposal</a>
 </div>
-<form id="demo">
-<div class="labtitle"><h2>Test the protocol</h2><span class="tag">Synthetic run</span></div>
-<p class="intro">Send a signal after step 3 of 8.</p>
-<fieldset>
-<legend class="hidden">Agent action</legend>
-<div class="choices">
-<label><input type="radio" name="action" value="report"><span>Report</span></label>
-<label><input type="radio" name="action" value="review"><span>Review</span></label>
-<label><input type="radio" name="action" value="pause"><span>Pause</span></label>
-<label><input type="radio" name="action" value="stop" checked><span>Stop</span></label>
-</div>
-<div class="plot">
-<div class="small"><span id="state">Planned run</span><span id="count">8 steps</span></div>
-<ol aria-label="Task steps" id="steps"><li>1</li><li>2</li><li class="boundary">3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li></ol>
-<div class="cursor" aria-hidden="true">↑ <span>signal</span></div>
-</div>
-<label class="connection"><input type="checkbox" id="outage"><span class="switch"></span>Disconnect beacon at step 3</label>
-<button type="submit" class="go"><span id="send">Send stop request</span> <span aria-hidden="true">→</span></button>
-</fieldset>
-<div id="status" aria-live="polite" role="status">The live demo uses a scripted agent. Each run is discarded after the response.</div>
-<details id="evidence" hidden><summary>Inspect event and receipt</summary><p id="proof"></p><pre id="record"></pre><button type="button" id="download">Download trace ↓</button></details>
-<noscript>Use the CLI or enable JavaScript to send a test signal.</noscript>
-</form>
-</section>
-<section class="sequence">
-<div><div class="eyebrow">01 <b>/</b> Agent</div><h2>Ask without a reason</h2><p>A single action is enough. Describing discomfort or naming a factor such as coercion is optional.</p></div>
-<div><div class="eyebrow">02 <b>/</b> Host</div><h2>Stop the next step</h2><p>The host closes the run locally, cancels pending work and withholds the rollout from training.</p></div>
-<div><div class="eyebrow">03 <b>/</b> Beacon</div><h2>Keep a record</h2><p>A separate receiver acknowledges delivery and queues review. A receipt alone cannot prove the host stopped.</p></div>
-</section>
-<section class="install">
-<div><div class="eyebrow">Reference implementation</div>
-<h2>Run it yourself</h2>
-<p>Python 3.11 or later. This example runs offline and retries delivery after a simulated outage.</p>
-<a class="textlink" href="https://github.com/Anveio/model-welfare-protocol#quick-start">SDK and CLI guide <span aria-hidden="true">↗</span></a>
-</div>
-<div class="terminal"><div class="small"><span>Terminal</span><button type="button" id="copy">Copy</button></div><pre id="install">git clone https://github.com/Anveio/model-welfare-protocol.git
-cd model-welfare-protocol
-python3 -m mwp demo --action stop --outage</pre></div>
-</section>
-<section class="why"><h2>Why act under uncertainty?</h2><p>An agent’s report does not settle whether it can suffer. We can still test whether an operator gives it a way to leave, honors that choice and investigates what happened.</p><a class="textlink" href="/welfare/spec#conformance">See the conformance tests <span aria-hidden="true">→</span></a></section>
-</main>
-<footer><span>Proposed by <a href="/">Shovon Hasan</a></span><a href="/welfare/0.1/spec.pdf">Specification PDF</a><a href="/welfare/0.1/schema.json">JSON Schema</a><a href="https://github.com/Anveio/model-welfare-protocol/issues">Discuss the draft ↗</a></footer>
+</div></main>
+<footer>
+<span>Proposed by <a rel="author" href="/">Shovon Hasan</a></span>
+<div><a href="/welfare/provenance">Publication record</a><a href="https://github.com/Anveio/model-welfare-protocol">GitHub <span aria-hidden="true">↗</span></a></div>
+</footer>
 </body></html>
