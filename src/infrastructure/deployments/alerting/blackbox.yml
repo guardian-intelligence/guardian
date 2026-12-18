@@ -6,7 +6,8 @@ modules:
     timeout: 5s
     http:
       preferred_ip_protocol: ip4
-      follow_redirects: false
+      # /deck redirects to / on the same origin. Check that the homepage loads.
+      follow_redirects: true
       valid_status_codes: [200]
       headers:
         User-Agent: "Mozilla/5.0 (compatible; GuardianAvailabilityProbe/1.0)"

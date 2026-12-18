@@ -24,8 +24,7 @@ const stripRouteManifestPaths = {
   },
 };
 
-// The investor deck and the /design editor are unlisted: reachable by link,
-// never indexed.
+// Keep local deck previews, deck assets and the design editor unlisted.
 const unlisted = { headers: { "x-robots-tag": "noindex, nofollow, noarchive" } } as const;
 
 // The built chunks stay under /deck/assets, which reaches this app under any
@@ -119,7 +118,7 @@ type Middleware = (
   res: import("node:http").ServerResponse,
   next: () => void,
 ) => void;
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ command, mode }) => ({
   build: {
     assetsDir: "deck/assets",
     rollupOptions: {
@@ -147,7 +146,8 @@ export default defineConfig(({ mode }) => ({
           viteReact(),
           nitro({
             routeRules: {
-              "/deck": unlisted,
+              // Leave the local slide preview available to scripts/social-preview.mjs.
+              "/deck": command === "build" ? { redirect: { to: "/", status: 308 } } : unlisted,
               "/deck/**": unlisted,
               "/design": unlisted,
             },

@@ -3,7 +3,7 @@
   labels:
     guardian_surface: anveio-deck
     guardian_stage: prod
-    guardian_expected_statuses: "200"
+    guardian_expected_statuses: "308"
 - targets:
     - https://guardianintelligence.org/
   labels:
