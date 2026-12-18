@@ -2,8 +2,12 @@
 
 import hmac
 import http.client
+import os
 import re
+import ssl
+import sys
 from http import HTTPStatus
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from .protocol import LIMIT, Conflict, Invalid, Unavailable, decode, encode
@@ -13,6 +17,16 @@ def check_key(key):
     if not isinstance(key, str) or not re.fullmatch("[A-Za-z0-9_-]{43,128}", key):
         raise ValueError("configure a random 32-byte or longer base64url token, unpadded")
     return key
+
+
+def tls_context():
+    """Keep hostname and chain checks on when the macOS installer has no CA paths."""
+    ctx = ssl.create_default_context()
+    if sys.platform == "darwin" and not ({"SSL_CERT_FILE", "SSL_CERT_DIR"} & os.environ.keys()):
+        paths = ssl.get_default_verify_paths()
+        if not paths.cafile and not paths.capath and Path("/etc/ssl/cert.pem").is_file():
+            ctx.load_verify_locations(cafile="/etc/ssl/cert.pem")
+    return ctx
 
 
 def post_json(url, value, key=None, timeout=2):
@@ -36,14 +50,12 @@ def post_json(url, value, key=None, timeout=2):
     headers = {"Content-Type": "application/json", "Cache-Control": "no-store"}
     if key:
         headers["Authorization"] = "Bearer " + check_key(key)
-    conn = cls(endpoint.hostname, endpoint.port, timeout=timeout)
+    options = {"context": tls_context()} if endpoint.scheme == "https" else {}
+    conn = cls(endpoint.hostname, endpoint.port, timeout=timeout, **options)
     try:
         conn.request("POST", endpoint.path, body=encode(value), headers=headers)
         response = conn.getresponse()
-        if (
-            response.status not in (200, 201)
-            or response.headers.get_content_type() != "application/json"
-        ):
+        if response.status != 200 or response.headers.get_content_type() != "application/json":
             raise Unavailable(f"receiver status {response.status}")
         return decode(response.read(LIMIT + 1))
     finally:
@@ -78,7 +90,9 @@ def read_request(env, limit=LIMIT):
     return decode(data)
 
 
-def reply(start, status, body, content_type="application/json", extra=(), head=False):
+def reply(
+    start, status, body, content_type="application/json", extra=(), head=False, cache="no-store"
+):
     data = body if isinstance(body, bytes) else encode(body)
     start(
         f"{status} {HTTPStatus(status).phrase}",
@@ -86,7 +100,7 @@ def reply(start, status, body, content_type="application/json", extra=(), head=F
             ("Content-Type", content_type),
             ("Content-Length", str(len(data))),
             ("X-Content-Type-Options", "nosniff"),
-            ("Cache-Control", "no-store"),
+            ("Cache-Control", cache),
             ("Referrer-Policy", "no-referrer"),
             *extra,
         ],

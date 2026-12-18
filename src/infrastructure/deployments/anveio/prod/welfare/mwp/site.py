@@ -33,6 +33,7 @@ def website(folder):
         "/": ("index.html", "text/html; charset=utf-8"),
         "/spec": ("spec.html", "text/html; charset=utf-8"),
         "/0.1/schema.json": ("0.1.json", "application/schema+json"),
+        "/0.1/spec.pdf": ("Model-Welfare-Protocol-0.1.pdf", "application/pdf"),
         "/style.css": ("style.css", "text/css"),
         "/app.js": ("app.js", "text/javascript"),
         "/mark.svg": ("mark.svg", "image/svg+xml"),
@@ -69,7 +70,15 @@ def website(folder):
             if route == "/health":
                 return reply(start, 200, {"ok": True}, head=method == "HEAD")
             if route in documents:
-                return reply(start, 200, *documents[route], extra=headers, head=method == "HEAD")
+                # Keep the public edition byte-identical through transforming proxies.
+                return reply(
+                    start,
+                    200,
+                    *documents[route],
+                    extra=headers,
+                    head=method == "HEAD",
+                    cache="public, no-transform, max-age=0, must-revalidate",
+                )
         if method == "POST" and route == prefix + "/v1/trials" and not env.get("QUERY_STRING"):
             if not budget.take():
                 return reply(start, 429, {"error": "busy"}, extra=[("Retry-After", "1")])
