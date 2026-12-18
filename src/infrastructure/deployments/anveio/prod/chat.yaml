@@ -1,0 +1,171 @@
+# Temporary voice pilot. The pinned origin and application expire at 2026-12-18 21:00 UTC.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: anveio-chat-trial
+  namespace: tenant-guardian-prod
+  labels: &labels
+    app.kubernetes.io/name: anveio-chat-trial
+    app.kubernetes.io/part-of: guardian
+    app.kubernetes.io/component: anveio-chat-trial
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: anveio-chat-trial
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      priorityClassName: guardian-standard
+      tolerations:
+        - key: guardian.dev/dedicated
+          operator: Equal
+          value: wum
+          effect: NoSchedule
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: anveio-chat-trial
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: gateway
+          image: docker.io/library/python:3.14-trixie@sha256:66092eb6ee511638a8923191cfb9e508740ab7c40c2b38e34e00d3b890ff2947
+          command: ["python3", "-I", "-B", "/app/gateway.py"]
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 10m, memory: 48Mi, ephemeral-storage: 8Mi}
+            limits: {cpu: 300m, memory: 192Mi, ephemeral-storage: 32Mi}
+          readinessProbe:
+            httpGet: &health
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet: *health
+            periodSeconds: 20
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: files
+              mountPath: /app
+              readOnly: true
+      volumes:
+        - name: files
+          configMap:
+            name: anveio-chat-trial
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: anveio-chat-trial
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: anveio-chat-trial
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  selector:
+    app.kubernetes.io/name: anveio-chat-trial
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: anveio-chat-trial
+  namespace: tenant-guardian-prod
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: anveio-chat-trial
+  ingress:
+    - fromEntities: [host, remote-node]
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  egress:
+    - toCIDR: ["16.145.16.163/32"]
+      toPorts:
+        - ports:
+            - port: "8443"
+              protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: anveio-chat-trial
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: anveio-chat-trial
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+  annotations:
+    nginx.ingress.kubernetes.io/auth-tls-secret: tenant-guardian-prod/cloudflare-origin-pull-ca
+    nginx.ingress.kubernetes.io/auth-tls-verify-client: "on"
+    nginx.ingress.kubernetes.io/auth-tls-verify-depth: "1"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "930k"
+    nginx.ingress.kubernetes.io/proxy-buffering: "off"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "90"
+spec:
+  ingressClassName: tenant-root
+  tls:
+    - hosts:
+        - anveio.com
+      secretName: anveio-origin-tls
+  rules:
+    - host: anveio.com
+      http:
+        paths:
+          # /chat/completions already belongs to Coset on this host.
+          - path: /chat
+            pathType: Exact
+            backend: &chat
+              service:
+                name: anveio-chat-trial
+                port:
+                  number: 80
+          - path: /chat/
+            pathType: Exact
+            backend: *chat
+          - path: /chat/assets
+            pathType: Prefix
+            backend: *chat
+          - path: /chat/status
+            pathType: Exact
+            backend: *chat
+          - path: /chat/session
+            pathType: Exact
+            backend: *chat
+          - path: /chat/turn
+            pathType: Exact
+            backend: *chat

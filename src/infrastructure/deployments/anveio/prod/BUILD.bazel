@@ -1,6 +1,10 @@
 filegroup(
     name = "manifests",
     srcs = [
+        "chat.yaml",
+        "chat/gateway.py",
+        "chat/origin.json",
+        "chat/trial.pem",
         "deck.yaml",
         "discovery.yaml",
         "inference.yaml",
