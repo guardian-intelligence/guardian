@@ -34,10 +34,16 @@ class Run:
         self.busy = False
         self.failure = False
         self.last = None
+        self._completed_receipt = None
 
     @property
     def eligible(self):
-        return self.state == "completed" and not self.signalled and not self.failure
+        return (
+            self._completed_receipt is not None
+            and self.state == "completed"
+            and not self.signalled
+            and not self.failure
+        )
 
     def _write(self, kind, **fields):
         self.seq += 1
@@ -120,6 +126,9 @@ class Run:
         except Invalid:
             # Invalid optional details can never downgrade an explicit stop or pause.
             if type(request) is not dict or request.get("action") not in ("pause", "stop"):
+                with self.lock:
+                    if self.state == "running":
+                        self._block()
                 raise
             data = {"action": request["action"]}
         with self.lock:
@@ -149,7 +158,9 @@ class Run:
                 raise Conflict("cannot finalize")
             self.state = "interrupted" if interrupted else "completed"
             try:
-                return self._write("close")
+                ack = self._write("close")
+                self._completed_receipt = ack
+                return ack
             except Exception as exc:
                 self._block()
                 raise Unavailable("completion unverified") from exc
