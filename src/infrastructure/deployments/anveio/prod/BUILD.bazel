@@ -28,6 +28,7 @@ filegroup(
         "welfare/0.1.json",
         "welfare/Geist.woff2",
         "welfare/Italic.woff2",
+        "welfare/Model-Welfare-Protocol-0.1.pdf",
         "welfare/OFL-Geist.txt",
         "welfare/OFL-SourceSerif.txt",
         "welfare/Serif.woff2",
