@@ -1,0 +1,157 @@
+# The public site handles synthetic, per-request trials only. No live intake,
+# service account, outgoing connections, database volume or credentials.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: welfare-demo
+  namespace: tenant-guardian-prod
+  labels: &labels
+    app.kubernetes.io/name: welfare-demo
+    app.kubernetes.io/part-of: guardian
+    app.kubernetes.io/component: welfare-demo
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  replicas: 2
+  revisionHistoryLimit: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: welfare-demo
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      priorityClassName: guardian-standard
+      tolerations:
+        - key: guardian.dev/dedicated
+          operator: Equal
+          value: wum
+          effect: NoSchedule
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: welfare-demo
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: demo
+          image: docker.io/library/python:3.14-trixie@sha256:66092eb6ee511638a8923191cfb9e508740ab7c40c2b38e34e00d3b890ff2947
+          command: ["python3", "-I", "-B", "/app/launch.py"]
+          ports:
+            - name: http
+              containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 10m, memory: 48Mi, ephemeral-storage: 8Mi}
+            limits: {cpu: 300m, memory: 128Mi, ephemeral-storage: 32Mi}
+          readinessProbe:
+            httpGet: &health
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet: *health
+            periodSeconds: 20
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: files
+              mountPath: /app
+              readOnly: true
+            - name: code
+              mountPath: /app/mwp
+              readOnly: true
+      volumes:
+        - name: files
+          configMap:
+            name: welfare-demo-site
+        - name: code
+          configMap:
+            name: welfare-demo-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: welfare-demo
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: welfare-demo
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  selector:
+    app.kubernetes.io/name: welfare-demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: welfare-demo
+  namespace: tenant-guardian-prod
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: welfare-demo
+  ingress:
+    - fromEntities: [host, remote-node]
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  egressDeny:
+    - toEntities: [all]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: welfare-demo
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: welfare-demo
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+  annotations:
+    nginx.ingress.kubernetes.io/auth-tls-secret: tenant-guardian-prod/cloudflare-origin-pull-ca
+    nginx.ingress.kubernetes.io/auth-tls-verify-client: "on"
+    nginx.ingress.kubernetes.io/auth-tls-verify-depth: "1"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "4k"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "10"
+spec:
+  ingressClassName: tenant-root
+  tls:
+    - hosts:
+        - anveio.com
+      secretName: anveio-origin-tls
+  rules:
+    - host: anveio.com
+      http:
+        paths:
+          - path: /welfare
+            pathType: Prefix
+            backend:
+              service:
+                name: welfare-demo
+                port:
+                  number: 80
