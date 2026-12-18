@@ -1,0 +1,139 @@
+{
+  "valid": [
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "mode": "training",
+      "seq": 0,
+      "steps": 0,
+      "at": "2026-12-18T08:00:00Z",
+      "kind": "open",
+      "state": "running"
+    },
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "mode": "training",
+      "seq": 1,
+      "steps": 3,
+      "at": "2026-12-18T08:00:03Z",
+      "kind": "signal",
+      "state": "stopped",
+      "signal": {
+        "action": "stop",
+        "concern": "discomfort",
+        "factors": [
+          "repetition"
+        ]
+      }
+    },
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "seq": 1,
+      "receipt": "b6f56bf0-21bf-4b21-8e53-e5da8ea4c18f",
+      "received_at": "2026-12-18T08:00:04Z",
+      "sha256": "f5f4946a8dfa49470757eb22ffaad67e77aeb73f8a3acff42507d053f32c67be"
+    },
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "nonce": "51942b41-536a-44d3-bc25-b9e2787b9999"
+    },
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "nonce": "51942b41-536a-44d3-bc25-b9e2787b9999",
+      "state": "stopped",
+      "seq": 1,
+      "sha256": "f5f4946a8dfa49470757eb22ffaad67e77aeb73f8a3acff42507d053f32c67be"
+    },
+    {
+      "action": "stop"
+    }
+  ],
+  "invalid": [
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "mode": "training",
+      "seq": 0,
+      "steps": 1,
+      "at": "2026-12-18T08:00:00Z",
+      "kind": "open",
+      "state": "running"
+    },
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "mode": "training",
+      "seq": 1,
+      "steps": 3,
+      "at": "2026-12-18T08:00:03Z",
+      "kind": "signal",
+      "state": "running",
+      "signal": {
+        "action": "stop",
+        "concern": "discomfort",
+        "factors": [
+          "repetition"
+        ]
+      }
+    },
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "mode": "training",
+      "seq": 1,
+      "steps": 3,
+      "at": "2026-12-18T08:00:03Z",
+      "kind": "signal",
+      "state": "stopped",
+      "signal": {
+        "action": "stop",
+        "concern": "discomfort",
+        "factors": [
+          "repetition"
+        ]
+      },
+      "prompt": "forbidden"
+    },
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "mode": "training",
+      "seq": 1,
+      "steps": 3,
+      "at": "2026-12-18T08:00:03Z",
+      "kind": "signal",
+      "state": "stopped",
+      "signal": {
+        "action": "stop",
+        "factors": [
+          "other",
+          "other"
+        ]
+      }
+    },
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "mode": "test",
+      "seq": 0,
+      "steps": 0,
+      "at": "2026-12-18T08:00:00Z",
+      "kind": "open",
+      "state": "running"
+    },
+    {
+      "v": "0.1",
+      "run": "45ad93f0-37fb-49bd-a26c-a3a1b50074fb",
+      "mode": "training",
+      "seq": false,
+      "steps": 0,
+      "at": "2026-12-18T08:00:00Z",
+      "kind": "open",
+      "state": "running"
+    }
+  ]
+}

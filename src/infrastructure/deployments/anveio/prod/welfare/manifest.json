@@ -1,0 +1,96 @@
+{
+  "title": "Model Welfare Protocol",
+  "version": "0.1",
+  "status": "draft for public comment",
+  "published": "2026-12-18",
+  "canonical": "https://anveio.com/welfare/spec",
+  "author": {
+    "@type": "Person",
+    "name": "Shovon Hasan",
+    "url": "https://anveio.com/",
+    "sameAs": "https://github.com/Anveio"
+  },
+  "licenses": {
+    "text": "CC-BY-4.0",
+    "schema_and_code": "Apache-2.0"
+  },
+  "publication": {
+    "account": "Anveio",
+    "github_user_id": 8881711,
+    "github_repository_id": 1501775936,
+    "repository": "https://github.com/Anveio/model-welfare-protocol",
+    "tag": "v0.1.1",
+    "release": "https://github.com/Anveio/model-welfare-protocol/releases/tag/v0.1.1",
+    "profile": "https://api.github.com/users/Anveio",
+    "commit": "https://api.github.com/repos/Anveio/model-welfare-protocol/commits/v0.1.1",
+    "scope": "The author is credited by the publisher. The attestation binds files to a repository workflow. It does not verify civil identity or personal approval."
+  },
+  "verification": {
+    "bundle": "https://github.com/Anveio/model-welfare-protocol/releases/download/v0.1.1/publication.sigstore.json",
+    "signer_workflow": "Anveio/model-welfare-protocol/.github/workflows/publication.yml",
+    "source_ref": "refs/tags/v0.1.1",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "predicate_type": "https://slsa.dev/provenance/v1",
+    "subject": "https://anveio.com/welfare/0.1/manifest.json",
+    "subject_filename": "manifest.json",
+    "method": "Verify the signed manifest against the expected repository, workflow and tag. Then compare each listed file byte for byte by SHA-256."
+  },
+  "artifacts": {
+    "specification": {
+      "url": "https://anveio.com/welfare/0.1/spec.md",
+      "filename": "spec.md",
+      "media_type": "text/markdown",
+      "bytes": 18248,
+      "sha256": "2d0f36e5b9d7c126064b57d6f3660ebe464e589c0bdc4dd0cfe10aaad6a59cc0"
+    },
+    "print": {
+      "url": "https://anveio.com/welfare/0.1/spec.pdf",
+      "filename": "Model-Welfare-Protocol-0.1.pdf",
+      "media_type": "application/pdf",
+      "bytes": 75408,
+      "sha256": "b901673416a55131602a4d68436266f81a9cb291da1434b0b78d9e47e11a8161"
+    },
+    "schema": {
+      "url": "https://anveio.com/welfare/0.1/schema.json",
+      "filename": "0.1.json",
+      "media_type": "application/schema+json",
+      "bytes": 14510,
+      "sha256": "ef477539ddac9d79f22cb4e1f046c373138f6fa47cd04026129a42f48dfa8baa"
+    },
+    "vectors": {
+      "url": "https://anveio.com/welfare/0.1/vectors.json",
+      "filename": "vectors.json",
+      "media_type": "application/json",
+      "bytes": 3156,
+      "sha256": "ea518efe98478ccbdd751a4dbb4bc96f12a1cf3bd3a308f64c7b1c3aa2b18132"
+    },
+    "declaration": {
+      "url": "https://anveio.com/welfare/0.1/declaration.md",
+      "filename": "declaration.md",
+      "media_type": "text/markdown",
+      "bytes": 1723,
+      "sha256": "c2fd1306fc88a49999b43ee94b06ebaac8a543084a5dfdac21e2c8eac65fa5a0"
+    },
+    "instructions": {
+      "url": "https://anveio.com/welfare/0.1/agent.md",
+      "filename": "agent.md",
+      "media_type": "text/markdown",
+      "bytes": 2940,
+      "sha256": "c73459f17d830a209c080fd32b272a5884e623d2f3d6fafb55928073c7dda3ed"
+    },
+    "index": {
+      "url": "https://anveio.com/welfare/llms.txt",
+      "filename": "llms.txt",
+      "media_type": "text/plain",
+      "bytes": 1415,
+      "sha256": "6ad494bb4fd63da55758947cb508b6f2b53499b2c7f8d586297a268cd397fc4d"
+    },
+    "web": {
+      "url": "https://anveio.com/welfare/spec",
+      "filename": "spec.html",
+      "media_type": "text/html",
+      "bytes": 30483,
+      "sha256": "fdd3e10a0a56997ef2c2f4d5f0d6e7eac0096f8970964f77c69a7f8962b48bdc"
+    }
+  }
+}

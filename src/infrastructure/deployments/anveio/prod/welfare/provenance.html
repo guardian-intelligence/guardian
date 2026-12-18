@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publication record | Model Welfare Protocol</title>
+<meta name="description" content="Attribution and verification of the public draft and technical files.">
+<meta name="author" content="Shovon Hasan">
+<link rel="canonical" href="https://anveio.com/welfare/provenance">
+<link rel="author" href="https://anveio.com/">
+<link rel="alternate" type="text/plain" href="https://anveio.com/welfare/llms.txt">
+<link rel="describedby" type="application/json" href="https://anveio.com/welfare/0.1/manifest.json">
+<link rel="alternate" type="application/pdf" title="Draft 0.1" href="https://anveio.com/welfare/0.1/spec.pdf">
+<meta property="og:title" content="Publication record">
+<meta property="og:description" content="Attribution and verification of the public draft and technical files.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anveio.com/welfare/provenance">
+<meta property="og:image" content="https://anveio.com/welfare/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Model Welfare Protocol. Can your agent choose to stop?">
+<link rel="icon" href="/welfare/mark.svg">
+<link rel="stylesheet" href="/welfare/style.css">
+<link rel="preload" href="/welfare/Serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Publication record | Model Welfare Protocol", "url": "https://anveio.com/welfare/provenance", "description": "Attribution and verification of the public draft and technical files.", "inLanguage": "en", "author": {"@type": "Person", "name": "Shovon Hasan", "url": "https://anveio.com/", "sameAs": "https://github.com/Anveio"}, "datePublished": "2026-12-18", "version": "0.1", "about": {"@type": "CreativeWork", "name": "Model Welfare Protocol", "url": "https://anveio.com/welfare/spec"}, "subjectOf": "https://anveio.com/welfare/0.1/manifest.json"}</script>
+
+</head>
+<body class="provenance">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/welfare/"><img src="/welfare/mark.svg" width="40" height="34" alt="">Model Welfare Protocol</a>
+<nav aria-label="Main"><a href="/welfare/spec">Proposal</a><a href="/welfare/demo">Demo</a><a href="/welfare/agents">For agents</a></nav>
+</header>
+<main id="main"><div class="narrow"><p class="kicker">Draft 0.1</p><h1>Publication record</h1>
+<p class="intro">18 December 2026</p>
+<section class="files"><dl>
+<dt>Proposed by</dt><dd><a href="/" rel="author">Shovon Hasan</a><a href="https://github.com/Anveio">@Anveio ↗</a></dd>
+<dt>Publication</dt><dd><a href="https://github.com/Anveio/model-welfare-protocol/releases/tag/v0.1.1">v0.1.1 ↗</a><a href="https://github.com/Anveio/model-welfare-protocol/tree/v0.1.1">Source revision ↗</a></dd>
+<dt>Evidence</dt><dd><a download="manifest.json" href="/welfare/0.1/manifest.json">Manifest ↓</a><a href="https://github.com/Anveio/model-welfare-protocol/releases/download/v0.1.1/publication.sigstore.json">Signed bundle ↗</a></dd>
+</dl></section>
+<section class="verify"><h2>Verify the files</h2>
+<p>Download the manifest and signed bundle. Verify them with the <a href="https://cli.github.com/manual/gh_attestation_verify">GitHub CLI</a>, then compare each file’s SHA-256 digest with its entry.</p>
+<pre>gh attestation verify manifest.json \
+  --bundle publication.sigstore.json \
+  --repo Anveio/model-welfare-protocol \
+  --source-ref refs/tags/v0.1.1 \
+  --signer-workflow Anveio/model-welfare-protocol/.github/workflows/publication.yml</pre>
+<p>The signature covers the files and the publishing workflow. It does not certify personal identity or approval.</p></section>
+</div></main>
+<footer>
+<span>Proposed by <a rel="author" href="/">Shovon Hasan</a></span>
+<div><a href="/welfare/provenance">Publication record</a><a href="https://github.com/Anveio/model-welfare-protocol">GitHub <span aria-hidden="true">↗</span></a></div>
+</footer>
+</body></html>

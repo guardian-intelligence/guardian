@@ -26,3 +26,12 @@ curl -fsS https://anveio.com/welfare/v1/trials \
 
 Expect the first three steps only, one redelivery, one review item and a
 matching event digest. A POST to /welfare/v1/events must return 404.
+
+The public edition is [v0.1.1](https://github.com/Anveio/model-welfare-protocol/releases/tag/v0.1.1).
+Copy the static files as bytes. The publication record at
+`/welfare/0.1/manifest.json` binds the PDF, HTML proposal, Markdown, agent
+guide, index, schema, declaration and test vectors. Check those digests
+against the signed release before shipping. Verify that
+`/welfare/agents`, `/welfare/demo`, `/welfare/provenance` and the links
+in `/welfare/llms.txt` are reachable. Keep the main profile and other
+services on their existing routes.

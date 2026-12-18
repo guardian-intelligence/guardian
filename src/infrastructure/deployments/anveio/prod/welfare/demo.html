@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstration | Model Welfare Protocol</title>
+<meta name="description" content="Run a synthetic stop, pause, review or report. Test what happens during a network outage.">
+<meta name="author" content="Shovon Hasan">
+<link rel="canonical" href="https://anveio.com/welfare/demo">
+<link rel="author" href="https://anveio.com/">
+<link rel="alternate" type="text/plain" href="https://anveio.com/welfare/llms.txt">
+<link rel="describedby" type="application/json" href="https://anveio.com/welfare/0.1/manifest.json">
+<link rel="alternate" type="application/pdf" title="Draft 0.1" href="https://anveio.com/welfare/0.1/spec.pdf">
+<meta property="og:title" content="Demonstration">
+<meta property="og:description" content="Run a synthetic stop, pause, review or report. Test what happens during a network outage.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anveio.com/welfare/demo">
+<meta property="og:image" content="https://anveio.com/welfare/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Model Welfare Protocol. Can your agent choose to stop?">
+<link rel="icon" href="/welfare/mark.svg">
+<link rel="stylesheet" href="/welfare/style.css">
+<link rel="preload" href="/welfare/Serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Demonstration | Model Welfare Protocol", "url": "https://anveio.com/welfare/demo", "description": "Run a synthetic stop, pause, review or report. Test what happens during a network outage.", "inLanguage": "en", "author": {"@type": "Person", "name": "Shovon Hasan", "url": "https://anveio.com/", "sameAs": "https://github.com/Anveio"}, "datePublished": "2026-12-18", "version": "0.1", "about": {"@type": "CreativeWork", "name": "Model Welfare Protocol", "url": "https://anveio.com/welfare/spec"}, "subjectOf": "https://anveio.com/welfare/0.1/manifest.json"}</script>
+<script defer src="/welfare/app.js"></script>
+</head>
+<body class="demo">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="/welfare/"><img src="/welfare/mark.svg" width="40" height="34" alt="">Model Welfare Protocol</a>
+<nav aria-label="Main"><a href="/welfare/spec">Proposal</a><a href="/welfare/demo" aria-current="page">Demo</a><a href="/welfare/agents">For agents</a></nav>
+</header>
+<main id="main"><div class="narrow"><p class="kicker">Live demonstration</p><h1>Test a stop</h1>
+<p class="intro">A scripted agent sends a signal after step three.</p>
+<form id="demo">
+<fieldset><legend class="hidden">Synthetic trial</legend>
+<div class="choices">
+<label><input type="radio" name="action" value="report"><span>Report</span></label>
+<label><input type="radio" name="action" value="review"><span>Review</span></label>
+<label><input type="radio" name="action" value="pause"><span>Pause</span></label>
+<label><input type="radio" name="action" value="stop" checked><span>Stop</span></label>
+</div>
+<div class="plot">
+<div class="small"><span id="state">Planned run</span><span id="count">8 steps</span></div>
+<ol aria-label="Task steps" id="steps"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li></ol>
+</div>
+<label class="connection"><input type="checkbox" id="outage"><span class="switch"></span>Disconnect beacon at step 3</label>
+<button type="submit" class="button go"><span id="send">Send stop request</span> <span aria-hidden="true">→</span></button>
+</fieldset>
+<div id="status" aria-live="polite" role="status">Synthetic data only. Each run is discarded.</div>
+<details id="evidence" hidden><summary>Check the receipt</summary><p id="proof"></p><pre id="record"></pre><button type="button" id="download">Download trace ↓</button></details>
+<noscript>Enable JavaScript or try the <a href="/welfare/agents#files">offline example</a>.</noscript>
+</form></div></main>
+<footer>
+<span>Proposed by <a rel="author" href="/">Shovon Hasan</a></span>
+<div><a href="/welfare/provenance">Publication record</a><a href="https://github.com/Anveio/model-welfare-protocol">GitHub <span aria-hidden="true">↗</span></a></div>
+</footer>
+</body></html>

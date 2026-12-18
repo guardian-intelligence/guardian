@@ -31,6 +31,15 @@ def website(folder):
     prefix = "/welfare"
     files = {
         "/": ("index.html", "text/html; charset=utf-8"),
+        "/demo": ("demo.html", "text/html; charset=utf-8"),
+        "/agents": ("agents.html", "text/html; charset=utf-8"),
+        "/provenance": ("provenance.html", "text/html; charset=utf-8"),
+        "/llms.txt": ("llms.txt", "text/plain; charset=utf-8"),
+        "/0.1/agent.md": ("agent.md", "text/markdown; charset=utf-8"),
+        "/0.1/spec.md": ("spec.md", "text/markdown; charset=utf-8"),
+        "/0.1/declaration.md": ("declaration.md", "text/markdown; charset=utf-8"),
+        "/0.1/vectors.json": ("vectors.json", "application/json"),
+        "/0.1/manifest.json": ("manifest.json", "application/json"),
         "/spec": ("spec.html", "text/html; charset=utf-8"),
         "/0.1/schema.json": ("0.1.json", "application/schema+json"),
         "/0.1/spec.pdf": ("Model-Welfare-Protocol-0.1.pdf", "application/pdf"),
@@ -49,7 +58,8 @@ def website(folder):
         for path, (file, content) in files.items()
     }
     documents[prefix] = documents[prefix + "/"]
-    documents[prefix + "/spec/"] = documents[prefix + "/spec"]
+    for page in ("/spec", "/demo", "/agents", "/provenance"):
+        documents[prefix + page + "/"] = documents[prefix + page]
     documents[prefix + "/0.1"] = documents[prefix + "/spec"]
     headers = [
         (
@@ -70,12 +80,23 @@ def website(folder):
             if route == "/health":
                 return reply(start, 200, {"ok": True}, head=method == "HEAD")
             if route in documents:
+                links = (
+                    (
+                        (
+                            "Link",
+                            '</welfare/0.1/manifest.json>; rel="describedby"; type="application/json", '
+                            '</welfare/llms.txt>; rel="help"; type="text/plain"',
+                        ),
+                    )
+                    if documents[route][1].startswith("text/html")
+                    else ()
+                )
                 # Keep the public edition byte-identical through transforming proxies.
                 return reply(
                     start,
                     200,
                     *documents[route],
-                    extra=headers,
+                    extra=[*headers, *links],
                     head=method == "HEAD",
                     cache="public, no-transform, max-age=0, must-revalidate",
                 )

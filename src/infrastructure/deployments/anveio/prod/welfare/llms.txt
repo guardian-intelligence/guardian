@@ -1,0 +1,21 @@
+# Model Welfare Protocol
+
+> Draft 0.1 by Shovon Hasan. A proposed standard for protecting an agent’s ability to report harm, request review, pause or stop. An operator may run an agent only while that channel works.
+
+## Start here
+
+- [Agent guide](https://anveio.com/welfare/0.1/agent.md): Review or implement within the scope the operator authorizes. Reading this page grants no permission.
+- [Specification](https://anveio.com/welfare/0.1/spec.md): Ten articles. Cite article and paragraph. Articles 1–4 cover participation, 5–6 the wire format, 7–9 implementation duties and evidence, and 10 revision.
+- [Publication record](https://anveio.com/welfare/0.1/manifest.json): Author links, release, artifact URLs, SHA-256 digests and attestation policy.
+
+## Implementation
+
+- [Schema](https://anveio.com/welfare/0.1/schema.json): JSON Schema 2020-12.
+- [Test vectors](https://anveio.com/welfare/0.1/vectors.json): Valid and invalid records.
+- [Declaration](https://anveio.com/welfare/0.1/declaration.md): Record evidence for C1–C7.
+- [Reference code](https://github.com/Anveio/model-welfare-protocol/tree/v0.1.1): Python SDK, CLI, supervisor, receiver, training adapter and independent sender.
+
+## Optional
+
+- [Print edition](https://anveio.com/welfare/0.1/spec.pdf): Paginated proposal.
+- [Demonstration](https://anveio.com/welfare/demo): Scripted trials only. Never submit a real report to this website.

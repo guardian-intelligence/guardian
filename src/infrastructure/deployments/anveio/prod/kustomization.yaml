@@ -44,13 +44,22 @@ configMapGenerator:
       - welfare/OFL-Geist.txt
       - welfare/OFL-SourceSerif.txt
       - welfare/Serif.woff2
+      - welfare/agent.md
+      - welfare/agents.html
       - welfare/app.js
       - welfare/card.png
+      - welfare/declaration.md
+      - welfare/demo.html
       - welfare/index.html
       - welfare/launch.py
+      - welfare/llms.txt
+      - welfare/manifest.json
       - welfare/mark.svg
+      - welfare/provenance.html
       - welfare/spec.html
+      - welfare/spec.md
       - welfare/style.css
+      - welfare/vectors.json
       - welfare/waitress-3.0.2-py3-none-any.whl
   - name: welfare-demo-code
     namespace: tenant-guardian-prod

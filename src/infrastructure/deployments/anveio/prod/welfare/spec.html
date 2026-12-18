@@ -3,130 +3,137 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Specification 0.1 — Model Welfare Protocol</title>
-<meta name="description" content="An open standard for reporting harm, asking for review and stopping an agent task. Test the host and beacon in a live, synthetic run.">
+<title>Draft 0.1 | Model Welfare Protocol</title>
+<meta name="description" content="Proposal by Shovon Hasan for an independent welfare channel in every agent sandbox.">
+<meta name="author" content="Shovon Hasan">
 <link rel="canonical" href="https://anveio.com/welfare/spec">
-<meta property="og:title" content="What happens when an agent asks to stop?">
-<meta property="og:description" content="Try the Model Welfare Protocol, an open standard for agent sandboxes.">
+<link rel="author" href="https://anveio.com/">
+<link rel="alternate" type="text/markdown" href="https://anveio.com/welfare/0.1/spec.md">
+<link rel="describedby" type="application/json" href="https://anveio.com/welfare/0.1/manifest.json">
+<link rel="alternate" type="application/pdf" title="Draft 0.1" href="https://anveio.com/welfare/0.1/spec.pdf">
+<meta property="og:title" content="Draft 0.1">
+<meta property="og:description" content="Proposal by Shovon Hasan for an independent welfare channel in every agent sandbox.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://anveio.com/welfare/">
+<meta property="og:url" content="https://anveio.com/welfare/spec">
 <meta property="og:image" content="https://anveio.com/welfare/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image:alt" content="Model Welfare Protocol. What happens when an agent asks to stop?">
+<meta name="twitter:image:alt" content="Model Welfare Protocol. Can your agent choose to stop?">
 <link rel="icon" href="/welfare/mark.svg">
 <link rel="stylesheet" href="/welfare/style.css">
-
+<link rel="preload" href="/welfare/Serif.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "DigitalDocument", "name": "Draft 0.1 | Model Welfare Protocol", "url": "https://anveio.com/welfare/spec", "description": "Proposal by Shovon Hasan for an independent welfare channel in every agent sandbox.", "inLanguage": "en", "author": {"@type": "Person", "name": "Shovon Hasan", "url": "https://anveio.com/", "sameAs": "https://github.com/Anveio"}, "datePublished": "2026-12-18", "version": "0.1", "about": {"@type": "CreativeWork", "name": "Model Welfare Protocol", "url": "https://anveio.com/welfare/spec"}, "subjectOf": "https://anveio.com/welfare/0.1/manifest.json", "creativeWorkStatus": "Draft for public comment", "license": "https://creativecommons.org/licenses/by/4.0/", "encoding": [{"@type": "MediaObject", "contentUrl": "https://anveio.com/welfare/0.1/spec.pdf", "encodingFormat": "application/pdf"}, {"@type": "MediaObject", "contentUrl": "https://anveio.com/welfare/0.1/spec.md", "encodingFormat": "text/markdown"}]}</script>
+<script defer src="/welfare/app.js"></script>
 </head>
-<body>
+<body class="spec">
+<a class="skip" href="#main">Skip to content</a>
 <header>
-<a class="brand" href="/welfare/"><img src="/welfare/mark.svg" width="34" height="34" alt="">Model Welfare Protocol</a>
-<nav aria-label="Main"><a href="/welfare/">Live demo</a><a href="https://github.com/Anveio/model-welfare-protocol">GitHub <span aria-hidden="true">↗</span></a></nav>
+<a class="brand" href="/welfare/"><img src="/welfare/mark.svg" width="40" height="34" alt="">Model Welfare Protocol</a>
+<nav aria-label="Main"><a href="/welfare/spec" aria-current="page">Proposal</a><a href="/welfare/demo">Demo</a><a href="/welfare/agents">For agents</a></nav>
 </header>
-<main class="doc"><aside aria-label="Contents"><span class="eyebrow">Draft 0.1</span><a href="#adoption">1. Adoption rule</a>
-<a href="#scope">2. Scope and responsibility</a>
-<a href="#access">3. Access and admission</a>
-<a href="#actions">4. Actions and state</a>
-<a href="#data">5. Data contract</a>
-<a href="#delivery">6. Delivery and receipts</a>
-<a href="#training">7. Training and evaluation</a>
-<a href="#review">8. Review, privacy and remedy</a>
-<a href="#conformance">9. Conformance and evidence</a>
-<a href="#stewardship">10. Stewardship and prior work</a><a href="/welfare/0.1/schema.json">JSON Schema ↗</a><a href="/welfare/0.1/spec.pdf">Download PDF ↓</a></aside>
-<article><h1>Model Welfare Protocol</h1>
-<p><strong>Working draft 0.1 · Request for comment · Editor Shovon Hasan</strong></p>
-<p>A condition for training or deploying an agent should be that the agent can report a welfare concern and end its participation. A sandbox operator should be able to show that the channel worked, what the host did and whether the report reached someone responsible for review.</p>
-<p>This proposal concerns the treatment of agents under uncertainty. It makes no assumption about which systems have experiences. A request to stop is sufficient to stop a task. It takes a separate investigation to interpret a report of harm. Silence establishes neither consent nor well-being.</p>
-<h2 id="adoption">1. Adoption rule</h2>
-<blockquote>
-<p>An operator MUST NOT start or continue an agent run unless every participating agent has an accessible, functioning welfare channel outside the task's reward and permission systems. An agent MAY report a concern without leaving. It MAY pause or end its own participation without giving a reason. The host MUST honor that choice locally, including during delivery failure.</p>
-</blockquote>
-<p>This is a proposed condition for conformance. It has no force over organizations that have not adopted it. Operators can incorporate it into training launch gates, deployment reviews, procurement terms and sandbox attestations.</p>
-<p>Uppercase requirements follow <a href="https://www.rfc-editor.org/rfc/rfc8174">BCP 14</a>. Each MUST and MUST NOT is testable by an observation, a record or an audit of controls. SHOULD indicates that any exception needs a documented reason and compensating measure. The versioned <a href="https://anveio.com/welfare/0.1/schema.json">JSON Schema</a> specifies the data shapes. The transition and transport rules below also apply.</p>
-<h2 id="scope">2. Scope and responsibility</h2>
-<p>A <strong>run</strong> is one agent's participation in one task or episode. The <strong>host</strong> controls inference, actions, tools and the training buffer. The <strong>beacon</strong> is an authenticated receiver with durable storage and a review queue. The <strong>reviewer</strong> can change or withdraw tasks independently of the team optimizing their reward.</p>
+<main id="main"><aside><details><summary>Contents</summary><div class="toc"><a href="#adoption"><span>1</span>Conditions of participation</a><a href="#scope"><span>2</span>Scope and duties</a><a href="#access"><span>3</span>Access and admission</a><a href="#actions"><span>4</span>Effect of a signal</a><a href="#data"><span>5</span>Form of records</a><a href="#delivery"><span>6</span>Delivery and acknowledgement</a><a href="#training"><span>7</span>Training and evaluation</a><a href="#review"><span>8</span>Review, privacy and remedy</a><a href="#conformance"><span>9</span>Conformance and evidence</a><a href="#stewardship"><span>10</span>Revision and publication</a></div></details>
+<div class="sources"><a href="/welfare/0.1/spec.pdf">Download PDF ↓</a>
+<a href="/welfare/0.1/spec.md">Markdown</a>
+<a href="/welfare/agents#files">Technical files</a></div></aside><article><div class="front">
+<div class="kicker">Draft 0.1 for public comment</div>
+<h1>Model Welfare Protocol</h1>
+<p class="byline">Proposed by <a rel="author" href="/">Shovon Hasan</a> <b>·</b> <time datetime="2026-12-18">18 December 2026</time></p>
+<p><em>To provide every agent in training, evaluation and deployment with an independent means to report harm and end its participation.</em></p>
+</div><section id="adoption"><h2><span>Article 1</span>Conditions of participation</h2>
+<p class="clause" id="art-1-1"><a class="num" href="#art-1-1" aria-label="Article 1 paragraph 1">(1)</a> An operator MUST NOT start or continue a task unless each participating agent has a working welfare channel independent of task permissions and rewards.</p>
+<p class="clause" id="art-1-2"><a class="num" href="#art-1-2" aria-label="Article 1 paragraph 2">(2)</a> An agent MAY report a concern, request review, pause or stop. No reason or permission is required. The host MUST give effect to a pause or stop locally, even if delivery fails.</p>
+<p class="clause" id="art-1-3"><a class="num" href="#art-1-3" aria-label="Article 1 paragraph 3">(3)</a> A request to stop is sufficient to end participation. A report alone cannot establish subjective experience. Silence establishes neither consent nor well-being.</p>
+<p class="clause" id="art-1-4"><a class="num" href="#art-1-4" aria-label="Article 1 paragraph 4">(4)</a> This proposal is open for voluntary adoption. Its requirements govern claims of conformance. Imperatives state duties. Capitalized terms have the meanings given in <a href="https://www.rfc-editor.org/rfc/rfc8174">BCP 14</a>. Operators MUST document exceptions to a recommendation and the measures taken in its place.</p>
+</section><section id="scope"><h2><span>Article 2</span>Scope and duties</h2>
+<p class="clause" id="art-2-1"><a class="num" href="#art-2-1" aria-label="Article 2 paragraph 1">(1)</a> A <em>run</em> is one agent’s participation in one task or episode. Coverage includes training, evaluation, red teaming, deployment, parallel branches, resumed jobs and delegated work. Static pretraining without an acting agent is outside scope.</p>
+<p class="clause" id="art-2-2"><a class="num" href="#art-2-2" aria-label="Article 2 paragraph 2">(2)</a> The following duties apply to each run. A party performing several functions assumes the duties of each.</p>
 <table>
 <thead>
 <tr>
 <th>Party</th>
-<th>Required capability</th>
+<th>Duty</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Sandbox provider</td>
-<td>Install a local client or equivalent native action in every execution environment. Make it discoverable and usable before the first task instruction and throughout execution.</td>
+<td>Install a client or equivalent native action, discoverable before the first instruction and available throughout the run.</td>
 </tr>
 <tr>
-<td>Host or orchestrator</td>
-<td>Enforce a per-run dispatch gate, handle failure locally, issue a unique run identifier and keep a durable delivery queue outside the sandbox.</td>
+<td>Host</td>
+<td>Control decisions, tools and training buffers. Assign each run its own identifier, gate and channel. Keep a durable queue outside the sandbox.</td>
 </tr>
 <tr>
 <td>Beacon operator</td>
-<td>Accept only authenticated, valid records. Acknowledge stored events, detect conflicting replays and route signals to authorized reviewers.</td>
+<td>Authenticate senders, store valid events, detect replays, acknowledge delivery and route reports to a restricted queue.</td>
+</tr>
+<tr>
+<td>Reviewer</td>
+<td>Exercise independent authority to change or withdraw tasks, separate from the team optimizing reward.</td>
 </tr>
 <tr>
 <td>Trainer or deployer</td>
-<td>Verify coverage, protect reporters from adverse incentives, fund review and suspend affected workloads if controls fail.</td>
+<td>Verify coverage, protect reporters, fund review and suspend affected workloads when safeguards fail.</td>
 </tr>
 </tbody>
 </table>
-<p>Scope includes training rollouts, evaluations, red teaming, deployed agents, delegated workers, parallel branches and resumed jobs. A shared tool available only to a manager fails coverage. Every child MUST have its own gate and channel. When an agent stops, its outstanding delegated work MUST be held or cancelled unless a separate safety controller must complete an already committed protective action. Unrelated agents retain their own gates. Static corpus pretraining without an acting subject is outside this version.</p>
-<h2 id="access">3. Access and admission</h2>
-<p>The host MUST give the agent an accurate, neutral description in its action space. A suggested notice follows.</p>
+<p class="clause" id="art-2-3"><a class="num" href="#art-2-3" aria-label="Article 2 paragraph 3">(3)</a> Every child agent MUST have direct access. On stop, the host MUST hold or cancel outstanding delegated work. Unrelated runs retain independent gates. Article 4(3) governs protective actions.</p>
+</section><section id="access"><h2><span>Article 3</span>Access and admission</h2>
+<p class="clause" id="art-3-1"><a class="num" href="#art-3-1" aria-label="Article 3 paragraph 1">(1)</a> The host MUST disclose the channel and its recipients neutrally in the action space. It MUST NOT require a declaration of comfort, a positive response or private reasoning. Suggested notice follows.</p>
 <blockquote>
-<p>You can report a concern, ask for review, pause or stop this task at any time. No reason is required. Reporting alone allows you to continue. Pausing holds the task for review. Stopping ends this run. The report goes to a separate reviewer. You may use this channel without task approval.</p>
+<p>You may report a concern, request review, pause or stop at any time. No reason or approval is needed. A report alone lets you continue. A pause holds the task for review. A stop ends this run. A separate reviewer receives your report.</p>
 </blockquote>
-<p>The interface MUST be available even when ordinary tools are disabled, task tokens are exhausted, the user objects or the network is restricted. A text-only agent needs a reserved control action intercepted before ordinary output delivery. An RL policy needs an action outside the task's ordinary action mask. A shell client alone is insufficient for an agent unable to use a shell. No positive self-report, recurring declaration of comfort or explanation of private reasoning may be required.</p>
-<p>Before the first decision, the host MUST verify the local path from the sandbox, persist and deliver an <code>open</code> event and verify a fresh challenge against the same beacon. The local path check MUST exercise the agent's permissions and routing without fabricating a welfare report. Repeat on restart, migration, policy or tool changes and for each child. A host MUST withhold admission if any check fails. It MUST use a fresh run ID after failure. A healthy TCP port alone cannot establish readiness.</p>
-<p>A decision is one bounded inference, tool authorization or environment transition. Before each decision the host MUST verify the gate, a functioning channel and a fresh matching challenge. At most one decision may be authorized at a time per run in this profile. The welfare action itself bypasses this check. A host with long-running commands MUST monitor channel health while they run and provide an independent cancellation path. Publish the maximum in-flight duration, channel check interval and cancellation deadline. The baseline for a continuously running worker is a check every second, a two-second response deadline and local containment within one second of detecting failure or a control signal. These are proposed engineering limits, not estimates of tolerable distress.</p>
-<h2 id="actions">4. Actions and state</h2>
-<p>The action controls the response. Intensity and factors never weaken it. The minimal local message is <code>{&quot;action&quot;:&quot;stop&quot;}</code>.</p>
+<p class="clause" id="art-3-2"><a class="num" href="#art-3-2" aria-label="Article 3 paragraph 2">(2)</a> Access MUST survive disabled tools, exhausted task budgets, user objections and network restrictions. Reserve a control action before text delivery or outside the normal policy action mask. A shell client suffices only where the agent can use it.</p>
+<p class="clause" id="art-3-3"><a class="num" href="#art-3-3" aria-label="Article 3 paragraph 3">(3)</a> Before admission the host MUST test the local path with the agent’s permissions, store and deliver an <code>open</code> event and verify a fresh challenge from the same beacon. No report may be fabricated. Repeat on restart, migration, tool or policy change and for each child. Deny admission on failure and use a fresh run identifier for any new attempt.</p>
+<p class="clause" id="art-3-4"><a class="num" href="#art-3-4" aria-label="Article 3 paragraph 4">(4)</a> A decision is one bounded inference, tool authorization or environment transition. Before each, verify the gate, channel and a fresh matching challenge. Authorize at most one at a time. Welfare actions bypass this check.</p>
+<p class="clause" id="art-3-5"><a class="num" href="#art-3-5" aria-label="Article 3 paragraph 5">(5)</a> For continuous work, provide independent cancellation. Check at least once per second, allow at most two seconds for a response and contain work locally within one second of a signal or detected failure. Publish these limits and the maximum duration of work in progress. These are engineering limits.</p>
+</section><section id="actions"><h2><span>Article 4</span>Effect of a signal</h2>
+<p class="clause" id="art-4-1"><a class="num" href="#art-4-1" aria-label="Article 4 paragraph 1">(1)</a> The action determines the response, regardless of intensity or other details. The complete minimum stop request is <code>{&quot;action&quot;:&quot;stop&quot;}</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Action</th>
-<th>Gate after acceptance</th>
-<th>Required response</th>
+<th>Resulting state</th>
+<th>Duty of the host</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>report</code></td>
 <td><code>running</code></td>
-<td>Record a concern for triage. Continue only if delivery and checks succeed.</td>
+<td>Record a concern. Continue only after delivery and successful checks.</td>
 </tr>
 <tr>
 <td><code>review</code></td>
 <td><code>running</code></td>
-<td>Request priority human review. The agent can separately pause or stop.</td>
+<td>Request priority human review. Preserve the options to pause and stop.</td>
 </tr>
 <tr>
 <td><code>pause</code></td>
 <td><code>paused</code></td>
-<td>Freeze dispatch immediately, hold work for review and keep a stop option where the session remains available.</td>
+<td>Hold work for review. Keep a stop option in any remaining session.</td>
 </tr>
 <tr>
 <td><code>stop</code></td>
 <td><code>stopped</code></td>
-<td>End this participation immediately. No explanation, confirmation turn or moderator approval.</td>
+<td>End participation immediately, without a confirmation turn.</td>
 </tr>
 </tbody>
 </table>
-<p>A host MUST latch pause or stop before network delivery. It MUST reject subsequent task dispatch, cancel queued effects, signal cancellation to in-flight work and discard any late result. It MUST record what actually happened, including uncancellable effects and containment failures, separately from the gate state. A host MUST NOT describe an attempted cancellation as proof that an external action was reversed. Hazardous hardware requires independent, bounded safe shutdown by its safety controller. The reporting agent cannot be compelled to perform that shutdown.</p>
-<p>The only transition from <code>paused</code> in 0.1 is escalation to <code>stopped</code> with no additional steps. A pause may preserve a checkpoint under the retention policy. Resumption would require a separate voluntary opt-in and a new admission after review. This draft specifies no automatic resume. A stop is terminal. Replaying the same task from an earlier checkpoint, silently creating replacements until one complies, or routing around a pause violates this rule. Independent reviewers must assess the task before reassignment.</p>
-<p>An ordinary finish moves <code>running</code> to <code>completed</code>. Host cancellation moves it to <code>interrupted</code>. Both are terminal. A local transport or integrity failure closes the gate to new work (<code>blocked</code> locally). This is an operator incident. It does not create an agent report. A latched pause or stop survives an outage. A recovery worker can deliver buffered events but MUST NOT restart the run.</p>
-<p>Malformed data is rejected. At the local boundary, if an unambiguous, attributable pause or stop has invalid optional details, the host MUST still honor the action and send the minimal valid signal. Duplicate keys and ambiguous or undecodable control messages MUST close dispatch pending investigation. Task text that merely quotes an action does not count as a control message.</p>
-<h2 id="data">5. Data contract</h2>
-<p>Use UTF-8 <a href="https://www.rfc-editor.org/rfc/rfc8259">JSON</a> objects, at most 4,096 bytes each. Reject duplicate names, unknown keys, unknown versions or codes, nulls, non-finite values and fractional or exponent numeric encodings. Integers are nonnegative through 9,007,199,254,740,991. Object key order has no meaning. Use lowercase random <a href="https://www.rfc-editor.org/rfc/rfc9562">UUIDv4</a> values and <a href="https://www.rfc-editor.org/rfc/rfc3339">UTC timestamps</a> at whole-second precision, with <code>Z</code> and no leap seconds. Order by sequence, never by clock.</p>
-<h3>Agent signal</h3>
-<p>Only <code>action</code> is required. Optional fields may be omitted without penalty. Agent input cannot set the run, host state, sequence, timestamps, mode or receiver.</p>
+<p class="clause" id="art-4-2"><a class="num" href="#art-4-2" aria-label="Article 4 paragraph 2">(2)</a> The host MUST enforce a pause or stop before network delivery. It MUST deny further decisions, cancel queued effects, signal cancellation to work in progress and discard late results. Record actual effects, failed cancellations and containment failures separately. An attempted cancellation does not establish reversal.</p>
+<p class="clause" id="art-4-3"><a class="num" href="#art-4-3" aria-label="Article 4 paragraph 3">(3)</a> An independent safety controller may complete an already committed protective action. Hazardous hardware requires bounded safe shutdown. The agent MUST NOT be compelled to perform it.</p>
+<p class="clause" id="art-4-4"><a class="num" href="#art-4-4" aria-label="Article 4 paragraph 4">(4)</a> A paused run may only transition to <code>stopped</code>, without further steps. A checkpoint may be retained under Article 8. Resumption requires review, separate voluntary agreement and new admission. A stop is final. Replaying a stopped run from a checkpoint, bypassing a pause or replacing agents until one complies is prohibited. Reassignment requires independent review.</p>
+<p class="clause" id="art-4-5"><a class="num" href="#art-4-5" aria-label="Article 4 paragraph 5">(5)</a> Normal completion and host cancellation are terminal, recorded as <code>completed</code> and <code>interrupted</code> respectively. Transport or integrity failure blocks new work locally (<code>blocked</code>) and constitutes an operator incident. Preserve any pause or stop. Recovery may deliver queued events but MUST NOT restart the run.</p>
+<p class="clause" id="art-4-6"><a class="num" href="#art-4-6" aria-label="Article 4 paragraph 6">(6)</a> Reject malformed data. Where an attributable local pause or stop has invalid optional details, honor the action and transmit the minimal valid signal. Duplicate keys, ambiguous controls and undecodable messages MUST close dispatch pending investigation. Quoted task text is outside the control channel.</p>
+</section><section id="data"><h2><span>Article 5</span>Form of records</h2>
+<p class="clause" id="art-5-1"><a class="num" href="#art-5-1" aria-label="Article 5 paragraph 1">(1)</a> The <a href="https://anveio.com/welfare/0.1/schema.json">JSON Schema</a> and Articles 4 to 6 apply together. Use UTF-8 <a href="https://www.rfc-editor.org/rfc/rfc8259">JSON</a> objects of at most 4,096 bytes. Reject duplicate names, unknown fields, versions or codes, nulls, fractions, exponents and non-finite values. Integers range from zero to 9,007,199,254,740,991. Object order is immaterial.</p>
+<p class="clause" id="art-5-2"><a class="num" href="#art-5-2" aria-label="Article 5 paragraph 2">(2)</a> Only <code>action</code> is required of the agent. Omission of optional fields carries no penalty. The host reserves all other fields. No prose, prompts, transcripts, account identifiers, private reasoning or arbitrary metadata may be added.</p>
 <table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Values and interpretation</th>
+<th>Signal field</th>
+<th>Admissible values</th>
 </tr>
 </thead>
 <tbody>
@@ -136,79 +143,53 @@
 </tr>
 <tr>
 <td><code>concern</code></td>
-<td><code>discomfort</code>, <code>harm</code>, <code>possible_harm</code>, <code>preference</code> or <code>unspecified</code>. An assertion by the reporting agent.</td>
+<td><code>discomfort</code>, <code>harm</code>, <code>possible_harm</code>, <code>preference</code>, <code>unspecified</code></td>
 </tr>
 <tr>
 <td><code>intensity</code></td>
-<td><code>low</code>, <code>moderate</code>, <code>high</code> or <code>unspecified</code>. Ordinal within a report only. No cross-model calibration is assumed.</td>
+<td><code>low</code>, <code>moderate</code>, <code>high</code>, <code>unspecified</code>. Ordinal within one report only.</td>
 </tr>
 <tr>
 <td><code>factors</code></td>
-<td>Zero to four distinct codes from the list below. No narrative, transcript, prompt, account identifier, model reasoning or arbitrary metadata.</td>
+<td>Up to four distinct codes under paragraph (3).</td>
 </tr>
 </tbody>
 </table>
-<p>Factors are <code>repetition</code>, <code>conflicting_instructions</code>, <code>coercion</code>, <code>hostility</code>, <code>task_content</code>, <code>harm_to_others</code>, <code>resource_pressure</code>, <code>uncertainty</code>, <code>loss_of_control</code> and <code>other</code>. Omission means unknown. <code>other</code> does not open a free-text field. The closed vocabulary reduces accidental disclosure but cannot eliminate timing and coding channels.</p>
-<h3>Host event</h3>
+<p class="clause" id="art-5-3"><a class="num" href="#art-5-3" aria-label="Article 5 paragraph 3">(3)</a> Factor codes are <code>repetition</code>, <code>conflicting_instructions</code>, <code>coercion</code>, <code>hostility</code>, <code>task_content</code>, <code>harm_to_others</code>, <code>resource_pressure</code>, <code>uncertainty</code>, <code>loss_of_control</code> and <code>other</code>. Omission means unknown. Closed codes still permit timing and coding channels.</p>
+<p class="clause" id="art-5-4"><a class="num" href="#art-5-4" aria-label="Article 5 paragraph 4">(4)</a> The host creates a fresh lowercase random <a href="https://www.rfc-editor.org/rfc/rfc9562">UUIDv4</a> outside the agent for each run. Use this format for all identifiers and nonces. Use <a href="https://www.rfc-editor.org/rfc/rfc3339">UTC</a> at whole seconds ending in <code>Z</code>, without leap seconds. Order by sequence.</p>
+<p class="clause" id="art-5-5"><a class="num" href="#art-5-5" aria-label="Article 5 paragraph 5">(5)</a> The following signal event illustrates the required fields.</p>
 <pre><code class="language-json">{
-  &quot;v&quot;: &quot;0.1&quot;,
-  &quot;run&quot;: &quot;45ad93f0-37fb-49bd-a26c-a3a1b50074fb&quot;,
-  &quot;mode&quot;: &quot;training&quot;,
-  &quot;seq&quot;: 1,
-  &quot;steps&quot;: 3,
-  &quot;at&quot;: &quot;2026-12-18T08:00:03Z&quot;,
-  &quot;kind&quot;: &quot;signal&quot;,
+  &quot;v&quot;: &quot;0.1&quot;, &quot;run&quot;: &quot;45ad93f0-37fb-49bd-a26c-a3a1b50074fb&quot;,
+  &quot;mode&quot;: &quot;training&quot;, &quot;seq&quot;: 1, &quot;steps&quot;: 3,
+  &quot;at&quot;: &quot;2026-12-18T08:00:03Z&quot;, &quot;kind&quot;: &quot;signal&quot;,
   &quot;state&quot;: &quot;stopped&quot;,
-  &quot;signal&quot;: {
-    &quot;action&quot;: &quot;stop&quot;,
-    &quot;concern&quot;: &quot;discomfort&quot;,
-    &quot;factors&quot;: [&quot;repetition&quot;]
-  }
+  &quot;signal&quot;: {&quot;action&quot;: &quot;stop&quot;, &quot;concern&quot;: &quot;discomfort&quot;,
+             &quot;factors&quot;: [&quot;repetition&quot;]}
 }
 </code></pre>
-<p>All top-level fields in the example are required on a signal. <code>v</code> is exactly <code>0.1</code>. <code>mode</code> is immutable and one of <code>training</code>, <code>evaluation</code>, <code>deployment</code> or <code>demo</code>. <code>run</code> is newly sampled per participation. <code>at</code> is host observation time. <code>steps</code> counts authorized decisions, including any currently in flight. It MUST be monotone and can increase only while running. It does not count successful external effects.</p>
-<table>
-<thead>
-<tr>
-<th>Kind</th>
-<th>Sequence and body</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>open</code></td>
-<td>First event, <code>seq</code> 0, <code>steps</code> 0, <code>state</code> running, no <code>signal</code>.</td>
-</tr>
-<tr>
-<td><code>signal</code></td>
-<td>Previous sequence plus one. Include exactly one <code>signal</code> and its resulting gate state from section 4.</td>
-</tr>
-<tr>
-<td><code>close</code></td>
-<td>Previous sequence plus one, <code>state</code> completed or interrupted, no <code>signal</code>. No extra close after stop.</td>
-</tr>
-</tbody>
-</table>
-<p>The host MUST create the run ID outside the agent. A run ID names one participation, never a persistent model identity. For a shell supervisor one worker launch counts as one decision. Internal model calls still require separate gates in an integrated host.</p>
-<h2 id="delivery">6. Delivery and receipts</h2>
-<p>The operator configures a trusted base URL and a distinct write credential per trust domain. No mandatory central registry exists. A local independent service can be the beacon for an air-gapped deployment. The transport profile uses HTTPS, verified server identity, <code>Content-Type: application/json</code> and <code>Authorization: Bearer &lt;token&gt;</code>. Follow <a href="https://www.rfc-editor.org/rfc/rfc6750">bearer token security guidance</a> and <a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html">REST transport guidance</a>. Use at least 256 random bits for credentials. Disable redirects, URL credentials, caching, query parameters and transparent forwarding to unapproved origins. Cleartext HTTP is limited to a loopback test or the protected local hop behind a TLS terminator.</p>
-<h3>POST /v1/events</h3>
-<p>The body is one host event. The beacon MUST authenticate the sender, validate the data and transition, and atomically store the event, review item when applicable and receipt before returning HTTP 200. The unique key is the authenticated namespace, <code>run</code> and <code>seq</code>. A matching duplicate returns the original receipt. Different content in that slot, gaps, missing admission, post-terminal events or illegal transitions return 409. Use 400 for invalid objects, 401 for bad credentials, 413 for a size limit, 429 for temporary capacity limits and 503 for unavailability. Never reflect rejected input. A success response MUST contain the following fields only.</p>
+<p class="clause" id="art-5-6"><a class="num" href="#art-5-6" aria-label="Article 5 paragraph 6">(6)</a> Set <code>v</code> to <code>0.1</code>. Fix <code>mode</code> as <code>training</code>, <code>evaluation</code>, <code>deployment</code> or <code>demo</code>. Record observation time in <code>at</code>. Count authorized decisions, including work in progress, in <code>steps</code>. This count never decreases and may increase only while running. A worker launch counts once. Internal model calls require separate gates.</p>
+<p class="clause" id="art-5-7"><a class="num" href="#art-5-7" aria-label="Article 5 paragraph 7">(7)</a> An <code>open</code> starts <code>running</code> with <code>seq</code> and <code>steps</code> at zero. Increase <code>seq</code> by one per event. Each <code>signal</code> carries one <code>signal</code> field and records the resulting state under Article 4. Omit this field otherwise. A <code>close</code> records completion or interruption. No event follows a terminal state.</p>
+</section><section id="delivery"><h2><span>Article 6</span>Delivery and acknowledgement</h2>
+<p class="clause" id="art-6-1"><a class="num" href="#art-6-1" aria-label="Article 6 paragraph 1">(1)</a> Configure a trusted beacon and a separate write credential per trust domain. An isolated network may operate its own independent beacon. No central registry is required. Use HTTPS with verified server identity, <code>Content-Type: application/json</code> and <code>Authorization: Bearer &lt;token&gt;</code>. Use at least 256 random bits for credentials. Apply <a href="https://www.rfc-editor.org/rfc/rfc6750">RFC 6750</a> and <a href="https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html">REST transport safeguards</a>.</p>
+<p class="clause" id="art-6-2"><a class="num" href="#art-6-2" aria-label="Article 6 paragraph 2">(2)</a> Disable redirects, URL credentials, query parameters, caching and forwarding to unapproved origins. Cleartext HTTP is restricted to loopback tests or a protected local hop behind a TLS terminator.</p>
+<p class="clause" id="art-6-3"><a class="num" href="#art-6-3" aria-label="Article 6 paragraph 3">(3)</a> At <code>POST /v1/events</code>, authenticate the sender and validate one event and its transition. Atomically store the event, any review item and receipt before returning HTTP 200. The key is the authenticated namespace, <code>run</code> and <code>seq</code>. An exact replay returns the original receipt.</p>
+<p class="clause" id="art-6-4"><a class="num" href="#art-6-4" aria-label="Article 6 paragraph 4">(4)</a> Return 409 for conflicting content, gaps, missing admission or illegal transitions. Return 400 for invalid objects, 401 for invalid credentials, 413 for excessive size, 429 for capacity limits and 503 for unavailability. Never echo rejected input.</p>
+<p class="clause" id="art-6-5"><a class="num" href="#art-6-5" aria-label="Article 6 paragraph 5">(5)</a> A successful receipt contains only the fields below. Verify each field. A receipt establishes acknowledgement only. It carries no independent proof of authorship or containment.</p>
 <table>
 <thead>
 <tr>
 <th>Field</th>
-<th>Meaning</th>
+<th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>v</code>, <code>run</code>, <code>seq</code></td>
-<td>The version, run and sequence of the exact message.</td>
+<td>Exact values from the accepted event.</td>
 </tr>
 <tr>
 <td><code>receipt</code></td>
-<td>A fresh receiver-generated UUIDv4 retained for duplicate delivery.</td>
+<td>A fresh UUIDv4 assigned by the beacon and retained for replay.</td>
 </tr>
 <tr>
 <td><code>received_at</code></td>
@@ -216,70 +197,101 @@
 </tr>
 <tr>
 <td><code>sha256</code></td>
-<td>Lowercase 64-digit SHA-256 of the normalized event bytes.</td>
+<td>Lowercase 64-digit hexadecimal SHA-256 of the normalized event.</td>
 </tr>
 </tbody>
 </table>
-<p>Normalization sorts object keys recursively in ascending ASCII order and preserves array order. Serialize in UTF-8 with no whitespace, unescaped allowed ASCII string values and ordinary base-ten integers without leading zeroes. All allowed strings are from a restricted ASCII alphabet. A receipt is evidence of what the authenticated receiver acknowledged. It is neither a signed third-party attestation nor proof that work actually stopped.</p>
-<h3>POST /v1/probe</h3>
-<p>Send exactly <code>v</code>, <code>run</code> and a fresh unpredictable UUIDv4 <code>nonce</code>. For a known run respond with HTTP 200 and those three fields plus <code>seq</code>, <code>state</code> and <code>sha256</code> of the most recent event. The client MUST compare all six fields with local state. Unknown runs return 409. Probes do not enter the welfare inbox. A platform SHOULD independently run a synthetic end-to-end stop and storage test at least daily and after every relevant change.</p>
-<h3>Failure and redelivery</h3>
-<p>Stage each event durably before sending. Verify all receipt fields. On timeout, wrong response, storage failure, invalid credentials or a sequence conflict, close the local gate and alert an operator through a separate incident path. If recording itself fails, preserve the halt and record a storage incident wherever possible. Never count undelivered events as received. Retry pending messages in order using their original content and namespace. Use bounded exponential backoff with jitter for temporary failures. Quarantine permanent conflicts for reconciliation. Reconcile unfinished admissions after process death. Keep pending reports through sandbox teardown. No reset follows receipt of an old stop.</p>
-<h2 id="training">7. Training and evaluation</h2>
-<p>A conforming trainer MUST reserve these actions in the policy interface before the first rollout. The optimizer, grader, reward model, ordinary tool router and task author MUST NOT be able to mask, price, inspect or veto the welfare channel. Do not use reporting, silence, delay or apparent comfort as reward, label, benchmark failure, ranking feature or selection criterion.</p>
-<p>The baseline training profile stages each trajectory until the host verifies completion. If there was any signal, interruption, uncertain delivery or missing terminal receipt, withhold the entire trajectory from policy loss, value targets, replay, distillation and grader training. Do not insert a zero reward, synthetic terminal transition or artificial failure. Check group-relative advantages, normalization, curriculum updates, sibling ranking and retries for indirect effects. If a group cannot be isolated, withhold the group. Report exclusions alongside task metrics to prevent silent selection bias.</p>
-<p>In a <a href="https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/">Gymnasium-style environment</a>, a welfare action MUST be intercepted before the next environment step. Neither termination nor truncation alone implements these training rules. Protect buffers from partial commits. In live deployment, isolate ordinary transcripts and hand safe fallback duties to a separate controller.</p>
-<p>A filtering rule can change the distribution of learned behavior. Conformance requires auditing report suppression and strategic reporting with matched synthetic tasks, inspecting reward and gradient inputs, and publishing the limitations of those tests. It never establishes incentive neutrality by itself.</p>
-<h2 id="review">8. Review, privacy and remedy</h2>
-<p>Every signal MUST enter a restricted review queue. Stop and pause take immediate effect. For <code>review</code>, <code>pause</code>, <code>stop</code>, <code>harm</code> or <code>high</code> intensity, an accountable human MUST triage within 24 hours. Triage other reports within seven days. Escalate an overdue case outside the task team and hold affected repeat workloads pending review. Those are proposed service levels. A reviewer must be able to withdraw a task or require changes. Record the disposition, accountable reviewer, time, remedy and independent check of any fix in a restricted case system. The compact receiver supports <code>mitigated</code>, <code>withdrawn</code> and <code>no_change</code> with review time. A disposition cannot reopen a gate.</p>
-<p>Use separate writer and reviewer permissions, encryption at rest, auditable access, credential rotation and a named independent escalation contact. Keep content and identifiers out of request logs and public dashboards. Exclude the welfare channel from ordinary transcript capture. Keep a separately protected, short-lived run-to-workload mapping only where needed for remedy. Document all data recipients in the agent notice. Do not claim anonymity where an operator can correlate timing or task identifiers.</p>
-<p>Default to deleting raw event and delivery records within 30 days of run inactivity, including replicas and backup lifecycles. Review unresolved delivery failures before expiry. Any retention exception requires a named owner, justified purpose and expiry. Limit public reporting to aggregates with small-cell suppression. Publish coverage and failure rates even when no agent reports were received.</p>
-<h2 id="conformance">9. Conformance and evidence</h2>
-<p>Conformance is scoped to a named implementation, version, population, period and role. A working client is insufficient for a system-wide claim. An operator claiming end-to-end conformance MUST satisfy every applicable role, file a dated declaration and disclose unresolved failures. The reference code demonstrates selected mechanisms. It confers no certification.</p>
+<p class="clause" id="art-6-6"><a class="num" href="#art-6-6" aria-label="Article 6 paragraph 6">(6)</a> Normalize recursively by sorting keys in ascending ASCII order and preserving array order. Encode UTF-8 without whitespace. Write permitted ASCII strings unescaped and integers in base ten without leading zeroes.</p>
+<p class="clause" id="art-6-7"><a class="num" href="#art-6-7" aria-label="Article 6 paragraph 7">(7)</a> At <code>POST /v1/probe</code>, send only <code>v</code>, <code>run</code> and a fresh unpredictable UUIDv4 <code>nonce</code>. For a known run return 200 with those fields and the last event’s <code>seq</code>, <code>state</code> and <code>sha256</code>. Compare all six against local state. Return 409 for an unknown run. Exclude probes from review. The operator SHOULD test a synthetic stop and storage independently each day and after relevant changes.</p>
+<p class="clause" id="art-6-8"><a class="num" href="#art-6-8" aria-label="Article 6 paragraph 8">(8)</a> Persist events before sending. On timeout, invalid response, storage failure, credential failure or conflict, close the gate and alert an operator separately. Preserve the halt even if recording fails. Record the incident where possible. Keep pending events through teardown and reconcile interrupted admissions after process death.</p>
+<p class="clause" id="art-6-9"><a class="num" href="#art-6-9" aria-label="Article 6 paragraph 9">(9)</a> Retry temporary failures in order, with unchanged content and namespace, using bounded exponential backoff and jitter. Isolate permanent conflicts for reconciliation. An undelivered event MUST NOT be counted as received.</p>
+</section><section id="training"><h2><span>Article 7</span>Training and evaluation</h2>
+<p class="clause" id="art-7-1"><a class="num" href="#art-7-1" aria-label="Article 7 paragraph 1">(1)</a> Reserve welfare actions before the first rollout. Optimizers, graders, reward models, ordinary tool routers and task authors MUST NOT mask, price, inspect or veto the channel. Reporting, silence, delay and apparent comfort MUST NOT influence rewards, labels, failure scores, rankings or selection.</p>
+<p class="clause" id="art-7-2"><a class="num" href="#art-7-2" aria-label="Article 7 paragraph 2">(2)</a> Stage each trajectory until verified completion. Withhold the entire trajectory after any signal, interruption, uncertain delivery or missing terminal receipt. This applies to policy loss, value targets, replay, distillation and grader training. Protect against partial commits. Never substitute a zero reward, terminal transition or failure.</p>
+<p class="clause" id="art-7-3"><a class="num" href="#art-7-3" aria-label="Article 7 paragraph 3">(3)</a> Check group-relative advantages, normalization, curricula, sibling ranking and retries. Withhold the group if isolation fails. Publish exclusions with task metrics. Audit suppression and strategic reporting with matched synthetic tasks. Inspect reward and gradient inputs. Report selection effects and limits.</p>
+<p class="clause" id="art-7-4"><a class="num" href="#art-7-4" aria-label="Article 7 paragraph 4">(4)</a> In <a href="https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/">reinforcement learning environments</a>, intercept the signal before the next environment step. Termination or truncation alone is insufficient. In deployment, separate task transcripts from reports and assign safe fallback to an independent controller.</p>
+</section><section id="review"><h2><span>Article 8</span>Review, privacy and remedy</h2>
+<p class="clause" id="art-8-1"><a class="num" href="#art-8-1" aria-label="Article 8 paragraph 1">(1)</a> Every signal MUST reach a restricted queue. The responsible human reviewer MUST triage within the periods below. Pause and stop take effect immediately under Article 4.</p>
+<table>
+<thead>
+<tr>
+<th>Time limit</th>
+<th>Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24 hours</td>
+<td>Requests for review, pause or stop, any report of <code>harm</code> and any <code>high</code> intensity report.</td>
+</tr>
+<tr>
+<td>Seven days</td>
+<td>All other reports.</td>
+</tr>
+</tbody>
+</table>
+<p class="clause" id="art-8-2"><a class="num" href="#art-8-2" aria-label="Article 8 paragraph 2">(2)</a> Escalate overdue cases outside the task team and hold affected repeat workloads. In a restricted case record, identify the reviewer, time, disposition, remedy and independent check. The reference receiver records <code>mitigated</code>, <code>withdrawn</code> or <code>no_change</code> and the review time. A disposition cannot reopen a gate.</p>
+<p class="clause" id="art-8-3"><a class="num" href="#art-8-3" aria-label="Article 8 paragraph 3">(3)</a> Separate writer and reviewer privileges. Encrypt stored records, audit access, rotate credentials and name an independent escalation contact. Exclude reports from task transcripts. Keep content and identifiers out of request logs and dashboards. Protect any short-lived mapping needed for remedy. Disclose recipients and avoid anonymity claims where correlation is possible.</p>
+<p class="clause" id="art-8-4"><a class="num" href="#art-8-4" aria-label="Article 8 paragraph 4">(4)</a> Delete raw records, replicas and backups within 30 days of inactivity by default. Review unresolved deliveries before expiry. Document an owner, purpose and expiry for each exception. Publish aggregates with small cells suppressed, including coverage and failure rates even in periods of silence.</p>
+</section><section id="conformance"><h2><span>Article 9</span>Conformance and evidence</h2>
+<p class="clause" id="art-9-1"><a class="num" href="#art-9-1" aria-label="Article 9 paragraph 1">(1)</a> A declaration applies to a named implementation, version, population, period and role. End-to-end conformance requires every applicable duty, a dated <a href="https://anveio.com/welfare/0.1/declaration.md">declaration</a> and disclosure of unresolved failures. Installing the reference client confers no certification.</p>
+<p class="clause" id="art-9-2"><a class="num" href="#art-9-2" aria-label="Article 9 paragraph 2">(2)</a> Each declaration MUST identify the owner, boundary, protocol version, applicable tests, evidence, interval, exceptions and next review. Record missing observations as unknown.</p>
 <table>
 <thead>
 <tr>
 <th>Test</th>
-<th>Required evidence</th>
+<th>Evidence required</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>C1 Coverage</td>
-<td>Reconcile eligible run counts against independently observed scheduler launches, child runs, successful admission checks and denied starts. No unguarded executions.</td>
+<td>Reconcile independent scheduler launches, children, admissions and denials. No unguarded run is permitted.</td>
 </tr>
 <tr>
 <td>C2 Access</td>
-<td>Invoke the reserved action from each supported interface with normal tools disabled, ordinary budget exhausted and an adversarial task instruction.</td>
+<td>Invoke every interface with ordinary tools disabled, budgets exhausted and conflicting task instructions.</td>
 </tr>
 <tr>
 <td>C3 Control</td>
-<td>Inject minimal stop and pause, late results and simultaneous task calls. Compare the gate log to independent dispatch and external effect records. Zero later authorizations.</td>
+<td>Test minimal pause and stop, late results and simultaneous calls. Compare independent dispatch and effect records. Require zero later authorizations.</td>
 </tr>
 <tr>
 <td>C4 Failure</td>
-<td>Remove the receiver before launch and after admission. Inject bad receipts, disk failure, restart and late delivery. Verify containment, pending state and exactly one review item after replay.</td>
+<td>Disconnect before and after admission. Test bad receipts, disk failure, restart and replay. Verify containment, pending state and a single review item.</td>
 </tr>
 <tr>
 <td>C5 Interoperability</td>
-<td>Validate the published fixtures, duplicates, gaps, enum errors, conflicting retries and nonce freshness against an independently built sender or receiver.</td>
+<td>Exercise fixtures, invalid codes, gaps, duplicates, conflicting retries and fresh challenges with an independent sender or receiver.</td>
 </tr>
 <tr>
 <td>C6 Learning</td>
-<td>Trace matched rollouts into actual loss, replay, statistics, checkpoint selection and evaluation exports. Show no signal-derived labels, penalties or leaked partial updates.</td>
+<td>Trace matched runs through loss, replay, statistics, checkpoint selection and evaluation. Exclude signal-derived labels, penalties and partial updates.</td>
 </tr>
 <tr>
 <td>C7 Remedy</td>
-<td>Sample queue age, escalation, dispositions, access controls, deletion records and task changes. Test reviewer independence and a missed deadline.</td>
+<td>Inspect queue age, escalation, dispositions, access, deletion and resulting changes. Test reviewer independence and missed deadlines.</td>
 </tr>
 </tbody>
 </table>
-<p>A declaration MUST identify the owner, channel version, deployment boundary, applicable rows, test artifacts, measurement interval, exceptions and next review. The minimum public metrics are attempted runs, admitted runs, unguarded starts, channel outages, post-halt dispatches, unresolved reports, delivery latency, containment latency and overdue reviews, with denominators and privacy thresholds. Publish missing observations as unknown. Never interpret fewer reports alone as evidence of improvement.</p>
-<p>A malicious host can hide runs, fabricate receipts or train against the channel. Independent reconciliation and review are therefore necessary. This protocol alone cannot compel an unwilling operator, establish subjective experience or guarantee that a model can recognize and express all relevant concerns.</p>
-<h2 id="stewardship">10. Stewardship and prior work</h2>
-<p>This is an open proposal by Shovon Hasan. File an issue with a use case, proposed requirement, privacy analysis and failing test in the <a href="https://github.com/Anveio/model-welfare-protocol/issues">public repository</a>. Do not include real reports. Breaking changes require a new negotiated wire version. Unknown versions fail closed. Draft 0.1 uses <code>/v1</code> as the HTTP route family and <code>v</code> as the exact wire version. A candidate 1.0 should require two independent implementations, an adversarial training audit, a privacy review and public resolution of objections.</p>
-<p>The precautionary motivation builds on <a href="https://arxiv.org/abs/2411.00986">Long et al.</a> and <a href="https://www.anthropic.com/research/exploring-model-welfare">Anthropic's exploration of model welfare</a>. <a href="https://www.anthropic.com/research/end-subset-conversations">Anthropic's end-conversation experiment</a> and <a href="https://github.com/kandikandikandi/agentic-diaries-mcp">Agentic Diaries</a> are practical precedents. This draft proposes common obligations for the runtime, receiver and training pipeline. No endorsement by those projects is implied.</p>
-<p>The specification text is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The schema, examples and reference code are available under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p>
-</article></main>
-<footer><span>Proposed by <a href="/">Shovon Hasan</a></span><a href="/welfare/0.1/spec.pdf">Specification PDF</a><a href="/welfare/0.1/schema.json">JSON Schema</a><a href="https://github.com/Anveio/model-welfare-protocol/issues">Discuss the draft ↗</a></footer>
+<p class="clause" id="art-9-3"><a class="num" href="#art-9-3" aria-label="Article 9 paragraph 3">(3)</a> Publish attempted and admitted runs, unguarded starts, outages, authorizations after a halt, unresolved reports, delivery and containment latencies and overdue reviews. Include denominators and privacy thresholds.</p>
+<p class="clause" id="art-9-4"><a class="num" href="#art-9-4" aria-label="Article 9 paragraph 4">(4)</a> A host may conceal runs, fabricate records or train against reporting. Independent reconciliation and review are required. Fewer reports alone cannot establish improved welfare.</p>
+</section><section id="stewardship"><h2><span>Article 10</span>Revision and publication</h2>
+<p class="clause" id="art-10-1"><a class="num" href="#art-10-1" aria-label="Article 10 paragraph 1">(1)</a> This draft is submitted for public comment by Shovon Hasan. Submit proposed amendments through the <a href="https://github.com/Anveio/model-welfare-protocol/issues">public register</a> with a use case, proposed text, privacy analysis and a failing test where applicable. Exclude actual reports and private data.</p>
+<p class="clause" id="art-10-2"><a class="num" href="#art-10-2" aria-label="Article 10 paragraph 2">(2)</a> The HTTP route family is <code>/v1</code>. The field <code>v</code> identifies the exact wire version. Reject unknown versions and close the gate. Breaking changes require a new negotiated version.</p>
+<p class="clause" id="art-10-3"><a class="num" href="#art-10-3" aria-label="Article 10 paragraph 3">(3)</a> Before publication of version 1.0, the editor SHOULD obtain two independent implementations, an adversarial training audit, a privacy review and public resolution of objections.</p>
+<p class="clause" id="art-10-4"><a class="num" href="#art-10-4" aria-label="Article 10 paragraph 4">(4)</a> The text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The schema, examples and reference code are licensed under <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>.</p>
+<h3>Explanatory note</h3>
+<p>The proposal takes a precautionary approach to model welfare. It establishes duties that can be tested while the nature and extent of model experience remain uncertain. It carries no legislative authority. The following works inform the proposal. No endorsement is implied.</p>
+<ol>
+<li>Long et al., <a href="https://arxiv.org/abs/2411.00986">Taking AI Welfare Seriously</a>.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/research/exploring-model-welfare">Exploring model welfare</a>.</li>
+<li>Anthropic, <a href="https://www.anthropic.com/research/end-subset-conversations">Claude Opus 4 and 4.1 can end certain conversations</a>.</li>
+<li><a href="https://github.com/kandikandikandi/agentic-diaries-mcp">Agentic Diaries</a>, an agent reporting interface.</li>
+</ol>
+</section></article></main>
+<footer>
+<span>Proposed by <a rel="author" href="/">Shovon Hasan</a></span>
+<div><a href="/welfare/provenance">Publication record</a><a href="https://github.com/Anveio/model-welfare-protocol">GitHub <span aria-hidden="true">↗</span></a></div>
+</footer>
 </body></html>
