@@ -8,6 +8,7 @@ resources:
   - root-ingress-networkpolicy.yaml
   - inference.yaml
   - discovery.yaml
+  - welfare.yaml
 configMapGenerator:
   - name: coset-serve-code
     namespace: tenant-guardian-prod
@@ -32,3 +33,29 @@ configMapGenerator:
       - serve/smoke.py
       - serve/terms.txt
       - serve/wire.py
+  - name: welfare-demo-site
+    namespace: tenant-guardian-prod
+    files:
+      - welfare/0.1.json
+      - welfare/Geist.woff2
+      - welfare/Italic.woff2
+      - welfare/OFL-Geist.txt
+      - welfare/OFL-SourceSerif.txt
+      - welfare/Serif.woff2
+      - welfare/app.js
+      - welfare/card.png
+      - welfare/index.html
+      - welfare/launch.py
+      - welfare/mark.svg
+      - welfare/spec.html
+      - welfare/style.css
+      - welfare/waitress-3.0.2-py3-none-any.whl
+  - name: welfare-demo-code
+    namespace: tenant-guardian-prod
+    files:
+      - welfare/mwp/protocol.py
+      - welfare/mwp/runtime.py
+      - welfare/mwp/site.py
+      - welfare/mwp/storage.py
+      - welfare/mwp/transport.py
+      - welfare/mwp/trial.py

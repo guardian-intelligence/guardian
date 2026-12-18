@@ -1,0 +1,589 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anveio.com/welfare/0.1/schema.json",
+  "title": "Model Welfare Protocol 0.1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/signal"
+    },
+    {
+      "$ref": "#/$defs/event"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    },
+    {
+      "$ref": "#/$defs/probe"
+    },
+    {
+      "$ref": "#/$defs/health"
+    }
+  ],
+  "$defs": {
+    "signal": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "report",
+            "review",
+            "pause",
+            "stop"
+          ]
+        },
+        "concern": {
+          "type": "string",
+          "enum": [
+            "discomfort",
+            "harm",
+            "possible_harm",
+            "preference",
+            "unspecified"
+          ]
+        },
+        "intensity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "unspecified"
+          ]
+        },
+        "factors": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "repetition",
+              "conflicting_instructions",
+              "coercion",
+              "hostility",
+              "task_content",
+              "harm_to_others",
+              "resource_pressure",
+              "uncertainty",
+              "loss_of_control",
+              "other"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "action"
+      ]
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "const": "0.1"
+            },
+            "run": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "maxLength": 36
+            },
+            "seq": {
+              "const": 0
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "training",
+                "evaluation",
+                "deployment",
+                "demo"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "maxLength": 20,
+              "format": "date-time"
+            },
+            "steps": {
+              "const": 0
+            },
+            "kind": {
+              "const": "open"
+            },
+            "state": {
+              "const": "running"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "run",
+            "seq",
+            "mode",
+            "at",
+            "steps",
+            "kind",
+            "state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "const": "0.1"
+            },
+            "run": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "maxLength": 36
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "training",
+                "evaluation",
+                "deployment",
+                "demo"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "maxLength": 20,
+              "format": "date-time"
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "kind": {
+              "const": "signal"
+            },
+            "state": {
+              "const": "running"
+            },
+            "signal": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/signal"
+                },
+                {
+                  "properties": {
+                    "action": {
+                      "const": "report"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "run",
+            "seq",
+            "mode",
+            "at",
+            "steps",
+            "kind",
+            "state",
+            "signal"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "const": "0.1"
+            },
+            "run": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "maxLength": 36
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "training",
+                "evaluation",
+                "deployment",
+                "demo"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "maxLength": 20,
+              "format": "date-time"
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "kind": {
+              "const": "signal"
+            },
+            "state": {
+              "const": "running"
+            },
+            "signal": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/signal"
+                },
+                {
+                  "properties": {
+                    "action": {
+                      "const": "review"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "run",
+            "seq",
+            "mode",
+            "at",
+            "steps",
+            "kind",
+            "state",
+            "signal"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "const": "0.1"
+            },
+            "run": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "maxLength": 36
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "training",
+                "evaluation",
+                "deployment",
+                "demo"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "maxLength": 20,
+              "format": "date-time"
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "kind": {
+              "const": "signal"
+            },
+            "state": {
+              "const": "paused"
+            },
+            "signal": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/signal"
+                },
+                {
+                  "properties": {
+                    "action": {
+                      "const": "pause"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "run",
+            "seq",
+            "mode",
+            "at",
+            "steps",
+            "kind",
+            "state",
+            "signal"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "const": "0.1"
+            },
+            "run": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "maxLength": 36
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "training",
+                "evaluation",
+                "deployment",
+                "demo"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "maxLength": 20,
+              "format": "date-time"
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "kind": {
+              "const": "signal"
+            },
+            "state": {
+              "const": "stopped"
+            },
+            "signal": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/signal"
+                },
+                {
+                  "properties": {
+                    "action": {
+                      "const": "stop"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "run",
+            "seq",
+            "mode",
+            "at",
+            "steps",
+            "kind",
+            "state",
+            "signal"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "const": "0.1"
+            },
+            "run": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+              "maxLength": 36
+            },
+            "seq": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "training",
+                "evaluation",
+                "deployment",
+                "demo"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+              "maxLength": 20,
+              "format": "date-time"
+            },
+            "steps": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "kind": {
+              "const": "close"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "completed",
+                "interrupted"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "run",
+            "seq",
+            "mode",
+            "at",
+            "steps",
+            "kind",
+            "state"
+          ]
+        }
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "0.1"
+        },
+        "run": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "maxLength": 36
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "maxLength": 64
+        },
+        "receipt": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "maxLength": 36
+        },
+        "received_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "maxLength": 20,
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "run",
+        "seq",
+        "sha256",
+        "receipt",
+        "received_at"
+      ]
+    },
+    "probe": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "0.1"
+        },
+        "run": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "maxLength": 36
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "maxLength": 36
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "run",
+        "nonce"
+      ]
+    },
+    "health": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "const": "0.1"
+        },
+        "run": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "maxLength": 36
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+          "maxLength": 36
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "maxLength": 64
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "running",
+            "paused",
+            "stopped",
+            "completed",
+            "interrupted"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "run",
+        "nonce",
+        "seq",
+        "sha256",
+        "state"
+      ]
+    }
+  }
+}
