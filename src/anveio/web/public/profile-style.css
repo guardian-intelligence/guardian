@@ -1,0 +1,367 @@
+:root {
+  --bg: #fffdf9;
+  --fg: #272723;
+  --dim: #62615a;
+  --tint: #f5f2eb;
+  --rule: #dbd8cf;
+  --link: #145d56;
+  --sans: -apple-system, BlinkMacSystemFont, "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font: 18px/1.51 var(--serif);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  max-width: 790px;
+  padding: 0 38px;
+  margin: 0 auto;
+}
+header,
+footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 26px;
+  flex-wrap: wrap;
+  color: var(--dim);
+  font: 500 14px/1.45 var(--sans);
+}
+header {
+  padding: 40px 0 15px;
+  border-bottom: 1px solid var(--rule);
+}
+footer {
+  padding: 20px 0 56px;
+  margin-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+header a,
+footer a,
+nav a {
+  text-decoration: none;
+}
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: baseline;
+}
+.mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--fg);
+  font-weight: 600;
+}
+.mark:before {
+  content: "";
+  background: var(--link);
+  height: 10px;
+  width: 10px;
+  align-self: center;
+  border-radius: 100%;
+}
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--link), transparent 50%);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font: normal clamp(42px, 6vw, 58px)/1.07 var(--serif);
+  letter-spacing: -0.046em;
+  margin: 38px 0 18px;
+  text-wrap: balance;
+}
+h2 {
+  font: 600 13px/1.5 var(--sans);
+  letter-spacing: 0.115em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-bottom: 1px solid var(--rule);
+  margin: 35px 0 17px;
+  padding-bottom: 9px;
+}
+h3 {
+  font: 600 17px/1.4 var(--sans);
+  margin-bottom: 4px;
+  letter-spacing: -0.018em;
+}
+.intro {
+  font-size: 22px;
+  line-height: 1.43;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+}
+p {
+  margin-bottom: 12px;
+  text-wrap: pretty;
+}
+.profile p {
+  margin-bottom: 15px;
+}
+.profile h2,
+.earlier h2 {
+  font: 600 17px/1.4 var(--sans);
+  letter-spacing: -0.018em;
+  text-transform: none;
+  color: var(--fg);
+  margin: 28px 0 7px;
+  padding: 0;
+  border: 0;
+}
+.note {
+  border-left: 2px solid var(--link);
+  padding-left: 17px;
+  margin-top: 28px;
+}
+.note h2 {
+  margin-top: 0;
+}
+.profile .note p:last-child,
+.earlier p {
+  margin-bottom: 0;
+}
+.earlier {
+  display: block;
+  margin-top: 32px;
+  padding: 21px 0 44px;
+  font: 17px/1.48 var(--serif);
+}
+.earlier h2 {
+  font-size: 15px;
+  margin: 0 0 5px;
+  color: var(--dim);
+}
+input,
+button {
+  border: 1px solid #b5b4a8;
+  color: var(--fg);
+  background: var(--bg);
+  border-radius: 4px;
+  font: inherit;
+}
+input {
+  padding: 7px 9px;
+  width: 100%;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+button {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+  padding: 6px 9px;
+  color: var(--link);
+}
+button:hover {
+  border-color: var(--link);
+}
+@media (max-width: 610px) {
+  body {
+    padding: 0 22px;
+  }
+  header {
+    padding: 24px 0 13px;
+    font-size: 13px;
+  }
+  nav {
+    gap: 15px;
+  }
+  h1 {
+    margin-top: 27px;
+  }
+  .intro {
+    font-size: 20px;
+  }
+  .profile h2 {
+    margin-top: 24px;
+  }
+  .profile .note h2 {
+    margin-top: 0;
+  }
+  .note {
+    padding-left: 14px;
+  }
+}
+/* The contact puzzle */
+.profile .note .contact {
+  margin-bottom: 0;
+}
+.proof-link {
+  white-space: nowrap;
+}
+#unlocked:focus-visible {
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+#prove {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+#prove svg {
+  margin-left: 3px;
+  vertical-align: -4px;
+  transition: transform 0.18s ease;
+}
+#prove:hover svg,
+#prove[aria-expanded="true"] svg {
+  transform: rotate(12deg);
+}
+#puzzle:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 17px;
+  margin: 14px 0 0;
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.puzzle-copy {
+  font: 15px/1.45 var(--sans);
+  color: var(--dim);
+}
+.puzzle-copy h3 {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  margin: 0 0 2px;
+  color: var(--fg);
+}
+#robots:not([hidden]) {
+  display: flex;
+  gap: 8px;
+}
+.robot {
+  padding: 2px;
+  width: clamp(58px, 18vw, 72px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  user-select: none;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 2px 0 #292d2510;
+}
+.robot svg {
+  width: 100%;
+  display: block;
+  fill: none;
+  stroke: #263b39;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.3, 1.23);
+}
+.robot .visor {
+  stroke: none;
+  fill: #263b39;
+}
+.robot .face {
+  stroke: var(--bg);
+  stroke-width: 2.8;
+}
+.robot .glint {
+  stroke: white;
+  stroke-width: 3;
+  opacity: 0.7;
+}
+@media (hover: hover) {
+  .robot:enabled:hover {
+    border-color: var(--link);
+  }
+}
+.robot:enabled:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.robot:disabled {
+  cursor: default;
+  border-color: var(--rule);
+  opacity: 1;
+}
+#puzzle.solved .robot {
+  background: #eff8f2;
+  border-color: #a6cbbd;
+  box-shadow: none;
+}
+#unlocked:not([hidden]),
+.phone-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+#number {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}
+.phone-links a {
+  padding: 6px 0;
+  font-weight: 600;
+}
+#retry {
+  margin-top: 10px;
+}
+.visually-hidden {
+  position: absolute;
+  white-space: nowrap;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+@media (max-width: 610px) {
+  #puzzle:not([hidden]) {
+    padding: 13px;
+  }
+  #robots:not([hidden]) {
+    justify-content: space-between;
+    width: 100%;
+    max-width: 260px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #prove svg,
+  .robot svg {
+    transition: none;
+  }
+}
+@media print {
+  #invitation,
+  #puzzle:not([hidden]) {
+    display: none;
+  }
+}
