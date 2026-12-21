@@ -78,6 +78,21 @@ reads bucket coordinates from `Secret/guardian-backups-creds` directly
 2 below. Restores go through `backups.cozystack.io/RestoreJob` like
 Postgres (see runbooks/postgres-backup-restore.md for the drill pattern).
 
+## Keeper colocation
+
+All three Keepers share one host, so `keeper-colocation.yaml` relaxes the
+chart's required anti-affinity. A change to the `ClickHouse` app's values makes
+Cozystack regenerate its HelmRelease without that patch; Helm renders the
+chart's template, Flux restores the patch seconds later, and the Altinity
+operator records the restored template as `Completed` without applying it.
+Keepers 1 and 2 then stay Pending, quorum is lost and every table turns
+read-only (`AnalyticsClickHouseReadOnly`).
+
+After any change to the app's values, check
+`kubectl -n tenant-root get pods | grep keeper`. To recover, bump `taskID` in
+both places in `keeper-colocation.yaml`. Leave `analytics-ingest` running: it
+holds unwritten events in memory and flushes them once quorum returns.
+
 ## Cozystack chart bugs (hit live; drop workarounds when fixed)
 
 1. **Keeper DNS**: the CHI template's zookeeper block reads

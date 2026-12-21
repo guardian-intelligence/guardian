@@ -30,7 +30,7 @@ spec:
                 value: docker.io/clickhouse/clickhouse-keeper:24.9.2.42@sha256:681b4b8c8b3d397174dd32de156ed36e9c206700d27ce7aaed63db54471a9340
               - op: add
                 path: /spec/taskID
-                value: single-host-colocation-2
+                value: single-host-colocation-3
 ---
 # Preserve all three Keeper identities while allowing them on one host.
 apiVersion: clickhouse-keeper.altinity.com/v1
@@ -51,7 +51,7 @@ spec:
   # template (generation 23) stayed off the StatefulSets and replicas 1/2 sat
   # Pending under the old required anti-affinity, leaving replica 0 without
   # quorum. A new generation forces a label-based StatefulSet comparison.
-  taskID: single-host-colocation-2
+  taskID: single-host-colocation-3
   templates:
     podTemplates:
     - metadata:

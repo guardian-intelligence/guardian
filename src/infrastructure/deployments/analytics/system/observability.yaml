@@ -107,6 +107,18 @@ spec:
           annotations:
             summary: "A client has been pinned at the per-address event quota for 15m"
             description: "Sustained 429s from the per-address token bucket (20 events/s, burst 4000, per IPv4 address / IPv6 /64). Either an attack being contained or a legitimate integration outgrowing the ceiling — identify the address in ingest logs before deciding which."
+        # Every analytics table is Replicated*, so losing Keeper quorum turns
+        # them all read-only: ingest re-buffers in memory and the trace
+        # collector drops, while both keep answering 200.
+        - alert: AnalyticsClickHouseReadOnly
+          expr: |
+            max(chi_clickhouse_metric_ReadonlyReplica{chi="clickhouse-analytics"}) > 0
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Analytics ClickHouse tables are read-only"
+            description: "Web events and traces are not being stored. Check that the chk-clickhouse-analytics-keeper pods have quorum (runbooks/analytics-clickhouse.md, Keeper colocation). Do not restart analytics-ingest first: it holds the unwritten events in memory."
         - alert: AnalyticsClickHouseDiskLow
           expr: |
             min by (persistentvolumeclaim) (
