@@ -9,7 +9,7 @@ metadata:
 data:
   # Owned trace schema for the OTel Collector clickhouse exporter running with
   # create_schema:false. The COLUMN names/types/order match exactly what the
-  # exporter's INSERT binds at the pinned collector version (v0.155.0, Map
+  # exporter's INSERT binds at the pinned collector version (v0.167.0, Map
   # schema, flattened Nested) — the exporter does no schema validation on this
   # path, so everything else (engine, ORDER BY, codecs, partitioning, TTL,
   # indexes) is ours to tune. Diverging from the exporter's defaults:

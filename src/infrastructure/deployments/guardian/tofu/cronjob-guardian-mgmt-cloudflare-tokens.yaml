@@ -15,8 +15,6 @@ metadata:
     app.kubernetes.io/part-of: guardian
     guardian.dev/tofu-root: guardian-mgmt-cloudflare-tokens
 spec:
-  # Resume in the PR that removes job-guardian-mgmt-cloudflare-tokens-renew.yaml.
-  suspend: true
   schedule: "*/15 * * * *"
   concurrencyPolicy: Forbid
   startingDeadlineSeconds: 300
