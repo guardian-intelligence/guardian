@@ -15,7 +15,7 @@ import {
   seededRandom32,
   VirtualClock,
 } from "@guardian/chunkies-testkit";
-import { decodeWelcomeEmit } from "../src/status.ts";
+import { decodeWelcomeEmit } from "../../../host/ts/src/status.ts";
 
 const welcome = encodeWelcome({
   lineage: 0,

@@ -1,5 +1,6 @@
 load("@aspect_rules_js//js:defs.bzl", "js_library")
 load("@npm//:defs.bzl", "npm_link_all_packages")
+load("//tools/js:defs.bzl", "vitest_test")
 
 npm_link_all_packages()
 
@@ -20,7 +21,9 @@ CHUNKIES_TESTKIT_SRCS = glob([
     "goldens/**/*",
     "package.json",
     "src/**/*",
+    "test/**/*",
     "tsconfig.json",
+    "vitest.config.ts",
 ])
 
 filegroup(
@@ -39,4 +42,18 @@ js_library(
     name = "pkg",
     srcs = CHUNKIES_TESTKIT_SRCS,
     visibility = ["//visibility:public"],
+)
+
+# The host's suites live here because they need both packages; the DST ones
+# drive the committed modules.
+vitest_test(
+    name = "vitest",
+    size = "large",
+    data = [
+        "//src/games/wake-up-mythra/deploy/prod:behavior/client.wasm",
+        "//src/games/wake-up-mythra/deploy/prod:behavior/sim.wasm",
+        "//src/games/wake-up-mythra/services/wum:fixture_park.bin",
+    ],
+    package_dir = "src/chunkies/testkit/ts",
+    deps = ["//src/chunkies/host/ts:node_modules"],
 )

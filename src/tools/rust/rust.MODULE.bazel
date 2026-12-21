@@ -1,7 +1,7 @@
 # Rust toolchain for the repo's Rust code (the chunkies and Wake Up, Mythra!
 # simulations, including their wasm32 builds). Rust in this repo is pinned to
 # the latest stable with no C interop in our code.
-bazel_dep(name = "rules_rust", version = "0.71.3")
+bazel_dep(name = "rules_rust", version = "0.76.1")
 
 rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
 rust.toolchain(

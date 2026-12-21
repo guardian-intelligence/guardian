@@ -7,8 +7,8 @@
 
 import { describe, expect, it } from "vitest";
 import goldens from "@guardian/chunkies-testkit/goldens/records.json";
-import { decodeDiag, DIAG_BYTES } from "../src/diag.ts";
-import { clockStateName } from "../src/status.ts";
+import { decodeDiag, DIAG_BYTES } from "../../../host/ts/src/diag.ts";
+import { clockStateName } from "../../../host/ts/src/status.ts";
 
 function bytesOf(hex: string): Uint8Array {
   const out = new Uint8Array(hex.length / 2);

@@ -56,7 +56,7 @@ body {
   text-shadow: 0 1px 7px #0b1d28a1;
 }
 #intro {
-  bottom: max(calc(var(--edge)*1.25), env(safe-area-inset-bottom));
+  bottom: max(calc(var(--edge) * 1.25), env(safe-area-inset-bottom));
   align-items: end;
   pointer-events: none;
 }
@@ -221,8 +221,8 @@ kbd {
   position: fixed;
   top: var(--edge);
   right: var(--edge);
-  width: min(375px, calc(100% - var(--edge)*2));
-  max-height: calc(100% - var(--edge)*2);
+  width: min(375px, calc(100% - var(--edge) * 2));
+  max-height: calc(100% - var(--edge) * 2);
   overflow: auto;
   background: #091d22e8;
   border: 1px solid #ffffff36;

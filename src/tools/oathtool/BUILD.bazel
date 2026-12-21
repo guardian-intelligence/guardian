@@ -15,7 +15,14 @@ configure_make(
         "--disable-pskc",
         "--disable-shared",
         "--enable-static",
+        # Match the plain ar chosen in env; the toolchain's own archiver flags
+        # are for Apple's libtool on macOS, and env can only append to them.
+        "ARFLAGS=cr",
+        "AR_FLAGS=cr",
     ],
+    # liboath's DEBUG blocks do not compile, and Apple's toolchain defines DEBUG
+    # for every non-optimized build.
+    copts = ["-UDEBUG"],
     lib_source = "@oath_toolkit_source//:all_srcs",
     out_binaries = ["oathtool"],
     out_include_dir = "",
