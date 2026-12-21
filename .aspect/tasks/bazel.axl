@@ -19,7 +19,6 @@ def _bzlmod_impl(ctx):
 
 bzlmod = task(
     implementation = _bzlmod_impl,
-    name = "bzlmod",
     group = ["bazel"],
     summary = "Update Bzlmod repository wiring (`bazelisk mod tidy --lockfile_mode=update`).",
 )

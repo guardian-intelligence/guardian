@@ -557,6 +557,11 @@ func Hosts(refs []string) ([]string, error) {
 		if !found {
 			return nil, fmt.Errorf("ref %q has no registry host", ref)
 		}
+		if !registryish(host) {
+			// A pod that names no registry is locked under the spelling
+			// admission sees; the pull still goes to Docker Hub.
+			host = "docker.io"
+		}
 		hosts[host] = true
 	}
 	var out []string

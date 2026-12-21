@@ -1,0 +1,76 @@
+"""Local Wake Up Mythra dev stack: thin verbs over scripts/wum-dev.sh."""
+
+load(
+    ".aspect/lib/helpers.axl",
+    "checked_spawn",
+    "ws_path",
+)
+
+def _verb(ctx, verb, extra = []):
+    return checked_spawn(
+        ctx,
+        ws_path(ctx, "scripts/wum-dev.sh"),
+        [verb] + extra,
+        cwd = ws_path(ctx),
+        label = "wum-dev " + verb,
+    )
+
+def _up_impl(ctx):
+    return _verb(ctx, "up")
+
+def _down_impl(ctx):
+    return _verb(ctx, "down")
+
+def _status_impl(ctx):
+    return _verb(ctx, "status")
+
+def _logs_impl(ctx):
+    extra = []
+    if ctx.args.leg != "":
+        extra = [ctx.args.leg]
+    return _verb(ctx, "logs", extra)
+
+def _smoke_impl(ctx):
+    return _verb(ctx, "smoke")
+
+def _latency_impl(ctx):
+    return _verb(ctx, "latency")
+
+up = task(
+    implementation = _up_impl,
+    group = ["mythra", "dev"],
+    summary = "Start the container-free local Wake Up Mythra stack, including chunkies-gateway and chunkies-chunkie.",
+)
+
+down = task(
+    implementation = _down_impl,
+    group = ["mythra", "dev"],
+    summary = "Stop every local Wake Up Mythra dev leg and its child processes.",
+)
+
+status = task(
+    implementation = _status_impl,
+    group = ["mythra", "dev"],
+    summary = "Show per-leg health of the local Wake Up Mythra dev stack; non-zero exit if any leg is unhealthy.",
+)
+
+logs = task(
+    implementation = _logs_impl,
+    group = ["mythra", "dev"],
+    summary = "Tail local Wake Up Mythra dev logs: recent lines from every leg, or follow one leg with --leg.",
+    args = {
+        "leg": args.string(default = "", description = "Leg to follow (pg|ch|otelcol|flagd|ingest|devissuer|park|gateway|web); empty shows recent lines from every leg."),
+    },
+)
+
+smoke = task(
+    implementation = _smoke_impl,
+    group = ["mythra", "dev"],
+    summary = "Prove a headless player traverses chunkies-gateway and chunkies-chunkie and its telemetry lands in local ClickHouse.",
+)
+
+latency = task(
+    implementation = _latency_impl,
+    group = ["mythra", "dev"],
+    summary = "Prove one connected client adopts a live 24Hz-to-48Hz authority boundary, then report before/after action latency from client and server telemetry.",
+)

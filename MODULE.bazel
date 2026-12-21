@@ -10,9 +10,9 @@ bazel_dep(name = "rules_cc", version = "0.2.17")
 bazel_dep(name = "rules_foreign_cc", version = "0.15.1")
 single_version_override(
     module_name = "rules_foreign_cc",
-    version = "0.15.1",
     patch_strip = 1,
     patches = ["//src/tools/hauler/patches:rules-foreign-cc-pkgconfig-c17.patch"],
+    version = "0.15.1",
 )
 
 bazel_dep(name = "rules_go", version = "0.59.0")
@@ -94,8 +94,8 @@ http_file(
 http_archive(
     name = "opentofu_linux_amd64",
     build_file_content = 'exports_files(["tofu"])',
-    sha256 = "5dc43da4f750f33873dc25e94587128709e819e544b7be9016b255316153c3a8",
-    url = "https://github.com/opentofu/opentofu/releases/download/v1.12.6/tofu_1.12.6_linux_amd64.zip",
+    sha256 = "8b3aaaedb04ee0744419d9af85b19f86f7c2e9573c1624bb6cadd3d7ed4634db",
+    url = "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_linux_amd64.zip",
 )
 
 # The provider release zips the tofu-runner image bakes as its filesystem
@@ -174,7 +174,6 @@ use_repo(
     "com_github_chromedp_chromedp",
     "com_github_clickhouse_clickhouse_go_v2",
     "com_github_coreos_go_oidc_v3",
-    "com_github_google_cel_go",
     "com_github_hashicorp_hcl",
     "com_github_jackc_pgx_v5",
     "com_github_mileusna_useragent",

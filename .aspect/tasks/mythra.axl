@@ -317,36 +317,6 @@ def _restart_impl(ctx):
         label = "wait for " + workload["deployment"] + " recovery",
     )
 
-def _dev_verb(ctx, verb, extra = []):
-    return checked_spawn(
-        ctx,
-        ws_path(ctx, "scripts/wum-dev.sh"),
-        [verb] + extra,
-        cwd = ws_path(ctx),
-        label = "wum-dev " + verb,
-    )
-
-def _dev_up_impl(ctx):
-    return _dev_verb(ctx, "up")
-
-def _dev_down_impl(ctx):
-    return _dev_verb(ctx, "down")
-
-def _dev_status_impl(ctx):
-    return _dev_verb(ctx, "status")
-
-def _dev_logs_impl(ctx):
-    extra = []
-    if ctx.args.leg != "":
-        extra = [ctx.args.leg]
-    return _dev_verb(ctx, "logs", extra)
-
-def _dev_smoke_impl(ctx):
-    return _dev_verb(ctx, "smoke")
-
-def _dev_latency_impl(ctx):
-    return _dev_verb(ctx, "latency")
-
 def _common_args(extra = {}):
     out = {
         "kubeconfig": args.string(default = "", description = "Kubeconfig for guardian-mgmt. Defaults to KUBECONFIG/current context."),
@@ -357,7 +327,6 @@ def _common_args(extra = {}):
 
 status = task(
     implementation = _status_impl,
-    name = "status",
     group = ["mythra"],
     summary = "Show the live Mythra game server and read-only journal console using the standing read persona.",
     args = _common_args(),
@@ -365,7 +334,6 @@ status = task(
 
 logs = task(
     implementation = _logs_impl,
-    name = "logs",
     group = ["mythra"],
     summary = "Read live game component logs using the standing read persona.",
     args = _common_args({
@@ -379,7 +347,6 @@ logs = task(
 
 psql = task(
     implementation = _psql_impl,
-    name = "psql",
     group = ["mythra"],
     summary = "Query the production Mythra journal as a database-native readonly user through a 15-minute observer capability.",
     args = _common_args({
@@ -392,7 +359,6 @@ psql = task(
 
 dump = task(
     implementation = _dump_impl,
-    name = "dump",
     group = ["mythra"],
     summary = "Stream a read-only pg_dump of the production Mythra journal to stdout through a 15-minute observer capability.",
     args = _common_args({
@@ -402,54 +368,8 @@ dump = task(
     }),
 )
 
-dev_up = task(
-    implementation = _dev_up_impl,
-    name = "up",
-    group = ["mythra", "dev"],
-    summary = "Start the container-free local Wake Up Mythra stack, including chunkies-gateway and chunkies-chunkie.",
-)
-
-dev_down = task(
-    implementation = _dev_down_impl,
-    name = "down",
-    group = ["mythra", "dev"],
-    summary = "Stop every local Wake Up Mythra dev leg and its child processes.",
-)
-
-dev_status = task(
-    implementation = _dev_status_impl,
-    name = "status",
-    group = ["mythra", "dev"],
-    summary = "Show per-leg health of the local Wake Up Mythra dev stack; non-zero exit if any leg is unhealthy.",
-)
-
-dev_logs = task(
-    implementation = _dev_logs_impl,
-    name = "logs",
-    group = ["mythra", "dev"],
-    summary = "Tail local Wake Up Mythra dev logs: recent lines from every leg, or follow one leg with --leg.",
-    args = {
-        "leg": args.string(default = "", description = "Leg to follow (pg|ch|otelcol|flagd|ingest|devissuer|park|gateway|web); empty shows recent lines from every leg."),
-    },
-)
-
-dev_smoke = task(
-    implementation = _dev_smoke_impl,
-    name = "smoke",
-    group = ["mythra", "dev"],
-    summary = "Prove a headless player traverses chunkies-gateway and chunkies-chunkie and its telemetry lands in local ClickHouse.",
-)
-
-dev_latency = task(
-    implementation = _dev_latency_impl,
-    name = "latency",
-    group = ["mythra", "dev"],
-    summary = "Prove one connected client adopts a live 24Hz-to-48Hz authority boundary, then report before/after action latency from client and server telemetry.",
-)
-
 restart = task(
     implementation = _restart_impl,
-    name = "restart",
     group = ["mythra"],
     summary = "Recycle one live game component with a 15-minute operator capability and wait for its Git-declared Deployment to recover.",
     args = _common_args({
