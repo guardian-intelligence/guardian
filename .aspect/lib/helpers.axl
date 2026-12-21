@@ -7,14 +7,14 @@ workspace files) belongs here, so the next breaking rename is a one-file fix.
 Conventions:
   - All subprocesses go through `checked_spawn(ctx, cmd, args, ...)`.
   - Workspace paths use `ws_path(ctx, *parts)`; the repo root is
-    `ctx.std.env.root_dir()`.
+    `ctx.std.env.aspect_root_dir()`.
   - Failures are loud: helpers fail fast with a useful stderr line and a
     non-zero exit code. They never silently coerce errors to no-ops.
 """
 
 def ws_path(ctx, *parts):
     """Resolve a workspace-relative path to absolute under the repo root."""
-    root = ctx.std.env.root_dir()
+    root = ctx.std.env.aspect_root_dir()
     out = root
     for p in parts:
         out = out + "/" + p

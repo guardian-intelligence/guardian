@@ -67,17 +67,18 @@ spec:
               traverse the Cloudflare Tunnel to ingress-nginx, so also check
               the controller for failed reloads.
         - alert: CertificateExpiring
-          # Let's Encrypt certs renew with 30 days left; under 14 means
-          # renewal has failed for over two weeks.
-          expr: min by (namespace, name) (certmanager_certificate_expiration_timestamp_seconds) - time() < 14 * 86400
+          # Measured from each Certificate's own renewal time, because
+          # renewBefore ranges from 5 to 30 days across issuers.
+          expr: time() - min by (namespace, name) (certmanager_certificate_renewal_timestamp_seconds) > 86400
           for: 1h
           labels:
             severity: warning
             guardian_component: certificates
           annotations:
-            summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} expires within 14 days"
+            summary: "Certificate {{ $labels.namespace }}/{{ $labels.name }} is a day past its renewal time"
             description: >-
-              Renewal is not keeping pace. Expiry in {{ $value | humanizeDuration }}.
+              Renewal is overdue by {{ $value | humanizeDuration }}. Inspect the
+              Certificate's latest CertificateRequest.
         - alert: CertificateExpiryImminent
           expr: min by (namespace, name) (certmanager_certificate_expiration_timestamp_seconds) - time() < 3 * 86400
           for: 15m

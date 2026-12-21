@@ -2,6 +2,6 @@
 # The launcher format carries no integrity hash, so the guardian-sha256 line
 # below records the sha256 of the linux_amd64 release binary
 # (aspect-cli-x86_64-unknown-linux-musl).
-version("2026.17.17")
+version("2026.50.66")
 
-# guardian-sha256: db45968e114c22af0e0d3dddadfb7091c81983f66499eed9d01d782bb09483d0
+# guardian-sha256: c724fe11d87111e8feb3de536efbdf18e02ef27b2d4dc4aaa4bc1e14cfcc7024

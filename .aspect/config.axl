@@ -44,17 +44,20 @@ load(
 )
 load(
     ".aspect/tasks/mythra.axl",
-    mythra_dev_down = "dev_down",
-    mythra_dev_latency = "dev_latency",
-    mythra_dev_logs = "dev_logs",
-    mythra_dev_smoke = "dev_smoke",
-    mythra_dev_status = "dev_status",
-    mythra_dev_up = "dev_up",
     mythra_dump = "dump",
     mythra_logs = "logs",
     mythra_psql = "psql",
     mythra_restart = "restart",
     mythra_status = "status",
+)
+load(
+    ".aspect/tasks/mythra_dev.axl",
+    mythra_dev_down = "down",
+    mythra_dev_latency = "latency",
+    mythra_dev_logs = "logs",
+    mythra_dev_smoke = "smoke",
+    mythra_dev_status = "status",
+    mythra_dev_up = "up",
 )
 load(
     ".aspect/tasks/tools.axl",

@@ -12,6 +12,7 @@ resources:
   - cronjob-guardian-mgmt-dns.yaml
   - job-guardian-mgmt-dns-public-edge-cutover.yaml
   - cronjob-guardian-mgmt-cloudflare-tokens.yaml
+  - job-guardian-mgmt-cloudflare-tokens-renew.yaml
   - cronjob-guardian-mgmt.yaml
 
 # One copy of the non-secret account id every Cloudflare root's CronJob
