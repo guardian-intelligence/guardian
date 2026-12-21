@@ -4,16 +4,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/openbao/openbao/releases/download/v2.7.0/openbao_2.7.0_linux_amd64.tar.gz",
-        "sha256": "c3ab5de9e778223445487ccbfb16c291bf491642b688f3a3df5aeba23d9b3667",
+        "url": "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_linux_amd64.tar.gz",
+        "sha256": "07da74902ea02b35acf06dd5e446e02fd8dd982f82ca06a0ae6c4e27a38d0cd4",
         "os": "linux",
         "cpu": "x86_64",
         "file": "bao"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/openbao/openbao/releases/download/v2.7.0/openbao_2.7.0_darwin_arm64.tar.gz",
-        "sha256": "cc9f9d4d969bbdeba7ffc8f3f3649d9372446847ffe2e1e618520c038c999641",
+        "url": "https://github.com/openbao/openbao/releases/download/v2.7.4/openbao_2.7.4_darwin_arm64.tar.gz",
+        "sha256": "b6eeaff4e61f884b497ce7eaf5324e9689747b93f5138dac9f53fdc915859791",
         "os": "macos",
         "cpu": "arm64",
         "file": "bao"
@@ -36,16 +36,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/cilium/cilium-cli/releases/download/v0.19.7/cilium-linux-amd64.tar.gz",
-        "sha256": "cd15e0983bf0acc7946cd05d453d1e58376ea92dec2642e745212df2b07d8852",
+        "url": "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-linux-amd64.tar.gz",
+        "sha256": "b987ad0d195310d3fc96553aa7bcd41d1e97b64713ecdfee3eb48dd27e1ec7d7",
         "os": "linux",
         "cpu": "x86_64",
         "file": "cilium"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/cilium/cilium-cli/releases/download/v0.19.7/cilium-darwin-arm64.tar.gz",
-        "sha256": "c9aaa1b033919d47a3dce37bc266f1f1e0bc7a4f87e5288fc80f6061ec58cb3b",
+        "url": "https://github.com/cilium/cilium-cli/releases/download/v0.20.3/cilium-darwin-arm64.tar.gz",
+        "sha256": "5a53acbe09f1515f52b7e625517872dd0d0e02e2f6082c919527cc507b110a15",
         "os": "macos",
         "cpu": "arm64",
         "file": "cilium"
@@ -56,16 +56,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.3.20.7-lts/clickhouse-common-static-26.3.20.7-amd64.tgz",
-        "sha256": "04ed34102de710cb57c52c47a5a381fae3a39a66e764ecf96f09ea9fccd7c7ed",
+        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.69.10-lts/clickhouse-common-static-26.8.69.10-amd64.tgz",
+        "sha256": "021d21444f60836c6b3620c21afba5f004f4952d09617aad92187a191607979e",
         "os": "linux",
         "cpu": "x86_64",
-        "file": "clickhouse-common-static-26.3.20.7/usr/bin/clickhouse"
+        "file": "clickhouse-common-static-26.8.69.10/usr/bin/clickhouse"
       },
       {
         "kind": "file",
-        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.3.20.7-lts/clickhouse-macos-aarch64",
-        "sha256": "ed700454c28c59be55da49ce6d6ae954053df115b452cc7f85d1ba2bf87bc7bd",
+        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.69.10-lts/clickhouse-macos-aarch64",
+        "sha256": "85ee26a20149f4cba3fcd2c48db8f7dd9c867bcebf91319c98bc873bdb0e02dc",
         "os": "macos",
         "cpu": "arm64"
       }
@@ -94,15 +94,15 @@
     "binaries": [
       {
         "kind": "file",
-        "url": "https://github.com/sigstore/cosign/releases/download/v3.1.3/cosign-linux-amd64",
-        "sha256": "4629c757b7618056f8ddd7e2625ae9fdd94c0372a65049520bc7d9df9efc7f71",
+        "url": "https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign-linux-amd64",
+        "sha256": "51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe",
         "os": "linux",
         "cpu": "x86_64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/sigstore/cosign/releases/download/v3.1.3/cosign-darwin-arm64",
-        "sha256": "5cf948c2f4dfe59687bdd0b8523709067383e03982cc543475c8a7dc70e92a76",
+        "url": "https://github.com/sigstore/cosign/releases/download/v3.1.7/cosign-darwin-arm64",
+        "sha256": "b631fe3891235e5359c0564b789b958862b36cb16ef476954caac7e57c150522",
         "os": "macos",
         "cpu": "arm64"
       }
@@ -112,16 +112,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/stunnel/static-curl/releases/download/8.21.0/curl-linux-x86_64-musl-8.21.0.tar.xz",
-        "sha256": "e955f211202ded2536164588331acfc987dc4b7857efa3577717b1ffeab22029",
+        "url": "https://github.com/stunnel/static-curl/releases/download/8.24.0/curl-linux-x86_64-musl-8.24.0.tar.xz",
+        "sha256": "baedef270fcafd7aa5cbf45a53848ac50d8ad26478a205bc1eb5c0c79155b7a6",
         "os": "linux",
         "cpu": "x86_64",
         "file": "curl"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/stunnel/static-curl/releases/download/8.21.0/curl-macos-arm64-8.21.0.tar.xz",
-        "sha256": "fdfe9ca5bc60d615b0a379864056f61437a3e9ed50ab746a05abad7c50be766f",
+        "url": "https://github.com/stunnel/static-curl/releases/download/8.24.0/curl-macos-arm64-8.24.0.tar.xz",
+        "sha256": "b717e1d59d015e8345356223b08b2ddb83efcc06598d7a51ed3b3918c43b4a6c",
         "os": "macos",
         "cpu": "arm64",
         "file": "curl"
@@ -132,15 +132,15 @@
     "binaries": [
       {
         "kind": "file",
-        "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.3/cloudflared-linux-amd64",
-        "sha256": "053b80b0a23031a038fdbf3c073f59f82b8f1f152aa67971d7383ffafc0dbab0",
+        "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-linux-amd64",
+        "sha256": "758796d8fdea3c095a6899865e50a7a80b99d12d63a6e0e881ac14dcb1da51c2",
         "os": "linux",
         "cpu": "x86_64"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.10.3/cloudflared-darwin-arm64.tgz",
-        "sha256": "1165d14b6f6360a3b8c283d7d1100024d6ec7cd9bc9e32519e96150645f3ec55",
+        "url": "https://github.com/cloudflare/cloudflared/releases/download/2026.12.2/cloudflared-darwin-arm64.tgz",
+        "sha256": "9a01239dc2fbdb1af4b7ea7230db612069ae2e6a2ca4466ee70e18b04b7156e3",
         "os": "macos",
         "cpu": "arm64",
         "file": "cloudflared"
@@ -151,16 +151,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/mr-karan/doggo/releases/download/v1.2.0/doggo-linux-x86_64.tar.gz",
-        "sha256": "aa6760e7f163958e7626420447385ab938fdc127983edaceb121f809bd3e2bca",
+        "url": "https://github.com/mr-karan/doggo/releases/download/v1.5.0/doggo-linux-x86_64.tar.gz",
+        "sha256": "61e05402b9f00b7e9a655f2c2f78b82a9c5d1465c0080e38998110dc75b07614",
         "os": "linux",
         "cpu": "x86_64",
         "file": "doggo"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/mr-karan/doggo/releases/download/v1.2.0/doggo-darwin-aarch64.tar.gz",
-        "sha256": "aa8b866d8bc96ce7a004f3d2f99c26e4bb0dd140c7bd151b2eb12a1d0b01cc06",
+        "url": "https://github.com/mr-karan/doggo/releases/download/v1.5.0/doggo-darwin-aarch64.tar.gz",
+        "sha256": "4afa152c61c043169de995a01c13a943a435b850d479060c1e516ec371e86758",
         "os": "macos",
         "cpu": "arm64",
         "file": "doggo"
@@ -211,19 +211,19 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/cli/cli/releases/download/v2.96.0/gh_2.96.0_linux_amd64.tar.gz",
-        "sha256": "83d5c2ccad5498f58bf6368acb1ab32588cf43ab3a4b1c301bf36328b1c8bd60",
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz",
+        "sha256": "09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e",
         "os": "linux",
         "cpu": "x86_64",
-        "file": "gh_2.96.0_linux_amd64/bin/gh"
+        "file": "gh_2.108.0_linux_amd64/bin/gh"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/cli/cli/releases/download/v2.96.0/gh_2.96.0_macOS_arm64.zip",
-        "sha256": "f23a0c37d963aacc3bed703ccbd59b41c5ca22101fab7f00eb2b7cad23aba463",
+        "url": "https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_macOS_arm64.zip",
+        "sha256": "1d64e18a3b08c9c22109179b4c7e71efee59851afdcf36a67f0dbedbb77dc509",
         "os": "macos",
         "cpu": "arm64",
-        "file": "gh_2.96.0_macOS_arm64/bin/gh"
+        "file": "gh_2.108.0_macOS_arm64/bin/gh"
       }
     ]
   },
@@ -251,16 +251,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://get.helm.sh/helm-v3.22.0-linux-amd64.tar.gz",
-        "sha256": "1e4ab49e429626cf6c6958d914248b78c9730803c2751b87627e171dc800e7bb",
+        "url": "https://get.helm.sh/helm-v3.22.2-linux-amd64.tar.gz",
+        "sha256": "ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd",
         "os": "linux",
         "cpu": "x86_64",
         "file": "linux-amd64/helm"
       },
       {
         "kind": "archive",
-        "url": "https://get.helm.sh/helm-v3.22.0-darwin-arm64.tar.gz",
-        "sha256": "4c9982a6cdeb458b60258df66b55398ca5b19293f6877faffe2909ad6f23dfe0",
+        "url": "https://get.helm.sh/helm-v3.22.2-darwin-arm64.tar.gz",
+        "sha256": "b27f240a5dd58a5a13173b90427fcd6a231f99dc8f3a5ae0246bac3766d0f189",
         "os": "macos",
         "cpu": "arm64",
         "file": "darwin-arm64/helm"
@@ -271,16 +271,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/cilium/hubble/releases/download/v1.19.4/hubble-linux-amd64.tar.gz",
-        "sha256": "c7c37a5f27ed2ae2d5495c6ddbecc61cebbb841508e77af3c131e96f005ed247",
+        "url": "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-linux-amd64.tar.gz",
+        "sha256": "d69b44afe87cb66d10c6e45b03c0c8e2996d78f1c41b7b968d7d96c03ea4b12f",
         "os": "linux",
         "cpu": "x86_64",
         "file": "hubble"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/cilium/hubble/releases/download/v1.19.4/hubble-darwin-arm64.tar.gz",
-        "sha256": "7634532a50bae27e83dfaa8a2a8b1971024cd1e778aa15dc59e288daa3af4978",
+        "url": "https://github.com/cilium/hubble/releases/download/v1.20.5/hubble-darwin-arm64.tar.gz",
+        "sha256": "956323d39eabd372b836c9648250fd44341082ccd0aebb12177b6fb222cad9be",
         "os": "macos",
         "cpu": "arm64",
         "file": "hubble"
@@ -291,19 +291,19 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/grafana/k6/releases/download/v1.8.1/k6-v1.8.1-linux-amd64.tar.gz",
-        "sha256": "b02cd649a0e391576909502e9b7760d3fb9e1fd14d179e3da18ee4a185f4c583",
+        "url": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-linux-amd64.tar.gz",
+        "sha256": "c4f9525c6fbd544a27e9bd72edbb318627ecdb16a4b9cd0ffd8b6ea1006bd8a3",
         "os": "linux",
         "cpu": "x86_64",
-        "file": "k6-v1.8.1-linux-amd64/k6"
+        "file": "k6-v1.8.3-linux-amd64/k6"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/grafana/k6/releases/download/v1.8.1/k6-v1.8.1-macos-arm64.zip",
-        "sha256": "2a4f3cb7ee083677dd563d4d3e309e1ea2274a948325791239507f9fb5343811",
+        "url": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-macos-arm64.zip",
+        "sha256": "ca33d6435a410f7c90e77bd345b2e71bb46fdbf1c1dfefcc3ab9c27ee62ad3da",
         "os": "macos",
         "cpu": "arm64",
-        "file": "k6-v1.8.1-macos-arm64/k6"
+        "file": "k6-v1.8.3-macos-arm64/k6"
       }
     ]
   },
@@ -349,16 +349,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/int128/kubelogin/releases/download/v1.36.4/kubelogin_linux_amd64.zip",
-        "sha256": "9e8baeb4905d35a301304af2548324997add512fe94ab20e65993d167212bf85",
+        "url": "https://github.com/int128/kubelogin/releases/download/v1.36.5/kubelogin_linux_amd64.zip",
+        "sha256": "7be27e33aa15ff05c951037e504c45714581f84e7e261a70cb6707bc7e3138c4",
         "os": "linux",
         "cpu": "x86_64",
         "file": "kubelogin"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/int128/kubelogin/releases/download/v1.36.4/kubelogin_darwin_arm64.zip",
-        "sha256": "5aa470d059a9672d732439474678ac05a0de5623ad3af54966b8fe1ac7df4254",
+        "url": "https://github.com/int128/kubelogin/releases/download/v1.36.5/kubelogin_darwin_arm64.zip",
+        "sha256": "59cd4f301122eeee5804db81d0d85d312f5aee5bdd65cb7265f742103a3acad7",
         "os": "macos",
         "cpu": "arm64",
         "file": "kubelogin"
@@ -369,16 +369,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_linux_amd64.tar.gz",
-        "sha256": "d8e1dce2fd8ce996f1d901845b688eb0cf505a6082897606f053825bb47935d1",
+        "url": "https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_linux_amd64.tar.gz",
+        "sha256": "a3f9600ede822fa0eacc1160cb27243c1253f62cf2ddada7bebe203c551e6bb6",
         "os": "linux",
         "cpu": "x86_64",
         "file": "oras"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/oras-project/oras/releases/download/v1.4.0/oras_1.4.0_darwin_arm64.tar.gz",
-        "sha256": "0a7f499bb28793a97bd0939de8654607e753ff6082fd72697a700868b9cdab53",
+        "url": "https://github.com/oras-project/oras/releases/download/v1.5.0/oras_1.5.0_darwin_arm64.tar.gz",
+        "sha256": "a863b01fcd45366c9eb203a4a3665675d23201ea50c86c180cfcd66c25d00360",
         "os": "macos",
         "cpu": "arm64",
         "file": "oras"
@@ -409,8 +409,8 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://downloads.percona.com/downloads/postgresql-distribution-18/18.4/binary/tarball/percona-postgresql-18.4-ssl3-linux-x86_64.tar.gz",
-        "sha256": "8aa2aeeba395c306a5e2b4f121c77f654ddb3145d8617bd3d23e81e5980ca767",
+        "url": "https://downloads.percona.com/downloads/postgresql-distribution-18/18.7/binary/tarball/percona-postgresql-18.7-ssl3-linux-x86_64.tar.gz",
+        "sha256": "219f96820806a24c004f804c233527f8754beb2b96ae6777d03502a04c9000a7",
         "os": "linux",
         "cpu": "x86_64",
         "file": "percona-postgresql18/bin/pgbench"
@@ -421,8 +421,8 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://downloads.percona.com/downloads/postgresql-distribution-18/18.4/binary/tarball/percona-postgresql-18.4-ssl3-linux-x86_64.tar.gz",
-        "sha256": "8aa2aeeba395c306a5e2b4f121c77f654ddb3145d8617bd3d23e81e5980ca767",
+        "url": "https://downloads.percona.com/downloads/postgresql-distribution-18/18.7/binary/tarball/percona-postgresql-18.7-ssl3-linux-x86_64.tar.gz",
+        "sha256": "219f96820806a24c004f804c233527f8754beb2b96ae6777d03502a04c9000a7",
         "os": "linux",
         "cpu": "x86_64",
         "file": "percona-postgresql18/bin/psql.bin"
@@ -433,15 +433,15 @@
     "binaries": [
       {
         "kind": "file",
-        "url": "https://github.com/regclient/regclient/releases/download/v0.11.7/regctl-linux-amd64",
-        "sha256": "3737fbbdd791e04e7a831640b681f3397a376498e80e2ad9b1b2d27296f239bc",
+        "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-linux-amd64",
+        "sha256": "5d29de7d03b04b50e03d7504bf57430d0d0cb434ffa126989b09960f1b0180e4",
         "os": "linux",
         "cpu": "x86_64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/regclient/regclient/releases/download/v0.11.7/regctl-darwin-arm64",
-        "sha256": "8ac077a1eeb834d3053714e86ccbd838d0da46567df8cd7c2695d1a19135bf60",
+        "url": "https://github.com/regclient/regclient/releases/download/v0.12.0/regctl-darwin-arm64",
+        "sha256": "6001ea1a5e34eaf55bb23be2814e5c051faba4d490398b0ccf87558256edaf94",
         "os": "macos",
         "cpu": "arm64"
       }
@@ -451,16 +451,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/smallstep/cli/releases/download/v0.30.6/step_linux_amd64.tar.gz",
-        "sha256": "f9ebb5a078c713abe286a02e64ad9b78197c5bda3e729a8de44f739c5cb3c0ac",
+        "url": "https://github.com/smallstep/cli/releases/download/v0.31.1/step_linux_amd64.tar.gz",
+        "sha256": "fe911028db61243b170c3cedc0f60c1a3542437b78b3ba37372a176080e7aaa9",
         "os": "linux",
         "cpu": "x86_64",
         "file": "step_linux_amd64/bin/step"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/smallstep/cli/releases/download/v0.30.6/step_darwin_arm64.tar.gz",
-        "sha256": "ae4016bd7da2d00db4e370fa918e94f144ddce7610fb46c2ec0d6dd00e153238",
+        "url": "https://github.com/smallstep/cli/releases/download/v0.31.1/step_darwin_arm64.tar.gz",
+        "sha256": "146c0f9f58496d216c6130a2b2bbc229c60c7d21b298e9350ab4c6a6c50a16f6",
         "os": "macos",
         "cpu": "arm64",
         "file": "step_darwin_arm64/bin/step"
@@ -471,16 +471,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/stern/stern/releases/download/v1.34.0/stern_1.34.0_linux_amd64.tar.gz",
-        "sha256": "7754adfa653939240f7d20fff4ada9b69cda40c9e70732301f67bb8045f1ef3e",
+        "url": "https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_linux_amd64.tar.gz",
+        "sha256": "03729b01a8fcfab25f6ea53389bd38bc37400ff86d90cd2dcda541f248cf843e",
         "os": "linux",
         "cpu": "x86_64",
         "file": "stern"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/stern/stern/releases/download/v1.34.0/stern_1.34.0_darwin_arm64.tar.gz",
-        "sha256": "4014d84096e1e603ee115864e03a1e15fb9bae9876647bf7bb8031eee278dcd3",
+        "url": "https://github.com/stern/stern/releases/download/v1.35.0/stern_1.35.0_darwin_arm64.tar.gz",
+        "sha256": "951ba00a33ea09b9e64c8ab7b71443b9be4d65f6f6c91b184fbec6d684d9dd0a",
         "os": "macos",
         "cpu": "arm64",
         "file": "stern"
@@ -511,15 +511,15 @@
     "binaries": [
       {
         "kind": "file",
-        "url": "https://github.com/siderolabs/talos/releases/download/v1.13.7/talosctl-linux-amd64",
-        "sha256": "97d08e5584e56114659f131e95e227910d1f3b427d26360dca2af3ed821b71f8",
+        "url": "https://github.com/siderolabs/talos/releases/download/v1.13.12/talosctl-linux-amd64",
+        "sha256": "4ce4218764c24d6a6bd561097199b60ed8619db073792fce5b7cfce7fa8d12fc",
         "os": "linux",
         "cpu": "x86_64"
       },
       {
         "kind": "file",
-        "url": "https://github.com/siderolabs/talos/releases/download/v1.13.7/talosctl-darwin-arm64",
-        "sha256": "8965b026f416a25147b99530721c25fc2616c4fa655480673bcb63eb7f0de331",
+        "url": "https://github.com/siderolabs/talos/releases/download/v1.13.12/talosctl-darwin-arm64",
+        "sha256": "90e392866168081897325ff1eeceec10a85476a9bc9eb4399fe741a8d7f7893d",
         "os": "macos",
         "cpu": "arm64"
       }
@@ -529,16 +529,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.6/tofu_1.12.6_linux_amd64.zip",
-        "sha256": "5dc43da4f750f33873dc25e94587128709e819e544b7be9016b255316153c3a8",
+        "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_linux_amd64.zip",
+        "sha256": "8b3aaaedb04ee0744419d9af85b19f86f7c2e9573c1624bb6cadd3d7ed4634db",
         "os": "linux",
         "cpu": "x86_64",
         "file": "tofu"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/opentofu/opentofu/releases/download/v1.12.6/tofu_1.12.6_darwin_arm64.tar.gz",
-        "sha256": "f958ec5e511063be9feb180ca015a4cb7977566a9cf6a8550bba8c2a9b5aba74",
+        "url": "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_darwin_arm64.tar.gz",
+        "sha256": "12f61c1179823f2026f62c98c47bbb1a877e6a0b31a895adb864ede393dab655",
         "os": "macos",
         "cpu": "arm64",
         "file": "tofu"
@@ -549,16 +549,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/astral-sh/uv/releases/download/0.12.18/uv-x86_64-unknown-linux-gnu.tar.gz",
-        "sha256": "89eadd7c76fc063887959510d5ba0ab1264dfd5f1143b925ddb73021a40acf16",
+        "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9",
         "os": "linux",
         "cpu": "x86_64",
         "file": "uv-x86_64-unknown-linux-gnu/uv"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/astral-sh/uv/releases/download/0.12.18/uv-aarch64-apple-darwin.tar.gz",
-        "sha256": "cf40e0c6a202190ccd9e0406dcfdd5b2d6668a9a5c779b17948963df32aafe5b",
+        "url": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz",
+        "sha256": "9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1",
         "os": "macos",
         "cpu": "arm64",
         "file": "uv-aarch64-apple-darwin/uv"
@@ -589,16 +589,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/authzed/zed/releases/download/v1.1.1/zed_1.1.1_linux_amd64_gnu.tar.gz",
-        "sha256": "2a0901904302a9f59bf35f96dd904897b7664f79a8cc2eede594422468ceb34b",
+        "url": "https://github.com/authzed/zed/releases/download/v1.2.1/zed_1.2.1_linux_amd64_gnu.tar.gz",
+        "sha256": "600dbe497ddabb26372aeb69b7a15ff8624a41925f1e47146177132635f4b752",
         "os": "linux",
         "cpu": "x86_64",
         "file": "zed"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/authzed/zed/releases/download/v1.1.1/zed_1.1.1_darwin_arm64.tar.gz",
-        "sha256": "67247f0054ea07c12dd1853393f4611ca2f1791319a43ad28e303d0e2bedcedf",
+        "url": "https://github.com/authzed/zed/releases/download/v1.2.1/zed_1.2.1_darwin_arm64.tar.gz",
+        "sha256": "b169570ed11707f24c439e99ed2917df90b8af642236fb935c5d23892dcf5f62",
         "os": "macos",
         "cpu": "arm64",
         "file": "zed"

@@ -2110,14 +2110,12 @@ def _breakglass_audit(ctx, kubectl, target, reason):
 
 validate = task(
     implementation = _validate_impl,
-    name = "validate",
     group = ["infra"],
     summary = "Validate the checked-in management-cluster substrate: OpenTofu fmt/init/validate, infra filegroups, Tier-1 tests including union-lock invariants, and kustomize renders.",
 )
 
 topology = task(
     implementation = _topology_impl,
-    name = "topology",
     group = ["infra"],
     summary = "Print guardian-mgmt OpenTofu outputs as JSON for bootstrap and automation consumers.",
     args = {
@@ -2127,7 +2125,6 @@ topology = task(
 
 tofu_init = task(
     implementation = _tofu_init_impl,
-    name = "tofu-init",
     group = ["infra"],
     summary = "Initialize OpenTofu S3 backends for management bootstrap roots; endpoint defaults to AWS_ENDPOINT_URL_S3, then the checked-in Cloudflare account backend tfvars.",
     args = {
@@ -2138,7 +2135,6 @@ tofu_init = task(
 
 bundle = task(
     implementation = _bundle_impl,
-    name = "bundle",
     group = ["infra"],
     summary = "Build the offline bundle from the generated union images lock: derive images.lock from images.declared.lock plus rendered refs, refuse dirty union inputs, project to a Hauler manifest, sync/save the haul, write bundle-manifest.yaml, fetch and verify CI's signature over that exact union, then run the same hash-binding verification used at dark bring-up. Needs network; docker.io refs practically require `hauler login` credentials, and the signature fetch needs ghcr.io auth.",
     args = {
@@ -2149,7 +2145,6 @@ bundle = task(
 
 converged = task(
     implementation = _converged_impl,
-    name = "converged",
     group = ["infra"],
     summary = "Verify every declared Flux Kustomization is Ready at the expected revision; component health is gated by Flux healthChecks/healthCheckExprs in the manifests.",
     args = {
@@ -2164,7 +2159,6 @@ converged = task(
 
 watch = task(
     implementation = _watch_impl,
-    name = "watch",
     group = ["infra"],
     summary = "Watch live Flux and Flagger rollout status with repo-pinned kubectl; exit on a stable revision with --until-ready; stream ntfy alerts with --mode=stream or --mode=convergence.",
     args = {
@@ -2181,7 +2175,6 @@ watch = task(
 
 kubeconfig = task(
     implementation = _kubeconfig_impl,
-    name = "kubeconfig",
     group = ["infra"],
     summary = "Refresh the gitignored guardian-mgmt custody kubeconfig from repo-pinned Talm operator state, verify it targets a declared guardian-mgmt API endpoint, and optionally install it with a backup.",
     args = {
@@ -2196,7 +2189,6 @@ kubeconfig = task(
 
 auth = task(
     implementation = _auth_impl,
-    name = "auth",
     group = ["infra"],
     summary = "Authenticate kubectl to guardian-mgmt as a persona, through the tested guardian_auth binary with the committed cluster CA, probing the local mgmt-tunnel loopback (tools/ops/mgmt-tunnel) before the stable API endpoint " + GUARDIAN_MGMT_KUBE_API + " so workstations outside the apiserver allowlist work with no flags. Every persona verifies a staged kubeconfig before atomically installing it. read, write-basic, and write-all are OIDC device logins against the platform Keycloak; root mints breakglass x509 credentials from the Talos custody bundle and retains the audit behavior.",
     args = {
@@ -2214,7 +2206,6 @@ auth = task(
 
 custody = task(
     implementation = _custody_impl,
-    name = "custody",
     group = ["infra"],
     summary = "Manage the encrypted custody bundle (secret-zero: Talos genesis secrets, LINSTOR master passphrase, OpenBao seal key, operator env). The restic repository is the ONLY at-rest form; plaintext exists only in the tmpfs bundle dir between restore and wipe. Actions: create (stage fail-closed + backup + instructions), verify (repo integrity + required members, point --repo at offline copies), restore (to tmpfs), wipe (shred the tmpfs bundle), status (staleness + plaintext-residue warnings), key-add (second password for the password-manager recovery flow), env-set/env-unset (atomic single-key custody.env edit: restore, edit, snapshot, wipe; value read from stdin), linstor-generate (one-time 256-bit passphrase generation in the restored bundle).",
     args = {
@@ -2228,7 +2219,6 @@ custody = task(
 
 talos = task(
     implementation = _talos_impl,
-    name = "talos",
     group = ["infra"],
     summary = "Validate guardian-mgmt Talos L2 addresses/routes and absence of KubeSpan peers.",
     args = {
@@ -2241,7 +2231,6 @@ talos = task(
 
 bootstrap = task(
     implementation = _bootstrap_impl,
-    name = "bootstrap",
     group = ["infra"],
     summary = "Exercise the guardian-mgmt bootstrap path: initialize the OpenTofu backend, print topology outputs, validate the substrate, refresh kubeconfig, run the Talos L2 gate, and upgrade the repo-pinned Cozystack installer/operator.",
     args = {
@@ -2257,7 +2246,6 @@ bootstrap = task(
 
 upgrade_cozystack = task(
     implementation = _upgrade_cozystack_impl,
-    name = "upgrade-cozystack",
     group = ["infra"],
     summary = "Run the narrow day-two Helm path that upgrades only the guardian-mgmt Cozystack installer/operator release to the repo-pinned version.",
     args = {
@@ -2268,7 +2256,6 @@ upgrade_cozystack = task(
 
 load_http = task(
     implementation = _load_http_impl,
-    name = "load-http",
     group = ["infra"],
     summary = "Readiness-check a Guardian management-cluster HTTP surface and run a standard k6 load test.",
     args = {
@@ -2292,14 +2279,12 @@ load_http = task(
 
 edge_health = task(
     implementation = _edge_health_impl,
-    name = "edge-health",
     group = ["infra"],
     summary = "Run the self-contained Guardian public edge DNS and HTTPS synthetic suite.",
 )
 
 edge_failover_drill = task(
     implementation = _edge_failover_drill_impl,
-    name = "edge-failover-drill",
     group = ["infra"],
     summary = "Reboot one guardian-mgmt node while k6 measures Cloudflare LB public-edge failover.",
     args = {
@@ -2327,7 +2312,6 @@ edge_failover_drill = task(
 
 load_db = task(
     implementation = _load_db_impl,
-    name = "load-db",
     group = ["infra"],
     summary = "Run a standard database-client load test against a Guardian Postgres or ClickHouse app.",
     args = {
@@ -2353,7 +2337,6 @@ load_db = task(
 
 observability_drill = task(
     implementation = _observability_drill_impl,
-    name = "observability-drill",
     group = ["infra"],
     summary = "Run or reuse a root Postgres pgbench workload, then query VictoriaMetrics and VictoriaLogs for that exact workload and CNPG scrape/log path.",
     args = {
@@ -2378,7 +2361,6 @@ observability_drill = task(
 
 openbao_drill = task(
     implementation = _openbao_drill_impl,
-    name = "openbao-drill",
     group = ["infra"],
     summary = "Run the OpenBao status drill using native bao commands: initialized, unsealed, HA-enabled, and one raft cluster ID across members.",
     args = {
@@ -2393,7 +2375,6 @@ openbao_drill = task(
 
 openbao_reinit = task(
     implementation = _openbao_reinit_impl,
-    name = "openbao-reinit",
     group = ["infra"],
     summary = "Execute the OpenBao reinit (raft-reset re-seed) unattended: preconditions (guardian-system Ready at origin/main, tenant-guardian privileged Pod Security label with auto-remediation, custody import env file), raft reset with one-shot dirty-state recovery, raft membership drill, custody re-import, scoped re-relay of the in-cluster-generated values, then a cluster-wide secret-store and ExternalSecret force-sync until everything reports Ready. Prepare /dev/shm/guardian-custody/import.env per the static-seal runbook first and wipe custody after.",
     args = {
@@ -2412,7 +2393,6 @@ openbao_reinit = task(
 
 openbao_observability_drill = task(
     implementation = _openbao_observability_drill_impl,
-    name = "openbao-observability-drill",
     group = ["infra"],
     summary = "Verify OpenBao metrics, audit tailing, and VictoriaLogs ingestion.",
     args = {
@@ -2433,7 +2413,6 @@ openbao_observability_drill = task(
 
 node_outage_drill = task(
     implementation = _node_outage_drill_impl,
-    name = "node-outage-drill",
     group = ["infra"],
     summary = "Cordon, drain, outage-check, uncordon, and recovery-check one guardian-mgmt Kubernetes node.",
     args = {

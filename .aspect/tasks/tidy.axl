@@ -140,6 +140,5 @@ def _impl(ctx):
 
 tidy = task(
     implementation = _impl,
-    name = "tidy",
     summary = "Run repo-wide source formatters through Bazel-pinned tools.",
 )

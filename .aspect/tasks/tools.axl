@@ -93,7 +93,7 @@ def _macos_supported(ctx, name, target, lock):
 def _install_shims(ctx):
     if _host_is_linux(ctx):
         return DEBUG_CLI_SHIMS + BUILD_TOOL_SHIMS
-    lock = json.decode(ctx.std.fs.read_to_string(ctx.std.env.root_dir() + "/src/tools/multitool.lock.json"))
+    lock = json.decode(ctx.std.fs.read_to_string(ctx.std.env.aspect_root_dir() + "/src/tools/multitool.lock.json"))
     out = []
     skipped = []
     for name, target in DEBUG_CLI_SHIMS:
@@ -129,13 +129,12 @@ def _uninstall_impl(ctx):
 def _path_impl(ctx):
     bin_dir = ctx.args.bin_dir
     if not bin_dir.startswith("/"):
-        bin_dir = ctx.std.env.root_dir() + "/" + bin_dir
+        bin_dir = ctx.std.env.aspect_root_dir() + "/" + bin_dir
     ctx.std.io.stdout.write(_path_export(bin_dir))
     return 0
 
 install = task(
     implementation = _install_impl,
-    name = "install",
     group = ["tools"],
     summary = "Install local symlinks for repo-pinned debugging CLIs and build tools (buf, protoc, gen plugins).",
     args = {
@@ -146,7 +145,6 @@ install = task(
 
 uninstall = task(
     implementation = _uninstall_impl,
-    name = "uninstall",
     group = ["tools"],
     summary = "Remove the known repo-pinned CLI and build-tool shim names from a bin directory.",
     args = {
@@ -156,7 +154,6 @@ uninstall = task(
 
 path = task(
     implementation = _path_impl,
-    name = "path",
     group = ["tools"],
     summary = "Print an eval-able PATH export for the repo-pinned CLI shim directory.",
     args = {

@@ -112,7 +112,6 @@ go_test(
     ],
     deps = [
         "//src/infrastructure/imageset",
-        "@com_github_google_cel_go//cel",
         "@com_github_hashicorp_hcl//:hcl",
         "@in_gopkg_yaml_v3//:yaml_v3",
         "@io_k8s_api//admissionregistration/v1:admissionregistration",

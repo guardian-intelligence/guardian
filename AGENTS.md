@@ -2,15 +2,11 @@ This is a Bazel polyglot monorepo and a free open-source repository housing all 
 
 The management cluster runs Cozystack, variant `isp-full` with opt-in Gateway API.
 
-`src/games/wake-up-mythra/README.md` is the canonical guide to WUM development setup and helpers: the one-command local stack (`aspect mythra dev up`), its edit loops and harnesses, and the `aspect mythra` operations verbs.
-
 <operations_guidelines>
 
 - GitOps: never maintain manual configuration, apply changes through IaC. Things that don't belong in git: Secrets, data, cluster/node state.
 - Roll Forward, not Backward: avoid data corruption/security issues by root-causing issues and rolling the cluster forward to a known good state.
 - Feature Flag client code, not services: it's impossible to reason about how a service will behave with a runtime configuration change. Prefer rolling restarts with a different OCI and direct traffic safely.
-- Traces, Logs, and Metrics describe how the system works, not code. Commit/OCI hashes are useful for orienting yourself in time and space.
-- Secure the Supply Chain - Pin dependencies, regularly accept security patches. Repo uses Renovate + GitHub App integration; Flux image automation moves first-party workload pins. Trust tiers, doorbell semantics, the Actions-allowlist lockstep, and per-PR due diligence are in docs/dependency-management.md; policy is renovate.json5.
   </operations_guidelines>
 
 <development_loop>
@@ -54,7 +50,7 @@ Common post-merge issues:
 House rules:
 
 - Opening and merging PRs in this repo is pre-authorized: don't ask before opening or merging a PR; merge once CI is green and blocking review comments are addressed.
-
+- The codebase is yours, even these rules and this file is up to yours to modify.
 - Do not use administration CLIs as a second control plane, use them for reads. Rely on Flux to converge the cluster after merge.
 - If relevant to your task, clean up any hanging resources in the cluster post-merge.
   </development_loop>
