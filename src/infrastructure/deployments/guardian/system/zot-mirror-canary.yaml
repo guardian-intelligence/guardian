@@ -28,10 +28,10 @@ data:
   probe.sh: |
     #!/bin/sh
     set -u
-    expected="sha256:34f18f783037f967dba10df02f9d4086c4d626f5643ef9f5e51e4a4547280a0b"
+    expected="sha256:9988964dc3f76fed99ad9097d096724d2ebce996643de27fc3915c83491b5a91"
     fetched="$(curl -fsS --max-time 60 \
       -H "Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json" \
-      http://10.8.0.201:5000/v2/project-zot/zot-linux-amd64/manifests/v2.1.18 \
+      http://10.8.0.201:5000/v2/project-zot/zot-linux-amd64/manifests/v2.1.24 \
       2>/tmp/curl-err | sha256sum | awk '{print $1}')"
     if [ "sha256:${fetched}" = "${expected}" ]; then
       ok=1
@@ -78,7 +78,7 @@ spec:
             - name: probe
               # Same image and digest the vap-denial-canary runs; only curl
               # and sha256sum are used.
-              image: docker.io/alpine/k8s:1.33.4@sha256:b0523f0a244ddc4c8e055aa335c040d3d78b3ead5528f4544395f7f9f69c7b68
+              image: docker.io/alpine/k8s:1.36.2@sha256:44ef4942e171939b9c665a4a84beb80e2dcdb9a24330d4651cfdfd2e9deecc47
               command: ["/bin/sh", "/scripts/probe.sh"]
               securityContext:
                 allowPrivilegeEscalation: false

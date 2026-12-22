@@ -91,7 +91,7 @@ spec:
             - name: renovate
               # The -full image carries the package managers Renovate needs
               # for lockfile updates instead of installing them every run.
-              image: docker.io/renovate/renovate:43.270.0-full@sha256:a3633423e9837f936db53068b7ab07e7b2dc74bbc0aaa5657a9fa6d89d63c162
+              image: docker.io/renovate/renovate:43.288.0-full@sha256:a56ca46bab7959c99c6f757092240214bc8b5da823d8aaf6b37551038366662a
               imagePullPolicy: IfNotPresent
               command: ["/usr/bin/bash", "/scripts/run.sh"]
               env:

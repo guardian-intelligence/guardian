@@ -119,7 +119,9 @@ http_file(
     name = "tofu_provider_latitudesh_linux_amd64",
     downloaded_file_path = "terraform-provider-latitudesh_3.5.3_linux_amd64.zip",
     sha256 = "833a3d9474d608fbe1efd411854822e84952ab26f87366aa1e86dde5683f8f45",
-    url = "https://github.com/latitudesh/terraform-provider-latitudesh/releases/download/v3.5.3/terraform-provider-latitudesh_3.5.3_linux_amd64.zip",
+    # Upstream deleted its GitHub repository in December 2026; this is the
+    # same archive, recovered from our published tofu-runner image.
+    url = "https://github.com/guardian-intelligence/guardian/releases/download/vendored-artifacts/terraform-provider-latitudesh_3.5.3_linux_amd64.zip",
 )
 
 http_file(

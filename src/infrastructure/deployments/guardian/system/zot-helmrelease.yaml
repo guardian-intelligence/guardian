@@ -15,8 +15,8 @@ spec:
     mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
     operation: extract
   ref:
-    tag: 0.1.121
-    digest: sha256:044acf11c63f8497128306d63cb6f15aaf4947499ee702682c5bebc5e9fbfa17
+    tag: 0.2.2
+    digest: sha256:f9e20e8a77b4a1fa53bc13d485ca9e3359c42b9c61aab86bf55cb76ef4383a25
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -43,7 +43,7 @@ spec:
   values:
     image:
       repository: ghcr.io/project-zot/zot-linux-amd64
-      tag: "v2.1.18@sha256:34f18f783037f967dba10df02f9d4086c4d626f5643ef9f5e51e4a4547280a0b"
+      tag: "v2.1.24@sha256:9988964dc3f76fed99ad9097d096724d2ebce996643de27fc3915c83491b5a91"
     replicaCount: 1
     service:
       type: LoadBalancer
