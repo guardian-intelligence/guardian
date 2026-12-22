@@ -42,9 +42,6 @@ data:
           # OAuth authorization codes / state in query strings
           - "(?i)[?&](code|state|access_token|id_token)=[^\\s&\"']{6,}"
         summary: info
-      batch:
-        timeout: 5s
-        send_batch_size: 10000
     exporters:
       clickhouse:
         endpoint: tcp://chendpoint-clickhouse-analytics.tenant-root.svc.cozy.local:9000?dial_timeout=10s&compress=lz4
@@ -69,7 +66,7 @@ data:
       pipelines:
         traces:
           receivers: [otlp]
-          processors: [memory_limiter, redaction, batch]
+          processors: [memory_limiter, redaction]
           exporters: [clickhouse]
 ---
 apiVersion: apps/v1
