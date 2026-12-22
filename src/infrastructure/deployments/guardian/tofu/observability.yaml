@@ -66,6 +66,9 @@ spec:
           labels:
             severity: warning
             guardian_component: iac
+            # Alerta keys alerts by event and resource; without one, a healthy
+            # root resolving closes another root's open alert.
+            exported_instance: "{{ $labels.cronjob }}"
           annotations:
             summary: "tofu root reconcile failed ({{ $labels.cronjob }})"
             description: >-
@@ -115,6 +118,9 @@ spec:
           labels:
             severity: warning
             guardian_component: iac
+            # Alerta keys alerts by event and resource; without one, a healthy
+            # root resolving closes another root's open alert.
+            exported_instance: "{{ $labels.cronjob }}"
           annotations:
             summary: "tofu root has not reconciled ({{ $labels.cronjob }})"
             description: >-
