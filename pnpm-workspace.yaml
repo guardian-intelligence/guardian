@@ -17,25 +17,17 @@ allowBuilds:
 blockExoticSubdeps: true
 
 catalog:
-  "@bufbuild/protobuf": 2.12.1
-  "@bufbuild/protoc-gen-es": 2.12.1
-  "@changesets/cli": 2.31.1
-  "@changesets/read": 0.6.7
+  "@bufbuild/protoc-gen-es": 2.17.0
   "@chenglou/pretext": 0.0.9
-  "@connectrpc/connect": 2.1.2
-  "@connectrpc/connect-web": 2.1.2
-  "@manypkg/get-packages": 1.1.3
-  "@opentelemetry/api": 1.9.1
-  "@opentelemetry/exporter-trace-otlp-http": 0.220.0
-  "@opentelemetry/resources": 2.9.0
-  "@opentelemetry/sdk-trace-base": 2.9.0
+  "@opentelemetry/api": 1.10.0
+  "@opentelemetry/exporter-trace-otlp-http": 0.223.0
+  "@opentelemetry/resources": 2.12.0
+  "@opentelemetry/sdk-trace-base": 2.12.0
   # Must match the Playwright version baked into MODULE.bazel's pinned
   # mcr.microsoft.com/playwright digest — journeys run against the browsers
   # that image carries, and Playwright refuses mismatched browser revisions.
-  "@playwright/test": 1.62.1
-  "@resvg/resvg-js": 2.6.2
-  "@sigstore/bundle": 5.0.0
-  "@tailwindcss/vite": ^4
+  "@playwright/test": 1.66.1
+  "@tailwindcss/vite": ^4.3.5
   # OpenFeature client stack, exact pins moved as a reviewed set: these run
   # in every product page and hold a long-lived subscription to the flag
   # control plane, so version drift is a supply-chain surface, not a
@@ -47,80 +39,60 @@ catalog:
   # Exact TanStack pins are intentional. Move them as a reviewed set with
   # lockfile evidence because install-time malware has landed in this family.
   # Keep Router aligned with React Start so server-route augmentation shares one core.
-  "@tanstack/react-router": 1.170.41
-  "@tanstack/react-start": 1.168.60
-  "@tanstack/router-generator": 1.167.22
+  "@tanstack/react-router": 1.171.0
+  "@tanstack/react-start": 1.170.1
   "@types/d3-scale": 4.0.9
-  "@types/d3-shape": 3.1.8
-  "@types/node": ^22.19.17
-  "@types/react": ^19
-  "@types/react-dom": ^19
-  "@vitejs/plugin-react": ^6.0.1
-  d3-scale: 4.0.2
-  d3-shape: 3.2.0
-  fflate: 0.8.3
-  lucide-react: 1.25.0
+  "@types/d3-shape": 3.2.0
+  "@types/node": ^24.19.5
+  "@types/react": ^19.3.4
+  "@types/react-dom": ^19.3.0
+  "@vitejs/plugin-react": ^6.3.1
+  d3-scale: 4.0.3
+  d3-shape: 3.2.1
+  fflate: 0.8.4
+  lucide-react: 1.94.0
   marked: 15.0.12
-  mediabunny: 1.50.9
-  nitro: 3.0.260610-beta
-  npm: 11.18.0
+  mediabunny: 1.66.8
+  nitro: 3.0.261211-rc
   opentype.js: 1.3.4
   # react and react-dom must be the exact same version — TanStack Start's SSR
   # runtime asserts equality at boot, so a split bump crashloops the server.
-  react: 19.2.8
-  react-dom: 19.2.8
-  sigstore: 5.0.0
-  sonner: 2.0.7
-  tailwindcss: ^4
-  tsx: 4.23.1
+  react: 19.3.1
+  react-dom: 19.3.1
+  sonner: 2.0.8
+  tailwindcss: ^4.3.5
+  tsx: 4.23.16
   typescript: ^6.0.3
-  valibot: 1.4.2
+  valibot: 1.6.0
   # Pinned to specific versions so the on-host Verdaccio mirror does not
   # have to keep up with @latest publish drift on every install.
-  vite: npm:@voidzero-dev/vite-plus-core@1.5.1
-  vite-plus: 1.5.1
-  vitest: 5.1.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
+  vite-plus: 1.11.0
+  vitest: 5.1.2
   wawoff2: 2.0.1
   web-vitals: 4.2.4
-  playwright: 1.62.1
-  postgres: 3.4.9
+  playwright: 1.66.1
+  postgres: 3.4.11
 
 catalogMode: prefer
 dangerouslyAllowAllBuilds: false
 
 minimumReleaseAge: 4320
 onlyBuiltDependencies:
-  - "@resvg/resvg-js"
   - esbuild
   - protobufjs
 
 overrides:
-  "@babel/core@<=7.29.0": 7.29.7
-  "esbuild@>=0.27.3 <0.28.1": 0.28.2
-  "js-yaml@<3.15.0": 4.3.2
-  "js-yaml@>=4.0.0 <4.2.0": 4.3.2
-  "read-yaml-file@<2.1.0": 2.1.0
   vite: "catalog:"
-  "vite@>=8.0.0 <=8.0.15": 8.1.6
   vitest: "catalog:"
-  # Patched transitive dependencies; keep fixes within their current major.
-  "@vitest/mocker@<4.1.12": 4.1.12
-  "tinypool@>=2.0.0 <2.1.2": 2.1.2
-  "undici@>=6.0.0 <6.29.1": 6.29.1
-  "postcss@<8.5.23": 8.5.23
-  "browserslist@<4.28.7": 4.28.7
-  "source-map-js@<1.2.2": 1.2.2
-  "baseline-browser-mapping@<2.11.0": 2.11.0
+  # Patched transitive dependencies.
+  "semver@>=6.0.0 <6.3.2": 6.3.2
+  "seroval@>=1.5.5 <1.6.11": 1.6.11
 
 packageExtensions:
   "@voidzero-dev/vite-plus-core@*":
     dependencies:
       picomatch: 4.0.4
-packageManagerStrict: true
-packageManagerStrictVersion: true
-
-patchedDependencies:
-  srvx@0.11.21: patches/srvx@0.11.21.patch
 
 peerDependencyRules:
   allowAny:
@@ -136,26 +108,3 @@ trustPolicy: no-downgrade
 # not live incidents. 525600 minutes = 365 days.
 trustPolicyIgnoreAfter: 525600
 verifyDepsBeforeRun: error
-minimumReleaseAgeExclude:
-  # Renovate security updates
-  - fflate@0.8.3
-  - js-yaml@4.3.2
-  - vitest@4.1.11
-  # Renovate security update: @tanstack/react-start@1.168.60
-  - "@tanstack/react-start@1.168.60"
-  # Renovate security update: vite-plus@1.1.0 || 1.3.0 || 1.5.1
-  - vite-plus@1.1.0 || 1.3.0 || 1.5.1
-
-  # Security fixes in the build and test dependency graph.
-  - "@voidzero-dev/vite-plus-core@1.5.1"
-  - vitest@5.1.0
-  - "@vitest/mocker@4.1.12"
-  - tinypool@2.1.2
-  - undici@6.29.1
-  - postcss@8.5.23
-  - browserslist@4.28.7
-  - source-map-js@1.2.2
-  - baseline-browser-mapping@2.11.0
-
-  # Existing Renovate security PR #1617.
-  - vite@8.1.6

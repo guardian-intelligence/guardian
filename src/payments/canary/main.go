@@ -17,7 +17,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 )
 
@@ -159,10 +158,10 @@ func browserPayment(
 	browserCtx, cancelBrowser := chromedp.NewContext(allocatorCtx)
 	defer cancelBrowser()
 
-	if err := chromedp.Run(
+	if err := chromedp.Do(
 		browserCtx,
 		chromedp.Navigate(cfg.PublicPageURL),
-		chromedp.WaitVisible("#canary-ready", chromedp.ByQuery),
+		chromedp.WaitVisible("#canary-ready"),
 	); err != nil {
 		return checkoutResponse{}, fmt.Errorf("open canary page: %w", err)
 	}
@@ -184,17 +183,11 @@ func browserPayment(
 		jsString(cfg.CanaryToken),
 		jsString(traceparent),
 	)
-	var result checkoutResponse
-	if err := chromedp.Run(
+	result, err := chromedp.Run(
 		browserCtx,
-		chromedp.Evaluate(
-			script,
-			&result,
-			func(params *runtime.EvaluateParams) *runtime.EvaluateParams {
-				return params.WithAwaitPromise(true)
-			},
-		),
-		); err != nil {
+		chromedp.Evaluate[checkoutResponse](script, chromedp.EvalAwaitPromise),
+	)
+	if err != nil {
 		return checkoutResponse{}, fmt.Errorf("execute checkout canary in browser: %w", err)
 	}
 	if result.RunID == "" || result.OrderID == "" || result.TraceID == "" || result.Status == "" {

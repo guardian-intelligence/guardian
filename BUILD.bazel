@@ -28,7 +28,6 @@ WORKSPACE_PACKAGES = [
 ]
 
 WORKSPACE_ROOT_FILES = [
-    ".changeset/config.json",
     ".npmrc",
     "package.json",
     "pnpm-lock.yaml",
@@ -166,19 +165,25 @@ install -m 0755 "$$node" "$@"
 """,
 )
 
+# vp's native binding for the Linux image builds. pnpm resolves it as an
+# optional dependency, so nothing links it by name; the version tracks the
+# vite-plus pin in pnpm-workspace.yaml.
+alias(
+    name = "vp_linux_binding",
+    actual = ":.aspect_rules_js/node_modules/@voidzero-dev+vite-plus-linux-x64-gnu@1.11.0/dir",
+    visibility = ["//visibility:public"],
+)
+
 filegroup(
     name = "workspace_install_inputs",
     srcs = [
-        ".changeset/config.json",
         ".npmrc",
         "package.json",
         "pnpm-lock.yaml",
         "pnpm-workspace.yaml",
     ] + ["//%s:package_manifest" % p for p in WORKSPACE_PACKAGES] + glob(
         [
-            ".changeset/*.md",
             "patches/**/*",
-            "scripts/**/*",
         ],
         allow_empty = True,
     ),
@@ -189,9 +194,7 @@ filegroup(
     srcs = WORKSPACE_ROOT_FILES +
            ["//%s:sources" % p for p in WORKSPACE_PACKAGES] + glob(
         [
-            ".changeset/*.md",
             "patches/**/*",
-            "scripts/**/*",
         ],
         allow_empty = True,
     ),

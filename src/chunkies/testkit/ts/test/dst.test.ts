@@ -10,7 +10,7 @@
 // well-behaved integration test.
 
 import { describe, expect, it } from "vitest";
-import { Emit, HostEmit, ResyncReason, type HostState } from "../src/index.ts";
+import { Emit, HostEmit, ResyncReason, type HostState } from "../../../host/ts/src/index.ts";
 import {
   bringTheDogIn,
   decodeCheck,

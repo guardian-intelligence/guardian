@@ -13,9 +13,9 @@
 // moment it lands, in either repo.
 
 import { describe, expect, it } from "vitest";
-import { HOST_IMPORTS, REPLICA_EXPORTS, SESSION_EXPORTS } from "../src/abi.ts";
-import { HostEmit } from "../src/ports.ts";
-import { Emit } from "../src/telemetry.gen.ts";
+import { HOST_IMPORTS, REPLICA_EXPORTS, SESSION_EXPORTS } from "../../../host/ts/src/abi.ts";
+import { HostEmit } from "../../../host/ts/src/ports.ts";
+import { Emit } from "../../../host/ts/src/telemetry.gen.ts";
 import { bringTheDogIn, dogPayload, Ev, modules, rig } from "@guardian/chunkies-testkit";
 
 /** The committed session module's extension exports: WUM's intent verbs. */

@@ -3,20 +3,13 @@ module(
     version = "0.0.0",
 )
 
-bazel_dep(name = "platforms", version = "1.0.0")
-bazel_dep(name = "protobuf", version = "33.4")
-bazel_dep(name = "rules_buf", version = "0.5.4")
-bazel_dep(name = "rules_cc", version = "0.2.17")
-bazel_dep(name = "rules_foreign_cc", version = "0.15.1")
-single_version_override(
-    module_name = "rules_foreign_cc",
-    patch_strip = 1,
-    patches = ["//src/tools/hauler/patches:rules-foreign-cc-pkgconfig-c17.patch"],
-    version = "0.15.1",
-)
-
-bazel_dep(name = "rules_go", version = "0.59.0")
-bazel_dep(name = "gazelle", version = "0.40.0")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "protobuf", version = "34.0.bcr.1")
+bazel_dep(name = "rules_buf", version = "0.6.1")
+bazel_dep(name = "rules_cc", version = "0.2.26")
+bazel_dep(name = "rules_foreign_cc", version = "0.17.0")
+bazel_dep(name = "rules_go", version = "0.66.0")
+bazel_dep(name = "gazelle", version = "0.55.0")
 
 # Gazelle reads a fetched Go module's own MODULE.bazel to pick the rules_go
 # apparent name, breaking generated BUILD files for modules that ship a Bazel
@@ -29,16 +22,16 @@ single_version_override(
     # Explicit version: without it the patch would apply to whatever gazelle
     # version MVS selects, silently drifting past the release the patch was
     # reviewed against.
-    version = "0.40.0",
+    version = "0.55.0",
 )
 
-bazel_dep(name = "rules_oci", version = "2.3.0")
-bazel_dep(name = "rules_pkg", version = "1.2.0")
+bazel_dep(name = "rules_oci", version = "2.3.5")
+bazel_dep(name = "rules_pkg", version = "1.4.0")
 bazel_dep(name = "aspect_bazel_lib", version = "2.22.5")
-bazel_dep(name = "aspect_rules_js", version = "3.2.2")
-bazel_dep(name = "rules_nodejs", version = "6.7.5")
-bazel_dep(name = "rules_python", version = "1.7.0")
-bazel_dep(name = "rules_shell", version = "0.8.0")
+bazel_dep(name = "aspect_rules_js", version = "3.6.1")
+bazel_dep(name = "rules_nodejs", version = "6.7.7")
+bazel_dep(name = "rules_python", version = "1.9.3")
+bazel_dep(name = "rules_shell", version = "0.10.0")
 bazel_dep(name = "rules_multitool", version = "1.11.1")
 
 # Repo-pinned host CLIs, resolved to the host os/cpu via toolchains:
@@ -60,8 +53,8 @@ use_repo(python, "python_3_12_12")
 # declaring them as root deps changes nothing in resolution — it only makes
 # the //src/games/*/ios packages' loads first-party. Building an .ipa still
 # needs a macOS host with Xcode; every iOS target is tags = ["manual"].
-bazel_dep(name = "rules_apple", version = "4.1.0")
-bazel_dep(name = "rules_swift", version = "3.1.2")
+bazel_dep(name = "rules_apple", version = "4.5.3")
+bazel_dep(name = "rules_swift", version = "3.6.1")
 
 include("//src/tools/oathtool:oathtool.MODULE.bazel")
 include("//src/tools/postgres:postgres.MODULE.bazel")
@@ -154,7 +147,7 @@ buf.toolchains(
 use_repo(buf, "rules_buf_toolchains")
 
 go_sdk = use_extension("@rules_go//go:extensions.bzl", "go_sdk")
-go_sdk.download(version = "1.26.10")
+go_sdk.download(version = "1.26.12")
 
 go_deps = use_extension("@gazelle//:extensions.bzl", "go_deps")
 go_deps.from_file(go_mod = "//:go.mod")
@@ -169,8 +162,6 @@ use_repo(
     "com_github_aws_aws_sdk_go_v2_config",
     "com_github_aws_aws_sdk_go_v2_credentials",
     "com_github_aws_aws_sdk_go_v2_service_s3",
-    "com_github_bazelbuild_rules_go",
-    "com_github_chromedp_cdproto",
     "com_github_chromedp_chromedp",
     "com_github_clickhouse_clickhouse_go_v2",
     "com_github_coreos_go_oidc_v3",
@@ -203,8 +194,13 @@ use_repo(
 # (@io_bazel_rules_go loads, go_default_library targets); regenerate them so
 # the targets follow the importpath naming the rest of the graph uses.
 go_deps.gazelle_override(
-    build_file_generation = "on",
+    build_file_generation = "clean",
+    directives = ["gazelle:go_naming_convention import"],
     path = "github.com/google/cel-go",
+)
+go_deps.gazelle_override(
+    build_file_generation = "clean",
+    path = "cel.dev/cel-go",
 )
 
 # The k8s.io staging modules ship .proto sources next to pregenerated Go
@@ -312,7 +308,7 @@ hauler_go_deps.module_override(
 use_repo(hauler_go_deps, "dev_hauler_go_hauler_v2")
 
 node = use_extension("@rules_nodejs//nodejs:extensions.bzl", "node")
-node.toolchain(node_version = "24.22.1")
+node.toolchain(node_version = "24.24.0")
 use_repo(node, "nodejs", "nodejs_toolchains")
 
 npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
@@ -344,10 +340,10 @@ oci.pull(
 # registry's default tag holds and strand the npm side.
 oci.pull(
     name = "playwright",
-    digest = "sha256:b012874f829d298730411256666afcaeaeebaf505a0cf4c2f668d6dedb3d1e80",
+    digest = "sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673",
     image = "mcr.microsoft.com/playwright",
     platforms = ["linux/amd64"],
-    tag = "v1.62.0-jammy",
+    tag = "v1.66.1-jammy",
 )
 use_repo(
     oci,

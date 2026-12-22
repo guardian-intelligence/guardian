@@ -21,7 +21,6 @@
     "@guardian/brand": "workspace:*",
     "@guardian/telemetry": "workspace:*",
     "@opentelemetry/api": "catalog:",
-    "@resvg/resvg-js": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
     "d3-scale": "catalog:",

@@ -17,7 +17,8 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "typecheck": "vp exec tsc -p tsconfig.json"
+    "typecheck": "vp exec tsc -p tsconfig.json",
+    "test": "vp test run"
   },
   "dependencies": {
     "@guardian/chunkies": "workspace:*",
@@ -27,7 +28,8 @@
     "@types/node": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plus": "catalog:"
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   },
   "engines": {
     "node": ">=22.12.0"
