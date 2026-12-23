@@ -128,6 +128,7 @@ Dark mode is entered and exited via PRs plus four bring-up steps:
    dark_source_push="$(
      flux push artifact oci://<mirror-host>:5000/guardian/source:dark \
        --path . --source "$(git remote get-url origin)" \
+       --ignore-paths '.git/,.github/' \
        --revision "$(git rev-parse HEAD)" \
        --output json
    )"
@@ -441,7 +442,7 @@ aspect infra bootstrap --kubeconfig <off-vlan-kubeconfig-copy> \
 
 The endpoint/node overrides are REQUIRED off-VLAN (defaults dial the VIP's
 Talos API). This runs tofu against the R2 backend, the full validate suite,
-kubeconfig refresh, the Talos L2 gate, and the Cozystack 1.7.4 installer.
+kubeconfig refresh, the Talos L2 gate, and the Cozystack 1.8.1 installer.
 If the installer's pre-install hook times out, check for scheduling blockers
 first — the drill found a latent all-nodes NoSchedule taint this way. If a
 helm release fails terminally, `helm uninstall` it before rerunning

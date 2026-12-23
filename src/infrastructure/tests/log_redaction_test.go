@@ -20,9 +20,9 @@ func TestLogCredentialRedactorsAreIdenticalAndWired(t *testing.T) {
 
 	config := mapValue(fluentBit["config"])
 	if _, overridesChartFilters := config["filters"]; overridesChartFilters {
-		t.Fatalf("%s overrides the monitoring-agents chart filter chain; the redactor must be prepended to config.outputs so chart-owned Kubernetes/event/audit filters remain intact", monitoringPath)
+		t.Fatalf("%s overrides the monitoring-agents chart filter chain; the redactor must go in config.extraOutputs so chart-owned Kubernetes/event/audit filters remain intact", monitoringPath)
 	}
-	monitoringPipeline := stringValue(config["outputs"])
+	monitoringPipeline := stringValue(config["extraOutputs"])
 	assertRedactorFilter(t, monitoringPipeline, "/fluent-bit/scripts/redact_credentials.lua", monitoringPath)
 
 	talosPath := runfilePath("src/infrastructure/base/observability/talos-log-receiver.yaml")
