@@ -13,7 +13,7 @@ const font = opentype.parse(fontBuffer);
 const glyphPaths = [];
 
 font.forEachGlyph("Guardian", 0, 0, 1000, { kerning: true }, (glyph, x, y, size, options) => {
-  glyphPaths.push(glyph.getPath(x, y, size, options));
+  glyphPaths.push(glyph.getPath(x, y, size, options, font));
 });
 
 const bounds = glyphPaths.map((path) => path.getBoundingBox());
