@@ -162,8 +162,8 @@ func TestCozystackNativeLinstorEncryptionConformance(t *testing.T) {
 }
 
 func TestTalosBootAndVolumeEncryptionConformance(t *testing.T) {
-	const controlplaneInstaller = "factory.talos.dev/metal-installer-secureboot/be66fdc8a38c2f517f33cba0a6daa7ab97ff87d51e8ca7d2160e45911ba09cf5:v1.13.12@sha256:32fb301b8e6fa9b5e9f5bf1dd1300483d6d1183fc66f8063a30dc5801fdfa6cf"
-	const annualInstaller = "factory.talos.dev/metal-installer-secureboot/be66fdc8a38c2f517f33cba0a6daa7ab97ff87d51e8ca7d2160e45911ba09cf5:v1.13.12@sha256:32fb301b8e6fa9b5e9f5bf1dd1300483d6d1183fc66f8063a30dc5801fdfa6cf"
+	const controlplaneInstaller = "factory.talos.dev/metal-installer-secureboot/be66fdc8a38c2f517f33cba0a6daa7ab97ff87d51e8ca7d2160e45911ba09cf5:v1.14.8@sha256:bfcc74e8a6e017ea1fe05c1dff0640c4a88d7fec24555c78482b9de06d564e1e"
+	const annualInstaller = "factory.talos.dev/metal-installer-secureboot/be66fdc8a38c2f517f33cba0a6daa7ab97ff87d51e8ca7d2160e45911ba09cf5:v1.14.8@sha256:bfcc74e8a6e017ea1fe05c1dff0640c4a88d7fec24555c78482b9de06d564e1e"
 
 	assetsPath := runfilePath("src/infrastructure/talm/secureboot-assets.yaml")
 	assets := singleYAMLDoc(t, assetsPath)
