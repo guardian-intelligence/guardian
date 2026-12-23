@@ -5,7 +5,7 @@ terraform {
     cloudflare = {
       # v5 is required for cloudflare_account_token (account-owned tokens).
       source  = "cloudflare/cloudflare"
-      version = "= 5.21.1"
+      version = "= 5.30.0"
     }
   }
 

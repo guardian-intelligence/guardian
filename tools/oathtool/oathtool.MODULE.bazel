@@ -1,11 +1,11 @@
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
-_OATH_TOOLKIT_VERSION = "2.6.14"
+_OATH_TOOLKIT_VERSION = "2.6.15"
 
 http_archive(
     name = "oath_toolkit_source",
     build_file = "//tools/oathtool:source.BUILD.bazel",
-    sha256 = "8b1da365759f1249be57a82aec6e107f7b57dc77d813f96dc0aaf81624f28971",
+    sha256 = "8ad24aa9ff13c0edf3efc2573d90e85cf8b5ce7e82c08042574c1591f9d91eaa",
     strip_prefix = "oath-toolkit-" + _OATH_TOOLKIT_VERSION,
     urls = [
         "https://download.savannah.nongnu.org/releases/oath-toolkit/oath-toolkit-" + _OATH_TOOLKIT_VERSION + ".tar.gz",

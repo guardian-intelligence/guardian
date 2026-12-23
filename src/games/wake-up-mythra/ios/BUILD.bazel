@@ -1,8 +1,8 @@
 # Hello-world iOS app: proves the Bazel-native iOS toolchain end to end
-# (rules_apple + rules_swift, both pinned as root deps at the versions the
-# module graph already selects). Building an .ipa needs Xcode, so every
-# target here is tags = ["manual"]: excluded from //... expansion, which is
-# what keeps Linux CI green — the package still loads everywhere.
+# (rules_apple + rules_swift, both pinned as root deps). Building an .ipa
+# needs Xcode, so every target here is tags = ["manual"]: excluded from
+# //... expansion, which is what keeps Linux CI green — the package still
+# loads everywhere.
 #
 # On a Mac with Xcode installed:
 #   bazelisk build //src/games/wake-up-mythra/ios:HelloWUM

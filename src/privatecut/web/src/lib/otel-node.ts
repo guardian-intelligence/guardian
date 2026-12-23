@@ -6,22 +6,22 @@ import { context, trace, type Context, type Span, type Tracer } from "@opentelem
 // observability never gates the service. The SDK loads behind
 // import.meta.env.SSR so none of it can reach a client bundle, and spans are
 // parented explicitly (childContext) rather than via an async context
-// manager, which sdk-trace-base deliberately does not ship.
+// manager, which sdk-trace deliberately does not ship.
 
 async function start(): Promise<void> {
   const endpoint = process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT ?? "";
   if (endpoint === "") return;
   const [
-    { BasicTracerProvider, BatchSpanProcessor },
+    { TracerProvider, BatchSpanProcessor },
     { OTLPTraceExporter },
     { resourceFromAttributes },
   ] = await Promise.all([
-    import("@opentelemetry/sdk-trace-base"),
+    import("@opentelemetry/sdk-trace"),
     import("@opentelemetry/exporter-trace-otlp-http"),
     import("@opentelemetry/resources"),
   ]);
   const image = process.env.GUARDIAN_IMAGE ?? "";
-  const provider = new BasicTracerProvider({
+  const provider = new TracerProvider({
     resource: resourceFromAttributes({
       "service.name": "privatecut-web",
       "service.version": image.split("@")[1] ?? image,
@@ -29,7 +29,9 @@ async function start(): Promise<void> {
       "guardian.site": process.env.GUARDIAN_SITE ?? "",
       "guardian.deploy_id": process.env.GUARDIAN_DEPLOY_ID ?? "",
     }),
-    spanProcessors: [new BatchSpanProcessor(new OTLPTraceExporter({ url: endpoint }))],
+    spanProcessors: [
+      new BatchSpanProcessor({ exporter: new OTLPTraceExporter({ url: endpoint }) }),
+    ],
   });
   trace.setGlobalTracerProvider(provider);
   process.once("SIGTERM", () => {

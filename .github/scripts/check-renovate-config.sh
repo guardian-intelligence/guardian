@@ -10,4 +10,4 @@ node_dir="$(cd "$(dirname "$1")" && pwd -P)"
 npx="$2"
 export npm_config_cache="$TEST_TMPDIR/npm-cache"
 PATH="$node_dir:$PATH" \
-  "$npx" --yes -p renovate@43.270.0 renovate-config-validator --strict .github/renovate.json5
+  "$npx" --yes -p renovate@43.288.0 renovate-config-validator --strict .github/renovate.json5
