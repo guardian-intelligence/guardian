@@ -33,7 +33,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: canary
-              image: ghcr.io/guardian-intelligence/payments-canary:edge@sha256:ac312035b98cdfbeae067101aa96ac489fc59fc2ae5f54db170461244c99a138 # {"$imagepolicy": "guardian-imageops:payments-canary"}
+              image: ghcr.io/guardian-intelligence/payments-canary:edge@sha256:59197ebedf3d9aea83dfd731839e61a30b2efb38b9520b76949855ec13791022 # {"$imagepolicy": "guardian-imageops:payments-canary"}
               imagePullPolicy: IfNotPresent
               env:
                 - name: PAYMENTS_PUBLIC_CANARY_URL
