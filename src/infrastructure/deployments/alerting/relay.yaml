@@ -69,7 +69,7 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: relay
-          image: ghcr.io/guardian-intelligence/alert-relay:edge@sha256:af9723a354d8c07a1c0e597161bbe280efd8acd8469e0bf558fcace3c7ffbe97 # {"$imagepolicy": "guardian-imageops:alert-relay"}
+          image: ghcr.io/guardian-intelligence/alert-relay:edge@sha256:999fa531d52a123a2ad8f5b00d1060b3d4d95c01fcd3be711a964e1d99037f95 # {"$imagepolicy": "guardian-imageops:alert-relay"}
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
