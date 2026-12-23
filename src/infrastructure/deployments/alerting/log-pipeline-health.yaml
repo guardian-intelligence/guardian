@@ -288,7 +288,8 @@ data:
           - alert: LogPipelineDiagnosticCanaryMissing
             expr: |
               _time:10m {kubernetes_namespace_name="tenant-root",kubernetes_container_name="canary"}
-                guardian_log_pipeline_canary:="diagnostic_ok" guardian_node:*
+              | unpack_json from _msg fields (guardian_log_pipeline_canary, guardian_node)
+              | filter guardian_log_pipeline_canary:="diagnostic_ok" guardian_node:*
               | stats count_uniq(guardian_node) as nodes
               | filter nodes:<1
             for: 5m
@@ -304,10 +305,10 @@ data:
           - alert: LogSanitizerCanaryMissing
             expr: |
               _time:10m {kubernetes_namespace_name="tenant-root",kubernetes_container_name="canary"}
-                guardian_log_sanitizer_canary:="api-key=[REDACTED]"
-                guardian_node:*
                 guardian_redacted:="true"
                 guardian_redaction_rule:="sensitive_field"
+              | unpack_json from _msg fields (guardian_log_sanitizer_canary, guardian_node)
+              | filter guardian_log_sanitizer_canary:="api-key=[REDACTED]" guardian_node:*
               | stats count_uniq(guardian_node) as nodes
               | filter nodes:<1
             for: 5m

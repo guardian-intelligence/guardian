@@ -228,6 +228,23 @@ Corollaries:
   in-cluster class is convention — reviewers should reject PRs that project
   operator-generated credentials through OpenBao.
 
+## Postgres user passwords
+
+From Cozystack 1.8 the platform stores only a SCRAM verifier for each user on a
+`Postgres` app, in `Secret/<release>.<user>.account`. The readable password
+lives in OpenBao, one property per user, at
+`kv/guardian/guardian-mgmt/tenant-guardian-prod/postgres/<app>`, and reaches
+workloads through `Secret/postgres-<app>-users`.
+
+To rotate one, or after rebuilding a database's cluster:
+
+1. Mint a new password on the user's `Credential` (`core.cozystack.io`). It is
+   shown once.
+2. Write it to the path above as `guardian-writer-tenant-guardian-prod` (static
+   seal runbook, "Adding An Integration"). A kv write replaces the whole
+   secret, so include every user's property.
+3. Force-sync the ExternalSecret and restart the workloads that read it.
+
 ## GitHub credentials: one App, short-lived tokens
 
 GitHub-facing automation authenticates as a GitHub App, never with a

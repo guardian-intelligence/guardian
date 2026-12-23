@@ -146,7 +146,7 @@ spec:
       volumes:
         - name: letters-db
           secret:
-            secretName: postgres-products-credentials
+            secretName: postgres-products-users
             items:
               - key: letters
                 path: password

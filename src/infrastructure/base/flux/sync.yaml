@@ -448,10 +448,6 @@ spec:
       kind: Cluster
       name: postgres-spicedb
       namespace: tenant-guardian-prod
-    - apiVersion: batch/v1
-      kind: Job
-      name: spicedb-restore-marker-v3-20260719
-      namespace: tenant-guardian-prod
     - apiVersion: cert-manager.io/v1
       kind: Certificate
       name: spicedb-ca-p384

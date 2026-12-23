@@ -37,6 +37,14 @@ spec:
           oidc:
             enabled: true
             keycloakInternalUrl: http://keycloak-http.cozy-keycloak.svc:8080/realms/cozy
+        # One schedulable node: replicas must be allowed to share it, or 1.8's
+        # DoNotSchedule default leaves the second replica Pending.
+        scheduling:
+          globalAppTopologySpreadConstraints:
+            topologySpreadConstraints:
+              - maxSkew: 1
+                topologyKey: kubernetes.io/hostname
+                whenUnsatisfiable: ScheduleAnyway
         branding:
           titleText: Guardian
           footerText: Guardian Intelligence

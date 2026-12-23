@@ -84,7 +84,7 @@ spec:
                     - name: SPICEDB_DATASTORE_PASSWORD
                       valueFrom:
                         secretKeyRef:
-                          name: postgres-spicedb-credentials
+                          name: postgres-spicedb-users
                           key: spicedb
                     - name: SPICEDB_API_TOKEN_SLOT_A
                       valueFrom:
@@ -130,7 +130,7 @@ spec:
                     - name: SPICEDB_DATASTORE_PASSWORD
                       valueFrom:
                         secretKeyRef:
-                          name: postgres-spicedb-credentials
+                          name: postgres-spicedb-users
                           key: spicedb
                     - name: SPICEDB_DATASTORE_CONN_URI
                       value: postgresql://spicedb:$(SPICEDB_DATASTORE_PASSWORD)@postgres-spicedb-rw:5432/spicedb?sslmode=verify-full&sslrootcert=/spicedb-db-tls/ca.crt

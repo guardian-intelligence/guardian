@@ -79,8 +79,8 @@ func TestMythraAgentOperationCapabilities(t *testing.T) {
 		t.Fatalf("journal console PGUSER = %q, want mythra_observer", stringValue(env["PGUSER"]["value"]))
 	}
 	secretKeyRef := mapValue(mapValue(env["PGPASSWORD"]["valueFrom"])["secretKeyRef"])
-	if stringValue(secretKeyRef["name"]) != "postgres-products-credentials" || stringValue(secretKeyRef["key"]) != "mythra_observer" {
-		t.Fatalf("journal console password ref = %v, want postgres-products-credentials/mythra_observer", secretKeyRef)
+	if stringValue(secretKeyRef["name"]) != "postgres-products-users" || stringValue(secretKeyRef["key"]) != "mythra_observer" {
+		t.Fatalf("journal console password ref = %v, want postgres-products-users/mythra_observer", secretKeyRef)
 	}
 
 	postgresPath := runfilePath("src/company/deploy/cms/postgres.yaml")

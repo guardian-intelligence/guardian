@@ -36,9 +36,8 @@ spec:
   # consumers can query log-derived series.
   remoteWrite:
     url: http://vminsert-shortterm.tenant-root.svc:8480/insert/0/prometheus
-  # Every Alertmanager replica by pod DNS, never the headless Service: see
-  # base/app-patches/monitoring-vmalert-notifiers.yaml, which carries the same
-  # list for vmalert-shortterm (alertmanager_notifiers_test.go).
+  # Every Alertmanager replica by pod DNS, never the headless Service: replicas
+  # do not share alerts, and keep-alive would pin one of them.
   notifiers:
     - url: http://vmalertmanager-alertmanager-0.vmalertmanager-alertmanager.tenant-root.svc:9093
     - url: http://vmalertmanager-alertmanager-1.vmalertmanager-alertmanager.tenant-root.svc:9093

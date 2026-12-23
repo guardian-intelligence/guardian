@@ -1,7 +1,7 @@
 # Prod shared product Postgres: one instance per stage, with a database per
 # product inside it; never per-product instances, never cross-stage sharing.
 # Credentials for declared users are generated into
-# Secret/postgres-products-credentials.
+# Secret/postgres-products-users.
 #
 # Connection budget (max_connections=100):
 # - payments pool: 16 during a Flagger rollout, 8 at steady state
@@ -110,3 +110,46 @@ spec:
   schedule:
     type: cron
     cron: "0 6 * * *"
+---
+# Database passwords for the users declared above. Cozystack 1.8 keeps only a
+# SCRAM verifier, so OpenBao holds the readable copy. Rotate or rebuild:
+# docs/secrets.md, "Postgres user passwords".
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: postgres-products-users
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: directus
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/secret-scope: tenant-guardian-prod
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: iam-prod-openbao
+  target:
+    name: postgres-products-users
+    creationPolicy: Orphan
+    deletionPolicy: Retain
+  data:
+    - secretKey: directus
+      remoteRef:
+        key: guardian/guardian-mgmt/tenant-guardian-prod/postgres/products
+        property: directus
+    - secretKey: letters
+      remoteRef:
+        key: guardian/guardian-mgmt/tenant-guardian-prod/postgres/products
+        property: letters
+    - secretKey: mythra
+      remoteRef:
+        key: guardian/guardian-mgmt/tenant-guardian-prod/postgres/products
+        property: mythra
+    - secretKey: mythra_observer
+      remoteRef:
+        key: guardian/guardian-mgmt/tenant-guardian-prod/postgres/products
+        property: mythra_observer
+    - secretKey: payments
+      remoteRef:
+        key: guardian/guardian-mgmt/tenant-guardian-prod/postgres/products
+        property: payments

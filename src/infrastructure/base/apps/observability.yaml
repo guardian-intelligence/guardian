@@ -16,7 +16,7 @@ spec:
       storageClassName: replicated-encrypted
       vminsert:
         minAllowed:
-          cpu: 50m
+          cpu: 150m
           memory: 128Mi
         maxAllowed:
           cpu: 500m
@@ -55,7 +55,7 @@ spec:
       storageClassName: replicated-encrypted
       vminsert:
         minAllowed:
-          cpu: 50m
+          cpu: 150m
           memory: 128Mi
         maxAllowed:
           cpu: 500m
