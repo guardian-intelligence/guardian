@@ -64,6 +64,13 @@ behavioral exercise where the tool's real job runs offline (restic repo
 roundtrip, k6 local run). Gitleaks gets real
 exercise through the pre-commit hook on every commit.
 
+## Images trusted by digest
+
+`base/admission/registry-prefixes.txt` trusts the Python image by exact digest.
+A bump adds the new digest and keeps the old one until every rollout is done,
+then a second change removes it. Without the old digest, Kubernetes cannot
+scale down the previous ReplicaSet and the rollout hangs.
+
 ## The Actions allowlist (lockstep or startup_failure)
 
 The repo runs `allowed_actions: selected` with exact-digest patterns.
