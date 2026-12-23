@@ -54,7 +54,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/guardian-intelligence/company-site:edge@sha256:ab5dab991001319e6d264bfd51cf0eb05649e9735fbb6dc49df94bfaf2cc5a0f # {"$imagepolicy": "guardian-imageops:company-site"}
+          image: ghcr.io/guardian-intelligence/company-site:edge@sha256:e5a6ae88310282b5b749b8ac5423dd543151ec79d9c8f614af04eb26cb8b768c # {"$imagepolicy": "guardian-imageops:company-site"}
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

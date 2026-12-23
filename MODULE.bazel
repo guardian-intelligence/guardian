@@ -319,6 +319,15 @@ oci.pull(
     platforms = ["linux/amd64"],
 )
 
+# Runtime for the web servers. Node 26 links libatomic, which cc-debian12 does
+# not carry; this image ships Node together with every library it needs.
+oci.pull(
+    name = "distroless_nodejs",
+    digest = "sha256:351a33934f885827006929ac6195ad0b6dacd860f039285affa9ff7f23daa578",
+    image = "gcr.io/distroless/nodejs26-debian13",
+    platforms = ["linux/amd64"],
+)
+
 # A real Chromium process is the subject of the checkout canary: it executes
 # Stripe-hosted Checkout and propagates browser trace context across the
 # public edge. Playwright's pinned browser image carries Chromium plus the
@@ -339,6 +348,8 @@ use_repo(
     oci,
     "distroless_cc_base",
     "distroless_cc_base_linux_amd64",
+    "distroless_nodejs",
+    "distroless_nodejs_linux_amd64",
     "playwright",
     "playwright_linux_amd64",
 )

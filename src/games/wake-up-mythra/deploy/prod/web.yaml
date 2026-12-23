@@ -54,7 +54,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/guardian-intelligence/wake-up-mythra-web:edge@sha256:d6b5642a99cc6a2ddb28a9b0450e4edab6e00cc05f118b8d4e73e8a6d7b5bca1 # {"$imagepolicy": "guardian-imageops:wake-up-mythra-web"}
+          image: ghcr.io/guardian-intelligence/wake-up-mythra-web:edge@sha256:e291c19cd61c5c84a5ba0e02c30fabe1a7d5e745c6fc1175e65f80e59c4a1feb # {"$imagepolicy": "guardian-imageops:wake-up-mythra-web"}
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -73,7 +73,7 @@ spec:
             # onto every event as the release, so any event names the exact
             # deployment that served it.
             - name: GUARDIAN_IMAGE
-              value: ghcr.io/guardian-intelligence/wake-up-mythra-web:edge@sha256:d6b5642a99cc6a2ddb28a9b0450e4edab6e00cc05f118b8d4e73e8a6d7b5bca1 # {"$imagepolicy": "guardian-imageops:wake-up-mythra-web"}
+              value: ghcr.io/guardian-intelligence/wake-up-mythra-web:edge@sha256:e291c19cd61c5c84a5ba0e02c30fabe1a7d5e745c6fc1175e65f80e59c4a1feb # {"$imagepolicy": "guardian-imageops:wake-up-mythra-web"}
           readinessProbe:
             httpGet:
               path: /healthz

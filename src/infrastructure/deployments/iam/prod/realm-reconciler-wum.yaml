@@ -23,7 +23,7 @@ spec:
   # Generous: the Job is applied in the same reconcile as a Keycloak roll,
   # so its clock can start many minutes before there is a healthy endpoint
   # to reconcile against — and an exceeded deadline is terminal, holding
-  # the whole stage (wait: true) until a spec change recreates the Job.
+  # the whole stage (it is health-checked) until a spec change recreates the Job.
   activeDeadlineSeconds: 1800
   template:
     metadata:

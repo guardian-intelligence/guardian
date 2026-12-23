@@ -1,5 +1,4 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load")
-load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
 load("@npm//:defs.bzl", "npm_link_all_packages")
 
 npm_link_all_packages()
@@ -162,18 +161,6 @@ fi
     ],
 )
 
-pkg_tar(
-    name = "node_layer",
-    files = {
-        "//:vp_node": "usr/bin/node",
-        "@cacert_pem//file": "etc/ssl/certs/ca-certificates.crt",
-    },
-    modes = {
-        "usr/bin/node": "0755",
-        "etc/ssl/certs/ca-certificates.crt": "0644",
-    },
-)
-
 oci_image(
     name = "image",
     annotations = {
@@ -181,9 +168,9 @@ oci_image(
         "org.opencontainers.image.source": "https://github.com/guardian-intelligence/guardian",
         "org.opencontainers.image.title": "guardian-privatecut-web",
     },
-    base = "@distroless_cc_base_linux_amd64",
+    base = "@distroless_nodejs_linux_amd64",
     entrypoint = [
-        "/usr/bin/node",
+        "/nodejs/bin/node",
         "/app/server/index.mjs",
     ],
     env = {
@@ -194,7 +181,6 @@ oci_image(
     },
     exposed_ports = ["8080/tcp"],
     tars = [
-        ":node_layer",
         ":tanstack_output_layer",
     ],
     visibility = ["//visibility:public"],
