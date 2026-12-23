@@ -894,8 +894,69 @@ spec:
     - name: guardian-system
     - name: guardian-flagger
   prune: true
-  wait: true
+  # wait:false + explicit healthChecks: this stage holds a Cozystack app CR
+  # (Postgres/keycloak). After a node reboot Flux can start before the
+  # aggregated apps API, cache "no matches for kind Postgres", and block every
+  # stage behind this one until its pod restarts. The Keycloak Deployment
+  # covers the database: it is not ready without it.
+  wait: false
   timeout: 15m
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: keycloak
+      namespace: tenant-guardian-prod
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: flagger-loadtester
+      namespace: tenant-guardian-prod
+    - apiVersion: batch/v1
+      kind: Job
+      name: keycloak-realm-reconciler
+      namespace: tenant-guardian-prod
+    - apiVersion: batch/v1
+      kind: Job
+      name: keycloak-realm-reconciler-wum
+      namespace: tenant-guardian-prod
+    - apiVersion: external-secrets.io/v1
+      kind: ClusterSecretStore
+      name: iam-prod-openbao
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: directus-oidc-client
+      namespace: tenant-guardian-prod
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: guardian-org-canary-github
+      namespace: tenant-guardian-prod
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: keycloak-canary-janitor-client
+      namespace: tenant-guardian-prod
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: keycloak-github-oauth
+      namespace: tenant-guardian-prod
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: keycloak-realm-reconciler-client
+      namespace: tenant-guardian-prod
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: keycloak-token-gate
+      namespace: tenant-guardian-prod
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: keycloak-wum-google-oauth
+      namespace: tenant-guardian-prod
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: keycloak-wum-realm-reconciler-client
+      namespace: tenant-guardian-prod
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      name: postflight-oidc-client
+      namespace: tenant-guardian-prod
   healthCheckExprs:
     - apiVersion: external-secrets.io/v1
       kind: ClusterSecretStore
