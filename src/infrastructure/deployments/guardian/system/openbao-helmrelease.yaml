@@ -10,10 +10,8 @@ metadata:
     guardian.dev/tenant-id: gi-guardian
   annotations:
     # guardian-system carries postBuild var substitution (source-ref flip for
-    # dark bootstrap). Flux envsubst would blank the tls-reloader sidecar's
-    # shell parameter expansions (${comm#/proc/} etc.) to empty strings,
-    # silently breaking SIGHUP cert reload. This object references none of the
-    # ${GUARDIAN_SOURCE_*} vars, so exempt it from substitution entirely.
+    # dark bootstrap). This object uses none of those variables, so keep its
+    # shell and HCL out of envsubst entirely.
     kustomize.toolkit.fluxcd.io/substitute: disabled
 spec:
   suspend: false
@@ -50,7 +48,7 @@ spec:
         image:
           registry: quay.io
           repository: openbao/openbao
-          tag: 2.5.4@sha256:436eaf9778cad75507ff70ea26ace30dcbe15606e619ac3823495663d7f7c115
+          tag: 2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908
           pullPolicy: IfNotPresent
         dataStorage:
           enabled: true
@@ -61,7 +59,6 @@ spec:
           size: 10Gi
           storageClass: local-encrypted-retain
         updateStrategyType: OnDelete
-        shareProcessNamespace: true
         nodeSelector:
           guardian.dev/openbao-static-seal: "true"
         tolerations:
@@ -87,7 +84,7 @@ spec:
             readOnly: true
         extraInitContainers:
           - name: verify-static-seal-key
-            image: quay.io/openbao/openbao:2.5.4@sha256:436eaf9778cad75507ff70ea26ace30dcbe15606e619ac3823495663d7f7c115
+            image: quay.io/openbao/openbao:2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908
             imagePullPolicy: IfNotPresent
             command:
               - /bin/sh
@@ -121,19 +118,75 @@ spec:
               - name: openbao-static-seal
                 mountPath: /openbao/secrets
                 readOnly: true
-        extraPorts:
-          - containerPort: 9101
-            name: metrics
-            protocol: TCP
-        extraContainers:
-          - name: audit-log-tailer
-            image: quay.io/openbao/openbao:2.5.4@sha256:436eaf9778cad75507ff70ea26ace30dcbe15606e619ac3823495663d7f7c115
+          # Runs while the server is stopped, so both steps see quiet files.
+          # Data is copied once per OpenBao version, and only the newest copy
+          # is kept. The copy is barrier-encrypted like the original.
+          - name: backup-and-rotate
+            image: quay.io/openbao/openbao:2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908
             imagePullPolicy: IfNotPresent
             command:
               - /bin/sh
               - -ec
             args:
               - |
+                version="$(bao version | awk '{print $2}')"
+                test -n "$version"
+                backup="/openbao/data/pre-$version"
+                if [ -e /openbao/data/vault.db ] && [ ! -d "$backup" ]; then
+                  rm -rf /openbao/data/partial
+                  mkdir /openbao/data/partial
+                  cp -p /openbao/data/vault.db /openbao/data/partial/
+                  cp -pR /openbao/data/raft /openbao/data/partial/
+                  sync
+                  rm -rf /openbao/data/pre-v*
+                  mv /openbao/data/partial "$backup"
+                  echo "copied data to $backup"
+                fi
+                log=/openbao/audit/audit.log
+                if [ -e "$log" ] && [ "$(stat -c '%s' "$log")" -gt 104857600 ]; then
+                  mv "$log" "/openbao/audit/audit-$(date -u +%Y%m%dT%H%M%SZ).log"
+                  echo "rotated audit log"
+                fi
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+                ephemeral-storage: 16Mi
+              limits:
+                cpu: "1"
+                memory: 256Mi
+                ephemeral-storage: 128Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+              readOnlyRootFilesystem: true
+            volumeMounts:
+              - name: data
+                mountPath: /openbao/data
+              - name: audit
+                mountPath: /openbao/audit
+        extraPorts:
+          - containerPort: 9101
+            name: metrics
+            protocol: TCP
+        extraContainers:
+          - name: audit-log-tailer
+            image: quay.io/openbao/openbao:2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908
+            imagePullPolicy: IfNotPresent
+            command:
+              - /bin/sh
+              - -ec
+            args:
+              - |
+                # Compress logs the init container rotated. gzip removes the
+                # original only once its archive is complete.
+                (
+                  for old in /openbao/audit/audit-*.log; do
+                    [ ! -e "$old" ] || gzip -f "$old"
+                  done
+                ) &
                 while [ ! -e /openbao/audit/audit.log ]; do
                   sleep 1
                 done
@@ -156,51 +209,6 @@ spec:
             volumeMounts:
               - name: audit
                 mountPath: /openbao/audit
-                readOnly: true
-          - name: tls-reloader
-            image: quay.io/openbao/openbao:2.5.4@sha256:436eaf9778cad75507ff70ea26ace30dcbe15606e619ac3823495663d7f7c115
-            imagePullPolicy: IfNotPresent
-            command:
-              - /bin/sh
-              - -ec
-            args:
-              - |
-                last=""
-                while true; do
-                  next="$(sha256sum /openbao/tls/tls.crt /openbao/tls/tls.key /openbao/tls/ca.crt 2>/dev/null | sha256sum | awk '{print $1}')"
-                  if [ -n "$last" ] && [ "$next" != "$last" ]; then
-                    for comm in /proc/[0-9]*/comm; do
-                      case "$(cat "$comm" 2>/dev/null)" in
-                        bao|openbao|vault)
-                          pid="${comm#/proc/}"
-                          pid="${pid%/comm}"
-                          kill -HUP "$pid" || true
-                          ;;
-                      esac
-                    done
-                  fi
-                  last="$next"
-                  sleep 30
-                done
-            resources:
-              requests:
-                cpu: 10m
-                memory: 32Mi
-                ephemeral-storage: 16Mi
-              limits:
-                cpu: 100m
-                memory: 64Mi
-                ephemeral-storage: 128Mi
-            securityContext:
-              allowPrivilegeEscalation: false
-              capabilities:
-                drop:
-                  - ALL
-              readOnlyRootFilesystem: true
-            volumeMounts:
-              - name: openbao-api-tls
-                mountPath: /openbao/tls
-                readOnly: true
         resources:
           requests:
             cpu: "0.1"
@@ -240,6 +248,7 @@ spec:
                 tls_min_version = "tls13"
                 tls_cert_file = "/openbao/tls/tls.crt"
                 tls_key_file = "/openbao/tls/tls.key"
+                tls_auto_reload = true
                 tls_client_ca_file = "/openbao/tls/ca.crt"
 
                 telemetry {

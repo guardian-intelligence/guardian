@@ -81,11 +81,8 @@ called out explicitly.
   per-pod headless DNS (`guardian-openbao-N.guardian-openbao-internal` + `.svc...`), both
   services, the `leader_tls_servername` value, and localhost. Mount **without `subPath`**
   (subPath mounts never receive Secret updates).
-- **Reload:** a **SIGHUP sidecar** watching the mounted cert file (OpenBao reloads cert
-  _content_ at the same path on SIGHUP; there is no native file-watcher). Preferred over
-  Stakater Reloader because it avoids restarts and any quorum risk — though restart-based
-  Reloader is now _tolerable_ since static-seal makes restarts self-healing. The sidecar
-  matches the running `bao` server process before sending SIGHUP.
+- **Reload:** the listener's `tls_auto_reload` polls the mounted cert files every 30 seconds
+  and reloads them without a restart.
 - **Rolling order** under `OnDelete`: standbys first, one at a time → `operator step-down` →
   former-active last. Never `kubectl rollout restart`.
 - **CA rotation** (the hard part; leaf rotation is trivial) uses a trust-overlap window via
@@ -99,8 +96,8 @@ called out explicitly.
   downtime-accepted change instead: a fresh-named CA Certificate + Issuer that
   the leaf re-points at, so the leaf can only be signed by the new CA.
 - **Later option (not now):** OpenBao ≥2.2 native ACME auto-TLS for the 8200 listener could
-  retire the mount+SIGHUP pipeline, but needs an external ACME server (e.g. step-ca) as a new
-  dependency. Deferred; cert-manager + SIGHUP sidecar is the lower-dependency path.
+  retire the mounted certificate, but needs an external ACME server (e.g. step-ca) as a new
+  dependency. Deferred; cert-manager + `tls_auto_reload` is the lower-dependency path.
 
 ## Workload PKI
 
@@ -171,20 +168,22 @@ called out explicitly.
 ## Audit
 
 - A **single local `file` audit device** (the device OpenBao blocks on if audit writes fail).
-  Rotate by **rename + SIGHUP** (not copytruncate); alert before disk pressure can block bao.
+  An init container renames a log over 100 MB while the server is stopped, and the tailer
+  sidecar compresses it. `OpenBaoAuditPVCPressure` fires before disk pressure can block bao;
+  restarting the pod clears it.
 - **No network audit "fallback" device.** A second socket/syslog device _enlarges_ the
   blocking surface (a network audit device is more block-prone), so it makes availability
   worse, not better.
-- A sidecar tails the file and ships rotated logs to **Cloudflare R2 with a bucket-lock rule
-  (WORM)** for tamper-evident offsite retention — strictly async/downstream, never in the
-  request path. R2 is not an OpenBao audit device.
+- A sidecar tails the file into VictoriaLogs. **Not built:** shipping rotated logs to
+  Cloudflare R2 with a bucket-lock rule (WORM) for tamper-evident offsite retention.
 
 ## Disaster recovery
 
 - Primary recovery model: config rebuilds from Git (self-init), data restores
-  from the latest raft snapshot. A cluster CronJob runs
-  `bao operator raft snapshot` and ships the result to R2 continuously; the
-  snapshot is barrier-encrypted (unreadable without the custody-held static
+  from the latest raft snapshot. **Not built yet:** a cluster CronJob that runs
+  `bao operator raft snapshot` and ships the result to R2. It needs a snapshot
+  policy in the self-init block, so it arrives with the next
+  re-initialization. The snapshot is barrier-encrypted (unreadable without the custody-held static
   seal key, so offsite storage violates no boundary) and carries every KV
   version and Transit keyring in one artifact.
 - **No recovery keys.** Self-init emits no root token and no recovery keys, and

@@ -151,10 +151,12 @@ never leak the root of trust that rebuilds it.
 
 ## Disaster recovery
 
-- A cluster CronJob continuously ships OpenBao raft snapshots to R2.
-  Snapshots are barrier-encrypted — unreadable without the seal key in the
-  custody bundle — so R2 holds ciphertext while the operator vault holds the
-  keys, and neither alone recovers anything.
+- **There is no off-node backup of OpenBao data.** The pod copies its data
+  directory to `pre-<version>` on the same volume before a new OpenBao
+  version first starts, which covers a bad upgrade but not a lost disk.
+  Shipping raft snapshots to R2 needs a snapshot policy, and policies change
+  only through re-initialization. Snapshots are barrier-encrypted, so R2
+  would hold ciphertext while the operator vault holds the seal key.
 - OpenTofu state for the bootstrap roots carries the same split: every root
   encrypts its state (pbkdf2 → AES-GCM) with the custody
   `tofu_state_encryption_passphrase`, exported as `TF_ENCRYPTION` at
