@@ -13,7 +13,8 @@
 #   - system:apiserver   the apiserver's own loopback client (constant)
 #   - talos:admin        Talos internal machinery (constant)
 #   - admin              ONLY as Talos node controllers syncing Node objects:
-#                        Go-http-client from ::1 / node VLAN IPs / the VIP,
+#                        Talos/v<version> (Go-http-client before Talos 1.14)
+#                        from ::1 / node VLAN IPs / the VIP,
 #                        minted fresh from the cluster CA every ~minute.
 # Anything else — a human/agent kubectl as admin (breakglass USE), or a novel
 # CN minted into the group from stolen custody — fires. A real breakglass
@@ -42,7 +43,7 @@ data:
               log_source:audit_log user_groups:"system:masters"
                 NOT user_username:="system:apiserver"
                 NOT user_username:="talos:admin"
-                NOT (user_username:="admin" userAgent:="Go-http-client/2.0" objectRef.resource:="nodes" (sourceIPs:"::1" OR sourceIPs:"10.8.0.11" OR sourceIPs:"10.8.0.12" OR sourceIPs:"10.8.0.13" OR sourceIPs:"10.8.0.250"))
+                NOT (user_username:="admin" userAgent:~"^Talos/v[0-9.]+$" objectRef.resource:="nodes" (sourceIPs:"::1" OR sourceIPs:"10.8.0.11" OR sourceIPs:"10.8.0.12" OR sourceIPs:"10.8.0.13" OR sourceIPs:"10.8.0.250"))
               | stats by (user_username, sourceIPs, userAgent, verb) count() as hits
             # A single 60s window of root usage (proven live 2026-07-07: fires
             # on breakglass kubectl, silent on the Talos node-controller

@@ -76,9 +76,9 @@ Every node arms its AMD SP5100 TCO chipset watchdog (`/dev/watchdog0`, 1m timeou
 
 <scratchpad>
 * Cluster autorotates CA every 90 days
-* The three management nodes boot factory Sidero-signed Talos UKIs with UEFI
-  Secure Boot enabled. Talos encrypts STATE, EPHEMERAL, and the LINSTOR raw
-  volume with TPM-backed LUKS2; customer and business PVCs add Cozystack-native
+* The control-plane node, `ash-water`, boots factory Sidero-signed Talos UKIs
+  with UEFI Secure Boot enabled. Talos encrypts STATE, EPHEMERAL, and the LINSTOR
+  raw volume with TPM-backed LUKS2; customer and business PVCs add Cozystack-native
   LINSTOR LUKS. The control and audit evidence are in
   `docs/management-cluster-trusted-boot-and-storage.md`.
 * Automated etcd snapshots to R2
