@@ -23,6 +23,9 @@ spec:
   url: https://github.com/guardian-intelligence/guardian
   ref:
     branch: main
+  # Replaces Flux's default list, which drops *.png and with it the site assets.
+  ignore: |
+    /.github/
 ---
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
