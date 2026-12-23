@@ -9,7 +9,7 @@ keywords = ["personal-assistant", "anticipation", "eval", "benchmark", "verifier
 dependencies = ["verifiers==0.2.1"]
 
 [dependency-groups]
-dev = ["prime==0.6.21", "pytest==9.0.3"]
+dev = ["prime==0.6.21", "pytest==9.2.0"]
 
 [build-system]
 requires = ["hatchling"]
