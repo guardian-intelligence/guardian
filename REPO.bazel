@@ -1,0 +1,5 @@
+# Keep Bazel out of pnpm installs and agent worktrees.
+ignore_directories([
+    "**/node_modules",
+    ".claude/worktrees",
+])

@@ -1,4 +1,4 @@
-"""Local Wake Up Mythra dev stack: thin verbs over scripts/wum-dev.sh."""
+"""Local Wake Up Mythra dev stack: thin verbs over tools/wum-dev/wum-dev.sh."""
 
 load(
     ".aspect/lib/helpers.axl",
@@ -9,7 +9,7 @@ load(
 def _verb(ctx, verb, extra = []):
     return checked_spawn(
         ctx,
-        ws_path(ctx, "scripts/wum-dev.sh"),
+        ws_path(ctx, "tools/wum-dev/wum-dev.sh"),
         [verb] + extra,
         cwd = ws_path(ctx),
         label = "wum-dev " + verb,

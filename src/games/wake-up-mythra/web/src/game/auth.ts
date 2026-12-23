@@ -7,7 +7,7 @@
 // resumes silently within the realm's session window. The client layer is
 // UX only: enforcement is the /session mint on the server.
 
-// The dev runner points this at the local issuer (scripts/wum-dev.sh);
+// The dev runner points this at the local issuer (tools/wum-dev/wum-dev.sh);
 // production builds carry the realm.
 const ISSUER =
   (import.meta.env?.VITE_OIDC_ISSUER as string | undefined) ??

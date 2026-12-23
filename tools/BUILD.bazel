@@ -26,15 +26,15 @@ exports_files(
 #
 # TODO: replace with a real binary vetting pipeline — upstream signature or
 # attestation verification per tool, and behavioral exercise of each tool's
-# actual job where it can run hermetically (restic repo roundtrip, cosign
-# offline bundle verify, k6 local run). Gitleaks already gets real exercise
+# actual job where it can run hermetically (restic repo
+# roundtrip, k6 local run). Gitleaks already gets real exercise
 # through the secret scan.
 filegroup(
     name = "pins",
     srcs = [
-        "//src/tools/hauler",
-        "//src/tools/oathtool",
-        "//src/tools/restic",
+        "//tools/hauler",
+        "//tools/oathtool",
+        "//tools/restic",
         # Both restic archives directly: the genrule's platform select() only
         # pulls the host's half, so without these the darwin pin would merge
         # unverified.
@@ -46,7 +46,6 @@ filegroup(
         "@multitool//tools/clickhouse",
         "@multitool//tools/clickhouse-server",
         "@multitool//tools/cloudflared",
-        "@multitool//tools/cosign",
         "@multitool//tools/curl",
         "@multitool//tools/doggo",
         "@multitool//tools/flagd",

@@ -20,10 +20,10 @@ go_test(
     name = "journal_test",
     srcs = ["pg_test.go"],
     data = [
-        "//src/tools/postgres:dist",
-        "//src/tools/postgres:initdb",
+        "//tools/postgres:dist",
+        "//tools/postgres:initdb",
     ],
-    env = {"PGTEST_INITDB": "$(rootpath //src/tools/postgres:initdb)"},
+    env = {"PGTEST_INITDB": "$(rootpath //tools/postgres:initdb)"},
     deps = [
         ":journal",
         "//src/chunkies/journal/journaltest",

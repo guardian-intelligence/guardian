@@ -29,13 +29,11 @@ TALOSCTL_TARGET = "@multitool//tools/talosctl"
 COZYSTACK_INSTALLER_CHART = "oci://ghcr.io/cozystack/cozystack/cozy-installer"
 COZYSTACK_INSTALLER_VERSION = "1.7.4"
 BUNDLE_TARGET = "//src/infrastructure/cmd/bundle:bundle"
-HAULER_TARGET = "//src/tools/hauler:hauler"
+HAULER_TARGET = "//tools/hauler:hauler"
 IMAGESET_TARGET = "//src/infrastructure/cmd/imageset:imageset"
 DECLARED_LOCK_PATH = "src/infrastructure/bootstrap/bundle/images.declared.lock"
 TALM_VALUES_PATH = "src/infrastructure/talm/values.yaml"
-COSIGN_TARGET = "@multitool//tools/cosign"
-ORAS_TARGET = "@multitool//tools/oras"
-RESTIC_TARGET = "//src/tools/restic:restic"
+RESTIC_TARGET = "//tools/restic:restic"
 CUSTODY_TARGET = "//src/infrastructure/cmd/custody:custody"
 GUARDIAN_AUTH_TARGET = "//src/infrastructure/cmd/guardian_auth:guardian_auth"
 KUBELOGIN_TARGET = "@multitool//tools/kubectl-oidc_login"
@@ -61,14 +59,6 @@ UNION_LOCK_INPUTS = [
     "src/infrastructure/cmd/imageset",
     TALM_VALUES_PATH,
 ]
-
-# Supply-chain trust anchors (docs/supply-chain-design.md). The identity is
-# the CI workflow that derives and signs the union lock on main; the trusted
-# root is the pinned Sigstore root so verification needs no TUF network fetch.
-IMAGES_LOCK_SIGN_IDENTITY = "https://github.com/guardian-intelligence/guardian/.github/workflows/images-lock-sign.yml@refs/heads/main"
-SIGSTORE_OIDC_ISSUER = "https://token.actions.githubusercontent.com"
-SIGSTORE_TRUSTED_ROOT_PATH = "src/infrastructure/bootstrap/bundle/sigstore-trusted-root.json"
-SUPPLY_CHAIN_REPO = "ghcr.io/guardian-intelligence/supply-chain"
 
 # Gate every bundle build on the Tier-1 invariants that make the projection
 # trustworthy: infrastructure tests carry the union-lock derivation checks
@@ -1720,67 +1710,6 @@ def _bundle_impl(ctx):
     if rc != 0:
         return rc
 
-    # Supply-chain gate: the drive must carry CI's signature over the exact
-    # union lock this haul was synced from. Fetch the signature bundle keyed
-    # by the union's sha256 (published by the images-lock-sign workflow on
-    # main, which derives the identical union from the same revision), verify
-    # it against the pinned identity and Sigstore root, then run the same
-    # offline verification the operator repeats at dark bring-up.
-    oras = _tool_path(ctx, ORAS_TARGET)
-    if oras == None:
-        return 1
-    cosign = _tool_path(ctx, COSIGN_TARGET)
-    if cosign == None:
-        return 1
-    lockhash = _capture_stdout(
-        ctx,
-        "sha256sum",
-        [union_lock],
-        label = "hash the union lock for the signature lookup",
-    )
-    if lockhash == None:
-        return 1
-    lockhash = lockhash.split(" ")[0]
-    rc = checked_spawn(
-        ctx,
-        oras,
-        [
-            "pull",
-            SUPPLY_CHAIN_REPO + ":images.lock-" + lockhash,
-            "--output",
-            out_dir,
-        ],
-        cwd = ws_path(ctx),
-        label = "fetch CI signature bundle for images.lock",
-    )
-    if rc != 0:
-        ctx.std.io.stderr.write("ERROR: could not fetch the CI signature bundle for union lock sha256 " + lockhash + ". Most common cause: this exact union has not been signed by the images-lock-sign workflow on main (merge the inventory change or dispatch the workflow). Also check that the local docker config is authenticated to ghcr.io — the supply-chain package is private.\n")
-        return 1
-    rc = checked_spawn(
-        ctx,
-        cosign,
-        [
-            "verify-blob",
-            "--bundle",
-            out_dir + "/images.lock.sigbundle",
-            "--certificate-identity",
-            IMAGES_LOCK_SIGN_IDENTITY,
-            "--certificate-oidc-issuer",
-            SIGSTORE_OIDC_ISSUER,
-            "--trusted-root",
-            ws_path(ctx, SIGSTORE_TRUSTED_ROOT_PATH),
-            union_lock,
-        ],
-        cwd = ws_path(ctx),
-        label = "verify union lock signature (pinned identity + Sigstore root)",
-    )
-    if rc != 0:
-        # Do not leave a drive dir that looks complete with a signature that
-        # failed verification.
-        _capture_success(ctx, "rm", ["-f", out_dir + "/images.lock.sigbundle"], label = "drop unverifiable signature bundle")
-        ctx.std.io.stderr.write("ERROR: the fetched signature bundle did not verify against the pinned identity + Sigstore root; removed it from " + out_dir + ". The drive is NOT complete.\n")
-        return rc
-
     return checked_spawn(
         ctx,
         "bazelisk",
@@ -2136,7 +2065,7 @@ tofu_init = task(
 bundle = task(
     implementation = _bundle_impl,
     group = ["infra"],
-    summary = "Build the offline bundle from the generated union images lock: derive images.lock from images.declared.lock plus rendered refs, refuse dirty union inputs, project to a Hauler manifest, sync/save the haul, write bundle-manifest.yaml, fetch and verify CI's signature over that exact union, then run the same hash-binding verification used at dark bring-up. Needs network; docker.io refs practically require `hauler login` credentials, and the signature fetch needs ghcr.io auth.",
+    summary = "Build the offline bundle from the generated union images lock: derive images.lock from images.declared.lock plus rendered refs, refuse dirty union inputs, project to a Hauler manifest, sync/save the haul, write bundle-manifest.yaml, then run the same hash-binding verification used at dark bring-up. Needs network; docker.io refs practically require `hauler login` credentials.",
     args = {
         "out_dir": args.string(default = "dist/bundle", description = "Output directory for the bundle. Relative paths resolve against the workspace root; absolute paths (e.g. a mounted drive) are used as-is."),
         "resume": args.boolean(default = False, description = "Continue an interrupted sync into an existing out_dir. Refused unless the derived union lock is byte-identical to the interrupted bundle's (same inventory); only refs missing from the store are re-fetched."),

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installed via `git config core.hooksPath tools/git-hooks` by
-# scripts/bootstrap (every developer, agent, and CI environment runs it).
+# tools/bootstrap (every developer, agent, and CI environment runs it).
 # Refuses the commit while custody-shaped files exist in the workspace —
 # even gitignored — and content-scans the staged changes. This is the local
 # half of the defence; GitHub's push protection is the half that cannot be

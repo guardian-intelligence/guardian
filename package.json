@@ -10,11 +10,10 @@
     "format": "vp fmt src/anveio/cal src/anveio/web src/chunkies/host/ts src/chunkies/testkit/ts src/chunkies/transport/ts src/company/web src/games/wake-up-mythra/client src/games/wake-up-mythra/web src/privatecut/web src/shared/ts/brand src/shared/ts/canary-journeys src/shared/ts/telemetry src/shared/ts/visual-harness vite.config.ts --write",
     "check": "vp check",
     "lint": "vp lint",
-    "typecheck": "vp run -r typecheck && vp run -w typecheck:root",
-    "typecheck:root": "tsc -p tsconfig.json",
+    "typecheck": "vp run -r typecheck",
     "test": "vp test run",
     "build": "vp run -r build",
-    "ready": "vp run -w lint && vp test run && vp run -r typecheck && vp run -w typecheck:root && vp run -r build"
+    "ready": "vp run -w lint && vp test run && vp run -r typecheck && vp run -r build"
   },
   "devDependencies": {
     "@bufbuild/protoc-gen-es": "catalog:",

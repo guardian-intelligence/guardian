@@ -41,7 +41,7 @@ Workstation needs: this checkout, `bazelisk`, `podman`, the `aspect` CLI, and
 a public IP the nodes can reach. All other binaries are repo-pinned: the
 downloaded ones (talm, talosctl, kubectl, helm, oras, flux, boot-to-talos)
 materialize under `$(bazelisk info output_base)/external/…`, and hauler is
-Bazel-built from source (`bazelisk build //src/tools/hauler:hauler`).
+Bazel-built from source (`bazelisk build //tools/hauler:hauler`).
 
 ## Offline bundle (dark-uplink input)
 
@@ -63,43 +63,30 @@ into a fresh `dist/bundle/`:
   unserved tag a fatal 404).
 - `bundle-manifest.yaml` — the git revision plus sha256 digests of the lock
   and the haul.
-- `images.lock.sigbundle` — CI's keyless cosign signature over the exact
-  union lock this haul was synced from, fetched from
-  `ghcr.io/guardian-intelligence/supply-chain:images.lock-<union-sha256>`
-  (published by the `images-lock-sign` workflow on main, which derives the
-  identical union from the same revision). The bundle build fails if the
-  union was never signed — an unsigned inventory is an unreviewed one. It also verifies the signature and runs `bundle --verify`
-  end-to-end, so a drive that finished building has already passed the
-  exact checks the operator repeats offline at bring-up.
+
+The build finishes with `bundle --verify`, the same check the operator repeats
+offline at bring-up.
 
 docker.io anonymously rate-limits pulls (~10/hour), so a full sync
-practically requires `bazelisk run //src/tools/hauler -- login docker.io`
+practically requires `bazelisk run //tools/hauler -- login docker.io`
 credentials or several `aspect infra bundle --resume` windows; resume
 re-fetches only the refs the store is missing.
 
 The complete dark drive is: the `dist/bundle/` output (`haul.tar.zst`,
-`bundle-manifest.yaml`, `images.lock`, `images.lock.sigbundle`,
-`hauler-manifest.yaml`) as `<drive>/bundle/`, the source-built hauler,
+`bundle-manifest.yaml`, `images.lock`, `hauler-manifest.yaml`) as `<drive>/bundle/`, the source-built hauler,
 bundle, and imageset binaries
-(`bazelisk build //src/tools/hauler:hauler //src/infrastructure/cmd/bundle:bundle //src/infrastructure/cmd/imageset:imageset`
+(`bazelisk build //tools/hauler:hauler //src/infrastructure/cmd/bundle:bundle //src/infrastructure/cmd/imageset:imageset`
 — copy the bundle and imageset binaries to the drive as `bundle-bin` and
 `imageset-bin` so they cannot be confused with the `bundle/` directory),
 the pinned flux CLI binary
 (`bazelisk build @multitool//tools/flux`, then copy
 `$(bazelisk info execution_root)/$(bazelisk cquery --output=files @multitool//tools/flux)`
 — like every fetched tool it exists only where Bazel has run with network),
-the pinned cosign binary (same recipe with `@multitool//tools/cosign`),
-this repo checkout at the same revision (which carries the pinned Sigstore
-trusted root at `src/infrastructure/bootstrap/bundle/sigstore-trusted-root.json`
-— refresh it when refreshing the drive; Sigstore rotates it on the order of
-months), and the custody bundle above.
+this repo checkout at the same revision, and the custody bundle above.
 
 Dark mode is entered and exited via PRs plus four bring-up steps:
 
-$TODO -- move image signing to a dual-signing model, move images-lock-sign.yaml out of GitHub actions.
-
-0. **Verify the drive** (mirror host, offline — no network needed; identities
-   are recorded in `docs/supply-chain-design.md`). Run from the repo checkout
+0. **Verify the drive** (mirror host, offline — no network needed). Run from the repo checkout
    root, with `<drive>` the mounted drive and both binaries the prebuilt
    copies the drive carries (do not `bazelisk run` here: `bazel run`
    executes in the runfiles directory, so the repo-relative paths below
@@ -111,12 +98,6 @@ $TODO -- move image signing to a dual-signing model, move images-lock-sign.yaml 
      --repo-root "$(pwd)" --out /tmp/images.lock.derived
    cmp /tmp/images.lock.derived <drive>/bundle/images.lock
 
-   <drive>/cosign verify-blob --bundle <drive>/bundle/images.lock.sigbundle \
-     --certificate-identity "https://github.com/guardian-intelligence/guardian/.github/workflows/images-lock-sign.yml@refs/heads/main" \
-     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-     --trusted-root src/infrastructure/bootstrap/bundle/sigstore-trusted-root.json \
-     <drive>/bundle/images.lock
-
    <drive>/bundle-bin --verify \
      --bundle-dir <drive>/bundle \
      --images-lock <drive>/bundle/images.lock \
@@ -124,8 +105,7 @@ $TODO -- move image signing to a dual-signing model, move images-lock-sign.yaml 
    ```
 
    The first pair proves the drive's union lock is exactly what this
-   checkout derives (declared + rendered); the cosign command proves that
-   union was signed from reviewed main history; the last proves the haul
+   checkout derives (declared + rendered); the last proves the haul
    and hauler-manifest on the drive are hash-bound to that same union.
    The re-derivation runs the drive-carried binaries, so the
    drive-to-checkout binding holds under the custody model — the drive
@@ -244,16 +224,13 @@ place with `--action verify --read-data --repo <mounted-copy>`.
    seal key (verify sha256 == filename fingerprint), a `custody.env` backup,
    and optionally a raft filesystem tar to custody. Every image the cluster
    pulls — including the guardian-built `company-site` — lives on public
-   registries (`company-site` on ghcr.io, pushed and cosign-signed by CI on
-   every merge that changes it), so no registry contents need capturing and a
+   registries (`company-site` on ghcr.io, pushed by CI on every merge
+   that changes it), so no registry contents need capturing and a
    steady-uplink cold boot needs no bootstrap mirror. If a pinned digest has
    vanished upstream, recovery is a rebuild through main: re-run the last
    main-push run of `company-site-image` (or merge a trivial content
-   change), CI rebuilds, pushes, and cosign-signs a fresh digest, then a
-   pin-only PR
-   promotes it — the provenance gate only accepts digests signed by the
-   canonical CI identity, so a workstation-built digest cannot be pinned
-   (see docs/supply-chain-design.md, "Promotion: how digests move").
+   change), CI rebuilds and pushes a fresh digest, then a pin-only PR promotes
+   it (see docs/supply-chain-design.md, "Promotion: how digests move").
 2. **Pre-drill PR on main**: fresh seal fingerprint, any repins, and
    `images.declared.lock` current. Flux converges from main — nothing lands on
    the cluster that is not merged.

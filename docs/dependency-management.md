@@ -1,14 +1,14 @@
 # Dependency management: proposers, tiers, and rollout safety
 
 See `supply-chain-design.md` for the first-party image trust model and
-`renovate.json5` for executable policy.
+`.github/renovate.json5` for executable policy.
 
 ## One proposer per pin
 
 Every pin has exactly one untrusted proposer; CI and the main-protection
 ruleset decide every merge:
 
-- **Renovate** owns source-plane pins configured in `renovate.json5` —
+- **Renovate** owns source-plane pins configured in `.github/renovate.json5` —
   including the third-party workload images (Keycloak, Directus) its
   kubernetes manager is scoped to.
 - **Flux image automation** (`deployments/guardian/imageops`) owns the
@@ -23,7 +23,7 @@ only after a successful run, and a dead-man alert fires when scheduled runs
 stop succeeding.
 
 Renovate configuration errors do not necessarily fail scheduled runs, so
-`//:renovate_config_test` validates the config in the universal Bazel gate.
+`//.github:renovate_config_test` validates the config in the universal Bazel gate.
 
 ## Trust tiers
 
@@ -48,8 +48,8 @@ actually exercise the artifact.
 1. CI gates (automatic): the universal Bazel gate — `test //...` carries
    the source-policy/version-skew tests, the actions-allowlist and
    renovate-config checks, and fresh-download verification of every
-   lockfile entry on both platforms (`//src/tools:multitool_lock_test`) —
-   plus, on tool-pin diffs, `//src/tools:pins` fetch/unpack verification.
+   lockfile entry on both platforms (`//tools:multitool_lock_test`) —
+   plus, on tool-pin diffs, `//tools:pins` fetch/unpack verification.
 2. Review (human/agent): read the upstream changelog Renovate embeds; for
    anything cluster-coupled or substrate, that means the release notes, not
    the diff summary.
@@ -59,16 +59,16 @@ actually exercise the artifact.
 
 TODO: replace fetch/unpack verification with a real binary vetting
 pipeline — upstream signature/attestation verification per tool (most of
-`src/tools` ships sigstore signatures or signed checksums) and hermetic
+`tools` ships sigstore signatures or signed checksums) and hermetic
 behavioral exercise where the tool's real job runs offline (restic repo
-roundtrip, cosign offline bundle verify, k6 local run). Gitleaks gets real
+roundtrip, k6 local run). Gitleaks gets real
 exercise through the pre-commit hook on every commit.
 
 ## The Actions allowlist (lockstep or startup_failure)
 
 The repo runs `allowed_actions: selected` with exact-digest patterns.
-`.github/actions-allowlist.json` is the declared source of truth, and
-`//:actions_allowlist_test` fails any PR whose workflows use a third-party
+`src/infrastructure/bootstrap/guardian-github/actions-allowlist.json` is the declared source of truth, and
+`//.github:actions_allowlist_test` fails any PR whose workflows use a third-party
 ref the file does not carry. A new action digest follows this
 ordering:
 

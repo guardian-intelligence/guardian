@@ -2,7 +2,7 @@
 # A new action needs this policy reconciled before a workflow can use it:
 # GitHub rejects disallowed refs before starting any steps, including the gate.
 locals {
-  actions_allowlist = jsondecode(file("${path.module}/../../../../.github/actions-allowlist.json"))
+  actions_allowlist = jsondecode(file("${path.module}/actions-allowlist.json"))
 }
 
 import {

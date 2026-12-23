@@ -1,82 +1,27 @@
 /bazel-*
+/.guardian/
+/dist/
 **/.terraform/
 *.tfstate
 *.tfstate.*
-# operator credential env files are never committed - creds come from the
-# operator's secret store (sops/password manager), exported into the environment.
-*.env
-/.guardian/
-
-# Local operator state that may remain after moving the ASH bootstrap tree.
-/src/infrastructure/clusters/**/bootstrap/talm/secrets.yaml
-/src/infrastructure/clusters/**/bootstrap/talm/secrets.encrypted.yaml
-/src/infrastructure/clusters/**/bootstrap/talm/talosconfig
-/src/infrastructure/clusters/**/bootstrap/talm/talosconfig.encrypted
-/src/infrastructure/clusters/**/bootstrap/talm/talm.key
-/src/infrastructure/clusters/**/bootstrap/talm/kubeconfig
-
-# Active web workspace dependency/build output is produced by Bazel/rules_js.
-# The pnpm workspace root is the repo root, so its install tree lands here.
-/node_modules/
-/.pnpm-store/
-/src/anveio/cal/node_modules/
-/src/anveio/cal/dist/
-/src/anveio/cal/.vite/
-/src/anveio/cal/shots/
-/src/anveio/web/node_modules/
-/src/anveio/web/.output/
-/src/anveio/web/.vite/
-/src/anveio/web/.tanstack/
-/src/chunkies/host/ts/node_modules/
-/src/chunkies/host/ts/.output/
-/src/chunkies/host/ts/.vite/
-/src/chunkies/host/ts/.tanstack/
-/src/chunkies/testkit/ts/node_modules/
-/src/chunkies/testkit/ts/.output/
-/src/chunkies/testkit/ts/.vite/
-/src/chunkies/testkit/ts/.tanstack/
-/src/chunkies/transport/ts/node_modules/
-/src/chunkies/transport/ts/.output/
-/src/chunkies/transport/ts/.vite/
-/src/chunkies/transport/ts/.tanstack/
-/src/company/web/node_modules/
-/src/company/web/.output/
-/src/company/web/.vite/
-/src/company/web/.tanstack/
-/src/games/wake-up-mythra/client/node_modules/
-/src/games/wake-up-mythra/client/.output/
-/src/games/wake-up-mythra/client/.vite/
-/src/games/wake-up-mythra/client/.tanstack/
-/src/games/wake-up-mythra/web/node_modules/
-/src/games/wake-up-mythra/web/.output/
-/src/games/wake-up-mythra/web/.vite/
-/src/games/wake-up-mythra/web/.tanstack/
-/src/privatecut/web/node_modules/
-/src/privatecut/web/.output/
-/src/privatecut/web/.vite/
-/src/privatecut/web/.tanstack/
-/src/shared/ts/brand/node_modules/
-/src/shared/ts/brand/.output/
-/src/shared/ts/brand/.vite/
-/src/shared/ts/brand/.tanstack/
-/src/shared/ts/telemetry/node_modules/
-/src/shared/ts/telemetry/.output/
-/src/shared/ts/telemetry/.vite/
-/src/shared/ts/telemetry/.tanstack/
-/src/shared/ts/visual-harness/node_modules/
-/src/shared/ts/visual-harness/.output/
-/src/shared/ts/visual-harness/.vite/
-/src/shared/ts/visual-harness/.tanstack/
-/dist/
-
-*.pem
 __pycache__/
 
-# uv-managed dev venv for the guardian-bench eval loop; Bazel tests use the
-# repo Python toolchain instead.
+# Operator credentials never enter git; they live in the custody bundle.
+*.env
+*.pem
+/src/infrastructure/talm/secrets.yaml
+/src/infrastructure/talm/talosconfig
+/src/infrastructure/talm/talm.key
+/src/infrastructure/talm/kubeconfig
+
+# Web workspace installs and build output.
+node_modules/
+.pnpm-store/
+.output/
+.tanstack/
+.vite/
+/src/anveio/cal/dist/
+/src/anveio/cal/shots/
+
 /src/guardian-bench/.venv/
 /src/guardian-bench/outputs/
-
-# The payments Go binary once landed at the repo root by accident (49MB);
-# keep root build outputs out.
-/payments

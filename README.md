@@ -4,7 +4,7 @@ Guardian runs on a Cozystack-native management cluster. Development is done via 
 
 ## Quickstart
 
-Run `eval "$(scripts/bootstrap.sh path)" && aspect tools install && eval "$(aspect tools path)"`
+Run `eval "$(tools/bootstrap.sh path)" && aspect tools install && eval "$(aspect tools path)"`
 to install the pinned bootstrap toolchain plus repo-pinned CLIs and build tools,
 `aspect build`, `aspect lint`, `aspect test`, and `aspect tidy` to build, lint,
 test, and format the repo (fast with cache), and `aspect --help` /

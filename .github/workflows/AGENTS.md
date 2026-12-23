@@ -11,14 +11,8 @@ guidelines). A workflow earns a file here for exactly one of two reasons:
    be a Bazel target — because it needs a runtime, a packed image, or a
    live dependency — belongs after merge or in a prod canary, not in front
    of the merge button: merge cadence is the scarce resource.
-2. **Trusted publisher identity** — post-merge jobs that build, sign, and
-   push artifacts (`images.yml`, `images-lock-sign.yml`). Each workflow
-   file path IS an identity someone else checks: Fulcio-side for the
-   signing lanes, where the cluster and the world verify the certificate,
-   and registry-side for any trusted-publishing mirror, which authorizes by
-   org/repo/workflow-filename — a rename there silently revokes publish
-   rights with nothing in the Bazel graph to catch it. NEVER rename these
-   files; thin them in place.
+2. **Trusted publisher** — the post-merge job that builds and pushes images
+   (`images.yml`).
 
 Nothing else: schedulers, preview environments, promotion glue, and any
 form of cluster administration run in-cluster. YAML residents of that
@@ -30,5 +24,4 @@ attacker-controlled code. PR-time jobs do only untrusted operations: no
 secrets beyond the default read-only `GITHUB_TOKEN`, no cluster or
 registry credentials, no cache writes (the Bazel cache restores on every
 run but only main pushes save), and never `pull_request_target` with a
-PR-head checkout. Trusted operations — signing, pushing, App tokens —
-run only on `push` to main, on code that has already passed the gate.
+PR-head checkout. Trusted operations — pushing, App tokens — run only on `push` to main, on code that has already passed the gate.

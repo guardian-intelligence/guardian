@@ -1,0 +1,54 @@
+load("@rules_python//python:defs.bzl", "py_test")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+# //src/infrastructure/tests holds the gate workflow's job key against the
+# status check main's ruleset requires.
+filegroup(
+    name = "workflows",
+    srcs = glob(["workflows/*.yml"]),
+    visibility = ["//src/infrastructure/tests:__pkg__"],
+)
+
+# A workflow using a third-party action the GitHub-side allowlist does not
+# carry dies after merge as a startup_failure: no jobs, no logs, no page.
+sh_test(
+    name = "actions_allowlist_test",
+    size = "small",
+    srcs = ["scripts/check-actions-allowlist.sh"],
+    data = [
+        ":workflows",
+        "//src/infrastructure/bootstrap/guardian-github:actions-allowlist.json",
+    ],
+)
+
+py_test(
+    name = "classify_images_test",
+    size = "small",
+    srcs = [
+        "scripts/classify_images.py",
+        "scripts/classify_images_test.py",
+    ],
+    data = ["workflows/images.yml"],
+    imports = ["scripts"],
+    main = "scripts/classify_images_test.py",
+    python_version = "3.12",
+)
+
+# renovate-config-validator ships only inside the renovate distribution, so
+# the test fetches the pinned release through npx when its inputs change.
+sh_test(
+    name = "renovate_config_test",
+    timeout = "long",
+    srcs = ["scripts/check-renovate-config.sh"],
+    args = [
+        "$(rootpath @nodejs//:node)",
+        "$(rootpath @nodejs//:npx)",
+    ],
+    data = [
+        "renovate.json5",
+        "@nodejs//:node",
+        "@nodejs//:npm_files",
+        "@nodejs//:npx",
+    ],
+    tags = ["requires-network"],
+)

@@ -46,7 +46,7 @@ Two more rules the platform depends on (keep them or the results are wrong):
   Cloudflare and trips bot management. Edge behaviour is covered separately by
   `src/infrastructure/load/edge-health.js`.
 - **Digest-pin the k6 image** (`docker.io/grafana/k6@sha256:...`), matching the
-  k6 version in `src/tools/multitool.lock.json`. The image renders into the
+  k6 version in `tools/multitool.lock.json`. The image renders into the
   union lock and the dark bundle automatically because the manifest
   references it.
 

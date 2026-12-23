@@ -1,7 +1,7 @@
 // Package pgtest runs a throwaway PostgreSQL server for one test: initdb
 // into the test tmpdir, listen on a private unix socket (no TCP), and tear
 // the whole thing down with the test. The server binaries are the
-// Bazel-pinned archive behind //src/tools/postgres; PGTEST_INITDB points at
+// Bazel-pinned archive behind //tools/postgres; PGTEST_INITDB points at
 // its initdb and the rest of the tree is resolved relative to it.
 package pgtest
 

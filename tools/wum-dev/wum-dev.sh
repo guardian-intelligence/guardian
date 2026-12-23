@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Wake Up Mythra local development stack, fronted by `aspect mythra dev`:
 #
-#   scripts/wum-dev.sh [up|down|status|logs [leg]|smoke|latency]
+#   tools/wum-dev/wum-dev.sh [up|down|status|logs [leg]|smoke|latency]
 #
 # Everything mirrors prod: same admission path, same module distribution,
 # same ingress split.
 set -euo pipefail
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 ROOT="$PWD"
 APP="$ROOT/src/games/wake-up-mythra/web"
 RUN_DIR="$ROOT/.guardian/dev/wum"
@@ -108,7 +108,7 @@ descendants() {
 stop_leg() {
   leg="$1"
   if [ "$leg" = pg ]; then
-    scripts/wum-dev-db.sh stop || return 1
+    tools/wum-dev/wum-dev-db.sh stop || return 1
     rm -f "$(pidfile pg)"
     return 0
   fi
@@ -173,7 +173,7 @@ start_leg() {
   case "$leg" in
   pg)
     STARTED="pg $STARTED"
-    scripts/wum-dev-db.sh start || fail_leg pg
+    tools/wum-dev/wum-dev-db.sh start || fail_leg pg
     ;;
   ch)
     STARTED="ch $STARTED"
@@ -215,7 +215,7 @@ EOF
     WUM_DEV_CH_PORT="$CH_PORT" \
       WUM_DEV_OTLP_GRPC_PORT="$OTLP_GRPC_PORT" \
       WUM_DEV_OTLP_HTTP_PORT="$OTLP_HTTP_PORT" \
-      "$ROOT/$OTELCOL" --config="$ROOT/scripts/wum-dev-otelcol.yaml" >>"$(logfile otelcol)" 2>&1 &
+      "$ROOT/$OTELCOL" --config="$ROOT/tools/wum-dev/wum-dev-otelcol.yaml" >>"$(logfile otelcol)" 2>&1 &
     echo $! >"$(pidfile otelcol)"
     await_ready otelcol 60 || fail_leg otelcol
     ;;
@@ -248,7 +248,7 @@ EOF
   park)
     STARTED="park $STARTED"
     mkdir -p "$ROOT/src/chunkies/assets"
-    park_database_url="$(scripts/wum-dev-db.sh url)"
+    park_database_url="$(tools/wum-dev/wum-dev-db.sh url)"
     DATABASE_URL="$park_database_url" \
       CHUNK_NAME=park-mythra \
       GAME=wum \
@@ -311,7 +311,7 @@ apply_ch_ddl() {
 up() {
   missing=""
   command -v bazelisk >/dev/null || {
-    echo "wum-dev: bazelisk is required (see scripts/bootstrap.sh: eval \"\$(scripts/bootstrap.sh path)\")" >&2
+    echo "wum-dev: bazelisk is required (see tools/bootstrap.sh: eval \"\$(tools/bootstrap.sh path)\")" >&2
     missing=1
   }
   command -v vp >/dev/null || {

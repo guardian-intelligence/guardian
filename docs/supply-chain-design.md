@@ -1,51 +1,15 @@
-# Supply-chain design: signing, SBOM, and the trust model
+# Supply chain: provenance, inventory, and promotion
 
-Status: active as of 2026-07-03; reshaped 2026-07-22 — signing follows the
-publication boundary, so only what is consumed outside the merge-gate loop
-(the union images lock the dark drive carries) is signed; cluster-internal
-images are governed by the merge gate and the admission backstop, not
-signatures. Complements the cold-boot runbook (offline consumption).
+The root of trust is Git plus CI as the only builder. The only path to an
+`edge` tag on `ghcr.io/guardian-intelligence/*` is a merge to reviewed main
+history (the `images` workflow publishes on main pushes only), and admission
+requires every image the cluster runs to be digest-pinned from an allowlisted
+registry. Nothing is signed: every consumer pins digests that came from Git, so
+a signature would restate what the pin already says.
 
-## The trust model in one paragraph
+## Image inventory
 
-The root of trust is Git plus CI as the canonical builder: the only path to
-an `edge` tag on `ghcr.io/guardian-intelligence/*` is a merge to reviewed
-main history (the `images` workflow publishes on main pushes only), and the
-admission backstop requires every image the cluster runs to be digest-pinned
-from an allowlisted registry. Signatures exist where a consumer outside that
-loop needs them — the union images lock: a cosign keyless signature
-bound to the GitHub Actions OIDC workload identity via Fulcio and logged in
-Rekor, attesting "the reviewed main history of
-guardian-intelligence/guardian built this". There are no signing keys
-anywhere: nothing to store, rotate, leak, or custody. Registries (ghcr.io
-included) are untrusted distribution; a verifier checks the signature
-identity, not the registry it pulled from. The running system — a dark cold
-start included — only ever verifies. Bring-up needs no signing capability,
-just the pinned identities and the Sigstore trusted root, both of which
-travel with the drive.
-
-## Canonical identities
-
-Verifiers MUST pin these exact identity strings (OIDC issuer
-`https://token.actions.githubusercontent.com`):
-
-- images.lock signature bundles:
-  `https://github.com/guardian-intelligence/guardian/.github/workflows/images-lock-sign.yml@refs/heads/main`
-
-Adding a released artifact means updating this list and creating the new
-workflow file together.
-
-Identities are per-workflow-file by construction — a new released artifact
-gets a new workflow file, never a stanza in an existing one, so no single
-identity can sign more than one artifact family.
-
-## What gets signed and where it lives
-
-| Artifact                                 | Producer                                                                                                               | Signature/attestation                                                                                                                                                                          | Location                                                                                                                                                                                                             |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| union images lock (generated)            | `images-lock-sign` workflow on main pushes touching any union input (declared lock, manifest trees, the imageset tool) | derives the union with `//src/infrastructure/cmd/imageset`, then `cosign sign-blob --bundle` (embeds Fulcio cert + Rekor proof), pushed with `oras push` so the layer carries a filename title | `ghcr.io/guardian-intelligence/supply-chain:images.lock-<sha256>` (one tag per union hash, no floating tag; package stays private — only authenticated drive builds fetch it, dark bring-up reads it from the drive) |
-
-The artifact inventory itself is split and mostly generated:
+The inventory is split and mostly generated:
 `src/infrastructure/bootstrap/bundle/images.declared.lock` hand-declares
 only what no repo manifest renders (bootstrap artifacts, Talos/k8s system
 images, operator-spawned workloads, Go-tool-referenced job images), and
@@ -65,27 +29,12 @@ across syncs rather than serving a single revision's haul. Bring-up from a
 drive is unaffected — workloads deploy fresh from the manifests, so no
 superseded digest is ever needed.
 
-The dark-uplink haul is _derived_ from the union lock and every blob in it
-is digest-addressed, so a verified union plus hash verification of the haul
-against it covers the entire bundle. Signing the haul itself would add no
-integrity the union signature does not already provide. The chain is
-enforced twice: `aspect infra bundle` derives the union, refuses to build a
-drive whose union CI never signed, verifies the signature (pinned identity
-
-- pinned Sigstore trusted root at
-  `src/infrastructure/bootstrap/bundle/sigstore-trusted-root.json`),
-  and runs `bundle --verify` (union/haul/hauler-manifest hash bindings); the
-  operator repeats the checks offline as step 0 of dark bring-up (see the
-  cold-boot runbook), re-deriving the union from the checkout and
-  byte-comparing it against the drive copy. The offline re-derivation runs
-  the drive-carried `imageset-bin`, so its binding of drive bytes to checkout
-  bytes holds under the custody model (the drive and its binaries travel
-  with the operator, like the seal key) — the cosign check is what defends
-  the Git-derivation axis, proving the union was produced from reviewed main
-  history. The residual trust in the haul→manifest binding is the
-  custody model itself: the drive is custody, assembled and carried by the
-  operator who also holds the seal key — signatures defend the Git-derivation
-  and upstream-registry axes, not the operator.
+The offline haul is derived from the union lock and every blob in it is
+digest-addressed. `aspect infra bundle` derives the union, syncs the haul, and
+runs `bundle --verify` (union, haul and hauler-manifest hash bindings); the
+operator repeats that offline as step 0 of dark bring-up, re-deriving the union
+from the checkout and byte-comparing it against the drive copy. The drive is
+custody: it travels with the operator who also holds the seal key.
 
 ## Promotion: how digests move
 
@@ -120,29 +69,6 @@ _latest_ build — freshness is the automation's job — and pinning an older
 published digest (rollback) remains a legitimate one-line operation rather
 than a violation.
 
-## Verification
-
-Online (any machine with the checkout and ghcr access):
-
-```sh
-oras pull ghcr.io/guardian-intelligence/supply-chain:images.lock-<sha256>
-cosign verify-blob --bundle images.lock.sigbundle \
-  --certificate-identity "<lock identity above>" \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --trusted-root src/infrastructure/bootstrap/bundle/sigstore-trusted-root.json \
-  images.lock.union
-```
-
-Offline (dark drive): the sign-blob bundle JSON embeds the certificate and
-the Rekor inclusion proof, so `cosign verify-blob --bundle
-images.lock.sigbundle --certificate-identity "<lock identity above>" …` needs
-no network — only the Sigstore trusted root, which the dark drive carries as
-a pinned file (refresh it when refreshing the drive; it rotates on the order
-of months). After verifying the drive's union lock, re-derive the union from
-the checkout and byte-compare, then verify the haul against it (blob
-digests are checked by hauler at load; the conformance tests pin the
-manifest side).
-
 ## Admission backstop (ValidatingAdmissionPolicy)
 
 Git-side enforcement covers what the repo renders; the in-cluster backstop
@@ -173,29 +99,3 @@ controllers retry against the same denial). The vap-denial-canary asserts
 every 10 minutes that the policy still flags a violating probe — pages
 critical on silence, since the apiserver exposes no per-policy VAP metrics
 on this cluster (verified 1.34.3).
-
-## Decision: no Transit (or any KMS) in the CI signing path
-
-OpenBao Transit could hold a company-wide signing key (`cosign --key
-openbao://…` is native). We deliberately keep it out of CI's signing path:
-
-1. **Coupling**: the factory is CI. A Transit-held key means CI must reach
-   OpenBao to sign, so artifact production halts whenever the management
-   cluster is down — the same circularity as hosting the bootstrap registry
-   inside the cluster it bootstraps, one level up.
-2. **Exposure**: it puts a network path from public CI runners to the
-   secret store that exists for cluster-internal custody.
-3. **No benefit there**: CI signing wants a verifiable _builder identity_,
-   and the builder is CI. Keyless binds exactly that.
-
-## Exit path (sovereignty upgrade)
-
-Keyless signatures name GitHub identities; Guardian leans on Fulcio keyless
-signing fully. Release signing is deliberately not
-a runtime invariant: no pod is required to run a specially-signed image,
-because what runs is already governed by the merge gate and the provenance
-VAP. If Guardian later self-hosts its factory, the builder identity moves
-with it, and images born in-cluster sign under whatever identity that
-factory holds. Old signatures remain valid statements about
-who built what. Until then, registries stay untrusted, Git stays the
-source of truth, and the dark bundle stays the registry-independence tier.

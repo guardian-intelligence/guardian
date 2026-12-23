@@ -33,7 +33,7 @@ jobs:
 
       - name: Bootstrap toolchain
         run: |
-          scripts/bootstrap.sh
+          tools/bootstrap.sh
           # The pinned PostgreSQL test archive dynamically links libxml2.
           if [[ "$RUNNER_ENVIRONMENT" == github-hosted ]]; then
             sudo apt-get update
@@ -58,8 +58,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           if git diff --name-only "origin/$GITHUB_BASE_REF"...HEAD |
-            grep -qE '^(src/tools/|MODULE\.bazel)'; then
-            bazelisk build //src/tools:pins
+            grep -qE '^(tools/|MODULE\.bazel)'; then
+            bazelisk build //tools:pins
           else
             echo "no tool-pin paths in diff; skipping"
           fi

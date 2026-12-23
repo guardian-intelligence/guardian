@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-eval "$(scripts/bootstrap.sh path)"
+eval "$(tools/bootstrap.sh path)"
 
-bazelisk build //src/tools/restic:restic >/dev/null
-restic_rel="$(bazelisk cquery --output=files //src/tools/restic:restic | tail -n 1)"
+bazelisk build //tools/restic:restic >/dev/null
+restic_rel="$(bazelisk cquery --output=files //tools/restic:restic | tail -n 1)"
 restic_bin="$(bazelisk info execution_root)/${restic_rel}"
 
 ram_device=""

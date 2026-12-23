@@ -29,8 +29,7 @@ the dark-bundle lane.
 Two config settings are load-bearing and must never be relaxed:
 `preserveDigest: true` and `http.compat: ["docker2s2"]`. Without them zot
 converts docker-media-type manifests to OCI on sync, which changes digests
-— fatal for a fully digest-pinned estate and for every cosign signature
-served through the mirror.
+— fatal for a fully digest-pinned estate.
 
 The on-demand `syncTimeout: 2m` is also load-bearing for fallback. zot's
 default is three hours and a disconnected request continues in the background;
@@ -88,12 +87,11 @@ on the pull path while cache misses fall back silently to upstream).
 
 End state: zot is the operational origin; ghcr.io demotes to one publish
 marketplace among npm/PyPI/crates. Until in-cluster builders exist, GitHub
-publishers keep pushing ghcr first — that is the only place Fulcio
-identities are mintable, so ghcr-as-origin is currently correct, not debt.
+publishers keep pushing ghcr first.
 
 Marketplaces keep their CI-platform OIDC provenance (npm, PyPI
-keyless publishes); the OCI lane's trust statement is the Fulcio keyless
-signature CI mints at build time (`supply-chain-design.md`).
+keyless publishes); the OCI lane is trusted by digest
+(`supply-chain-design.md`).
 
 The inversion itself is gated on: in-cluster CI capacity, a passed re-cache
 drill (wipe the PVC, watch on-demand sync repopulate under the canary), and

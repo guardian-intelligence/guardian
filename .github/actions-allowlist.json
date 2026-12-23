@@ -1,9 +1,0 @@
-{
-  "github_owned_allowed": true,
-  "verified_allowed": false,
-  "patterns_allowed": [
-    "sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5",
-    "bazelbuild/setup-bazelisk@b39c379c82683a5f25d34f0d062761f62693e0b2",
-    "oras-project/setup-oras@1d808f7d7f6995cc68b7bf507bfe5c5446e1dc9d"
-  ]
-}

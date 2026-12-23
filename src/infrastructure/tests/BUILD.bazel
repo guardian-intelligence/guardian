@@ -72,7 +72,7 @@ go_test(
         "//src/infrastructure/base/tenants:manifests",
         "//src/infrastructure/base/vlogs-hardening-prerequisites:manifests",
         "//src/infrastructure/base/vlogs-hardening:manifests",
-        "//:workflows",
+        "//.github:workflows",
         "//src/infrastructure/bootstrap/bundle:images_declared_lock",
         "//src/infrastructure/bootstrap/guardian-github:root",
         "//src/infrastructure/bootstrap/guardian-mgmt:root",
@@ -107,7 +107,7 @@ go_test(
         "//src/infrastructure/edge:edge_health_targets",
         "//src/infrastructure/runbooks:docs",
         "//src/infrastructure/talm:chart",
-        "//src/tools:multitool.lock.json",
+        "//tools:multitool.lock.json",
         "//tools/ops:spicedb-qualify",
     ],
     deps = [

@@ -30,9 +30,9 @@ import (
 
 // Hauler manifest shape, verified field-for-field against
 // pkg/apis/hauler.cattle.io/v1 at the commit pinned in
-// src/tools/hauler/go.mod. The types are restated here rather than imported
+// tools/hauler/go.mod. The types are restated here rather than imported
 // because hauler's module graph is deliberately isolated from the root
-// module (see src/tools/hauler/go.mod); schema compatibility is enforced by
+// module (see tools/hauler/go.mod); schema compatibility is enforced by
 // syncing generator output through the source-built hauler binary.
 type haulerImages struct {
 	APIVersion string           `json:"apiVersion"`

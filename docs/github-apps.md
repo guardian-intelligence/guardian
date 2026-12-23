@@ -41,11 +41,11 @@ can be dropped at the next owner pass over App permissions.
 
 The `guardian-imageops` CronJob mints a short-lived installation token from
 the App private key synchronized by External Secrets, then runs Renovate every
-six hours. `renovate.json5` is the dependency policy; the CronJob owns only
+six hours. `.github/renovate.json5` is the dependency policy; the CronJob owns only
 scheduling, execution, and the success heartbeat that backs its dead-man
 alert.
 
-- [Renovate policy](../renovate.json5)
+- [Renovate policy](../.github/renovate.json5)
 - [In-cluster Renovate scheduler](../src/infrastructure/deployments/guardian/imageops/renovate.yaml)
 - [OpenBao-backed App credential](../src/infrastructure/deployments/guardian/imageops/secrets.yaml)
 - [Dependency-management policy](dependency-management.md)

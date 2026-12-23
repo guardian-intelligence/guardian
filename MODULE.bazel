@@ -18,7 +18,7 @@ bazel_dep(name = "gazelle", version = "0.55.0")
 single_version_override(
     module_name = "gazelle",
     patch_strip = 1,
-    patches = ["//src/tools/hauler/patches:gazelle-ignore-module-bazel-in-go-repos.patch"],
+    patches = ["//tools/hauler/patches:gazelle-ignore-module-bazel-in-go-repos.patch"],
     # Explicit version: without it the patch would apply to whatever gazelle
     # version MVS selects, silently drifting past the release the patch was
     # reviewed against.
@@ -38,7 +38,7 @@ bazel_dep(name = "rules_multitool", version = "1.11.1")
 # @multitool//tools/<name>. Pins (URL + sha256 per platform) live in the
 # lockfile; refresh hashes after a version bump with tools/ops/multitool-repin.
 multitool = use_extension("@rules_multitool//multitool:extension.bzl", "multitool")
-multitool.hub(lockfile = "//src/tools:multitool.lock.json")
+multitool.hub(lockfile = "//tools:multitool.lock.json")
 use_repo(multitool, "multitool")
 
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
@@ -56,11 +56,11 @@ use_repo(python, "python_3_12_12")
 bazel_dep(name = "rules_apple", version = "4.5.3")
 bazel_dep(name = "rules_swift", version = "3.6.1")
 
-include("//src/tools/oathtool:oathtool.MODULE.bazel")
-include("//src/tools/postgres:postgres.MODULE.bazel")
-include("//src/tools/restic:restic.MODULE.bazel")
-include("//src/tools/ruby:ruby.MODULE.bazel")
-include("//src/tools/rust:rust.MODULE.bazel")
+include("//tools/oathtool:oathtool.MODULE.bazel")
+include("//tools/postgres:postgres.MODULE.bazel")
+include("//tools/restic:restic.MODULE.bazel")
+include("//tools/ruby:ruby.MODULE.bazel")
+include("//tools/rust:rust.MODULE.bazel")
 
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
@@ -77,7 +77,7 @@ http_file(
 )
 
 # The OpenTofu binary the in-cluster tofu-runner image ships. It is pinned to
-# the same version as the multitool tofu (src/tools/multitool.lock.json) that
+# the same version as the multitool tofu (tools/multitool.lock.json) that
 # the break-glass workstation runs — the runner that reconciles a root
 # in-cluster and the one an operator runs by hand must be the same tofu, or a
 # plan could differ between the two paths. TestTofuRunnerTracksMultitoolPin
@@ -260,19 +260,19 @@ go_deps.module_override(
 # module's version resolution, where it forces Kubernetes library bumps onto
 # the production operator (observed: client-go v0.36 breaking
 # controller-runtime v0.22). Nothing in the root module imports from this
-# graph; the only consumer is the //src/tools/hauler binary alias.
+# graph; the only consumer is the //tools/hauler binary alias.
 #
 # Isolation exception: gazelle's _SHARED_REPOS (github.com/golang/protobuf and
 # google.golang.org/protobuf) are always taken from the ROOT instance to avoid
 # duplicate-package link errors, so the protobuf pins in
-# src/tools/hauler/go.sum are dead — the hauler binary links the root graph's
+# tools/hauler/go.sum are dead — the hauler binary links the root graph's
 # protobuf version.
 hauler_go_deps = use_extension(
     "@gazelle//:extensions.bzl",
     "go_deps",
     isolate = True,
 )
-hauler_go_deps.from_file(go_mod = "//src/tools/hauler:go.mod")
+hauler_go_deps.from_file(go_mod = "//tools/hauler:go.mod")
 
 # Every Go module in hauler's tree ships committed .pb.go files; generating
 # proto rules instead mis-wires targets (rekor-tiles, in-toto, ct-go) and
@@ -296,7 +296,7 @@ hauler_go_deps.gazelle_override(
 # the patch header.
 hauler_go_deps.module_override(
     patch_strip = 1,
-    patches = ["//src/tools/hauler/patches:hauler-verbatim-mirror-paths.patch"],
+    patches = ["//tools/hauler/patches:hauler-verbatim-mirror-paths.patch"],
     path = "hauler.dev/go/hauler/v2",
 )
 
@@ -304,7 +304,7 @@ hauler_go_deps.module_override(
 # which rules_go binaries never do; see the patch header.
 hauler_go_deps.module_override(
     patch_strip = 1,
-    patches = ["//src/tools/hauler/patches:helm-v4-default-capabilities-without-buildinfo.patch"],
+    patches = ["//tools/hauler/patches:helm-v4-default-capabilities-without-buildinfo.patch"],
     path = "helm.sh/helm/v4",
 )
 use_repo(hauler_go_deps, "dev_hauler_go_hauler_v2")
@@ -316,7 +316,6 @@ use_repo(node, "nodejs", "nodejs_toolchains")
 npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
 npm.npm_translate_lock(
     name = "npm",
-    npmrc = "//:.npmrc",
     pnpm_lock = "//:pnpm-lock.yaml",
 )
 use_repo(npm, "npm")

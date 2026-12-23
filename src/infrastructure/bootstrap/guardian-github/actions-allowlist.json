@@ -1,0 +1,7 @@
+{
+  "github_owned_allowed": true,
+  "verified_allowed": false,
+  "patterns_allowed": [
+    "bazelbuild/setup-bazelisk@b39c379c82683a5f25d34f0d062761f62693e0b2"
+  ]
+}
