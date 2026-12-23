@@ -47,7 +47,7 @@ spec:
               app.kubernetes.io/name: authorization
       containers:
         - name: authorization
-          image: ghcr.io/guardian-intelligence/authorization:edge@sha256:c3225c2549e276200cc17e6333c1e30141d5cd5cc1f3ef2a3f48b8383657b217 # {"$imagepolicy": "guardian-imageops:authorization"}
+          image: ghcr.io/guardian-intelligence/authorization:edge@sha256:4be9389227a43eccf3db3052532cfa11fbde31fefdc66629dee8d805dd734232 # {"$imagepolicy": "guardian-imageops:authorization"}
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
