@@ -61,7 +61,7 @@ spec:
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: postgres-products-credentials
+                  name: postgres-products-users
                   key: payments
             - name: DATABASE_URL
               value: postgresql://payments:$(PGPASSWORD)@postgres-products-rw.tenant-guardian-prod.svc:5432/payments?sslmode=require
@@ -243,7 +243,6 @@ spec:
         flagger-id: ecf23341-7229-4207-b1a2-1b6971e99a47
         guardian.dev/tigerbeetle-cluster-id: '49532141921164377784457307205600684260'
         guardian.dev/tigerbeetle-transport-api: mtls-host-ip-v1
-        reloader.stakater.com/last-reloaded-from: '{"type":"SECRET","name":"postgres-products-credentials","namespace":"tenant-guardian-prod","hash":"d7f4b75bc65b2175b183a7ada26512e5da297cd2","containerRefs":["payments"],"observedAt":1793230124}'
       labels:
         app.kubernetes.io/component: payments
         app.kubernetes.io/name: payments-primary
@@ -268,7 +267,7 @@ spec:
           valueFrom:
             secretKeyRef:
               key: payments
-              name: postgres-products-credentials-primary
+              name: postgres-products-users-primary
         - name: DATABASE_URL
           value: postgresql://payments:$(PGPASSWORD)@postgres-products-rw.tenant-guardian-prod.svc:5432/payments?sslmode=require
         - name: PUBLIC_BASE_URL

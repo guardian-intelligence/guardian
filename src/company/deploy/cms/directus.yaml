@@ -82,7 +82,7 @@ spec:
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: postgres-products-credentials
+                  name: postgres-products-users
                   key: directus
             # Encrypt-without-CA-verification: the CNPG server cert is
             # operator-minted from a CA this client does not carry.

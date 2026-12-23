@@ -12,7 +12,7 @@
 # The Service is headless, so this discovers every replica. Alertmanager gossip
 # replicates silences and the notification log but not alerts, so each
 # replica's alert state is only what vmalert sent it. Both evaluators notify
-# every replica by pod DNS (base/app-patches/monitoring-vmalert-notifiers.yaml,
+# every replica by pod DNS (Cozystack's vmalert-shortterm and our
 # vmalert-vlogs.yaml); per-replica alertmanager_alerts series should agree, and
 # a replica that disagrees is one vmalert cannot reach.
 apiVersion: operator.victoriametrics.com/v1beta1
@@ -159,7 +159,6 @@ spec:
               Alertmanager replica in 10m while gossip sees every member.
               The evaluator's notifier list and the replica set disagree
               (renamed or rescaled StatefulSet, network policy, DNS). Compare
-              base/app-patches/monitoring-vmalert-notifiers.yaml and
               deployments/alerting/vmalert-vlogs.yaml with the live
               vmalertmanager-alertmanager pods.
         - alert: AlertingPlaneScrapeDuplicated

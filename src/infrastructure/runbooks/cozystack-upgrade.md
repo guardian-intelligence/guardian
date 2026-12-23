@@ -54,11 +54,18 @@ Then merge the pin PR. It moves `COZYSTACK_INSTALLER_VERSION` in `.aspect/tasks/
 - Migrations 54–60 run. Guardian runs none of the apps they adopt (Redis, tenant Kubernetes, SeaweedFS, HTTPCache, FoundationDB, KubeVirt VMs).
 - CloudNativePG 1.28 → 1.30.0 restarts every Postgres instance once. Prerequisite: `cloudnative-pg:1.30.0` declared (index digest `sha256:a2701eb9…`).
 - Cilium 1.19 → 1.20 moves from `ipam.mode kubernetes` to a cluster pool in the last /21 of `networking.podCIDR` (10.244.248.0/21 here) through a post-upgrade hook that also restarts every agent twice. The hook writes the pool, and each node's current Cilium Ingress IP, into `ovn-default` `spec.excludeIps`. Prerequisite: both already in `subnet-mtu.yaml`. Read the current Ingress IPs before upgrading: `kubectl get ciliumnodes -o custom-columns=NODE:.metadata.name,INGRESS:.spec.ingress.ipv4`.
-- Multus drops its CPU limit upstream (#4830), which supersedes `app-patches/cozy-multus-cpu-resources.yaml`.
-- vmalert now notifies every Alertmanager replica upstream, which is what `app-patches/monitoring-vmalert-notifiers.yaml` does; the patch can retire once the cluster runs 1.7.0.
 - Ran as 1.6.3 → 1.7.4 on 2026-12-05. Three things the notes above did not predict:
   - The cilium IPAM hook refuses while any pod still holds an address inside the new pool. kube-ovn keeps a StatefulSet pod's IP across restarts, so deleting the pod is not enough: delete its `ips.kubeovn.io <pod>.<ns>` object together with the pod (it was `guardian-openbao-0`, which unseals itself), and Flux's next retry passes.
   - On a single schedulable node, `metallb-frr-k8s-statuscleaner` (hostNetwork, port 19443, RollingUpdate with surge) deadlocks: the new pod can't bind the port the old one holds. Delete the old pod.
   - The 1.7.4 postgres chart adds a locale-check hook and a collation-repair Job on `clastix/kubectl:v1.32@…` and moves clean clusters to `<ver>-standard-trixie` by tag. Both had to be declared on main first (#1666), or image-provenance wedges every tenant Postgres on `UpgradeFailed`.
   - The repaired monitoring-system `vmalert` scrape duplicated ours (`AlertingPlaneScrapeDuplicated`, #1667).
 - Talos stays on v1.13 for this upgrade. Cozystack 1.7 targets Talos v1.14.2, which needs `drbd_transport_tcp` in `machine.kernel.modules` before any node moves; that is the separate Talos runbook.
+
+### 1.7.4 → 1.8.1
+
+- Migrations 61–64 run. 61 (Kafka) and 63 (tenant Kubernetes) find nothing here. 62 hands the snapshot CRDs to their release. 64 converts Postgres passwords.
+- Migration 64's finish Job deletes `Secret/<release>-credentials`. Prerequisite: every consumer reads `postgres-<app>-users` instead, filled from OpenBao (`docs/secrets.md`, "Postgres user passwords"). Existing passwords keep working.
+- Monitoring, Alertmanager and etcd replicas spread with `DoNotSchedule`, which leaves the second replica Pending on a single schedulable node. Prerequisite: `scheduling.globalAppTopologySpreadConstraints` in `base/cozystack/platform.yaml`.
+- Fluent Bit nests merged JSON under `log_processed.*`. Queries that read an application's JSON fields should use `unpack_json from _msg`.
+- Cluster API, LINSTOR 1.35 and the platform Keycloak 26.8 migrate one way.
+- If a Flux health check reports a healthy object as NotFound after served CRD versions change, restart `deployment/flux` in `cozy-fluxcd`: it caches API discovery.

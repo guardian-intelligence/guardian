@@ -97,7 +97,7 @@
         secretName: chunkies-internal-key
     - name: pg-credentials
       secret:
-        secretName: postgres-products-credentials
+        secretName: postgres-products-users
         items:
           - key: mythra
             path: mythra

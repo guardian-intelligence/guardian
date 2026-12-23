@@ -4,7 +4,7 @@
 # http://127.0.0.1:4252. Code edits hot-reload; letter edits (made at
 # guardianintelligence.org/letters/<slug>/edit) show up within a minute.
 #
-# Needs cluster access that can read Secret/postgres-products-credentials
+# Needs cluster access that can read Secret/postgres-products-users
 # (kubectl in .guardian/tools/bin); the password only lives in this
 # process's env.
 set -euo pipefail
@@ -31,7 +31,7 @@ trap 'kill "$forward_pid" 2>/dev/null; pkill -f "svc/postgres-products-rw $db_po
 
 until nc -z 127.0.0.1 "$db_port" 2>/dev/null; do sleep 1; done
 
-LETTERS_DATABASE_PASSWORD="$(kubectl -n "$namespace" get secret postgres-products-credentials -o jsonpath='{.data.letters}' | base64 -d)"
+LETTERS_DATABASE_PASSWORD="$(kubectl -n "$namespace" get secret postgres-products-users -o jsonpath='{.data.letters}' | base64 -d)"
 export LETTERS_DATABASE_PASSWORD
 export LETTERS_DATABASE_HOST=127.0.0.1
 export LETTERS_DATABASE_PORT="$db_port"

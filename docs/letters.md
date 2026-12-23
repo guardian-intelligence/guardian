@@ -59,6 +59,6 @@ src/company/web/scripts/preview.sh
 
 Serves the site from that checkout at http://127.0.0.1:4252 with prod
 letters, drafts included, via a port-forward to the products Postgres (needs
-cluster access that can read `Secret/postgres-products-credentials`). Code
+cluster access that can read `Secret/postgres-products-users`). Code
 edits hot-reload; letter edits show up within a minute. The live site never
 renders drafts.

@@ -118,3 +118,30 @@ spec:
     kind: Postgres
     name: spicedb
   backupClassName: cozy-default
+---
+# Database passwords for the users declared above. Cozystack 1.8 keeps only a
+# SCRAM verifier, so OpenBao holds the readable copy. Rotate or rebuild:
+# docs/secrets.md, "Postgres user passwords".
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: postgres-spicedb-users
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: spicedb
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/secret-scope: tenant-guardian-prod
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: iam-prod-openbao
+  target:
+    name: postgres-spicedb-users
+    creationPolicy: Orphan
+    deletionPolicy: Retain
+  data:
+    - secretKey: spicedb
+      remoteRef:
+        key: guardian/guardian-mgmt/tenant-guardian-prod/postgres/spicedb
+        property: spicedb
