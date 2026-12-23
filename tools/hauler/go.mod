@@ -4,7 +4,7 @@
 // the production operator (observed: client-go v0.36 breaking
 // controller-runtime v0.22). This go.mod feeds an isolated go_deps extension
 // instance in MODULE.bazel; nothing in the root module imports from it.
-module github.com/guardian-intelligence/guardian/src/tools/hauler
+module github.com/guardian-intelligence/guardian/tools/hauler
 
 go 1.26.8
 

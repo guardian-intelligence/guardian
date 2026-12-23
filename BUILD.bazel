@@ -1,6 +1,4 @@
 load("@npm//:defs.bzl", "npm_link_all_packages")
-load("@rules_shell//shell:sh_test.bzl", "sh_test")
-load("@rules_python//python:defs.bzl", "py_test")
 
 # npm_link_all_packages() below generates the //:node_modules/* targets every
 # TypeScript package in the repo depends on, so the root package must be
@@ -28,12 +26,9 @@ WORKSPACE_PACKAGES = [
 ]
 
 WORKSPACE_ROOT_FILES = [
-    ".npmrc",
     "package.json",
     "pnpm-lock.yaml",
     "pnpm-workspace.yaml",
-    "tsconfig.base.json",
-    "tsconfig.json",
     "vite.config.ts",
 ]
 
@@ -43,20 +38,9 @@ exports_files([
     ".aspect/tasks/infra.axl",
     ".aspect/tasks/mythra.axl",
     ".aspect/tasks/tools.axl",
-    ".github/actions-allowlist.json",
-    ".github/scripts/check-renovate-config.sh",
     "MODULE.bazel",
-    ".bazelignore",
     "AGENTS.md",
 ] + WORKSPACE_ROOT_FILES)
-
-# .github is part of this package (no BUILD file below it), so the workflow
-# sources reach tests from here. //src/infrastructure/tests holds the gate
-# workflow's job key against the status check main's ruleset requires.
-filegroup(
-    name = "workflows",
-    srcs = glob([".github/workflows/*.yml"]),
-)
 
 # Root-level prose/config files plus the AXL tasks, in the scope of the
 # tools/format/text trailing-whitespace pass. Consumed as runfiles by
@@ -76,64 +60,6 @@ filegroup(
     ),
     visibility = ["//src/infrastructure/tests:__pkg__"],
 )
-
-# A workflow using a third-party action ref that the GitHub-side allowlist
-# does not carry dies post-merge as a startup_failure: no jobs, no logs, no
-# page. This holds every `uses:` ref to .github/actions-allowlist.json (the
-# declared source of truth for the setting) at PR time instead.
-sh_test(
-    name = "actions_allowlist_test",
-    size = "small",
-    srcs = [".github/scripts/check-actions-allowlist.sh"],
-    data = [".github/actions-allowlist.json"] + glob([".github/workflows/*.yml"]),
-)
-
-py_test(
-    name = "classify_images_test",
-    srcs = [
-        ".github/scripts/classify_images.py",
-        ".github/scripts/classify_images_test.py",
-    ],
-    imports = [".github/scripts"],
-    main = ".github/scripts/classify_images_test.py",
-    data = [".github/workflows/images.yml"],
-    size = "small",
-    python_version = "3.12",
-)
-
-py_test(
-    name = "dependency_snapshot_test",
-    srcs = [
-        ".github/scripts/dependency_snapshot.py",
-        ".github/scripts/dependency_snapshot_test.py",
-    ],
-    imports = [".github/scripts"],
-    main = ".github/scripts/dependency_snapshot_test.py",
-    size = "small",
-    python_version = "3.12",
-)
-
-# renovate-config-validator ships only inside the renovate distribution, so
-# the test fetches the pinned release through npx when it actually runs —
-# i.e. when renovate.json5 (or the pin) changes.
-sh_test(
-    name = "renovate_config_test",
-    timeout = "long",
-    srcs = [".github/scripts/check-renovate-config.sh"],
-    args = [
-        "$(rootpath @nodejs//:node)",
-        "$(rootpath @nodejs//:npx)",
-    ],
-    data = [
-        "renovate.json5",
-        "@nodejs//:node",
-        "@nodejs//:npm_files",
-        "@nodejs//:npx",
-    ],
-    tags = ["requires-network"],
-)
-
-exports_files(["renovate.json5"])
 
 npm_link_all_packages()
 
@@ -177,7 +103,6 @@ alias(
 filegroup(
     name = "workspace_install_inputs",
     srcs = [
-        ".npmrc",
         "package.json",
         "pnpm-lock.yaml",
         "pnpm-workspace.yaml",

@@ -1,7 +1,7 @@
 package tests
 
 // Version-skew conformance for cluster-coupled tool pins: a client CLI in
-// src/tools may not drift past what its cluster component supports, so a
+// tools may not drift past what its cluster component supports, so a
 // Renovate bump PR for one side cannot merge without the paired move.
 //
 //   - kubectl tracks the talm Chart.yaml kubernetesVersion within ±1 minor
@@ -23,7 +23,7 @@ import (
 )
 
 const (
-	toolLockRunfile   = "src/tools/multitool.lock.json"
+	toolLockRunfile   = "tools/multitool.lock.json"
 	talmChartRunfile  = "src/infrastructure/talm/Chart.yaml"
 	talmValuesRunfile = "src/infrastructure/talm/values.yaml"
 )

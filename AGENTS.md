@@ -4,6 +4,7 @@ The management cluster runs Cozystack, variant `isp-full` with opt-in Gateway AP
 
 <operations_guidelines>
 
+- A change merged to main serves prod traffic within 30 minutes with zero human action, or is automatically rolled back and paged. Git history alone identifies every artifact that ever served traffic.
 - GitOps: never maintain manual configuration, apply changes through IaC. Things that don't belong in git: Secrets, data, cluster/node state.
 - Roll Forward, not Backward: avoid data corruption/security issues by root-causing issues and rolling the cluster forward to a known good state.
 - Feature Flag client code, not services: it's impossible to reason about how a service will behave with a runtime configuration change. Prefer rolling restarts with a different OCI and direct traffic safely.
@@ -17,7 +18,7 @@ The loop is: worktree → change → PR/CI → merge → babysit convergence →
 Optional:
 
 - Learn what development tooling exists with `aspect --help`
-- Install tools if this is first time setup: `eval "$(scripts/bootstrap.sh path)" && aspect tools install && eval "$(aspect tools path)"`. Before cluster access, select the authentication route for the execution environment from `docs/agent-environment-authentication.md`. Tool shims installed by `aspect tools install` are available in `./.guardian/tools/bin`.
+- Install tools if this is first time setup: `eval "$(tools/bootstrap.sh path)" && aspect tools install && eval "$(aspect tools path)"`. Before cluster access, select the authentication route for the execution environment from `docs/agent-environment-authentication.md`. Tool shims installed by `aspect tools install` are available in `./.guardian/tools/bin`.
 
 ```sh
 aspect infra watch                       # live Flux status with repo-pinned kubectl

@@ -20,7 +20,7 @@ export function startFlags(): void {
   // Polling stays at the provider default (disabled): the SSE stream plus
   // the provider's built-in refresh-on-tab-visible cover everything a poll
   // would. Dev talks straight to the local flagd OFREP port that
-  // `aspect mythra dev up` starts (scripts/wum-dev.sh) and skips the
+  // `aspect mythra dev up` starts (tools/wum-dev/wum-dev.sh) and skips the
   // stream (no notify service).
   const dev = import.meta.env.DEV;
   // The cast bridges exactOptionalPropertyTypes: the provider declares

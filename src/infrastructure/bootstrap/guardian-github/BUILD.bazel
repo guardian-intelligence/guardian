@@ -2,7 +2,9 @@ filegroup(
     name = "root",
     srcs = glob(["*.tf"]) + [
         ".terraform.lock.hcl",
-        "//:.github/actions-allowlist.json",
+        "actions-allowlist.json",
     ],
     visibility = ["//visibility:public"],
 )
+
+exports_files(["actions-allowlist.json"])

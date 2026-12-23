@@ -87,7 +87,6 @@ genrule(
     srcs = [
         ":node_modules/@playwright/test",
         ":sources",
-        "//:tsconfig.base.json",
     ],
     outs = ["harness-runtime.tar"],
     cmd = """
@@ -102,11 +101,6 @@ for f in $(locations :sources); do
   mkdir -p "$$app/$$(dirname "$$rel")"
   cp "$$f" "$$app/$$rel"
 done
-# tsconfig.json extends the workspace-root tsconfig.base.json by relative
-# path; from /app every leading .. clamps at /, so the base rides at the image
-# root. Playwright
-# resolves the extends chain at runtime and aborts on a missing file.
-cp "$(location //:tsconfig.base.json)" "$$work/tsconfig.base.json"
 for d in $(locations :node_modules/@playwright/test); do
   case "$$d" in
     */node_modules/@playwright/test) dest="$$app/node_modules/@playwright/test" ;;
@@ -124,7 +118,7 @@ elif command -v gtar >/dev/null 2>&1; then
   tar_bin=gtar
 fi
 "$$tar_bin" --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner \\
-  -cf "$$execroot/$@" -C "$$work" app tsconfig.base.json
+  -cf "$$execroot/$@" -C "$$work" app
 """,
 )
 

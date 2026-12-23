@@ -46,11 +46,11 @@ go_test(
     ],
     data = [
         "//src/chunkies/sim/shared:toy_wasm",
-        "//src/tools/postgres:dist",
-        "//src/tools/postgres:initdb",
+        "//tools/postgres:dist",
+        "//tools/postgres:initdb",
     ],
     embed = [":chunkie"],
-    env = {"PGTEST_INITDB": "$(rootpath //src/tools/postgres:initdb)"},
+    env = {"PGTEST_INITDB": "$(rootpath //tools/postgres:initdb)"},
     deps = [
         "//src/chunkies/chunkie/checkpoint",
         "//src/chunkies/chunkie/ticklog",

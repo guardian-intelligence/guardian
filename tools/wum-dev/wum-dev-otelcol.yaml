@@ -1,7 +1,7 @@
 # Local `aspect mythra dev` collector config — the single-node mirror of
 # src/infrastructure/deployments/analytics/system/otel-collector.yaml
 # (localhost binds, no auth, same processors; redaction is kept verbatim so
-# dev sees prod-shaped masking). The DDL is applied by scripts/wum-dev.sh,
+# dev sees prod-shaped masking). The DDL is applied by tools/wum-dev/wum-dev.sh,
 # not the exporter — same create_schema:false ownership as prod.
 receivers:
   otlp:

@@ -14,20 +14,20 @@
 # through Bazelisk's version-pinned download.
 #
 # Usage:
-#   bootstrap-linux-amd64          # install (idempotent), log to stderr
-#   bootstrap-linux-amd64 path     # install, then print an eval-able PATH
-#                                  # export on stdout only (safe to eval)
+#   bootstrap-darwin-arm64          # install (idempotent), log to stderr
+#   bootstrap-darwin-arm64 path     # install, then print an eval-able PATH
+#                                   # export on stdout only (safe to eval)
 set -euo pipefail
 
 # renovate: datasource=github-releases depName=bazelbuild/bazelisk
 bazelisk_version="1.31.0"
-bazelisk_sha256="37c6c243a5a0d2cb6a16a74012c108c47ae9eb5c0455251881e66e7f393a4ce1"
-bazelisk_url="https://github.com/bazelbuild/bazelisk/releases/download/v${bazelisk_version}/bazelisk-linux-amd64"
+bazelisk_sha256="c3e737c6728970d967a9b0a06d1314fe1b829224f13ffc2360b9b97dae8db0d8"
+bazelisk_url="https://github.com/bazelbuild/bazelisk/releases/download/v${bazelisk_version}/bazelisk-darwin-arm64"
 
 # renovate: datasource=github-releases depName=aspect-build/aspect-cli
 aspect_version="2026.50.66"
-aspect_sha256="c724fe11d87111e8feb3de536efbdf18e02ef27b2d4dc4aaa4bc1e14cfcc7024"
-aspect_url="https://github.com/aspect-build/aspect-cli/releases/download/v${aspect_version}/aspect-cli-x86_64-unknown-linux-musl"
+aspect_sha256="336fba52d460d2c0b81f1f46461c007991cc460a3feceec3de4069ce4029b204"
+aspect_url="https://github.com/aspect-build/aspect-cli/releases/download/v${aspect_version}/aspect-cli-aarch64-apple-darwin"
 
 install_dir="${BOOTSTRAP_INSTALL_DIR:-${HOME}/.cache/guardian/bootstrap-bin}"
 last_installed_path=""
@@ -54,15 +54,15 @@ fi
 
 # All informational logging goes to stderr, unconditionally. Stdout is
 # reserved for the `path` mode's single export line, so
-# `eval "$(bootstrap-linux-amd64 path)"` is always safe to eval even if a
+# `eval "$(bootstrap-darwin-arm64 path)"` is always safe to eval even if a
 # caller forgets which mode they invoked.
 log() {
   echo "$@" >&2
 }
 
-if [[ "$(uname -s)" != "Linux" || "$(uname -m)" != "x86_64" ]]; then
+if [[ "$(uname -s)" != "Darwin" || "$(uname -m)" != "arm64" ]]; then
   echo "unsupported bootstrap platform: $(uname -s) $(uname -m)" >&2
-  echo "scripts/bootstrap/bootstrap-linux-amd64 pins the Linux x86_64 bootstrap-pivot artifacts." >&2
+  echo "tools/bootstrap/bootstrap-darwin-arm64 pins the Darwin arm64 bootstrap-pivot artifacts." >&2
   exit 1
 fi
 
@@ -182,7 +182,7 @@ warn_bootstrap_path() {
 
 # bazelisk_path resolves to the exact binary this run accepted or installed.
 # We point bazel at that exact bazelisk so Aspect CLI's
-# ctx.bazel.{build,test,run,query} (which spawn `bazel` directly) flow
+# ctx.bazel.{build,test,run,query} APIs (which spawn `bazel` directly) flow
 # through Bazelisk's pinned-version downloader. Bazelisk officially supports
 # being invoked under the name `bazel`.
 ensure_bazel_symlink() {

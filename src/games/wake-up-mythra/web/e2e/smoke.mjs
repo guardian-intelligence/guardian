@@ -1,6 +1,6 @@
 // The dev stack's own canary journey: one headless player signs in through
 // the real code flow, connects, and proves the world is live. The shell
-// wrapper (scripts/wum-dev.sh smoke) then asserts both telemetry lanes
+// wrapper (tools/wum-dev/wum-dev.sh smoke) then asserts both telemetry lanes
 // landed in the local ClickHouse; this script's only jobs are to be the
 // player and to stay on the page until the beacon has flushed what the
 // session emitted.

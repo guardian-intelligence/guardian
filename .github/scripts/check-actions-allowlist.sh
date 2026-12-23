@@ -3,7 +3,7 @@
 # third-party action ref that the GitHub-side allowlist does not carry dies as
 # a `startup_failure`: no jobs, no logs, and no in-workflow failure page ever
 # fires. This check keeps that failure at PR time instead — every third-party
-# `uses:` ref must appear verbatim in .github/actions-allowlist.json, the
+# `uses:` ref must appear verbatim in guardian-github/actions-allowlist.json, the
 # declared source of truth for the GitHub setting.
 #
 # guardian-github/actions.tf imports and reconciles the setting from this
@@ -14,7 +14,7 @@
 set -euo pipefail
 
 repo_root="${1:-.}"
-allowlist="${repo_root}/.github/actions-allowlist.json"
+allowlist="${repo_root}/src/infrastructure/bootstrap/guardian-github/actions-allowlist.json"
 
 allowed=()
 while IFS= read -r pattern; do
@@ -50,7 +50,7 @@ done < <(grep -Rn -E '^[[:space:]]*-?[[:space:]]*uses:' "${repo_root}/.github/wo
 if ((failures > 0)); then
   cat >&2 <<EOF
 
-${failures} action ref(s) missing from .github/actions-allowlist.json.
+${failures} action ref(s) missing from guardian-github/actions-allowlist.json.
 Add the exact ref(s) to patterns_allowed and reconcile the guardian-github
 OpenTofu root before a workflow uses the new digest. A plan-only run is not
 convergence. Remove superseded digests only after no workflow needs them.

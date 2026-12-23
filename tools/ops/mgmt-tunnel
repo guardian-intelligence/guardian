@@ -64,7 +64,7 @@ resolve_cloudflared() {
   elif command -v cloudflared >/dev/null 2>&1; then
     command -v cloudflared
   else
-    die "cloudflared not found; run: eval \"\$(scripts/bootstrap.sh path)\" && aspect tools install"
+    die "cloudflared not found; run: eval \"\$(tools/bootstrap.sh path)\" && aspect tools install"
   fi
 }
 

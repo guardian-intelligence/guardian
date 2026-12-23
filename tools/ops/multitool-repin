@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Complete and verify the pins in src/tools/multitool.lock.json.
+"""Complete and verify the pins in tools/multitool.lock.json.
 
 Renovate (and any hand edit) bumps the release tag inside a download URL but
 cannot recompute the paired sha256, so a bumped entry is stale until this
@@ -34,8 +34,8 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-LOCKFILE = REPO / "src/tools/multitool.lock.json"
-LOCKFILE_REPO_PATH = "src/tools/multitool.lock.json"
+LOCKFILE = REPO / "tools/multitool.lock.json"
+LOCKFILE_REPO_PATH = "tools/multitool.lock.json"
 
 GITHUB_DOWNLOAD = re.compile(r"^(https://github\.com/[^/]+/[^/]+/releases/download/)([^/]+)/(.+)$")
 DOTTED_VERSION = re.compile(r"\d+(?:\.\d+)+")

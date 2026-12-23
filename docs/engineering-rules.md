@@ -2,7 +2,7 @@
 
 Rules that apply to every change in this repository, regardless of surface.
 
-- Never download unpinned versions of software or set an unpinned version as a dependency. Binaries are versioned, built, packaged, and installed by Bazel declarations. This includes tools in src/tools.
+- Never download unpinned versions of software or set an unpinned version as a dependency. Binaries are versioned, built, packaged, and installed by Bazel declarations. This includes tools in tools.
 - Invent nothing. If we write our own code, it should be glue code over existing libraries and apeing reference implementations of solutions to problems only. Prefer the boring industry-standard thing. Component choices are made by bake-off: candidates researched, losers rejected with recorded reasons, the winner pinned (the Hauler decision is the template). Months spent recreating an existing tool poorly is the cardinal failure mode.
 - Avoid custom schemas, protocols, shell scripts, contracts.
 - Zero customers as of present day besides us: no compatibility shims or legacy wrappers.

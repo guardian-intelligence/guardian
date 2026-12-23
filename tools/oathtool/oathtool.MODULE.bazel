@@ -4,7 +4,7 @@ _OATH_TOOLKIT_VERSION = "2.6.14"
 
 http_archive(
     name = "oath_toolkit_source",
-    build_file = "//src/tools/oathtool:source.BUILD.bazel",
+    build_file = "//tools/oathtool:source.BUILD.bazel",
     sha256 = "8b1da365759f1249be57a82aec6e107f7b57dc77d813f96dc0aaf81624f28971",
     strip_prefix = "oath-toolkit-" + _OATH_TOOLKIT_VERSION,
     urls = [

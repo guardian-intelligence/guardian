@@ -5,10 +5,10 @@
 # and re-seeds from the production journal so a prod park's history can be
 # replayed and diffed through locally edited code.
 #
-#   scripts/wum-dev-db.sh [start|stop|wipe|from-prod|url]
+#   tools/wum-dev/wum-dev-db.sh [start|stop|wipe|from-prod|url]
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 RUN_DIR="$ROOT/.guardian/dev/wum"
 DATA_DIR="$RUN_DIR/pgdata"
 LOG_FILE="$RUN_DIR/pg.log"
@@ -18,11 +18,11 @@ PORT="${WUM_DEV_PG_PORT:-55432}"
 DSN="postgresql://mythra:mythra@127.0.0.1:${PORT}/mythra?sslmode=disable"
 
 pg_bin_dir() {
-  (cd "$ROOT" && bazelisk build //src/tools/postgres:initdb >&2)
-  initdb_rel="$(cd "$ROOT" && bazelisk cquery --output=files //src/tools/postgres:initdb 2>/dev/null | head -1)"
+  (cd "$ROOT" && bazelisk build //tools/postgres:initdb >&2)
+  initdb_rel="$(cd "$ROOT" && bazelisk cquery --output=files //tools/postgres:initdb 2>/dev/null | head -1)"
   execroot="$(cd "$ROOT" && bazelisk info execution_root 2>/dev/null)"
   [ -n "$initdb_rel" ] && [ -n "$execroot" ] || {
-    echo "wum-dev-db: could not resolve //src/tools/postgres:initdb" >&2
+    echo "wum-dev-db: could not resolve //tools/postgres:initdb" >&2
     exit 1
   }
   dirname "$(readlink -f "$execroot/$initdb_rel")"

@@ -1,6 +1,6 @@
 // Renovate is the proposer for every source-plane pin that is not a rendered
-// runtime image: the host-CLI lockfile (src/tools/multitool.lock.json), the
-// bespoke tool archives (src/tools/*/*.MODULE.bazel), bazel_dep and oci.pull
+// runtime image: the host-CLI lockfile (tools/multitool.lock.json), the
+// bespoke tool archives (tools/*/*.MODULE.bazel), bazel_dep and oci.pull
 // in MODULE.bazel, go.mod, the pnpm catalog, GitHub Actions digests, and
 // tofu provider pins. First-party rendered runtime images are Flux image
 // automation's territory (deployments/guardian/imageops); Renovate must never
@@ -56,7 +56,7 @@
   },
 
   // The bespoke tool pins (oathtool, restic, ruby) live in
-  // src/tools/<tool>/<tool>.MODULE.bazel as http_archive/http_file. The
+  // tools/<tool>/<tool>.MODULE.bazel as http_archive/http_file. The
   // legacy `bazel` manager handles GitHub release URLs; the custom manager
   // below handles OATH Toolkit's Savannah archive and completes its hash
   // through a post-upgrade task. `bazel-module` matches the same files but
@@ -144,9 +144,9 @@
       minimumReleaseAge: null,
     },
 
-    // Third-party actions carry a second pin in .github/actions-allowlist.json
+    // Third-party actions carry a second pin in src/infrastructure/bootstrap/guardian-github/actions-allowlist.json
     // (allowed_actions: selected), which Renovate does not touch. Bumping a
-    // `uses:` digest fails //:actions_allowlist_test until the allowlist entry
+    // `uses:` digest fails //.github:actions_allowlist_test until the allowlist entry
     // moves too, and the merged workflow hits a startup_failure until a repo
     // admin re-applies the setting. The allowlist edit and the PUT are the
     // reviewer's two steps; the test keeps the PR red until the first is done.
@@ -154,7 +154,7 @@
       matchManagers: ["github-actions"],
       matchPackageNames: ["!actions/**", "!renovatebot/**"],
       prBodyNotes: [
-        "Third-party action: update the matching digest in .github/actions-allowlist.json in this PR (drop the superseded one) or //:actions_allowlist_test stays red, and after merge re-apply the setting — `gh api -X PUT repos/guardian-intelligence/guardian/actions/permissions/selected-actions --input .github/actions-allowlist.json` — or the next run of any workflow using the new ref dies as a startup_failure. See docs/dependency-management.md.",
+        "Third-party action: update the matching digest in src/infrastructure/bootstrap/guardian-github/actions-allowlist.json in this PR (drop the superseded one) or //.github:actions_allowlist_test stays red, and after merge re-apply the setting — `gh api -X PUT repos/guardian-intelligence/guardian/actions/permissions/selected-actions --input src/infrastructure/bootstrap/guardian-github/actions-allowlist.json` — or the next run of any workflow using the new ref dies as a startup_failure. See docs/dependency-management.md.",
       ],
     },
 
@@ -193,10 +193,10 @@
     // sitting red awaiting a hand step. The command must stay listed in
     // RENOVATE_ALLOWED_COMMANDS (the in-cluster CronJob manifest).
     {
-      matchFileNames: ["src/tools/multitool.lock.json"],
+      matchFileNames: ["tools/multitool.lock.json"],
       postUpgradeTasks: {
         commands: ["tools/ops/multitool-repin"],
-        fileFilters: ["src/tools/multitool.lock.json"],
+        fileFilters: ["tools/multitool.lock.json"],
         executionMode: "branch",
       },
     },
@@ -205,7 +205,7 @@
       matchPackageNames: ["oath-toolkit/oath-toolkit"],
       postUpgradeTasks: {
         commands: ["tools/ops/oathtool-repin"],
-        fileFilters: ["src/tools/oathtool/oathtool.MODULE.bazel"],
+        fileFilters: ["tools/oathtool/oathtool.MODULE.bazel"],
         executionMode: "branch",
       },
     },
@@ -232,12 +232,6 @@
 
     // Review-time couplings that lived as comments next to the old
     // .MODULE.bazel pins; the lockfile is JSON, so they ride the PR body.
-    {
-      matchPackageNames: ["sigstore/cosign"],
-      prBodyNotes: [
-        "cosign must stay on the same major as the sigstore/cosign-installer pin in the CI workflows — the dark-drive copy verifies what CI signs (docs/supply-chain-design.md).",
-      ],
-    },
     {
       matchPackageNames: ["fluxcd/flux2"],
       prBodyNotes: [
@@ -294,7 +288,7 @@
     // soak.
     {
       matchManagers: ["custom.regex"],
-      matchFileNames: ["!src/tools/multitool.lock.json"],
+      matchFileNames: ["!tools/multitool.lock.json"],
       matchPackageNames: [
         "!renovatebot/renovate",
         "!bazelbuild/bazelisk",
@@ -330,7 +324,7 @@
   customManagers: [
     {
       customType: "regex",
-      managerFilePatterns: ["/^src/tools/oathtool/oathtool\\.MODULE\\.bazel$/"],
+      managerFilePatterns: ["/^tools/oathtool/oathtool\\.MODULE\\.bazel$/"],
       matchStrings: ['_OATH_TOOLKIT_VERSION = "(?<currentValue>[0-9.]+)"'],
       depNameTemplate: "oath-toolkit/oath-toolkit",
       datasourceTemplate: "gitlab-tags",
@@ -345,7 +339,7 @@
     // echoed in asset filenames and archive member paths from the tag.
     {
       customType: "regex",
-      managerFilePatterns: ["/^src/tools/multitool\\.lock\\.json$/"],
+      managerFilePatterns: ["/^tools/multitool\\.lock\\.json$/"],
       matchStrings: [
         '"url": "https://github\\.com/(?<depName>[^/"]+/[^/"]+)/releases/download/(?<currentValue>[^/"]+)/',
       ],
@@ -356,7 +350,7 @@
     // matcher above but the project releases on GitHub.
     {
       customType: "regex",
-      managerFilePatterns: ["/^src/tools/multitool\\.lock\\.json$/"],
+      managerFilePatterns: ["/^tools/multitool\\.lock\\.json$/"],
       matchStrings: ['"url": "https://get\\.helm\\.sh/helm-(?<currentValue>v[0-9.]+)-'],
       depNameTemplate: "helm/helm",
       datasourceTemplate: "github-releases",
@@ -366,7 +360,7 @@
     // matcher above.
     {
       customType: "regex",
-      managerFilePatterns: ["/^src/tools/multitool\\.lock\\.json$/"],
+      managerFilePatterns: ["/^tools/multitool\\.lock\\.json$/"],
       matchStrings: ['"url": "https://dl\\.k8s\\.io/release/(?<currentValue>v[0-9.]+)/bin/'],
       depNameTemplate: "kubernetes/kubernetes",
       datasourceTemplate: "github-releases",
@@ -381,7 +375,7 @@
     // both the tag path and the asset filename.
     {
       customType: "regex",
-      managerFilePatterns: ["/^src/tools/multitool\\.lock\\.json$/"],
+      managerFilePatterns: ["/^tools/multitool\\.lock\\.json$/"],
       matchStrings: [
         '"url": "https://github\\.com/open-feature/flagd/releases/download/flagd/v(?<currentValue>[0-9.]+)/flagd_[0-9.]+_(?<assetSuffix>[A-Za-z0-9_]+\\.tar\\.gz)"',
       ],
@@ -400,7 +394,7 @@
     // loudly, making the doorbell PR visibly incomplete until hand-shaped.
     {
       customType: "regex",
-      managerFilePatterns: ["/^src/tools/multitool\\.lock\\.json$/"],
+      managerFilePatterns: ["/^tools/multitool\\.lock\\.json$/"],
       matchStrings: [
         '"url": "https://downloads\\.percona\\.com/downloads/postgresql-distribution-(?<pgMajor>\\d+)/(?<currentValue>[0-9.]+)/binary/tarball/percona-postgresql-[0-9.]+-(?<buildSuffix>ssl\\d+)',
       ],
@@ -459,14 +453,14 @@
       datasourceTemplate: "github-releases",
     },
 
-    // The bootstrap pivots (bazelisk + aspect) in scripts/bootstrap/ — shell
+    // The bootstrap pivots (bazelisk + aspect) in tools/bootstrap/ — shell
     // assignments no manager reads, annotated in place like the Chart.yaml
     // convention. The adjacent sha256 pins are completed by hand; a stale
     // hash fails every CI job's bootstrap step, so a half-finished PR cannot
     // merge quietly.
     {
       customType: "regex",
-      managerFilePatterns: ["/^scripts/bootstrap/bootstrap-[a-z0-9-]+$/"],
+      managerFilePatterns: ["/^tools/bootstrap/bootstrap-[a-z0-9-]+$/"],
       matchStrings: [
         '# renovate: datasource=(?<datasource>[a-z-.]+) depName=(?<depName>[^\\s]+)\\n[a-z_]+_version="(?<currentValue>[0-9][^"]*)"',
       ],

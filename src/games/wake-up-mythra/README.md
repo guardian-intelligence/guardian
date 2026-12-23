@@ -121,12 +121,12 @@ stuck-behind-after-CPU-stall crawl that the sim/clock module will flip.
 ## Database maintenance
 
 ```sh
-scripts/wum-dev-db.sh wipe        # fresh empty journal
-scripts/wum-dev-db.sh from-prod   # maintainers: wipe, then re-seed from the
+tools/wum-dev/wum-dev-db.sh wipe        # fresh empty journal
+tools/wum-dev/wum-dev-db.sh from-prod   # maintainers: wipe, then re-seed from the
                                   # prod journal through the JIT read-only
                                   # Mythra observer capability
                                   # to replay real park history locally
-scripts/wum-dev-db.sh url         # print the local DSN
+tools/wum-dev/wum-dev-db.sh url         # print the local DSN
 ```
 
 ## Production operations

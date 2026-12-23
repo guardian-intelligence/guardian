@@ -8,7 +8,7 @@ load(
 )
 
 # Host CLIs, resolved to the host os/cpu by toolchains. On macOS the
-# installer consults //src/tools:multitool.lock.json and skips tools with no
+# installer consults //tools:multitool.lock.json and skips tools with no
 # macos entry rather than failing the whole install. The three clickhouse
 # names are one multi-call binary dispatching on argv[0].
 DEBUG_CLI_SHIMS = [
@@ -39,7 +39,7 @@ DEBUG_CLI_SHIMS = [
     ("uv", "@multitool//tools/uv"),
     ("python", "@python_3_12_12//:python3"),
     ("python3", "@python_3_12_12//:python3"),
-    ("oathtool", "//src/tools/oathtool"),
+    ("oathtool", "//tools/oathtool"),
     ("ruby", "@ruby_linux_amd64//:ruby"),
 ]
 
@@ -93,7 +93,7 @@ def _macos_supported(ctx, name, target, lock):
 def _install_shims(ctx):
     if _host_is_linux(ctx):
         return DEBUG_CLI_SHIMS + BUILD_TOOL_SHIMS
-    lock = json.decode(ctx.std.fs.read_to_string(ctx.std.env.aspect_root_dir() + "/src/tools/multitool.lock.json"))
+    lock = json.decode(ctx.std.fs.read_to_string(ctx.std.env.aspect_root_dir() + "/tools/multitool.lock.json"))
     out = []
     skipped = []
     for name, target in DEBUG_CLI_SHIMS:
