@@ -96,7 +96,7 @@ install -m 0755 "$$node" "$@"
 # vite-plus pin in pnpm-workspace.yaml.
 alias(
     name = "vp_linux_binding",
-    actual = ":.aspect_rules_js/node_modules/@voidzero-dev+vite-plus-linux-x64-gnu@1.11.0/dir",
+    actual = ":.aspect_rules_js/node_modules/@voidzero-dev+vite-plus-linux-x64-gnu@1.11.1/dir",
     visibility = ["//visibility:public"],
 )
 

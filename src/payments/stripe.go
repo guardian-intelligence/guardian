@@ -9,7 +9,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/stripe/stripe-go/v83"
+	"github.com/stripe/stripe-go/v87"
 )
 
 type checkoutRequest struct {
@@ -126,11 +126,11 @@ func (s *stripeClient) CreateCanaryPayment(
 	request checkoutRequest,
 ) (*stripe.PaymentIntent, error) {
 	params := &stripe.PaymentIntentCreateParams{
-		Amount:             stripe.Int64(request.AmountCents),
-		Currency:           stripe.String(request.Currency),
-		Confirm:            stripe.Bool(true),
-		PaymentMethod:      stripe.String("pm_card_visa"),
-		PaymentMethodTypes: []*string{stripe.String("card")},
+		Amount:                    stripe.Int64(request.AmountCents),
+		Currency:                  stripe.String(request.Currency),
+		Confirm:                   stripe.Bool(true),
+		PaymentMethod:             stripe.String("pm_card_visa"),
+		AllowedPaymentMethodTypes: []*string{stripe.String("card")},
 		Metadata: map[string]string{
 			"guardian_order_id": request.OrderID,
 			"guardian_lane":     "synthetic",
@@ -158,7 +158,7 @@ func (s *stripeClient) ListRecentBalanceTransactions(
 	params.CreatedRange = &stripe.RangeQueryParams{GreaterThanOrEqual: createdGTE}
 	params.Limit = stripe.Int64(100)
 	var out []*stripe.BalanceTransaction
-	for item, err := range s.client.V1BalanceTransactions.List(ctx, params) {
+	for item, err := range s.client.V1BalanceTransactions.List(ctx, params).All(ctx) {
 		if err != nil {
 			return nil, err
 		}

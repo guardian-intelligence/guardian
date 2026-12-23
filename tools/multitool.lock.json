@@ -56,16 +56,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.69.10-lts/clickhouse-common-static-26.8.69.10-amd64.tgz",
-        "sha256": "021d21444f60836c6b3620c21afba5f004f4952d09617aad92187a191607979e",
+        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.71.3-lts/clickhouse-common-static-26.8.71.3-amd64.tgz",
+        "sha256": "12152f2ee60b616ac285f54bbd8773b8fb18c53c529fe448ad6146002f55bce9",
         "os": "linux",
         "cpu": "x86_64",
-        "file": "clickhouse-common-static-26.8.69.10/usr/bin/clickhouse"
+        "file": "clickhouse-common-static-26.8.71.3/usr/bin/clickhouse"
       },
       {
         "kind": "file",
-        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.69.10-lts/clickhouse-macos-aarch64",
-        "sha256": "85ee26a20149f4cba3fcd2c48db8f7dd9c867bcebf91319c98bc873bdb0e02dc",
+        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.71.3-lts/clickhouse-macos-aarch64",
+        "sha256": "cc5623f70a21ece774c51cff0508ce8860b4a43afa60c7d0b82a5f109941cd58",
         "os": "macos",
         "cpu": "arm64"
       }
@@ -233,16 +233,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://get.helm.sh/helm-v3.22.2-linux-amd64.tar.gz",
-        "sha256": "ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd",
+        "url": "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz",
+        "sha256": "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656",
         "os": "linux",
         "cpu": "x86_64",
         "file": "linux-amd64/helm"
       },
       {
         "kind": "archive",
-        "url": "https://get.helm.sh/helm-v3.22.2-darwin-arm64.tar.gz",
-        "sha256": "b27f240a5dd58a5a13173b90427fcd6a231f99dc8f3a5ae0246bac3766d0f189",
+        "url": "https://get.helm.sh/helm-v4.3.3-darwin-arm64.tar.gz",
+        "sha256": "f9159afca8952e25e7fd4f9b74b07cb402b11a6c38c5366f930cfd2ef27f5462",
         "os": "macos",
         "cpu": "arm64",
         "file": "darwin-arm64/helm"
@@ -273,19 +273,19 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-linux-amd64.tar.gz",
-        "sha256": "c4f9525c6fbd544a27e9bd72edbb318627ecdb16a4b9cd0ffd8b6ea1006bd8a3",
+        "url": "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz",
+        "sha256": "5a5ecf23529ccf93135bc7e5b0c1cd5126ecf5f2672e22eed1556a0ab74abb87",
         "os": "linux",
         "cpu": "x86_64",
-        "file": "k6-v1.8.3-linux-amd64/k6"
+        "file": "k6-v2.4.0-linux-amd64/k6"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-macos-arm64.zip",
-        "sha256": "ca33d6435a410f7c90e77bd345b2e71bb46fdbf1c1dfefcc3ab9c27ee62ad3da",
+        "url": "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-macos-arm64.zip",
+        "sha256": "5715745adf4e5ebc92965b26b7785e54e685a370466448cb587b383330a24f20",
         "os": "macos",
         "cpu": "arm64",
-        "file": "k6-v1.8.3-macos-arm64/k6"
+        "file": "k6-v2.4.0-macos-arm64/k6"
       }
     ]
   },
@@ -551,19 +551,19 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/vmware-tanzu/velero/releases/download/v1.18.2/velero-v1.18.2-linux-amd64.tar.gz",
-        "sha256": "a4e273de70ea2d9555fee7568742ae175fc8746fdb464139edb428cc3abd9705",
+        "url": "https://github.com/vmware-tanzu/velero/releases/download/v1.19.0/velero-v1.19.0-linux-amd64.tar.gz",
+        "sha256": "048d6965f152e9fe3e39e290caa3e8297009eaaa071946ff414417de20281ffe",
         "os": "linux",
         "cpu": "x86_64",
-        "file": "velero-v1.18.2-linux-amd64/velero"
+        "file": "velero-v1.19.0-linux-amd64/velero"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/vmware-tanzu/velero/releases/download/v1.18.2/velero-v1.18.2-darwin-arm64.tar.gz",
-        "sha256": "87e67e35550b8514bc1830d2632c6746ecf98c83400ee7ebad0948b81835d409",
+        "url": "https://github.com/vmware-tanzu/velero/releases/download/v1.19.0/velero-v1.19.0-darwin-arm64.tar.gz",
+        "sha256": "fb76e79df2baa07b8094454383e0ffd96215ca9faa93cd3486e4ee8d83c0f052",
         "os": "macos",
         "cpu": "arm64",
-        "file": "velero-v1.18.2-darwin-arm64/velero"
+        "file": "velero-v1.19.0-darwin-arm64/velero"
       }
     ]
   },

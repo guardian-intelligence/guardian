@@ -31,9 +31,9 @@ resource "stripe_price" "checkout_canary_usd" {
 
 resource "stripe_webhook_endpoint" "payments" {
   url = "https://guardianintelligence.org/api/payments/v1/stripe/webhook"
-  # The provider's v1 endpoint schema and stripe-go/v83 share this exact
+  # The provider's v1 endpoint schema and stripe-go/v87 share this exact
   # contract. Do not advance one side without advancing the other.
-  api_version = "2025-10-29.clover"
+  api_version = "2026-12-16.endive"
 
   # Subscribe only to events the projector makes authoritative. Expanding
   # this set requires implementing and testing the corresponding immutable
