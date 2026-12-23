@@ -233,7 +233,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: notify
-          image: ghcr.io/guardian-intelligence/feature-flags-notify:edge@sha256:60c1653a1b1f21627a822c2f1485857177138f59be1ccbe48c102ffc0ac71da6 # {"$imagepolicy": "guardian-imageops:feature-flags-notify"}
+          image: ghcr.io/guardian-intelligence/feature-flags-notify:edge@sha256:73e9f118478f2eb85857c38ee4d0d036da06a1f279a95df43e459aa02112f743 # {"$imagepolicy": "guardian-imageops:feature-flags-notify"}
           imagePullPolicy: IfNotPresent
           env:
             - name: NOTIFY_FLAGS_PATH
