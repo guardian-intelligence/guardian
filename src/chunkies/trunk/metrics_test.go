@@ -159,7 +159,8 @@ func TestFrameAndByteLedgers(t *testing.T) {
 		t.Fatal(err)
 	}
 	// The pong's arrival proves the pipe's serial reader consumed all four
-	// frames, so every count below is final.
+	// frames. Only the peer's own count of the pong can still be pending: a
+	// writer counts after its write returns, which may trail our read of it.
 	select {
 	case m := <-pong:
 		if m.SID != 42 {
@@ -169,6 +170,10 @@ func TestFrameAndByteLedgers(t *testing.T) {
 		t.Fatal("no pong answered the ping")
 	}
 	after := readLedger()
+	for deadline := time.Now().Add(5 * time.Second); after.frames["send"]["pong"] == before.frames["send"]["pong"] && time.Now().Before(deadline); {
+		time.Sleep(time.Millisecond)
+		after = readLedger()
+	}
 
 	const payloadBytes = 100 + 7 + 25
 	for _, dir := range []string{"send", "recv"} {

@@ -48,18 +48,18 @@ ghcr.io/cozystack/cozystack/cozystack-packages@sha256:93859baec9c1290d999fdb235e
 # deployments/analytics/system and live in the rendered half) ---
 docker.io/clickhouse/clickhouse-keeper:26.3.17.4-alpine@sha256:6d1727bfdf2614b16c83aaeeba50ca8c64d66ca5c90d2f7ce7293014ca857089
 
-# --- Kubernetes system images actually held by the rebuilt cluster (2026-07-02 drill) ---
-# Chart.yaml pins kubernetesVersion v1.34.3 (NOT the Talos v1.13 default v1.36);
+# --- Kubernetes system images the cluster runs (Talos 1.14.8, Kubernetes 1.37.4) ---
+# Move these with kubernetesVersion in talm/Chart.yaml (runbooks/talos-upgrade.md).
 # Cozystack replaces kube-proxy and flannel entirely (kube-ovn + cilium), so
 # those Talos defaults are never pulled. kubelet/etcd live in machined's system
 # containerd namespace (talosctl image ls --namespace system).
-ghcr.io/siderolabs/kubelet:v1.34.3@sha256:88508647e61f8a691c73420bfc5977153b7d21c5b8f1551a88429378213422f1
-registry.k8s.io/etcd:v3.6.9@sha256:38e46ab26aa2a82251d3f24cbbdaefe2e68a66346404ee4b7afe7e90db26805d
-registry.k8s.io/kube-apiserver:v1.34.3@sha256:5af1030676ceca025742ef5e73a504d11b59be0e5551cdb8c9cf0d3c1231b460
-registry.k8s.io/kube-controller-manager:v1.34.3@sha256:716a210d31ee5e27053ea0e1a3a3deb4910791a85ba4b1120410b5a4cbcf1954
-registry.k8s.io/kube-scheduler:v1.34.3@sha256:f9a9bc7948fd804ef02255fe82ac2e85d2a66534bae2fe1348c14849260a1fe2
-registry.k8s.io/pause:3.10.1@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c
-registry.k8s.io/coredns/coredns:v1.14.2@sha256:e7e6440cfd1e919280958f5b5a6ab2b184d385bba774c12ad2a9e1e4183f90d9
+ghcr.io/siderolabs/kubelet:v1.37.4@sha256:fd044185da778d850533eb5b5c5ce0fde12c5265efea8b3f9857cc3c301cb87a
+registry.k8s.io/etcd:v3.7.4@sha256:47d217be8ec4ca943954b5f4bf8029ee9bc0ffb05fbe2a44d579a1f640e03ed4
+registry.k8s.io/kube-apiserver:v1.37.4@sha256:f5047cb8d8f62ba5839d6bdff81857c87674f456f32137c98d7e76265b3ed62f
+registry.k8s.io/kube-controller-manager:v1.37.4@sha256:4346f683d7ae1593d4a256cf6adb18acb80bacc99a147a10c1bab03d591c7c58
+registry.k8s.io/kube-scheduler:v1.37.4@sha256:30b53ba2fbd7bfc563614875be6d6f7c17816c4203f4fcee4ce6224e26d5566e
+registry.k8s.io/pause:3.10.2@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4
+registry.k8s.io/coredns/coredns:v1.14.7@sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286
 
 # --- drill/bench job images (repo-pinned in Go tools, not resident on the cluster) ---
 ghcr.io/cloudnative-pg/postgresql@sha256:6f64c83d80def98ab5b61bf36b1bbecea01dede382eef781dd9d1638b0d840c8

@@ -59,7 +59,7 @@ Then merge the pin PR. It moves `COZYSTACK_INSTALLER_VERSION` in `.aspect/tasks/
   - On a single schedulable node, `metallb-frr-k8s-statuscleaner` (hostNetwork, port 19443, RollingUpdate with surge) deadlocks: the new pod can't bind the port the old one holds. Delete the old pod.
   - The 1.7.4 postgres chart adds a locale-check hook and a collation-repair Job on `clastix/kubectl:v1.32@…` and moves clean clusters to `<ver>-standard-trixie` by tag. Both had to be declared on main first (#1666), or image-provenance wedges every tenant Postgres on `UpgradeFailed`.
   - The repaired monitoring-system `vmalert` scrape duplicated ours (`AlertingPlaneScrapeDuplicated`, #1667).
-- Talos stays on v1.13 for this upgrade. Cozystack 1.7 targets Talos v1.14.2, which needs `drbd_transport_tcp` in `machine.kernel.modules` before any node moves; that is the separate Talos runbook.
+- Talos moves separately: see `talos-upgrade.md`.
 
 ### 1.7.4 → 1.8.1
 
