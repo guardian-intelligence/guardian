@@ -40,7 +40,8 @@ spec:
         # One schedulable node: replicas must be allowed to share it, or 1.8's
         # DoNotSchedule default leaves the second replica Pending.
         scheduling:
-          globalAppTopologySpreadConstraints:
+          # A YAML string: the database charts parse it themselves.
+          globalAppTopologySpreadConstraints: |
             topologySpreadConstraints:
               - maxSkew: 1
                 topologyKey: kubernetes.io/hostname
