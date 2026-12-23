@@ -82,7 +82,7 @@ func TestClusterTunnelCarriesAccessGatedOperatorRoutes(t *testing.T) {
 	manifest := readText(t, manifestPath)
 	for _, want := range []string{
 		"key: guardian/guardian-mgmt/external-dns/codex-cloud-tunnel",
-		"docker.io/cloudflare/cloudflared:2026.10.3@sha256:faa8e0a1475f137c910be6025f43c8e4092fdd35461b31e19fd1390657a1ff39",
+		"docker.io/cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4",
 		"- kube-apiserver",
 		"port: \"7844\"",
 		"port: \"50000\"",
