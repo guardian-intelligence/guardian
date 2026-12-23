@@ -311,16 +311,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_linux_x86_64.tar.gz",
-        "sha256": "a926584a2506f2beff624af03d22eb742d6227e259e364e603ea2f88a791a507",
+        "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.31.0/kubectl-cnpg_1.31.0_linux_x86_64.tar.gz",
+        "sha256": "b2da505c3d06dc0bf6149fa69bc20aca96ec4ad2c6a8c53bbc7c0ba110ce3fe3",
         "os": "linux",
         "cpu": "x86_64",
         "file": "kubectl-cnpg"
       },
       {
         "kind": "archive",
-        "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.30.2/kubectl-cnpg_1.30.2_darwin_arm64.tar.gz",
-        "sha256": "0861f0176fef5985765c72c5afd25928b335c6aebd3b8b4afce6fb44f2b2fe16",
+        "url": "https://github.com/cloudnative-pg/cloudnative-pg/releases/download/v1.31.0/kubectl-cnpg_1.31.0_darwin_arm64.tar.gz",
+        "sha256": "c8ba9908f561d67ae8ff7eba541fcdf513282154ceefb3439f62356f67955440",
         "os": "macos",
         "cpu": "arm64",
         "file": "kubectl-cnpg"
