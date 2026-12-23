@@ -342,7 +342,7 @@ No repo tool exists; the working pattern is two-phase (a one-shot
 `kubectl debug node/… -i` dies at stdin EOF mid-script):
 
 1. `kubectl -n kube-system debug node/<node> --profile=sysadmin
---image=quay.io/openbao/openbao@sha256:436eaf…7c115 -- sleep 900`
+--image=quay.io/openbao/openbao@sha256:6e7c05…69908 -- sleep 900`
 2. Stream the key into a synchronous exec (key bytes travel only over the
    API-server exec channel; only the fingerprint is ever printed), then delete
    the pod:
