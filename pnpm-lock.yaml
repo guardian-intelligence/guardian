@@ -131,7 +131,7 @@ overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vitest: 5.1.2
   semver@>=6.0.0 <6.3.2: 6.3.2
-  seroval@>=1.5.5 <1.6.11: 1.6.11
+  seroval@>=1.5.5 <1.6.11: 1.9.5
 
 packageExtensionsChecksum: sha256-I0lv5QXNkaT7B6m7ZhbYI1GanfJSdtbNa5fDNaoJsVw=
 
@@ -2539,11 +2539,11 @@ packages:
     resolution: {integrity: sha512-kiDK/Tb8IWZ61WEU8pA2PDmAuw37gKph9Y77OZlD56mg0Y2g0Bg7gZ1HeHhs5d40w+nRoUq/wj08V26ilbez9g==}
     engines: {node: '>=10'}
     peerDependencies:
-      seroval: 1.6.11
+      seroval: 1.9.5
 
-  seroval@1.6.11:
-    resolution: {integrity: sha512-hpb6XnMCGN/A+79Uf8V7/iTGkyyyazNn5X0CoCAp7Uy9vT3RT8jZ9GLcnxGoVjg3P8AArbe4ZVHq6C8oT2a0kA==}
-    engines: {node: '>=10'}
+  seroval@1.9.5:
+    resolution: {integrity: sha512-oNr6ehlrUNc3AaxwYEiqWxolMnAXj4GZmQ6IlNrgfUmkMzJ6Bg2+RWcIPIfldhpYVOwkI61TJBujemAPfMsc7A==}
+    engines: {node: '>=20'}
 
   sirv@3.0.2:
     resolution: {integrity: sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g==}
@@ -3486,8 +3486,8 @@ snapshots:
     dependencies:
       '@tanstack/history': 1.162.5
       cookie-es: 3.1.1
-      seroval: 1.6.11
-      seroval-plugins: 1.6.9(seroval@1.6.11)
+      seroval: 1.9.5
+      seroval-plugins: 1.6.9(seroval@1.9.5)
 
   '@tanstack/router-generator@1.169.1':
     dependencies:
@@ -3544,7 +3544,7 @@ snapshots:
       '@tanstack/router-core': 1.172.0
       '@tanstack/start-fn-stubs': 1.162.0
       '@tanstack/start-storage-context': 1.167.42
-      seroval: 1.6.11
+      seroval: 1.9.5
 
   '@tanstack/start-fn-stubs@1.162.0': {}
 
@@ -3563,7 +3563,7 @@ snapshots:
       lightningcss: 1.33.0
       pathe: 2.0.3
       picomatch: 4.0.7
-      seroval: 1.6.11
+      seroval: 1.9.5
       source-map: 0.7.6
       srvx: 1.0.10
       tinyglobby: 0.2.17
@@ -3594,7 +3594,7 @@ snapshots:
       '@tanstack/start-storage-context': 1.167.42
       cookie-es: 3.1.1
       fetchdts: 0.2.2
-      seroval: 1.6.11
+      seroval: 1.9.5
 
   '@tanstack/start-storage-context@1.167.42':
     dependencies:
@@ -4375,11 +4375,11 @@ snapshots:
 
   semver@6.3.2: {}
 
-  seroval-plugins@1.6.9(seroval@1.6.11):
+  seroval-plugins@1.6.9(seroval@1.9.5):
     dependencies:
-      seroval: 1.6.11
+      seroval: 1.9.5
 
-  seroval@1.6.11: {}
+  seroval@1.9.5: {}
 
   sirv@3.0.2:
     dependencies:
