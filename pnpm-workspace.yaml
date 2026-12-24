@@ -87,7 +87,7 @@ overrides:
   vitest: "catalog:"
   # Patched transitive dependencies.
   "semver@>=6.0.0 <6.3.2": 6.3.2
-  "seroval@>=1.5.5 <1.6.11": 1.6.11
+  "seroval@>=1.5.5 <1.6.11": 1.9.5
 
 packageExtensions:
   "@voidzero-dev/vite-plus-core@*":
