@@ -21,7 +21,7 @@ require (
 	github.com/quic-go/webtransport-go v0.14.0
 	github.com/stripe/stripe-go/v87 v87.3.0
 	github.com/tetratelabs/wazero v1.12.0
-	github.com/tigerbeetle/tigerbeetle-go v0.17.9
+	github.com/tigerbeetle/tigerbeetle-go v0.18.2
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0
 	go.opentelemetry.io/otel/sdk v1.48.0
