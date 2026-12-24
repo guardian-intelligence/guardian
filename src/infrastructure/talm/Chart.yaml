@@ -15,7 +15,7 @@ templateOptions:
   talosVersion: "v1.14"
   withSecrets: "secrets.yaml"
   # renovate: datasource=github-releases depName=kubernetes/kubernetes
-  kubernetesVersion: "v1.37.4"
+  kubernetesVersion: "v1.38.0"
   full: false
 applyOptions:
   preserve: false
