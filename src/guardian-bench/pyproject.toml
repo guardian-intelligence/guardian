@@ -3,7 +3,7 @@ name = "guardian-bench"
 version = "0.1.0"
 description = "Personal-assistant anticipation benchmark: single-turn state-diff grading over a principal's life-database."
 readme = "README.md"
-requires-python = ">=3.12,<3.14"
+requires-python = ">=3.15,<3.16"
 license = "Apache-2.0"
 keywords = ["personal-assistant", "anticipation", "eval", "benchmark", "verifiers"]
 dependencies = ["verifiers==0.5.1"]
