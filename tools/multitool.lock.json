@@ -56,16 +56,16 @@
     "binaries": [
       {
         "kind": "archive",
-        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.71.3-lts/clickhouse-common-static-26.8.71.3-amd64.tgz",
-        "sha256": "12152f2ee60b616ac285f54bbd8773b8fb18c53c529fe448ad6146002f55bce9",
+        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.74.6-lts/clickhouse-common-static-26.8.74.6-amd64.tgz",
+        "sha256": "ea0d1aeb333e25dabc7bbfd9a1fe28f1c7235a13e92ae988fde10fd73dc8f389",
         "os": "linux",
         "cpu": "x86_64",
-        "file": "clickhouse-common-static-26.8.71.3/usr/bin/clickhouse"
+        "file": "clickhouse-common-static-26.8.74.6/usr/bin/clickhouse"
       },
       {
         "kind": "file",
-        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.71.3-lts/clickhouse-macos-aarch64",
-        "sha256": "cc5623f70a21ece774c51cff0508ce8860b4a43afa60c7d0b82a5f109941cd58",
+        "url": "https://github.com/ClickHouse/ClickHouse/releases/download/v26.8.74.6-lts/clickhouse-macos-aarch64",
+        "sha256": "13cb36b49e31d0ee542233b5ceba4ad755828fa2b139d4e678c8bd9cdbda583b",
         "os": "macos",
         "cpu": "arm64"
       }
