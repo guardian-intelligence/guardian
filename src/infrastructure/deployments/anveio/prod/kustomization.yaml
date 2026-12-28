@@ -10,7 +10,14 @@ resources:
   - discovery.yaml
   - welfare.yaml
   - chat.yaml
+  - calendar.yaml
 configMapGenerator:
+  # A SHA-256 verifier for a random 256-bit token. Never store a password,
+  # its hash, or the organizer token here. Name hashing rolls the sole writer.
+  - name: anveio-calendar-owner
+    namespace: tenant-guardian-prod
+    literals:
+      - "owner.sha256=503a0817b346231c91c5bca89b4b1fdff0516ed78b9967e443b0aa8b59ed1d44"
   - name: coset-serve-code
     namespace: tenant-guardian-prod
     files:

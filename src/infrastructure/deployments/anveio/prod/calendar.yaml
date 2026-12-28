@@ -1,0 +1,184 @@
+# The stateless site serves the shared /deck/assets. Calendar uses the same
+# image but one writer and one retained, encrypted filesystem for all bookings.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: anveio-calendar-data
+  namespace: tenant-guardian-prod
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+  labels:
+    app.kubernetes.io/name: anveio-calendar
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: replicated-encrypted-retain
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: anveio-calendar
+  namespace: tenant-guardian-prod
+  labels: &labels
+    app.kubernetes.io/name: anveio-calendar
+    app.kubernetes.io/part-of: guardian
+    app.kubernetes.io/component: calendar
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: anveio-calendar
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      priorityClassName: guardian-standard
+      tolerations:
+        - key: guardian.dev/dedicated
+          operator: Equal
+          value: wum
+          effect: NoSchedule
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: calendar
+          image: ghcr.io/guardian-intelligence/anveio-web:edge@sha256:1c5eefe41468f8ec2691ac6441351e3c7048c6d79f0d2321ec27d7f58a38576d # {"$imagepolicy": "guardian-imageops:anveio-web"}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ANVEIO_CALENDAR_INGRESS
+              value: tenant-root
+            - name: ANVEIO_CALENDAR_ZONE
+              value: America/Los_Angeles
+            - name: ANVEIO_CALENDAR_SQLITE_FILE
+              value: /var/lib/calendar/private/calendar.sqlite
+            - name: ANVEIO_CALENDAR_OWNER_SHA256_FILE
+              value: /var/run/calendar/owner.sha256
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 20m, memory: 128Mi, ephemeral-storage: 16Mi}
+            limits: {cpu: 500m, memory: 512Mi, ephemeral-storage: 64Mi}
+          readinessProbe:
+            httpGet:
+              path: /calendar/api/v2/health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 15
+            timeoutSeconds: 3
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/calendar
+            - name: verifier
+              mountPath: /var/run/calendar
+              readOnly: true
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: anveio-calendar-data
+        - name: verifier
+          configMap:
+            name: anveio-calendar-owner
+            defaultMode: 288 # 0440
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: anveio-calendar
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: anveio-calendar
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+spec:
+  selector:
+    app.kubernetes.io/name: anveio-calendar
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+# tenant-root is on the host network. Calendar has no provider or mail access.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: anveio-calendar
+  namespace: tenant-guardian-prod
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: anveio-calendar
+  ingress:
+    - fromEntities: [host, remote-node]
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+  egressDeny:
+    - toEntities: [all]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: anveio-calendar
+  namespace: tenant-guardian-prod
+  labels:
+    app.kubernetes.io/name: anveio-calendar
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/product: anveio
+    guardian.dev/stage: prod
+  annotations:
+    nginx.ingress.kubernetes.io/auth-tls-secret: tenant-guardian-prod/cloudflare-origin-pull-ca
+    nginx.ingress.kubernetes.io/auth-tls-verify-client: "on"
+    nginx.ingress.kubernetes.io/auth-tls-verify-depth: "1"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    # Invitations and receipt paths can carry private references.
+    nginx.ingress.kubernetes.io/enable-access-log: "false"
+    nginx.ingress.kubernetes.io/proxy-body-size: "11m"
+    nginx.ingress.kubernetes.io/limit-rps: "30"
+spec:
+  ingressClassName: tenant-root
+  tls:
+    - hosts:
+        - anveio.com
+      secretName: anveio-origin-tls
+  rules:
+    - host: anveio.com
+      http:
+        paths:
+          - path: /calendar
+            pathType: Prefix
+            backend:
+              service:
+                name: anveio-calendar
+                port:
+                  number: 80
