@@ -12,7 +12,26 @@ export async function personalFlow({ hostPage, guest, url, button, label, shot }
     "Insights",
   ]);
   await expect(button(hostPage, "Create link")).toBeDisabled();
+  const original = await nav.elementHandle();
+  const zone = hostPage.getByRole("button", { name: /^Time zone,/ });
+  const initial = await zone.getAttribute("aria-label");
+  await zone.click();
+  const picker = hostPage.getByRole("dialog", { name: "Time zone" });
+  await expect(picker).toBeVisible();
+  await label(hostPage, "Search time zones").fill("Tokyo");
+  await hostPage.mouse.click(4, 4);
+  await expect(picker).toHaveCount(0);
+  await expect(zone).toHaveAttribute("aria-label", initial);
+  await expect(zone).toBeFocused();
+  await nav.getByRole("link", { name: "Bookings", exact: true }).click();
+  await expect(hostPage.getByRole("main", { name: "Bookings" })).toBeVisible();
+  await hostPage.goBack();
+  await expect(zone).toBeVisible();
+  await hostPage.goForward();
+  await expect(hostPage.getByRole("main", { name: "Bookings" })).toBeVisible();
   await nav.getByRole("link", { name: "Links", exact: true }).click();
+  await expect(hostPage.getByRole("main", { name: "Links" })).toBeVisible();
+  expect(await original.evaluate((el) => el.isConnected)).toBe(true);
   await button(hostPage, "New link").click();
   const form = hostPage.getByRole("dialog");
   await expect(form.getByText(/Round robin|Collective|Scheduling team/)).toHaveCount(0);

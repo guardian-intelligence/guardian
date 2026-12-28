@@ -358,7 +358,11 @@ export function connectionRoutes(s: CalendarState, req: Call) {
   if (kind !== "calendars") return unknown();
   if (!id) {
     if (method === "GET")
-      return { ...summary(s), ...(req.privateCopies ? { privateCopies: "google" as const } : {}) };
+      return {
+        ...summary(s),
+        ...(req.googleSync !== undefined ? { googleSync: req.googleSync } : {}),
+        ...(req.privateCopies ? { privateCopies: "google" as const } : {}),
+      };
     if (method === "POST") return saveSource(s, req, false);
     return unknown();
   }

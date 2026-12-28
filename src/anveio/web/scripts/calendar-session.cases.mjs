@@ -159,3 +159,129 @@ export async function testSignOut(reader, writer) {
     false,
   );
 }
+
+import { personalGoogle, reconciler } from "../src/calendar/personalGoogle.server";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+const grant = {
+  client: "fixture",
+  secret: "fixture",
+  subject: "one",
+  email: "one@example.test",
+  refresh: "offline",
+};
+const accessReply = () => Response.json({ access_token: "test", expires_in: 3600 });
+it("binds Google login to this browser, one use, and the verified organizer only", async () => {
+  let sub = "two";
+  const google = personalGoogle(grant, async (url, init) => {
+    if (url.endsWith("/token")) {
+      expect(init.body.get("code_verifier")).toHaveLength(43);
+      return accessReply();
+    }
+    return Response.json({ sub, email: grant.email, email_verified: true });
+  });
+  const s = { ownerSessions: [] };
+  const env = {
+    tenantRoot: true,
+    google,
+    organizerHash: hash("test"),
+    origin: "https://anveio.com",
+    store: { run: async (_, fn) => fn(s) },
+  };
+  const call = (path, headers = {}) =>
+    handleCalendar(
+      new Request(env.origin + "/calendar/api/v2/google/" + path, {
+        headers: { host: "anveio.com", "x-forwarded-proto": "https", ...headers },
+      }),
+      env,
+    );
+  expect((await call("status")).status).toBe(401);
+  for (const account of ["two", "one"]) {
+    sub = account;
+    const start = await call("start");
+    const q = new URL(start.headers.get("location")).searchParams;
+    expect(q.get("scope")).toBe("openid email");
+    expect(q.get("code_challenge_method")).toBe("S256");
+    const path = "callback?code=sample&state=" + q.get("state");
+    const headers = {
+      cookie: start.headers.get("set-cookie").split(";")[0],
+      "sec-fetch-site": "cross-site",
+    };
+    expect((await call(path)).headers.get("location")).toContain("failed");
+    const result = await call(path, headers);
+    if (account === "two") expect(result.headers.get("location")).toContain("failed");
+    else {
+      await obtain(result);
+      expect(result.headers.get("location")).toBe("/calendar");
+    }
+    expect((await call(path, headers)).headers.get("location")).toContain("failed");
+  }
+  expect(s.ownerSessions).toHaveLength(1);
+});
+it("reconciles a lost Google insert after restart, moves and cancels only private attendee-free copies", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "calendar-sync-"));
+  try {
+    let event;
+    const writes = [];
+    const google = personalGoogle(grant, async (url, init) => {
+      if (url.endsWith("/token")) return accessReply();
+      if (!init.method) return event ? Response.json(event) : new Response(null, { status: 404 });
+      writes.push([init.method, url, init.headers["if-match"]]);
+      if (init.method === "DELETE") return new Response(null, { status: 204 });
+      event = {
+        ...event,
+        ...JSON.parse(init.body),
+        status: "confirmed",
+        etag: "version1",
+        organizer: { self: true },
+      };
+      if (init.method === "POST") throw Error("lost reply");
+      return Response.json(event);
+    });
+    const b = {
+      uid: "one",
+      title: "Meeting",
+      attendee: { email: "private@example.test" },
+      status: "pending",
+      start: "2099-01-01T10:00:00Z",
+      end: "2099-01-01T11:00:00Z",
+    };
+    const restart = () =>
+      reconciler({ run: async (_, fn) => fn({ bookings: [b] }) }, google, join(dir, "journal"));
+    const sync = restart();
+    await sync();
+    expect(writes).toHaveLength(0);
+    b.status = "accepted";
+    await sync();
+    expect(google.status()).toBe(false);
+    expect(event.id).toMatch(/^[0-9a-f]{64}$/);
+    expect(event.visibility).toBe("private");
+    expect(JSON.stringify(event)).not.toContain("example.test");
+    const resumed = restart();
+    await resumed();
+    expect(google.status()).toBe(true);
+    await restart()();
+    expect(writes).toHaveLength(2);
+    b.start = "2099-01-01T10:30:00Z";
+    await resumed();
+    expect(event.start.dateTime).toBe(b.start);
+    b.status = "cancelled";
+    event.attendees = [{}];
+    await resumed();
+    expect(google.status()).toBe(false);
+    event.attendees = [];
+    await resumed();
+    await restart()();
+    expect(writes.map((x) => x[0])).toEqual(["POST", "PATCH", "PATCH", "DELETE"]);
+    for (const [method, url, etag] of writes) {
+      expect(url).toContain("sendUpdates=none");
+      if (method !== "POST") {
+        expect(etag).toBe("version1");
+        expect(url).toContain(event.id);
+      }
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

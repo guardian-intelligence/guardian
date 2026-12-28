@@ -74,6 +74,39 @@ export function CalendarApp() {
       !/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(uid)
     )
       return <PageError error="This private link is incomplete." />;
+    if (section === "privacy" && !id)
+      return (
+        <main className="av-center">
+          <article className="av-surface av-stack" style={{ maxWidth: 650, padding: 28 }}>
+            <h1>Anveio Calendar privacy</h1>
+            <p>
+              This calendar is managed by one organizer. We use the name, email and meeting details
+              you submit to schedule your appointment. The organizer can see them. Keep invitation
+              and confirmation links private.
+            </p>
+            <p>
+              Google sign-in verifies the organizer’s identity. Google Calendar provides busy times
+              for conflict checks. Anveio copies accepted appointments to the organizer’s primary
+              calendar with their title, location and times, and reconciles changes. It does not
+              invite guests by email or send their form answers to Google.
+            </p>
+            <p>
+              Booking records remain in the organizer’s private workspace. Contact the organizer who
+              sent your link to request access or deletion. The organizer can revoke Google access
+              in their Google Account. Existing copies remain in Google Calendar.
+            </p>
+            <p>
+              Anveio uses Google data only to provide scheduling. It does not sell this data, use it
+              for advertising or train AI models with it. Its use of Google data follows the{" "}
+              <a href="https://developers.google.com/terms/api-services-user-data-policy">
+                Google API Services User Data Policy
+              </a>
+              , including Limited Use requirements.
+            </p>
+            <a href="/calendar">Anveio Calendar</a>
+          </article>
+        </main>
+      );
     if (section === "discover" && !slug) return <Discover id={id} />;
     if (section === "r" && id && !slug) return <PublicForm slug={id} />;
     if (section === "e" && id && !slug) return <EventLanding slug={id} />;

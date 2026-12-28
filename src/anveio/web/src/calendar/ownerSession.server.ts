@@ -103,11 +103,29 @@ export async function sessionResponse(request: Request, env: Environment, defaul
   const prior = browserId(request, env);
   if (method === "POST" ? !bearer(request, env) : headers.has("authorization"))
     fail(401, "unauthorized", "Check the organizer access token.");
+  return sessionResult(method, prior, env, defaults);
+}
+export async function googleSession(request: Request, env: Environment, defaults: HeadersInit) {
+  if (!env.google || !env.tenantRoot || !env.organizerHash || !secureCalendarOrigin(request, env))
+    fail(403, "origin", "Use the secure calendar.");
+  await env.google.authorize(request);
+  const response = await sessionResult("POST", undefined, env, defaults);
+  const headers = new Headers(response.headers);
+  headers.set("location", "/calendar");
+  return new Response(null, { status: 303, headers });
+}
+async function sessionResult(
+  method: string,
+  prior: string | undefined,
+  env: Environment,
+  defaults: HeadersInit,
+) {
   const outgoing = new Headers(defaults);
   const result = await env.store.run(method === "GET" ? "snapshot" : true, (s) => {
     const now = env.now?.() ?? Date.now();
     const current = s.ownerSessions.find((x) => x.id === prior && validSession(x, now));
-    if (method === "GET") return state(current);
+    if (method === "GET")
+      return env.google && !current ? { ...state(), googleSignIn: true } : state(current);
     s.ownerSessions = s.ownerSessions.filter((x) => validSession(x, now));
     if (method === "PUT") {
       if (!current) fail(401, "unauthorized", "Sign in again to continue.");

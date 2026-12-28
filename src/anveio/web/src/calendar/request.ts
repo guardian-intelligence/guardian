@@ -8,6 +8,7 @@ export interface Call {
   now: number;
   origin?: string;
   privateCopies?: boolean;
+  googleSync?: boolean;
   upload?: import("./eventImages.server").Upload;
 }
 export function checkVersion(req: Pick<Call, "headers">, version: number) {

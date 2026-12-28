@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AfterlightCloneNamedByAstra63RouteImport } from './routes/afterlight-clone-named-by-astra-6-3'
+import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as DeckRouteImport } from './routes/deck'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as HealthzRouteImport } from './routes/healthz'
@@ -33,6 +34,11 @@ const AfterlightCloneNamedByAstra63Route =
     path: '/afterlight-clone-named-by-astra-6-3',
     getParentRoute: () => rootRouteImport,
   } as any)
+const CalendarRoute = CalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeckRoute = DeckRouteImport.update({
   id: '/deck',
   path: '/deck',
@@ -54,14 +60,14 @@ const LivezRoute = LivezRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalendarIndexRoute = CalendarIndexRouteImport.update({
-  id: '/calendar/',
-  path: '/calendar/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => CalendarRoute,
 } as any)
 const CalendarSplatRoute = CalendarSplatRouteImport.update({
-  id: '/calendar/$',
-  path: '/calendar/$',
-  getParentRoute: () => rootRouteImport,
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => CalendarRoute,
 } as any)
 const ContactOpRoute = ContactOpRouteImport.update({
   id: '/contact/$op',
@@ -79,14 +85,15 @@ const UploadApiOpRoute = UploadApiOpRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalendarApiV2SplatRoute = CalendarApiV2SplatRouteImport.update({
-  id: '/calendar/api/v2/$',
-  path: '/calendar/api/v2/$',
-  getParentRoute: () => rootRouteImport,
+  id: '/api/v2/$',
+  path: '/api/v2/$',
+  getParentRoute: () => CalendarRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/afterlight-clone-named-by-astra-6-3': typeof AfterlightCloneNamedByAstra63Route
+  '/calendar': typeof CalendarRouteWithChildren
   '/deck': typeof DeckRoute
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
@@ -116,6 +123,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/afterlight-clone-named-by-astra-6-3': typeof AfterlightCloneNamedByAstra63Route
+  '/calendar': typeof CalendarRouteWithChildren
   '/deck': typeof DeckRoute
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
@@ -132,6 +140,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/afterlight-clone-named-by-astra-6-3'
+    | '/calendar'
     | '/deck'
     | '/design'
     | '/healthz'
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/afterlight-clone-named-by-astra-6-3'
+    | '/calendar'
     | '/deck'
     | '/design'
     | '/healthz'
@@ -175,16 +185,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AfterlightCloneNamedByAstra63Route: typeof AfterlightCloneNamedByAstra63Route
+  CalendarRoute: typeof CalendarRouteWithChildren
   DeckRoute: typeof DeckRoute
   DesignRoute: typeof DesignRoute
   HealthzRoute: typeof HealthzRoute
   LivezRoute: typeof LivezRoute
-  CalendarSplatRoute: typeof CalendarSplatRoute
   ContactOpRoute: typeof ContactOpRoute
-  CalendarIndexRoute: typeof CalendarIndexRoute
   UploadIndexRoute: typeof UploadIndexRoute
   UploadApiOpRoute: typeof UploadApiOpRoute
-  CalendarApiV2SplatRoute: typeof CalendarApiV2SplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -201,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/afterlight-clone-named-by-astra-6-3'
       fullPath: '/afterlight-clone-named-by-astra-6-3'
       preLoaderRoute: typeof AfterlightCloneNamedByAstra63RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar': {
+      id: '/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof CalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/deck': {
@@ -233,17 +248,17 @@ declare module '@tanstack/react-router' {
     }
     '/calendar/': {
       id: '/calendar/'
-      path: '/calendar'
+      path: '/'
       fullPath: '/calendar/'
       preLoaderRoute: typeof CalendarIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof CalendarRoute
     }
     '/calendar/$': {
       id: '/calendar/$'
-      path: '/calendar/$'
+      path: '/$'
       fullPath: '/calendar/$'
       preLoaderRoute: typeof CalendarSplatRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof CalendarRoute
     }
     '/contact/$op': {
       id: '/contact/$op'
@@ -268,27 +283,41 @@ declare module '@tanstack/react-router' {
     }
     '/calendar/api/v2/$': {
       id: '/calendar/api/v2/$'
-      path: '/calendar/api/v2/$'
+      path: '/api/v2/$'
       fullPath: '/calendar/api/v2/$'
       preLoaderRoute: typeof CalendarApiV2SplatRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof CalendarRoute
     }
   }
 }
 
+interface CalendarRouteChildren {
+  CalendarSplatRoute: typeof CalendarSplatRoute
+  CalendarIndexRoute: typeof CalendarIndexRoute
+  CalendarApiV2SplatRoute: typeof CalendarApiV2SplatRoute
+}
+
+const CalendarRouteChildren: CalendarRouteChildren = {
+  CalendarSplatRoute: CalendarSplatRoute,
+  CalendarIndexRoute: CalendarIndexRoute,
+  CalendarApiV2SplatRoute: CalendarApiV2SplatRoute,
+}
+
+const CalendarRouteWithChildren = CalendarRoute._addFileChildren(
+  CalendarRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AfterlightCloneNamedByAstra63Route: AfterlightCloneNamedByAstra63Route,
+  CalendarRoute: CalendarRouteWithChildren,
   DeckRoute: DeckRoute,
   DesignRoute: DesignRoute,
   HealthzRoute: HealthzRoute,
   LivezRoute: LivezRoute,
-  CalendarSplatRoute: CalendarSplatRoute,
   ContactOpRoute: ContactOpRoute,
-  CalendarIndexRoute: CalendarIndexRoute,
   UploadIndexRoute: UploadIndexRoute,
   UploadApiOpRoute: UploadApiOpRoute,
-  CalendarApiV2SplatRoute: CalendarApiV2SplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

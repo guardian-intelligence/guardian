@@ -3,7 +3,7 @@ import { OneOff } from "./entry";
 import type { ReportIndex } from "./reportView";
 import type { BookingIndex } from "./bookingViews";
 import { OwnerClock } from "./ownerClock";
-import { useLocation, useNavigate } from "@tanstack/react-router";
+import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import {
   BarChart3,
@@ -157,10 +157,16 @@ function workspacePath(page: string, id: string, selected: string | null, templa
 function WorkspaceContent({ page, id }: { page: string; id: string }) {
   const searchString = useLocation({ select: (location) => location.searchStr });
   const navigate = useNavigate();
+  const router = useRouter();
   const selected = page === "bookings" ? new URLSearchParams(searchString).get("uid") : null;
   const template = page === "new" ? new URLSearchParams(searchString).get("template") : null;
   const pathData = workspacePath(page, id, selected, template);
-  const { data, error, refresh, code } = useData<
+  const {
+    data: currentData,
+    error,
+    refresh,
+    code,
+  } = useData<
     | Dashboard
     | CalendarSourcesView
     | PreferencesView
@@ -173,8 +179,13 @@ function WorkspaceContent({ page, id }: { page: string; id: string }) {
     | BookingIndex
     | ReportIndex
   >(pathData, true, undefined, undefined, true);
+  const [previous, setPrevious] = useState(currentData);
+  useEffect(() => {
+    if (currentData) setPrevious(currentData);
+  }, [currentData]);
+  const data = currentData ?? previous;
   useBookingUpdates(
-    page === "bookings" || page === "home",
+    !!currentData && (page === "bookings" || page === "home"),
     data && "revision" in data ? data.revision : undefined,
     refresh,
   );
@@ -254,6 +265,12 @@ function WorkspaceContent({ page, id }: { page: string; id: string }) {
       document.removeEventListener("visibilitychange", reload);
     };
   }, [refresh]);
+  useEffect(() => {
+    setOpen(false);
+    setPanel(false);
+    setSearch(false);
+    document.querySelector(".av-main")?.scrollTo(0, 0);
+  }, [page, id, searchString]);
   const closeAppointment = () => {
     void navigate({
       to: "/calendar/$",
@@ -262,7 +279,7 @@ function WorkspaceContent({ page, id }: { page: string; id: string }) {
       replace: true,
     }).catch(() => location.replace(prefix + "/bookings"));
   };
-  if (selected !== null && !data && (code === 404 || code === 422))
+  if (selected !== null && !currentData && (code === 404 || code === 422))
     return (
       <main className="av-center">
         <div className="av-surface av-empty">
@@ -324,7 +341,39 @@ function WorkspaceContent({ page, id }: { page: string; id: string }) {
     return <PageError error="This page could not be found." />;
   };
   return (
-    <div className="av-admin" data-theme={data.profile.theme}>
+    <div
+      className="av-admin"
+      data-theme={data.profile.theme}
+      onClick={(e) => {
+        if (
+          e.defaultPrevented ||
+          e.button !== 0 ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          e.metaKey ||
+          e.altKey ||
+          !(e.target instanceof Element)
+        )
+          return;
+        const a = e.target.closest<HTMLAnchorElement>("a[href]");
+        if (!a || a.hasAttribute("download") || (a.target && a.target !== "_self")) return;
+        const url = new URL(a.href);
+        // Preserve separate documents for public links, embeds and downloads.
+        if (
+          url.origin !== location.origin ||
+          !/^\/calendar(?:\/(?:new|home|links|bookings|availability|apps|contacts|insights|settings|setup|invitation|edit|book|events|routing|workflows|sequences|teams)(?:\/[\w-]+)?)?\/?$/.test(
+            url.pathname,
+          )
+        )
+          return;
+        e.preventDefault();
+        setOpen(false);
+        setPanel(false);
+        setSearch(false);
+        if (a.href === location.href) refresh();
+        else router.history.push(url.pathname + url.search + url.hash);
+      }}
+    >
       <header className="av-mobile-bar" inert={open}>
         <button
           className="av-icon"
@@ -442,14 +491,22 @@ function WorkspaceContent({ page, id }: { page: string; id: string }) {
       </div>
       <main inert={open} className="av-main" aria-label={title}>
         <div className="av-inner">
-          {error && (
+          {currentData && error && (
             <div className="av-actions" role="status">
               <small>Couldn’t refresh your calendar. Your edits are still here.</small>
               <button onClick={refresh}>Retry</button>
             </div>
           )}
           <OwnerClock value={data.profile.timeFormat ?? 12}>
-            <Suspense fallback={<Loading />}>{content()}</Suspense>
+            <Suspense key={pathData + "/" + page + "/" + id} fallback={<Loading />}>
+              {currentData ? (
+                content()
+              ) : error ? (
+                <PageError error={error} reload={refresh} />
+              ) : (
+                <Loading />
+              )}
+            </Suspense>
           </OwnerClock>
         </div>
       </main>

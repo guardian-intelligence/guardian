@@ -1,7 +1,12 @@
 import { unpaired } from "./clipText";
 import { copyRequest } from "./copyActions.server";
 import { checkMedia, decodeUpload, decodeProfileImage, maxUpload } from "./eventImages.server";
-import { ownerCheck, secureCalendarOrigin, sessionResponse } from "./ownerSession.server";
+import {
+  googleSession,
+  ownerCheck,
+  secureCalendarOrigin,
+  sessionResponse,
+} from "./ownerSession.server";
 import { attendeeRoutes, expireOffers, publicEvent } from "./registrations";
 import { lostReceipt, saveReceiptProof } from "./receiptRecovery.server";
 import { invitationRequest } from "./inviteRequests.server";
@@ -202,6 +207,16 @@ export async function handleCalendar(request: Request, override?: Environment) {
       await env.store.run("snapshot", (state) => state.profile.username);
       return Response.json({ status: "success", data: { ready: true } }, { headers });
     }
+    if (env.google && method === "GET" && url.pathname === apiBase + "/google/callback") {
+      try {
+        return await googleSession(request, env, headers);
+      } catch {
+        return new Response(null, {
+          status: 303,
+          headers: { ...headers, location: "/calendar?signin=failed" },
+        });
+      }
+    }
     const origin = request.headers.get("origin");
     const site = request.headers.get("sec-fetch-site");
     const description = method === "GET" && url.pathname === apiBase + "/openapi.json";
@@ -234,7 +249,18 @@ export async function handleCalendar(request: Request, override?: Environment) {
     if (parts.some((segment) => !/^[-\w.]+$/.test(segment))) return unknown();
     if (parts[0] === "session" && parts.length === 1)
       return await sessionResponse(request, env, headers);
+    if (env.google && method === "GET" && url.pathname === apiBase + "/google/start")
+      return env.google.start(headers);
     const access = ownerCheck(request, env);
+    if (env.google && method === "GET" && url.pathname === apiBase + "/google/status") {
+      await env.store.run("snapshot", (s) => {
+        if (!access(s, Date.now())) fail(401, "unauthorized", "Sign in first.");
+      });
+      return Response.json(
+        { status: "success", data: { connected: true, syncHealthy: env.google.status() } },
+        { headers },
+      );
+    }
     if (
       method === "GET" &&
       (parts[0] === "event-media" || parts[0] === "profile-images") &&
@@ -338,6 +364,7 @@ export async function handleCalendar(request: Request, override?: Environment) {
             body,
             origin: env.origin,
             privateCopies: !!env.copies,
+            ...(env.google ? { googleSync: env.google.status() } : {}),
             ...(upload ? { upload } : {}),
             q: url.searchParams,
             headers: request.headers,

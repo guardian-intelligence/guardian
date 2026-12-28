@@ -1,3 +1,4 @@
+import { useRouter } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { ArrowLeft, ShieldAlert } from "lucide-react";
 import { MeetingSummary } from "./BookingCard";
@@ -37,6 +38,7 @@ export default function BookForGuest({ id }: { id: string }) {
 }
 
 function Schedule({ info }: { info: Listing }) {
+  const router = useRouter();
   const zone = info.timeZone;
   const current = today(zone);
   const first = info.firstDay <= info.lastDay ? info.firstDay : current;
@@ -81,7 +83,7 @@ function Schedule({ info }: { info: Listing }) {
         version: info.version,
         key: retry.current.key,
       });
-      location.replace(prefix + "/bookings?uid=" + saved.uid);
+      router.history.replace(prefix + "/bookings?uid=" + saved.uid);
     });
   }
   return (

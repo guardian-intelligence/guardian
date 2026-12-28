@@ -59,6 +59,7 @@ export type CalendarInfo = Omit<CalendarSource, "snapshot"> & {
 export type ConnectionSummary = {
   externalConflictCheck?: "google";
   privateCopies?: "google";
+  googleSync?: boolean;
   connectedCalendars: CalendarInfo[];
   destinationCalendar: CalendarInfo;
 };

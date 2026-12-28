@@ -108,14 +108,20 @@ export function ConnectionsPage({ data, refresh }: Props) {
                 <div className="av-actions">
                   <CalendarDays />
                   <strong>Google Calendar</strong>
-                  <span className="av-badge">Read only</span>
+                  <span className="av-badge">
+                    {summary.data.googleSync === undefined ? "Read only" : "Automatic"}
+                  </span>
                 </div>
                 <small>Always checked</small>
               </div>
               <small>
-                Personal bookings check busy times before saving. Anveio can’t change events on this
-                calendar.
+                {summary.data.googleSync === undefined
+                  ? "Personal bookings check busy times before saving. Anveio can’t change events on this calendar."
+                  : "Anveio checks for conflicts and adds confirmed meetings to your primary Google Calendar. Guests receive no email."}
               </small>
+              {summary.data.googleSync === false && (
+                <p role="alert">A Google Calendar update needs attention. Anveio will retry.</p>
+              )}
               <GoogleCheck />
             </div>
           )}

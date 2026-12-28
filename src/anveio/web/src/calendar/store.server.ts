@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { mkdir, readFile } from "node:fs/promises";
 import { googleCopies, type CalendarWriter } from "./googleCopy.server";
+import { personalGoogle, reconciler, type PersonalGoogle } from "./personalGoogle.server";
 import { googleFreeBusy } from "./freeBusy.server";
 import { pruneDraft } from "./inviteDraft.server";
 import { currentAlternatives } from "./alternatives";
@@ -308,6 +309,7 @@ export type Environment = {
   origin: string;
   local: boolean;
   tenantRoot?: true;
+  google?: PersonalGoogle;
   organizerHash?: string;
   copies?: CalendarWriter;
   now?: () => number;
@@ -334,6 +336,8 @@ async function open(): Promise<Environment | undefined> {
     ANVEIO_CALENDAR_GOOGLE_COPY_ID_FILE: copyId,
     ANVEIO_CALENDAR_GOOGLE_COPY_TOKEN_FILE: copyToken,
   } = process.env;
+  const grant = process.env.ANVEIO_PERSONAL_GOOGLE_FILE;
+  if (grant !== undefined && (!isAbsolute(grant) || !persistentFile)) return;
   if (!validZone(zone)) return;
   // The dedicated, single-replica production deployment owns its encrypted
   // volume. It must never select the unauthenticated development workspace.
@@ -350,8 +354,22 @@ async function open(): Promise<Environment | undefined> {
     const organizerHash = (await readFile(hashFile, "utf8")).trim();
     if (!/^[\da-f]{64}$/.test(organizerHash)) return;
     await mkdir(dirname(persistentFile), { recursive: true, mode: 0o700 });
+    const google = grant ? personalGoogle(JSON.parse(await readFile(grant, "utf8"))) : undefined;
+    const base = sqliteStore(persistentFile, zone);
+    if (google) {
+      const sync = reconciler(base, google, persistentFile + ".google");
+      void sync();
+      const timer = setInterval(() => void sync(), 20000);
+      timer.unref();
+      const shutdown = base.close.bind(base);
+      base.close = () => {
+        clearInterval(timer);
+        return shutdown();
+      };
+    }
     return {
-      store: sqliteStore(persistentFile, zone),
+      ...(google ? { google } : {}),
+      store: google ? checkedStore(base, google.read) : base,
       origin: "https://anveio.com",
       local: false,
       tenantRoot: true,

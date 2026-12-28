@@ -1,3 +1,4 @@
+import { useRouter } from "@tanstack/react-router";
 import { useOwner24HourTime } from "./ownerClock";
 import { useState } from "react";
 import {
@@ -335,6 +336,7 @@ function EventDetail({
   refresh: () => void;
 }) {
   const h24 = useOwner24HourTime();
+  const router = useRouter();
   const [modal, show] = useState<
     "" | "page" | "edit" | "location" | "session" | "cancel" | "remove"
   >("");
@@ -348,7 +350,7 @@ function EventDetail({
   const act = (op: string, remove = false) =>
     task.run(async () => {
       await manage(path + op, {}, remove ? "DELETE" : "POST", e.version);
-      if (!op && remove) location.assign(prefix + "/events");
+      if (!op && remove) router.history.push(prefix + "/events");
       else done();
     });
   return (
@@ -522,6 +524,7 @@ function EventDetail({
 export function EventsPage({ data, id }: { data: Dashboard; id: string }) {
   const h24 = useOwner24HourTime();
   const { data: events, error, refresh } = useData<Gathering[]>("events", true);
+  const router = useRouter();
   const [creating, show] = useState(false);
   const [stage, choose] = useState<"upcoming" | "draft" | "past">("upcoming");
   if (error) return <PageError error={error} reload={refresh} />;
@@ -615,7 +618,7 @@ export function EventsPage({ data, id }: { data: Dashboard; id: string }) {
           data={data}
           zone={data.profile.timeZone}
           close={() => show(false)}
-          done={(e) => location.assign(prefix + "/events/" + e.id)}
+          done={(e) => router.history.push(prefix + "/events/" + e.id)}
         />
       )}
     </>

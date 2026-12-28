@@ -4,7 +4,7 @@ import { api, local, useData, useTask } from "./client";
 import { Brand, ErrorLine, Loading, PageError } from "./ui";
 
 type Session =
-  | { authenticated: false }
+  | { authenticated: false; googleSignIn?: boolean }
   | { authenticated: true; expiresAt: string; idleUntil: string };
 const changed = "anveio.calendar.session";
 function announce() {
@@ -13,7 +13,7 @@ function announce() {
   channel.postMessage("refresh");
   channel.close();
 }
-function OwnerLogin({ complete }: { complete: () => void }) {
+function OwnerLogin({ complete, google = false }: { complete: () => void; google?: boolean }) {
   const task = useTask();
   return (
     <main className="av-center">
@@ -23,33 +23,49 @@ function OwnerLogin({ complete }: { complete: () => void }) {
           <h1>Sign in to Calendar</h1>
           <p>Open your Anveio scheduling workspace.</p>
         </div>
-        <form
-          className="av-stack"
-          onSubmit={(event) => {
-            event.preventDefault();
-            const form = event.currentTarget;
-            const input = form.elements.namedItem("access") as HTMLInputElement;
-            const access = input.value.trim();
-            form.reset();
-            void task.run(async () => {
-              if (!/^[\w.~-]{32,512}$/.test(access))
-                throw new Error("Check the organizer access token.");
-              await api("session", { owner: true, method: "POST", access });
-              complete();
-              announce();
-            });
-          }}
-        >
-          <label>
-            Organizer access token
-            <input type="password" name="access" autoComplete="off" maxLength={512} required />
-          </label>
-          <ErrorLine>{task.error}</ErrorLine>
-          <button className="primary large" disabled={task.pending}>
-            <LockKeyhole />
-            {task.pending ? "Signing in…" : "Sign in"}
-          </button>
-        </form>
+        {google && (
+          <>
+            {location.search.includes("signin=failed") && (
+              <p role="alert">
+                Google sign-in failed. Choose the organizer’s account and try again.
+              </p>
+            )}
+            <a href="/calendar/api/v2/google/start" className="av-btn primary large">
+              Sign in with Google
+            </a>
+          </>
+        )}
+        <details open={!google}>
+          {google && <summary>Use an organizer token</summary>}
+          <form
+            className="av-stack"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const form = event.currentTarget;
+              const input = form.elements.namedItem("access") as HTMLInputElement;
+              const access = input.value.trim();
+              form.reset();
+              void task.run(async () => {
+                if (!/^[\w.~-]{32,512}$/.test(access))
+                  throw new Error("Check the organizer access token.");
+                await api("session", { owner: true, method: "POST", access });
+                complete();
+                announce();
+              });
+            }}
+          >
+            <label>
+              Organizer access token
+              <input type="password" name="access" autoComplete="off" maxLength={512} required />
+            </label>
+            <ErrorLine>{task.error}</ErrorLine>
+            <button className="primary large" disabled={task.pending}>
+              <LockKeyhole />
+              {task.pending ? "Signing in…" : "Sign in"}
+            </button>
+          </form>
+        </details>
+        <a href="/calendar/privacy">Calendar privacy</a>
         <small>Meeting guests can open their invitation link directly.</small>
       </section>
     </main>
@@ -123,7 +139,7 @@ function SharedSession({ children }: { children: ReactNode }) {
   }, [data, refresh]);
   if (error) return <PageError error={error} reload={refresh} />;
   if (!data) return <Loading />;
-  if (!data.authenticated) return <OwnerLogin complete={refresh} />;
+  if (!data.authenticated) return <OwnerLogin complete={refresh} google={!!data.googleSignIn} />;
   return children;
 }
 

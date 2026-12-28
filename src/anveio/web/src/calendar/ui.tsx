@@ -111,13 +111,31 @@ export function Modal({
   close,
   children,
   wide = false,
+  dismissOutside = false,
 }: {
   title: string;
   close: () => void;
   children: ReactNode;
   wide?: boolean;
+  dismissOutside?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const outside = useRef(false);
+  function backdrop(e: {
+    target: EventTarget;
+    currentTarget: HTMLDialogElement;
+    clientX: number;
+    clientY: number;
+  }) {
+    const box = e.currentTarget.getBoundingClientRect();
+    return (
+      e.target === e.currentTarget &&
+      (e.clientX < box.left ||
+        e.clientX >= box.right ||
+        e.clientY < box.top ||
+        e.clientY >= box.bottom)
+    );
+  }
   const id = useId();
   useEffect(() => {
     const d = ref.current!;
@@ -129,6 +147,16 @@ export function Modal({
       className={wide ? "av-modal wide" : "av-modal"}
       ref={ref}
       aria-labelledby={id}
+      onPointerDown={(e) => {
+        outside.current = dismissOutside && e.button === 0 && backdrop(e);
+      }}
+      onPointerCancel={() => {
+        outside.current = false;
+      }}
+      onClick={(e) => {
+        if (outside.current && backdrop(e)) close();
+        outside.current = false;
+      }}
       onCancel={(e) => {
         e.preventDefault();
         close();
@@ -305,12 +333,19 @@ export function Zone({
 }) {
   const [show, set] = useState(false);
   const [filter, search] = useState("");
+  const trigger = useRef<HTMLButtonElement>(null);
+  const previous = useRef(false);
+  useEffect(() => {
+    if (!show && previous.current) trigger.current?.focus();
+    previous.current = show;
+  }, [show]);
   const shown = searchZones(filter, value);
   return (
     <div className="av-zone">
       <button
         className="quiet"
         type="button"
+        ref={trigger}
         aria-label={"Time zone, " + value}
         disabled={locked}
         onClick={() => {
@@ -323,7 +358,7 @@ export function Zone({
         {!locked && <ChevronsUpDown />}
       </button>
       {show && (
-        <Modal title="Time zone" close={() => set(false)}>
+        <Modal dismissOutside title="Time zone" close={() => set(false)}>
           <div className="av-search">
             <Search />
             <input
