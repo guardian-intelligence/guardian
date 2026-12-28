@@ -74,6 +74,23 @@ export async function websiteFlow({ hostPage, url, button, label, shot }) {
     });
     const page = await other.newPage();
     page.on("pageerror", (e) => bugs.push(e.message));
+    // A blocked frame has no queryable document in Firefox. WebKit can
+    // still run a Playwright init script on the empty error document.
+    // Report an actual app mount, with the allowed guest frame as a control.
+    await page.addInitScript((host) => {
+      if (window.parent === window || !location.pathname.startsWith("/calendar/")) return;
+      const observer = new MutationObserver(() => {
+        if (!document.querySelector(".av-calendar")) return;
+        observer.disconnect();
+        window.parent.postMessage(
+          location.pathname === "/calendar/bookings"
+            ? "organizer-frame-mounted"
+            : "guest-frame-mounted",
+          host,
+        );
+      });
+      observer.observe(document, { childList: true, subtree: true });
+    }, host);
     page.setDefaultTimeout(15000);
     await page.goto(host);
     const inline = page.frameLocator('[data-display="inline"] iframe');
@@ -83,7 +100,6 @@ export async function websiteFlow({ hostPage, url, button, label, shot }) {
     const forbidden = await other.request.get(url + "/bookings?embed=1");
     expect(forbidden.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
     await expect(page.locator("#forbidden")).toHaveCount(1);
-    await expect(page.frameLocator("#forbidden").locator(".av-calendar")).toHaveCount(0);
     await expect(page.locator("iframe[title=Studio]")).toHaveCount(1);
     await expect
       .poll(() => page.locator("iframe[title=Studio]").evaluate((el) => el.style.height))
@@ -128,6 +144,8 @@ export async function websiteFlow({ hostPage, url, button, label, shot }) {
     await button(form, "Yes, cancel").click();
     await expect.poll(() => page.evaluate(() => window.signals)).toContain("cancelled");
     const log = await page.evaluate(() => ({ signals: window.signals, messages: window.messages }));
+    expect(log.messages).toContain("guest-frame-mounted");
+    expect(log.messages).not.toContain("organizer-frame-mounted");
     expect(log.signals).toEqual(
       expect.arrayContaining(["ready", "opened", "closed", "selected", "confirmed", "cancelled"]),
     );

@@ -204,15 +204,28 @@ export async function handleCalendar(request: Request, override?: Environment) {
     }
     const origin = request.headers.get("origin");
     const site = request.headers.get("sec-fetch-site");
+    const description = method === "GET" && url.pathname === apiBase + "/openapi.json";
     if (
       (env.tenantRoot && !secureCalendarOrigin(request, env)) ||
       (origin && origin !== env.origin) ||
-      (site && site !== "same-origin" && site !== "none") ||
+      (site && site !== "same-origin" && site !== "none" && !description) ||
       (env.local &&
         (url.origin !== env.origin ||
           (request.headers.has("host") && request.headers.get("host") !== url.host)))
     )
       fail(403, "origin", "Use the calendar’s own origin.");
+    // This static document is safe to open via a link from another site.
+    // It never reads organizer or attendee state, even with a session cookie.
+    if (description) {
+      const { apiDescription } = await import("./apiDescription.server");
+      return new Response(apiDescription(env), {
+        headers: {
+          ...headers,
+          "content-type": "application/json; charset=utf-8",
+          "content-security-policy": "default-src 'none'; sandbox",
+        },
+      });
+    }
     if (!url.pathname.startsWith(apiBase + "/")) return unknown();
     const parts = url.pathname
       .slice(apiBase.length + 1)

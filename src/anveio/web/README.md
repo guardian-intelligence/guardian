@@ -1,5 +1,7 @@
 # Anveio Calendar
 
+The [live organizer](https://anveio.com/calendar) and the [personal API description](https://anveio.com/calendar/api/v2/openapi.json) are served from one [dedicated deployment](../../../docs/calendar/deployment.md).
+
 Run `vp run @guardian/anveio-web#calendar` from the workspace root for a loopback-only preview of `/calendar`. See [Anveio Calendar](../../../docs/calendar/README.md) for local use, tested scope, API coverage and release gaps.
 
 # Anveio deck

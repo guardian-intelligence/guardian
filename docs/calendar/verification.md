@@ -1,6 +1,6 @@
 # Anveio Calendar verification · December 28, 2026
 
-**Ready for a local trial with synthetic data.** The first screen is a one-off invitation for one organizer. The organizer offers one to three times and copies a link. A guest confirms one option. The organizer sees the outcome and the guest gets a separate private receipt. The original link stops accepting bookings. Both sides of the preview run on the same computer.
+**[Live for one organizer](https://anveio.com/calendar).** The organizer signs in, picks one to three starts and copies a single-use link. A guest can confirm one option and receive a private receipt. The original offer then closes. See [access, storage and limits](deployment.md).
 
 [Try an invitation](README.md#try-it-with-synthetic-data) · [Product ledger](README.md#product-ledger) · [Offline report](README.md#searchable-offline-report) · [API guide](api.md) · [Reference evidence](research.md)
 
@@ -15,9 +15,26 @@ I inspected the signed-in Cal.com interface in Firefox and opened the public boo
 | [Field comparison](cal-personal.tsv) | 49 method and path matches, 61 Anveio-specific paths | Of the 49 matches, 43 have different top-level inputs and 47 have different success data. See [how to read the comparison](api.md#reading-the-personal-comparison). |
 | [Cal.com inventory](cal-v2.tsv) | 247 partially tested counterparts and 244 gaps across 491 operations | A passing local method and path pattern is limited evidence. The [Cal.com schema](https://cal.com/docs/api-reference/v2/openapi.json) includes organizations and deprecated APIs. Full API compatibility remains unverified. |
 
-## Local test results
+## Live deployment checks
 
-The tested app revision was `11ea8fe8ecfa9198d9fa9985fdd0a3701a1f6834`. The [web image target](../../src/anveio/web/BUILD.bazel) was rebuilt on Latitude. All public browser assets were byte-identical to `3631ba03`, the build used in the offline walkthrough and first-choice timing comparison. The server changed to keep cached reads current after a database restore.
+The [app release](https://github.com/guardian-intelligence/guardian/commit/ea0311255bf6c55f568dbd80db6b773d5350fcb1) and [dedicated deployment](https://github.com/guardian-intelligence/guardian/commit/1bc3dc51d57d7a6a63ee7f3f377c4bf05fba0d81) reached production through Git and Flux on December 28. The [browser privacy update](https://github.com/guardian-intelligence/guardian/commit/ffe6d24e3dd3f95d7025a530ae0f157e485a0323) and [matching image pins](https://github.com/guardian-intelligence/guardian/commit/b07eeadff3cb5059df4eca6e38bf4894b88d16ab) followed. Build and test, CodeQL and image publication checks for the app and privacy revisions passed.
+
+| Check | Evidence |
+| --- | --- |
+| Public edge | Calendar and readiness returned HTTP 200. The workspace rejected anonymous and development-header requests with 401 and a cross-site session request with 403. The existing home, contact card, `/cal` and `/deck` routes retained their expected behavior. |
+| Organizer access | The approved credential established a live session over HTTPS. Cookie checks covered host scope, API path, Secure, HttpOnly, Strict and lifetime. The session read the composer, schedule, bookings and three availability decisions. Guest requests with the same cookie and no organizer marker could not read private records. The old cookie returned 401 after sign-out. |
+| Persistence | A second temporary session crossed a real image and pod replacement. The bound volume, session metadata and schedule IDs matched afterward. The replacement served the composer. Revocation succeeded. No guest booking, offer, provider write or real invitation was used for this check. |
+| Browser | An anonymous Chromium test on Latitude loaded the public sign-in form at 1440, 390 and 320 CSS pixels. It checked overflow, the masked field and invalid input. After the privacy release, the browser reported no third-party requests, failed assets or page errors. The authenticated browser journey with a guest ran against an isolated HTTPS fixture. |
+| Availability | The 15-second edge series recorded one 503 at 21:26:23 UTC during the privacy release. Samples immediately before and after succeeded. The exact outage duration is unknown. The deployment deliberately replaces the sole writer. |
+| Signals | ClickHouse returned zero Calendar events in the initial window. There is no production user latency or satisfaction estimate. The monitoring identity could read Alertmanager and the Alerta notification relay. Direct Alerta API access required additional authorization. |
+
+## Isolated release tests
+
+On Latitude, the release with the API description passed all 374 Calendar tests, including the optional two-pool PostgreSQL test. A clean built server exercised 110 personal HTTP operations. The production-shaped fixture checked a three-time booking, a guest receipt across restart, rejection of local credentials and a single acceptance. The public specification was identical for anonymous and signed-in requests before and after a synthetic booking. The download and the guest embed with a separate framing origin passed in Chromium, Firefox and WebKit. SQLite snapshot restore and the two-process PostgreSQL restart tests passed separately.
+
+## Earlier development test results
+
+Commit identifiers in this section refer to the development worktree before the release was combined into one commit. The tested app revision was `11ea8fe8ecfa9198d9fa9985fdd0a3701a1f6834`. The [web image target](../../src/anveio/web/BUILD.bazel) was rebuilt on Latitude. All public browser assets were byte-identical to `3631ba03`, the build used in the offline walkthrough and first-choice timing comparison. The server changed to keep cached reads current after a database restore.
 
 | Check | Result |
 | --- | --- |
@@ -65,9 +82,9 @@ The calendar stopped preloading two unused fonts. The new app requested one extr
 
 The reports retain 552 incomplete checks in Chromium, 551 in WebKit and 555 in Firefox. Most involved contrast on striped, partially obscured or overlapping content. Two Firefox checks concerned a closed popup with a zero-size frame. The same popup passed when opened. Its month button measured 32 × 26 CSS pixels and the organizer link occupied its own block. Screen reader testing, physical devices and the remaining manual reviews are open.
 
-## What remains before live use
+## Remaining limits
 
-- No deployment, authorization change, new credential, mail delivery or real provider write was performed. The [current deployment](../../src/infrastructure/deployments/anveio/prod/deck.yaml) lacks the owner and database settings. With no configuration the packaged API returned 503 while health checks still passed.
-- A production release needs an approved existing identity and store, tested production backup and recovery procedures, abuse controls and verification of the canonical HTTPS origin through the actual gateway. The tests used synthetic HTTPS requests in-process. Plain HTTP with forwarded headers did not establish a secure owner session.
-- Calendar file imports are snapshots. Optional Google adapters were exercised with simulated provider responses only. Automated external synchronization, invitations, reminders, conference creation, payments and webhook delivery are outside the verified flow.
-- The [image workflow](../../.github/workflows/images.yml) publishes from `main`. A push can start a rollout. Local build results provide no evidence of production convergence.
+- The live deployment has one writer and brief release interruptions. A retained volume survived replacement. Off-site restore, production capacity testing, load-related abuse controls and disaster recovery remain open.
+- Calendar file imports are snapshots. Optional Google adapters were exercised with simulated provider responses only. Automated external synchronization, invitation mail, reminders, conference creation, payments and outbound webhook delivery are outside the live installation.
+- The hosted Cal.com organizer proposal and a real Cal.com acceptance were not exercised. The independent Anveio guest flow uses synthetic data for end-to-end tests. Production checks avoid real invitations and bookings.
+- [Product and API gaps](README.md#product-ledger) include differences in authentication, fields, identifiers and supported resources. The personal contract cannot serve as a drop-in client for Cal.com.

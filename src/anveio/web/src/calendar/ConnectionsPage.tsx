@@ -9,8 +9,8 @@ import {
   RefreshCw,
   Trash2,
 } from "lucide-react";
-import { api, manage, useData, useTask } from "./client";
-import { type CalendarSourcesView, prefix } from "./model";
+import { api, local, manage, useData, useTask } from "./client";
+import { apiBase, type CalendarSourcesView, prefix } from "./model";
 import type { CalendarInfo, ConnectionSummary } from "./calendarModel";
 import { GoogleCopies } from "./GoogleCopies";
 import { CalendarEntries } from "./CalendarEntries";
@@ -259,6 +259,25 @@ export function ConnectionsPage({ data, refresh }: Props) {
             <a className="av-btn" href={prefix + "/workflows?tab=webhooks"}>
               Manage
               <ArrowUpRight />
+            </a>
+          </div>
+          <div className="av-row">
+            <div>
+              <h2>Calendar API</h2>
+              <p>
+                {local()
+                  ? "Use this preview with test data only."
+                  : "Connect your own tools to this calendar."}
+              </p>
+            </div>
+            <a
+              className="av-btn"
+              href={apiBase + "/openapi.json"}
+              download="anveio-calendar-v2.json"
+              aria-label="Download OpenAPI 3.1"
+            >
+              OpenAPI 3.1
+              <Download />
             </a>
           </div>
         </div>

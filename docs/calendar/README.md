@@ -1,8 +1,18 @@
 # Anveio Calendar
 
-The implementation lives in Guardian's [Anveio web app](../../src/anveio/web). Its canonical path is `https://anveio.com/calendar`. This is a development build for one organizer at Anveio. It has no deployment, new identities, mail transport or Cal.com runtime dependency.
+[Open Anveio Calendar](https://anveio.com/calendar) to offer one, two or three times for a single meeting. One organizer manages the calendar. Guests use the private link without an account. The [Guardian implementation](../../src/anveio/web) runs independently of Cal.com.
 
 [Latest verification](verification.md) · [What was observed on Cal.com](research.md) · [Searchable report](#searchable-offline-report) · [Product ledger](#product-ledger) · [HTTP guide](api.md)
+
+## Offer times
+
+1. Sign in at [anveio.com/calendar](https://anveio.com/calendar) using the Calendar organizer access token. Keep that token private. Guests only need their invitation link.
+2. In **One-off invite**, check the organizer name, meeting title, duration and time zone. Pick up to three future starts. Add the location or meeting URL if needed. **Save draft** keeps a private draft without holding times.
+3. Choose **Create link** and **Copy link**. Share that link yourself. By default, Anveio holds the proposed times against other Anveio bookings. It does not block an outside calendar.
+4. The guest selects a time, enters their details and chooses **Confirm**. A successful booking closes the original link and frees the other choices. The guest should keep their private receipt and can download a calendar file.
+5. Check **Bookings** for the result. See [scheduling and access](deployment.md) for the operating limits and the [live API description](https://anveio.com/calendar/api/v2/openapi.json) for integration.
+
+Anveio does not send invitations or confirmation emails. A calendar file import is a snapshot. Check any outside calendar before offering times.
 
 ## Run a prebuilt preview
 
@@ -82,13 +92,13 @@ For a separate share URL on a reusable link, open **Options → New private link
 
 ## Scope for Anveio
 
-One person manages one company calendar. The front door opens the one-off composer. There are no invitations to join the workspace, tenant provisioning or new identities. In shared mode the browser can authenticate only as the existing owner. An optional template starts a link from another personal link. The public page lists only enabled, visible reusable links. File imports are snapshots. The default preview makes no calendar-provider requests. The shared-store code has two independent, optional Google integrations. One reads free/busy intervals. The other copies individual confirmed times to a separate secondary calendar after organizer review. Both are disabled and tested with synthetic responses only.
+One person manages one company calendar. Signing in opens the one-off composer. There is no workspace enrollment or account creation. The preview uses separate local storage.
 
 The original research and implementation included local team, intake, fixed event and service directory features. These are preserved in the ledger and the source for regression coverage. They are outside the primary single-organizer navigation. No roster entry has an account or receives any authority. A new workspace does not offer host assignment, service publishing or team filters. The ledger tracks the broader reference surface separately from the personal scheduling requirement.
 
 - [What was actually observed](research.md) separates the live site, service documentation, public code and Anveio decisions.
 - [HTTP guide](api.md) covers selection, booking, management, errors and API differences.
-- [Anveio OpenAPI 3.1.1](anveio-v2.json) describes 110 personal operations. Every operation runs against an isolated database. The only example server is the loopback preview.
+- [Anveio OpenAPI 3.1.1](anveio-v2.json) describes 110 personal operations. Every operation runs against an isolated database. **Calendars → Calendar API** downloads a contract for the current environment.
 - [Sharing and embeds](embedding.md) covers email suggestions, single-use choices and integration with a website.
 - [Personal API comparison](cal-personal.tsv) pairs each operation in the Anveio contract with a Cal operation where possible. See the [comparison guide](api.md#reading-the-personal-comparison) for differences in request and response fields and the checks this leaves open.
 - [Operation inventory](cal-v2.tsv) contains every method and path from the pinned Cal.com v2 OpenAPI snapshot. `partial-tested` means a corresponding HTTP method and path pattern succeeded in our local handler suite. `gap` means no tested counterpart. No row asserts full schema compatibility, provider delivery, or validation against Cal.com's hosted backend.
@@ -182,9 +192,9 @@ Open the HTML file without a server. Choose **One-off workflow** under **Show** 
 | Routing | Conditional form fields, ordered routes, fallback, external link or message, host subsets, dry runs, private submission history, booking trace, conversion and period reports, CSV and three webhook previews | API and browser from creation through a mobile fallback and a completed handoff, including stale response and host constraints | No CRM owner lookup, external forms, automated redirects, member attribute sync or shared organization permissions |
 | Saved views | Named personal and team booking views, defaults, search, advanced filters, sorting, additional details, paging, expiring filter references and a local phrase parser | API and browser checks for two contexts, team boundaries, defaults and deletion | No team permissions or AI provider. Column sizing is stored only. No application-layer encryption for filter records |
 | Discover | Opt-in online or local service listings, city and postal search, category filters, live upcoming times and prices, selectable cards, account or device favorites and a direct path to booking | Handler cases for visibility, search, time zones, ownership and price snapshots. Chromium and WebKit check listing, search, favorites, booking and removal, including 320px layouts | Local catalog only. No geolocation, maps, distance ranking, personalized recommendations, ratings, paid placement or payment collection |
-| Owner browser access | Shared-mode token verification, bounded browser sessions, explicit organizer requests and cross-tab sign-out. The loopback preview never accepts a token. | Isolated session handler cases for expiry, revocation and guest data. The browser form and two tabs were tested against a simulated HTTPS origin. | No credential, account, deployed proxy, production login or access change. The browser and API tests are separate. |
+| Owner browser access | One Calendar token, bounded sessions, explicit organizer requests and cross-tab sign-out. Loopback rejects tokens. | A live session through the edge survived a service replacement and was revoked. A separate synthetic browser test covers the form, booking and receipt. | No delegated access, password reset, automated rotation or OAuth sign-in. |
 | Personal API contract | Machine-readable invitation, booking, guest proposal, availability, profile and organizer operations | Request and response schema checks through the in-process handler and the built HTTP server, including unauthorized calls | Documents a subset of Anveio. Other local features and the hosted Cal.com API have separate coverage. |
-| Platform | Same-origin versioned API in the existing TanStack Start app, SQLite for local work, PostgreSQL adapter, fail-closed configuration | Built server journeys, request boundaries and database tests | No deployed access, OAuth, tenant isolation, enterprise management, billing, third-party credentials, apps marketplace, mobile clients or hosted agent service |
+| Platform | Same-origin API in TanStack Start, dedicated production service on retained encrypted storage, local SQLite previews and a separate PostgreSQL adapter | Built server journeys, transaction tests, live routing, storage readiness and session checks | One production writer. No high availability, verified off-site restore, enterprise tenancy, billing, apps marketplace, mobile clients or hosted agent service. |
 
 ## Verification
 
@@ -196,6 +206,7 @@ CALENDAR_COVERAGE=check vp test run src/anveio/web/scripts/calendar.test.mjs
 CALENDAR_TEST_INITDB="$(bazelisk info output_base)/external/+http_archive+postgresql_darwin_arm64/bin/initdb" vp test run src/anveio/web/scripts/calendar.test.mjs
 vp run @guardian/anveio-web#build
 node src/anveio/web/scripts/calendar-unconfigured.mjs
+node src/anveio/web/scripts/calendar-tenant.mjs
 CALENDAR_CASE=contract node src/anveio/web/scripts/calendar-e2e.mjs
 CALENDAR_CASE=assistant CALENDAR_NATIVE_TOOLS=1 node src/anveio/web/scripts/calendar-e2e.mjs
 node src/anveio/web/scripts/calendar-e2e.mjs
@@ -206,6 +217,8 @@ CALENDAR_BROWSER=firefox node src/anveio/web/scripts/calendar-e2e.mjs
 The `assistant` case uses the same page, endpoint and DOM tool registrations as the guest booker. By default the runner captures the registrations so it can test stale handles and canceled actions on all three engines. With `CALENDAR_NATIVE_TOOLS=1` it additionally launches Chromium with the WebMCP Blink feature enabled, tests a fresh context using `document.modelContext.getTools()` and `executeTool()`, and checks that entering the form removes the tools and Back restores them. Browser support varies.
 
 The unconfigured test starts the built Node entry point on loopback with an empty working directory and no storage settings. It expects ordinary health checks, the existing `/deck` redirect and private 503 responses for calendar reads and writes. For a production packaging check, `bazelisk build //:workspace_lint //src/anveio/web:image` builds an OCI layout locally. Pass the extracted `app` directory from `bazel-bin/src/anveio/web/anveio-web-output.tar` as the script’s only argument to check the isolated build. This workflow needs no registry push or cluster changes.
+
+The tenant test exercises the built server and an isolated SQLite file with a fixture verifier. The browser sees the canonical HTTPS URL through a loopback interceptor. The test covers sign-in, three choices, single acceptance, storage after restart, a private receipt, a closed public link, guest isolation and logout. No production key is involved.
 
 The optional PostgreSQL test initializes a disposable cluster in a private temporary directory, with only a Unix socket. It checks competing claims on the same and different invites, overlapping holds and idempotent retries from two pools. The browser script runs the built server on a fresh loopback port with its own database, isolated browser contexts and network restrictions. Screenshots land under ignored `.guardian/calendar/`. Keep testing separate from the persistent preview.
 
@@ -352,12 +365,12 @@ After the keyboard changes, the Chromium run had no WCAG or best-practice violat
 
 ## Architecture and boundaries
 
-- In the checked-in [ingress](../../src/infrastructure/deployments/anveio/prod/web.yaml), the `/` prefix routes `/calendar` to Anveio web. The older `/cal` prefix matches a distinct path segment. The [current web deployment](../../src/infrastructure/deployments/anveio/prod/deck.yaml) does not mount calendar storage or owner settings. Changes to web sources and the shared workspace manifests on `main` can publish images through [the images workflow](../../.github/workflows/images.yml). This local implementation does not configure a live service.
+- The [Calendar ingress](../../src/infrastructure/deployments/anveio/prod/calendar.yaml) routes the entire `/calendar` prefix to one instance of the Anveio web image. The [website replicas](../../src/infrastructure/deployments/anveio/prod/deck.yaml) serve shared assets under `/deck/assets` with the same pin. The [legacy route](../../src/infrastructure/deployments/anveio/prod/web.yaml) at `/cal` still redirects to the contact card.
 - The file routes under [routes/calendar](../../src/anveio/web/src/routes/calendar) render client-only time-zone-aware React screens. A same-origin Nitro handler serves the JSON API. Scheduling rules are ordinary TypeScript functions shared by UI helpers and server modules. Existing Guardian web routing, Vite+, Bazel, Anveio brand assets and fonts are reused.
 - Every write reevaluates against committed state in a database transaction. SQLite uses an immediate transaction and WAL. PostgreSQL uses a transaction-scoped advisory lock before reading. Exceptions roll back mutations. Data lives in resource rows with parameterized values. Writers still read the whole workspace and serialize changes. Concurrent production load, large-history queries by date, data retention and migration procedures need deployment-specific validation.
 - The dedicated preview binds to `127.0.0.1` only. It creates `.guardian/calendar/preview.sqlite` under a restrictive process umask. `CALENDAR_PORT` changes its port. Local organizer access is a development convenience for trusted local processes. Do not expose this process through a tunnel or proxy.
-- Without explicit configuration the API returns 503. The shared-store path expects an existing PostgreSQL DSN file and a separate existing organizer bearer digest file. It rejects the local organizer header. No secrets are supplied or provisioned. Before release, validate the public origin behind TLS termination, review access and abuse controls, verify backups and set up monitoring. See [owner sessions](api.md#owner-sessions).
-- The built Node listener defaults to ignoring forwarded headers from untrusted peers. In the test above, a plain HTTP request carrying forwarded headers cannot open an owner browser session. A synthetic HTTPS request to the same Nitro application can check its unauthenticated state. The [srvx proxy settings](https://srvx.h3.dev/guide/options) distinguish these cases. A future rollout must establish the canonical HTTPS URL at the application boundary and verify it through the actual gateway. No proxy trust or ingress setting has changed.
+- Unconfigured servers return 503 for Calendar operations. The live [tenant deployment](deployment.md) uses a retained SQLite file and the SHA-256 verifier of a random organizer token. The optional shared store requires existing PostgreSQL and verifier files. Both modes reject the preview header. See [owner sessions](api.md#owner-sessions).
+- The dedicated service accepts the canonical host and a single forwarded HTTPS scheme from the host-network ingress. Its network policy blocks outgoing connections. The shared PostgreSQL mode requires HTTPS at the application URL and cannot be enabled by forwarded headers alone.
 - Only a person with the private receipt should have its fragment. It is sent to the API by header. Downloaded calendar files carry a different identifier. External calendar buttons are optional compose links. In the default build, no provider request is necessary to book. A configured external conflict source must be reachable to claim a time.
 
 ### Repeated reads and concurrent changes

@@ -1,10 +1,12 @@
 # Anveio Calendar HTTP guide
 
-Base path is `/calendar/api/v2`. The version denotes an Anveio API with Cal-inspired resources. Its UUID identifiers, extension paths, authentication, supported fields, pagination, responses and errors differ from hosted Cal.com. No Cal.com token or connection is used. See the [operation inventory](cal-v2.tsv) and [validation schemas](../../src/anveio/web/src/calendar/model.ts).
+The live base URL is `https://anveio.com/calendar/api/v2`. The version denotes an Anveio API with Cal-inspired resources. Its UUID identifiers, extension paths, authentication, supported fields, pagination, responses and errors differ from hosted Cal.com. No Cal.com token or connection is used. See the [operation inventory](cal-v2.tsv) and [validation schemas](../../src/anveio/web/src/calendar/model.ts).
 
 ## Machine-readable contract
 
-Use [anveio-v2.json](anveio-v2.json) with an [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.1.html) reader. This personal subset covers 110 operations across 75 paths. It describes default Anveio representations, without the optional versioned field adapter. It includes the loopback URL for isolated tests only. Keep bearer tokens, guest receipts, proposal receipts, idempotency keys and reservation UIDs private. A booking UID alone cannot authorize changes by a guest.
+Download the [live OpenAPI document](https://anveio.com/calendar/api/v2/openapi.json) from **Calendars → Calendar API** or request `GET /calendar/api/v2/openapi.json` without credentials. Its only server is Anveio. A preview at that path advertises its own loopback port and omits organizer bearer authentication. The [repository copy](anveio-v2.json) is the generator and contract-test fixture. Use an isolated preview for interactive experiments.
+
+The [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.1.html) description covers 110 operations on 75 paths. It describes default Anveio representations without the optional versioned field adapter. Keep bearer tokens, guest receipts, proposal receipts, idempotency keys and reservation UIDs private. A booking UID alone cannot authorize changes by a guest.
 
 For a simple client, use `checkTimes` before `createInvite`. Share the returned ID as `/calendar/i/{id}`. The guest uses `getOffer`, `reserve` and `book`. After acceptance, the guest uses `getReceipt` and the organizer uses `getInviteStatus`. For an alias pass the listing's `privateLinkId` as the selector. A status of `pending` still needs organizer approval.
 
@@ -178,7 +180,7 @@ Only the chosen value goes on a confirmed booking. The guest's private receipt s
 
 ## Organizer calls
 
-Use the development header only in the loopback preview. The unconfigured app fails closed. Shared-store API support expects a separately provisioned existing bearer. Browser access in that mode uses the same previously provisioned owner identity.
+Send the organizer token in the `Authorization` header using the Bearer scheme only to `https://anveio.com/calendar/api/v2/` endpoints. Do not follow redirects with credentials. Use `X-Anveio-Workspace: local` only in your loopback preview. Public guest requests need neither. Production writes affect the real calendar.
 
 - GET `me/onboarding` returns `username` and `completedOnboarding`. PATCH accepts a personal username and/or `completedOnboarding: true`. Completion cannot be reset. Guardian uses the same rules as the public profile, up to 70 lowercase letters, digits or separating hyphens. Changing a username changes that profile path and all its normal public booking URLs. Existing one-off IDs stay valid. The optional interface at `/calendar/setup` uses GET `workspace?view=setup` and sends the opaque `setup.version` as `If-Match` when it extends PATCH with `setup: {name, timeZone, scheduleTimeZone, availability?}`. Set `completedOnboarding: true` for that atomic save. Omitting availability preserves weekly hours. Existing overrides and booking instants remain in place. These extra fields are specific to Anveio.
 - GET `me/invite-defaults` is a private Anveio extension. It returns `{version,settings}` starting at version 0 with null settings. Replace the settings with PUT using an `If-Match` version header. DELETE restores standard defaults. Both operations advance the version. Supported fields are `title`, `lengthInMinutes`, `location`, `holdOptions`, `allowGuests`, `requireApproval`, `h24`, `minimumBookingNotice`, `beforeEventBuffer`, `afterEventBuffer`. New UI drafts read them via `workspace?view=composer`. A saved location starts masked, and approval translates to the usual confirmation policy. Existing links, template starts and programmatic POST requests are independent.
@@ -290,15 +292,15 @@ Each activity entry is a small private record stored in the same transaction as 
 
 ### Owner sessions
 
-In shared mode the organizer page asks for the existing **Anveio** access token. No Cal.com or Google credential belongs here. Direct API callers can continue to use their existing bearer. The local preview never accepts a login or a session cookie.
+The live service accepts the Calendar organizer token. A Cal.com or Google login cannot unlock the workspace. The loopback preview never accepts a login or session cookie.
 
-A forwarded header on an ordinary HTTP connection is insufficient. The built application checks that its own request URL has the canonical origin. The [two-process test](README.md#two-app-processes-and-a-postgresql-restart) covers URL handling and database behavior separately. The hosted gateway and an authenticated session through it remain untested.
+The [tenant service](deployment.md) verifies the canonical host and forwarded HTTPS scheme on its isolated ingress. The optional PostgreSQL mode requires HTTPS at the request URL. The [two-process test](README.md#two-app-processes-and-a-postgresql-restart) checks this boundary separately.
 
 - On the canonical HTTPS origin, the browser sends `X-Anveio-Workspace: owner` on private requests. Writes require the matching `Origin`. `POST session` additionally authenticates with the existing owner bearer and sets a host-only, Secure, HttpOnly, SameSite=Strict cookie restricted to the Calendar API path. The token is excluded from URLs, JSON and browser storage.
 - `GET session` checks the browser session. `PUT session` records activity. The page renews the idle deadline on keyboard or pointer interaction, at most once every two minutes. Background availability polling leaves that deadline untouched. Sessions expire after 30 minutes of inactivity or eight hours total. Up to five browser sessions can coexist. Only session digests and deadlines are persisted. Rotation of the configured owner digest renders the old sessions unusable.
 - `DELETE session` revokes this session. Browser tabs listen for a sign-out and recheck access. Guest requests omit cookies and the organizer header. A signed-in organizer submitting a public form still gets the ordinary guest response.
 
-The shared mode needs the request URL to reflect the public HTTPS origin. A deployment behind a reverse proxy needs verification of this behavior, cookie scope and logging before any real use. No proxy, permission or credential change is included here. Session design references include [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [request origin and header checks](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) and [browser cookie attributes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie).
+The [deployment record](verification.md) separates live HTTPS checks from the synthetic browser run. Session design references include [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [request origin and header checks](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) and [browser cookie attributes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie).
 
 ### Schedules
 

@@ -148,6 +148,22 @@ try {
   );
   await start();
   assert.equal((await call(base + "health")).status, 200);
+  const description = base + "openapi.json";
+  const document = await call(description, "GET", { ...edge, "sec-fetch-site": "cross-site" });
+  assert.equal(document.status, 200);
+  assert.equal(document.headers["set-cookie"], undefined);
+  assert.doesNotMatch(document.body.toString(), /LocalPreview|127\.0\.0\.1|calendar-fixture/);
+  const spec = JSON.parse(document.body);
+  assert.deepEqual(
+    spec.servers.map((s) => s.url),
+    [root + base.slice(0, -1)],
+  );
+  assert.deepEqual(spec.paths["/invites"].post.security, [{ OwnerBearer: [] }]);
+  assert.equal(Object.values(spec.paths).flatMap(Object.values).length, 110);
+  assert.equal(
+    (await call(description, "GET", { ...edge, host: "untrusted.example.test" })).status,
+    403,
+  );
   assert.equal(statSync(join(tmp, "private")).mode & 0o077, 0);
   const login = { ...edge, ...owner, authorization: "Bearer " + sample, origin: root };
   for (const overrides of [
@@ -175,7 +191,11 @@ try {
   console.log(
     "Checked the storage probe, canonical origin and forwarded HTTPS. Preview headers confer no access.",
   );
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({
+    headless: true,
+    // Some browser-managed operations bypass Playwright route interception.
+    args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"],
+  });
   const hostPage = await page(1410, "America/Los_Angeles");
   const guest = await page(390, "America/New_York");
   const button = (pg, name) => pg.getByRole("button", { name, exact: true });
@@ -221,7 +241,24 @@ try {
   await expect(guest.getByRole("heading", { name: "You’re booked" })).toBeVisible();
   const list = await call(base + "bookings", "GET", signed);
   assert.equal(JSON.parse(list.body).data.length, 1);
+  const privateView = await call(description, "GET", signed);
+  assert.equal(privateView.status, 200);
+  assert.ok(
+    document.body.equals(privateView.body),
+    "The API contract must never include live data",
+  );
   assert.equal((await call(base + "i/" + link.split("/").pop(), "GET", edge)).status, 410);
+  await hostPage.goto(root + "/calendar/apps");
+  const openapi = hostPage.getByRole("link", { name: "Download OpenAPI 3.1" });
+  await expect(openapi).toHaveAttribute("href", description);
+  await expect(openapi).toHaveAttribute("download", "anveio-calendar-v2.json");
+  // Test actual downloads against the loopback listener in the connections
+  // flow. This origin exists only inside the page request interceptor.
+  const preview = await openapi.evaluate(async (link) => {
+    const response = await fetch(link.href, { credentials: "omit", redirect: "error" });
+    return response.text();
+  });
+  assert.ok(Buffer.from(preview).equals(document.body));
   await hostPage.reload();
   await button(hostPage, "Sign out").click();
   await expect(hostPage.getByLabel("Organizer access token")).toBeVisible();

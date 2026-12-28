@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect } from "@playwright/test";
 export async function connectionsFlow({ hostPage, guest, url, button, label, shot }) {
   const page = hostPage;
@@ -25,6 +26,18 @@ export async function connectionsFlow({ hostPage, guest, url, button, label, sho
       buffer: Buffer.from(file),
     });
   await page.goto(url + "/apps");
+  const api = page.getByRole("link", { name: "Download OpenAPI 3.1" });
+  await expect(api).toHaveAttribute("href", "/calendar/api/v2/openapi.json");
+  const spec = await page.request.get(url + "/api/v2/openapi.json");
+  expect(spec.status()).toBe(200);
+  const doc = await spec.json();
+  expect(doc.servers.map((s) => s.url)).toEqual([url + "/api/v2"]);
+  expect(JSON.stringify(doc)).not.toContain("OwnerBearer");
+  const download = page.waitForEvent("download");
+  await api.click();
+  const downloaded = await download;
+  expect(downloaded.suggestedFilename()).toBe("anveio-calendar-v2.json");
+  expect(JSON.parse(await readFile(await downloaded.path(), "utf8"))).toEqual(doc);
   await button(page, "Import .ics").click();
   await label(page, "Calendar name").fill("Work");
   await upload(content);
