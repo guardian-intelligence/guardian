@@ -92,6 +92,6 @@ The reports retain 552 incomplete checks in Chromium, 551 in WebKit and 555 in F
 ## Remaining limits
 
 - The live deployment has one writer and brief release interruptions. A retained volume survived replacement. Off-site restore, production capacity testing, load-related abuse controls and disaster recovery remain open.
-- Calendar file imports are snapshots. Optional Google adapters were exercised with simulated provider responses only. Automated external synchronization, invitation mail, reminders, conference creation, payments and outbound webhook delivery are outside the live installation.
+- Calendar file imports are snapshots. The personal tenant now has Google OAuth and automatic primary-calendar copies. Live checks use reads only. Google writes, retries, moves and cancellations use synthetic provider replies. Secondary-calendar adapters remain separate. No automated invitation mail, reminders or conference provisioning.
 - The hosted Cal.com organizer proposal and a real Cal.com acceptance were not exercised. The independent Anveio guest flow uses synthetic data for end-to-end tests. Production checks avoid real invitations and bookings.
 - [Product and API gaps](README.md#product-ledger) include differences in authentication, fields, identifiers and supported resources. The personal contract cannot serve as a drop-in client for Cal.com.

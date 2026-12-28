@@ -1,0 +1,127 @@
+#!/usr/local/bin/python3 -I
+"""Personal Anveio agent client. No browser, clipboard, dotenv or token arguments."""
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import hmac
+import http.client
+import json
+from pathlib import Path
+import re
+import ssl
+import subprocess
+import sys
+from urllib.parse import urlencode
+from uuid import UUID
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+HOST = "anveio.com"
+HOME = "https://" + HOST + "/calendar"
+BASE = "/calendar/api/v2/"
+ACTIONS = {
+    "describe": "Offline command reference. All output is JSON.",
+    "status": "Check server sync and Google availability access.",
+    "check": "Check one to three starts without reserving time.",
+    "invite": "Hold offered times in Anveio and return one private link. Sends no email.",
+    "book": "Confirm one meeting on an existing link for an authorized guest. Writes a booking.",
+    "bookings": "List the first page of upcoming bookings without guest details.",
+}
+
+
+def credential():
+    result = subprocess.run(
+        ["/usr/bin/security", "find-generic-password", "-s", HOST + "/calendar",
+         "-a", "organizer", "-w", str(Path.home() / "Library/Keychains/login.keychain-db")],
+        capture_output=True, timeout=15)
+    raw = result.stdout.strip()
+    if result.returncode or not re.fullmatch(rb"[A-Za-z0-9_-]{43}", raw):
+        raise SystemExit("Calendar organizer credential unavailable in login Keychain.")
+    return raw
+
+
+def request(path, body=None):
+    token = credential()
+    headers = {"Authorization": "Bearer " + token.decode("ascii"), "Origin": "https://" + HOST,
+               "Accept": "application/json", "User-Agent": "AnveioCalendar/1.0"}
+    payload = None
+    if body is not None:
+        payload = json.dumps(body, sort_keys=True).encode()
+        headers["Content-Type"] = "application/json"
+        # Exact retries share a private key, including after an interrupted process.
+        headers["Idempotency-Key"] = hmac.new(token, path.encode() + b"\0" + payload, hashlib.sha256).hexdigest()
+    conn = http.client.HTTPSConnection(HOST, timeout=25, context=ssl.create_default_context(cafile="/etc/ssl/cert.pem"))
+    try:
+        conn.request("POST" if payload else "GET", BASE + path, payload, headers)
+        res = conn.getresponse()
+        if res.status not in (200, 201):
+            raise SystemExit(f"Calendar HTTP {res.status}. Check availability and access before retrying.")
+        return json.loads(res.read())["data"]
+    finally:
+        conn.close()
+
+
+def instant(value):
+    if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d(?::00(?:\.000)?)?(?:Z|[+-]\d\d:\d\d)", value):
+        raise argparse.ArgumentTypeError("Use whole minutes with a UTC offset or Z.")
+    return datetime.fromisoformat(value).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:00.000Z")
+
+
+def summary(item):
+    return {key: item.get(key) for key in ("uid", "title", "start", "end", "status")}
+
+
+def main(args, call=request):
+    parser = argparse.ArgumentParser(description="Use describe for agent instructions. Keep meeting links private.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name, doc in ACTIONS.items():
+        cmd = commands.add_parser(name, help=doc, description=doc)
+        if name in ("check", "invite", "book"):
+            cmd.add_argument("starts", nargs=1 if name == "book" else "+", type=instant, metavar="START")
+            cmd.add_argument("--zone", default="America/Los_Angeles", help="IANA display zone, guest zone for book")
+        if name in ("check", "invite"):
+            cmd.add_argument("--minutes", type=int, default=30)
+        if name == "invite":
+            cmd.add_argument("--title", required=True)
+            cmd.add_argument("--location")
+        if name == "book":
+            cmd.add_argument("--id", required=True, type=UUID)
+            cmd.add_argument("--name", required=True)
+            cmd.add_argument("--email", required=True)
+    a = parser.parse_args(args)
+    if a.command == "describe":
+        return {"actions": ACTIONS, "openapi": HOME + "/api/v2/openapi.json",
+                "syntax": ["check START [START ...] [--minutes 30] [--zone America/Los_Angeles]",
+                           "invite START [START ...] --title TITLE [--location TEXT] [--minutes 30] [--zone ZONE]",
+                           "book START --id LINK_UUID --name NAME --email EMAIL [--zone GUEST_ZONE]"],
+                "start": "YYYY-MM-DDTHH:MMZ or YYYY-MM-DDTHH:MM±HH:MM. Use explicit offsets.",
+                "retry": "Repeat identical arguments within 24 hours for an interrupted write.",
+                "privacy": "Never send a link or confirm for another person without authorization."}
+    if a.command == "status":
+        return {"google": call("google/status"), "check": call("calendars/google/check")}
+    if a.command == "bookings":
+        return [summary(item) for item in call("bookings?status=upcoming")]
+    if len(set(a.starts)) != len(a.starts) or len(a.starts) > 3:
+        parser.error("Supply one to three distinct times.")
+    try:
+        ZoneInfo(a.zone)
+    except (ValueError, ZoneInfoNotFoundError):
+        parser.error("Use an IANA time zone.")
+    if a.command == "book":
+        result = call("bookings", {"eventTypeId": str(a.id), "start": a.starts[0],
+                                  "attendee": {"name": a.name, "email": a.email, "timeZone": a.zone}})
+        return [summary(x) for x in result] if isinstance(result, list) else summary(result)
+    params = {"lengthInMinutes": a.minutes, "timeZone": a.zone}
+    if a.command == "check":
+        return call("invites/availability?" + urlencode(dict(params, start=a.starts), doseq=True))
+    params.update(title=a.title, options=a.starts, holdOptions=True)
+    if a.location:
+        params["location"] = a.location
+    uid = str(UUID(call("invites", params)["id"]))
+    return {"id": uid, "link": HOME + "/i/" + uid, "sent": False}
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(main(sys.argv[1:])))
+    except (OSError, http.client.HTTPException, KeyError, ValueError, TypeError, subprocess.SubprocessError):
+        sys.exit("Calendar request incomplete. Verify before retrying with identical arguments.")

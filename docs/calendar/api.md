@@ -2,6 +2,20 @@
 
 The live base URL is `https://anveio.com/calendar/api/v2`. The version denotes an Anveio API with Cal-inspired resources. Its UUID identifiers, extension paths, authentication, supported fields, pagination, responses and errors differ from hosted Cal.com. No Cal.com token or connection is used. See the [operation inventory](cal-v2.tsv) and [validation schemas](../../src/anveio/web/src/calendar/model.ts).
 
+## Mac agent client
+
+Install the [client](../../tools/anveio-calendar/anveio-calendar) with `install -m 700 tools/anveio-calendar/anveio-calendar ~/.local/bin/anveio-calendar`. It uses the existing organizer entry in login Keychain and a fixed HTTPS origin. Run `anveio-calendar describe` for offline JSON instructions or `anveio-calendar status` for live provider checks. Keep results private.
+
+```sh
+anveio-calendar check 2030-01-07T10:00-08:00 2030-01-08T14:00-08:00
+anveio-calendar invite --title "Design review" 2030-01-07T10:00-08:00 2030-01-08T14:00-08:00
+anveio-calendar bookings
+```
+
+Replace sample times before use. Only the second example creates a real link and holds choices. Sharing requires separate authorization. Use `book --help` for a direct booking with a known link ID and an authorized guest. Identical writes reuse a private idempotency key for retries within 24 hours. Neither command sends email.
+
+The personal deployment adds operational endpoints outside the 110-operation contract. Browser GET `google/start` redirects to Google. GET `google/callback` completes the session. Organizer GET `google/status` returns connected and syncHealthy for the configured grant and last reconciliation. GET `calendars/google/check` exercises availability. See [server setup](deployment.md#personal-google-account). The optional shared-store adapters below are independent.
+
 ## Machine-readable contract
 
 Download the [live OpenAPI document](https://anveio.com/calendar/api/v2/openapi.json) from **Calendars → Calendar API** or request `GET /calendar/api/v2/openapi.json` without credentials. Its only server is Anveio. A preview at that path advertises its own loopback port and omits organizer bearer authentication. The [repository copy](anveio-v2.json) is the generator and contract-test fixture. Use an isolated preview for interactive experiments.

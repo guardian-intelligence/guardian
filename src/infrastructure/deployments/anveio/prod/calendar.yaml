@@ -67,6 +67,8 @@ spec:
           env:
             - name: ANVEIO_CALENDAR_INGRESS
               value: tenant-root
+            - name: ANVEIO_PERSONAL_GOOGLE_FILE
+              value: /var/run/calendar-google/grant.json
             - name: ANVEIO_CALENDAR_ZONE
               value: America/Los_Angeles
             - name: ANVEIO_CALENDAR_SQLITE_FILE
@@ -97,6 +99,9 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/calendar
+            - name: google
+              mountPath: /var/run/calendar-google
+              readOnly: true
             - name: verifier
               mountPath: /var/run/calendar
               readOnly: true
@@ -104,6 +109,10 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: anveio-calendar-data
+        - name: google
+          secret:
+            secretName: anveio-calendar-google
+            defaultMode: 288 # 0440
         - name: verifier
           configMap:
             name: anveio-calendar-owner
@@ -127,7 +136,7 @@ spec:
       port: 80
       targetPort: http
 ---
-# tenant-root is on the host network. Calendar has no provider or mail access.
+# tenant-root is on the host network. Calendar needs DNS and Google HTTPS.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -143,8 +152,24 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
-  egressDeny:
-    - toEntities: [all]
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+    # As for blackbox-exporter, DNS proxy policies are unavailable here.
+    # Only public TLS. The app fixes Google hosts and rejects redirects.
+    - toEntities: [world]
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress

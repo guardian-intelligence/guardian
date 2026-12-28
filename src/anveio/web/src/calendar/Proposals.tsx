@@ -1,6 +1,7 @@
+import { useLocation } from "@tanstack/react-router";
 import { useOwner24HourTime } from "./ownerClock";
 import { useGuestClock } from "./visitorTime";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarCheck, Clock3, RefreshCw } from "lucide-react";
 import { absolute, api, manage, useData, useTask } from "./client";
 import { embeddedPath } from "./embedding";
@@ -214,7 +215,10 @@ function Review({
 
 export function Proposals(props: Props) {
   const { proposals } = props.data;
-  const [id, select] = useState(() => new URLSearchParams(location.search).get("proposal") ?? "");
+  const search = useLocation({ select: (l) => l.searchStr });
+  const proposal = new URLSearchParams(search).get("proposal") ?? "";
+  const [id, select] = useState(proposal);
+  useEffect(() => select(proposal), [proposal]);
   const current = proposals.find((p) => p.id === id);
   const detail = useData<ProposalReview>(
     current ? "proposals/" + current.id : "",

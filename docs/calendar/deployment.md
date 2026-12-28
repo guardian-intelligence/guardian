@@ -6,11 +6,21 @@ This deployment serves one company organizer. The organizer chooses one to three
 
 ## Where to sign in
 
-Use the **Organizer access token** field on [anveio.com/calendar](https://anveio.com/calendar). The secret is held separately from this repository. It belongs only to Calendar. Enter it only at the canonical HTTPS site and never in a guest form or URL. The organizer can sign out from the sidebar. Sessions last up to eight hours, with a 30-minute inactivity timeout.
+Choose **Sign in with Google** and select the authorized account. A fallback **Organizer access token** is available on [anveio.com/calendar](https://anveio.com/calendar). The secret is held separately from this repository. It belongs only to Calendar. Enter it only at the canonical HTTPS site and never in a guest form or URL. The organizer can sign out from the sidebar. Sessions last up to eight hours, with a 30-minute inactivity timeout.
 
 The starting profile uses the company name, Pacific time and a 30-minute duration. Check the display name and time zone before sharing. The organizer can change their details in Settings or adjust an invitation. Keep the guest link private. The link grants the ability to claim a time. Keep receipt links private too.
 
-The organizer must share links and communicate changes. The service has no mail transport, external calendar grant or automatic conference creation. **Calendars → Import .ics** reads a snapshot of busy times. Refresh the import when that outside calendar changes. Anveio reservations protect times in this workspace only.
+The organizer must share links and communicate changes. The service has no mail transport or automatic conference creation. **Calendars → Import .ics** reads a snapshot of busy times. Refresh the import when that outside calendar changes. Anveio reservations protect times in this workspace only.
+
+## Personal Google account
+
+One Web application client in the personal Google Cloud project uses the exact redirect URI `https://anveio.com/calendar/api/v2/google/callback`. Enable Calendar API. Use the [web server flow](https://developers.google.com/identity/protocols/oauth2/web-server) with external audience, production publishing status and personal use. Google may show an unverified app warning. See the [privacy page](https://anveio.com/calendar/privacy).
+
+Interactive sign-in requests only `openid email`. A browser-bound, single-use PKCE transaction expires in ten minutes and also expires on restart. The Google userinfo subject and verified address must match the offline grant. Browser sign-out leaves server scheduling active.
+
+The separate offline grant adds [calendar.freebusy and calendar.events.owned](https://developers.google.com/workspace/calendar/api/auth). The latter permits writes across owned calendars. The code addresses only primary. OpenBao stores a single JSON string property `grant` with client, secret, subject, email and refresh fields. External Secrets mounts it read-only at `ANVEIO_PERSONAL_GOOGLE_FILE`. Keep values and callback query strings private. After revocation obtain fresh offline consent for the same organizer, update the protected value, wait for External Secrets and roll the single writer through GitOps. Never put the grant in a build environment.
+
+Free/busy reads use short-lived caching for browsing. Booking writes require fresh checks and fail closed if Google is unreachable. The remote calendar can change between check and acceptance. An overlapping move may conflict with the old Google copy. The server checks accepted bookings every 20 seconds, including future bookings after restart. The adjacent .google journal records pending work and acknowledged versions. Preserve it with the database. A deterministic ID and private marker allow safe recovery after a lost create reply. Conditional changes refuse attendee lists, recurrence and unrelated events. Avoid editing copies in Google. Changes there do not flow back into bookings. The copy contains title, location and times. Unaccepted options stay in Anveio. No attendee list or guest receipt goes to Google.
 
 ## Which path does what
 
@@ -28,7 +38,7 @@ The organizer must share links and communicate changes. The service has no mail 
 
 The [Calendar manifest](../../src/infrastructure/deployments/anveio/prod/calendar.yaml) uses the same digest as [Anveio web](../../src/infrastructure/deployments/anveio/prod/deck.yaml). The dedicated ingress handles `/calendar` and its descendants. The rest of the site continues to serve assets at `/deck/assets`. The legacy `/cal` contact-card redirect is separate.
 
-- Cloudflare origin-pull authentication and the host-network ingress sit in front of Calendar. The service checks the canonical host and forwarded HTTPS scheme. Only the dedicated tenant mode permits this termination arrangement. Its network policy denies outbound connections.
+- Cloudflare origin-pull authentication and the host-network ingress sit in front of Calendar. The service checks the canonical host and forwarded HTTPS scheme. Only the dedicated tenant mode permits this termination arrangement. Its network policy allows cluster DNS and public TCP 443. The server limits provider requests to fixed Google endpoints and rejects redirects. The network policy itself does not restrict hostnames.
 - The verifier in the generated ConfigMap is a SHA-256 digest of a randomly generated 256-bit token. It is safe to publish only for high-entropy random input. Never use a human password or a password digest. A verifier change rolls the pod and invalidates prior browser sessions. Token rotation requires separate authorization.
 - The [session handler](../../src/anveio/web/src/calendar/ownerSession.server.ts) restricts the host-only browser cookie to the API path. Guest requests omit the organizer marker. The local preview header cannot grant access. Missing or mixed storage or authentication settings fail closed.
 - Calendar pages use private, non-cacheable responses, no referrer, and a separate script nonce on each render. The edge receives [no-transform](https://developers.cloudflare.com/web-analytics/get-started/) so analytics code stays off private paths. [Frame restrictions](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors) prevent embedding the organizer. Guest booking embeds remain supported. Origin ingress access logs are disabled for the Calendar path. Treat edge logs, database contents, exports, screenshots, receipts and backups as sensitive.
