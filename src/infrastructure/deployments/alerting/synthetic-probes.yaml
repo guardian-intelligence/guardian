@@ -121,6 +121,32 @@ spec:
         probe_namespace: tenant-guardian-prod
         guardian_surface: anveio-deck
 ---
+# The single Calendar writer only admits the host-network ingress. Check
+# the store through the public edge. Kubelet checks the same path directly.
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMProbe
+metadata:
+  name: anveio-calendar-prod-edge
+  namespace: tenant-root
+  labels:
+    app.kubernetes.io/part-of: guardian
+    guardian.dev/component: alerting
+spec:
+  jobName: probe/anveio-calendar/prod/edge
+  interval: 15s
+  module: http_2xx
+  vmProberSpec:
+    url: blackbox-exporter.tenant-root.svc:9115
+    path: /probe
+  targets:
+    staticConfig:
+      targets:
+        - https://anveio.com/calendar/api/v2/health
+      labels:
+        probe_class: edge
+        probe_namespace: tenant-guardian-prod
+        guardian_surface: anveio-calendar
+---
 # Detection over the probe series, independent of any pending promotion.
 # Routes through the proven VMRule -> vmalert -> Alertmanager -> Alerta ->
 # relay -> ntfy pipeline.
@@ -156,7 +182,7 @@ spec:
               service passes, the problem is between the user and the
               ingress (DNS, Cloudflare, LB, origin ingress).
         - alert: ProbeAbsent
-          # 11 targets x 15s: total silence means the exporter, vmagent, or
+          # Total silence means the exporter, vmagent, or
           # the scrape path broke — not that traffic is slow.
           expr: absent(probe_success)
           for: 10m

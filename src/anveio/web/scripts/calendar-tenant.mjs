@@ -179,7 +179,8 @@ try {
   const hostPage = await page(1410, "America/Los_Angeles");
   const guest = await page(390, "America/New_York");
   const button = (pg, name) => pg.getByRole("button", { name, exact: true });
-  await hostPage.goto(root + "/calendar");
+  const loginPage = await hostPage.goto(root + "/calendar");
+  assert.match(loginPage.headers()["content-security-policy"], /frame-ancestors 'none'/);
   await hostPage.getByLabel("Organizer access token").fill(sample);
   await button(hostPage, "Sign in").click();
   await hostPage.getByLabel("Meeting title", { exact: true }).fill("Ingress check");
@@ -200,7 +201,11 @@ try {
   const markdown = await call(new URL(link).pathname + ".md", "GET", edge);
   assert.equal(markdown.status, 200);
   assert.match(markdown.body.toString(), /Ingress check/);
-  await guest.goto(link);
+  assert.equal(markdown.headers["content-security-policy"], "default-src 'none'; sandbox");
+  const offer = await guest.goto(link);
+  assert.match(offer.headers()["cache-control"], /no-transform/);
+  assert.match(offer.headers()["content-security-policy"], /script-src 'self' 'nonce-/);
+  assert.doesNotMatch(offer.headers()["content-security-policy"], /frame-ancestors 'none'/);
   await expect(guest.locator(".av-slot")).toHaveCount(3);
   await guest.locator(".av-slot").nth(1).click();
   await guest.getByLabel("Your name *", { exact: true }).fill("Guest");

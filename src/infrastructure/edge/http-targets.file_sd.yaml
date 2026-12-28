@@ -1,4 +1,10 @@
 - targets:
+    - https://anveio.com/calendar/api/v2/health
+  labels:
+    guardian_surface: anveio-calendar
+    guardian_stage: prod
+    guardian_expected_statuses: "200"
+- targets:
     - https://anveio.com/deck
   labels:
     guardian_surface: anveio-deck

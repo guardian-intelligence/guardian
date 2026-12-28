@@ -5,7 +5,7 @@ import { secureCalendarOrigin } from "./ownerSession.server";
 import { publicLink } from "./publicLink.server";
 
 const shared = {
-  "cache-control": "private, no-store",
+  "cache-control": "private, no-store, no-transform",
   "referrer-policy": "no-referrer",
   "x-robots-tag": "noindex, nofollow, noarchive",
   "x-content-type-options": "nosniff",

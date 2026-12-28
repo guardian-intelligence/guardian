@@ -38,6 +38,7 @@ try {
       await new Promise((r) => setTimeout(r, 100));
     }
   }
+  const nonces = new Set();
   for (const [path, method = "GET", expected = 200] of [
     ["/healthz"],
     ["/livez"],
@@ -45,8 +46,10 @@ try {
     ["/deck", "GET", 308],
     ["/design"],
     ["/calendar"],
+    ["/calendar"],
     ["/calendar/new"],
     ["/calendar/booking"],
+    ["/calendar/p/example/meeting"],
     ["/calendar/i/00000000-0000-4000-8000-000000000000?name=Privacy-fixture"],
     ["/calendar/embed.js"],
     ["/calendar/api/v2/workspace", "GET", 503],
@@ -80,7 +83,22 @@ try {
           ? ["Geist-Variable", "InstrumentSerif-Italic", "NotoSerifDisplay-ExtraCondensedSemiBold"]
           : ["Geist-Variable"],
       );
-      if (path !== "/design") assert.match(body, /Loading calendar…/);
+      if (path !== "/design") {
+        assert.match(body, /Loading calendar…/);
+        assert.match(r.headers.get("cache-control"), /no-transform/);
+        const policy = r.headers.get("content-security-policy");
+        assert.match(policy, /connect-src 'self';/);
+        const nonce = /script-src 'self' 'nonce-([\w+/]{32})';/.exec(policy)?.[1];
+        assert.ok(nonce && !nonces.has(nonce), "Expected a fresh Calendar script nonce");
+        nonces.add(nonce);
+        const scripts = Array.from(body.matchAll(/<script\b[^>]*>/gi));
+        assert.ok(
+          scripts.length > 0 && scripts.every(([tag]) => tag.includes('nonce="' + nonce + '"')),
+        );
+        if (path === "/calendar" || path === "/calendar/new")
+          assert.match(policy, /frame-ancestors 'none'/);
+        else assert.doesNotMatch(policy, /frame-ancestors 'none'/);
+      }
     }
     if (path.startsWith("/calendar")) {
       assert.match(r.headers.get("cache-control"), /private/);

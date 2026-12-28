@@ -32,7 +32,8 @@ const unlisted = { headers: { "x-robots-tag": "noindex, nofollow, noarchive" } }
 const calendarPages = {
   headers: {
     ...unlisted.headers,
-    "cache-control": "private, no-store",
+    // Keep the edge from injecting analytics into sign-in or private links.
+    "cache-control": "private, no-store, no-transform",
     "referrer-policy": "no-referrer",
     "x-content-type-options": "nosniff",
   },

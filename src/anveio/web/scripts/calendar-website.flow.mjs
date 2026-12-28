@@ -57,6 +57,15 @@ export async function websiteFlow({ hostPage, url, button, label, shot }) {
   const bugs = [];
   try {
     await other.route("**/*", (route) => {
+      if (
+        new URL(route.request().url()).pathname.startsWith("/calendar/api/") &&
+        route
+          .request()
+          .frame()
+          .url()
+          .startsWith(url + "/bookings")
+      )
+        bugs.push("Framed organizer requested data");
       if (![origin, host].includes(new URL(route.request().url()).origin)) {
         bugs.push("External request");
         return route.abort();
@@ -70,9 +79,11 @@ export async function websiteFlow({ hostPage, url, button, label, shot }) {
     const inline = page.frameLocator('[data-display="inline"] iframe');
     await expect(inline.locator(".av-slot").first()).toBeVisible({ timeout: 15000 });
     await expect(inline.locator(".av-calendar")).toHaveAttribute("data-appearance", "light");
-    await expect(page.frameLocator("#forbidden").getByRole("alert")).toContainText(
-      "Open this page directly",
-    );
+    // The browser now rejects the organizer frame before any app code runs.
+    const forbidden = await other.request.get(url + "/bookings?embed=1");
+    expect(forbidden.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+    await expect(page.locator("#forbidden")).toHaveCount(1);
+    await expect(page.frameLocator("#forbidden").locator(".av-calendar")).toHaveCount(0);
     await expect(page.locator("iframe[title=Studio]")).toHaveCount(1);
     await expect
       .poll(() => page.locator("iframe[title=Studio]").evaluate((el) => el.style.height))
