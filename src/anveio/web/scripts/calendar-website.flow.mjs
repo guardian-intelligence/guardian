@@ -111,6 +111,13 @@ export async function websiteFlow({ hostPage, url, button, label, shot }) {
     await button(page, "Close calendar").click();
     await button(page, "Book in corner").click();
     await expect(popup.locator(".av-slot").first()).toBeVisible();
+    // Finish the negative framing test before inspecting the real example.
+    // WebKit keeps a blank browser error document at the rejected URL.
+    const observed = await page.evaluate(() => window.messages);
+    expect(observed).toContain("guest-frame-mounted");
+    expect(observed).not.toContain("organizer-frame-mounted");
+    expect(bugs).toEqual([]);
+    await page.locator("#forbidden").evaluate((frame) => frame.remove());
     await shot(page, "embed-example");
     await button(page, "Close calendar").click();
     await page.evaluate((url) => {

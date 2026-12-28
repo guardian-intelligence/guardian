@@ -1,5 +1,14 @@
 import { expect } from "@playwright/test";
-export async function proposalFlow({ url, button, label, shot, hostPage, guest, other }) {
+export async function proposalFlow({
+  url,
+  button,
+  label,
+  shot,
+  hostPage,
+  guest,
+  other,
+  expectGuestTools,
+}) {
   const page = hostPage;
   // Compare the same three slots in two different browser zones. Avoid
   // today's partial business hours and the other flows' earlier bookings.
@@ -23,6 +32,7 @@ export async function proposalFlow({ url, button, label, shot, hostPage, guest, 
     const slots = visitor.locator(".av-slot");
     await expect(slots.first()).toBeVisible({ timeout: 25000 });
     if (visitor === guest) {
+      await expectGuestTools();
       const response = await guest.evaluate(async () =>
         window.readCalendarTool("get_event_details"),
       );

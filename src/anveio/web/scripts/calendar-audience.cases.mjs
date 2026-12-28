@@ -72,12 +72,15 @@ export default function audienceCases({ ok, post, call, first, next, person, set
       expect(JSON.stringify(await ok("e/" + event.slug))).not.toContain(body.hostNote);
       expect((await call(drafts + "/phone", "POST", { contactId: person.id })).status).toBe(422);
       const link = await post(drafts + "/phone", { contactId: phone.id });
-      expect(link).toMatchObject({
+      // Check the whole public response. A random UUID can contain "555".
+      expect(link).toStrictEqual({
+        invitationId: expect.stringMatching(
+          /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+        ),
         channel: "LINK",
         status: "DRAFT",
         inviteUrl: "http://127.0.0.1:4268/calendar/e/paper-room",
       });
-      expect(JSON.stringify(link)).not.toContain("555");
       expect(
         (await post(drafts + "/phone", { contactId: phone.id, channel: "SMS" })).invitationId,
       ).toBe(link.invitationId);

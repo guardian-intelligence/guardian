@@ -1,5 +1,13 @@
 import { expect } from "@playwright/test";
-export async function assistantFlow({ hostPage, guest, url, button, label, visit }) {
+export async function assistantFlow({
+  hostPage,
+  guest,
+  url,
+  button,
+  label,
+  visit,
+  expectGuestTools,
+}) {
   const headers = { "x-anveio-workspace": "local" },
     api = url + "/api/v2/";
   const post = async (path, data) => {
@@ -38,6 +46,7 @@ export async function assistantFlow({ hostPage, guest, url, button, label, visit
   guest.on("request", count);
   await guest.goto(link);
   await expect(guest.locator(".av-slot").first()).toBeVisible();
+  await expectGuestTools();
   const contract = await guest.evaluate(() =>
     [...window.calendarTestTools.values()].map((t) => ({
       name: t.name,

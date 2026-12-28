@@ -63,7 +63,7 @@ export default function discoverCases({
       expect(matches.listings[0].bookingUrl).toContain(
         "/calendar/p/anveio/piano-lesson?via=discover",
       );
-      expect(JSON.stringify(matches)).not.toContain("98122");
+      expect(JSON.stringify(matches)).not.toMatch(/"postalCode"|\b98122\b/);
       const saved = "!discover/favorites";
       expect((await call(saved.slice(1))).status).toBe(401);
       await ok(saved + "/" + listed.id, "PUT", {});

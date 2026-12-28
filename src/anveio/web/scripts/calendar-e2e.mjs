@@ -149,9 +149,8 @@ const shot = async (page, name) => {
   );
   if (audit) {
     await audit.inspect(page, name);
-    // The parent audit can't inspect a cross-origin embed. Limit child
-    // checks to the calendar server started by this test, including the
-    // blocked organizer route and the closed popup beside the inline one.
+    // The parent audit cannot inspect a cross-origin embed. Check every
+    // Calendar frame, including the closed popup beside the inline one.
     for (const [index, frame] of page.mainFrame().childFrames().entries()) {
       if (frame.url().startsWith(url + "/"))
         await audit.inspect(frame, name + "-frame-" + (index + 1));
@@ -257,7 +256,18 @@ try {
       return JSON.parse(result.content[0].text);
     };
   });
+  // The picker can paint before its effect registers the browser tools.
+  // Wait for discovery, never retry a selection or another tool execution.
+  const expectGuestTools = () =>
+    expect
+      .poll(() =>
+        guest.evaluate(() =>
+          [...window.calendarTestTools.keys()].sort((a, b) => a.localeCompare(b)),
+        ),
+      )
+      .toEqual(["get_event_details", "list_available_times", "select_time"]);
   const fixtures = {
+    expectGuestTools,
     visit,
     output,
     hostPage,
@@ -422,6 +432,7 @@ try {
     await expect(other.locator(".av-slot")).toHaveCount(3);
     await shot(other, "invite");
     await shot(guest, "phone");
+    await expectGuestTools();
     const webTools = await guest.evaluate(async () => {
       const tools = window.calendarTestTools;
       const info = await window.readCalendarTool("get_event_details");

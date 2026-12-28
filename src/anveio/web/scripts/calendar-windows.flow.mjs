@@ -1,7 +1,7 @@
 import { expect as browserExpect } from "@playwright/test";
 // Wait for both steps of the 366-day query and the full dense grid to paint.
 const expect = browserExpect.configure({ timeout: 20000 });
-export async function windowsFlow({ guest, hostPage, url, button, label, shot }) {
+export async function windowsFlow({ guest, hostPage, url, button, label, shot, expectGuestTools }) {
   const headers = { "x-anveio-workspace": "local" };
   const path = url + "/api/v2/event-types";
   const make = await hostPage.request.post(path, {
@@ -33,6 +33,7 @@ export async function windowsFlow({ guest, hostPage, url, button, label, shot })
   expect(requests).toHaveLength(2);
   expect(requests[0].get("format")).toEqual("days");
   expect(requests[1].get("displayFrom")).toBe(first);
+  await expectGuestTools();
   const list = await guest.evaluate(
     async (date) => window.readCalendarTool("list_available_times", { date }),
     another,

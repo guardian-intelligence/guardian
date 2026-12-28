@@ -1,5 +1,14 @@
 import { expect } from "@playwright/test";
-export async function comparisonFlow({ hostPage, guest, url, button, label, shot, visit }) {
+export async function comparisonFlow({
+  hostPage,
+  guest,
+  url,
+  button,
+  label,
+  shot,
+  visit,
+  expectGuestTools,
+}) {
   const api = url + "/api/v2/";
   const headers = { "x-anveio-workspace": "local" };
   async function post(path, data) {
@@ -75,6 +84,7 @@ export async function comparisonFlow({ hostPage, guest, url, button, label, shot
   try {
     await guest.goto(address + "?timeZone=America%2FNew_York");
     await expect(guest.locator(".av-slot")).toHaveCount(3);
+    await expectGuestTools();
     const before = await tools();
     await check(guest).click();
     await choose(guest, Buffer.alloc(2 * 1024 * 1024 + 1));
@@ -87,7 +97,7 @@ export async function comparisonFlow({ hostPage, guest, url, button, label, shot
     await compare(guest, file);
     await expect(conflicts(guest)).toHaveCount(1);
     await expect(guest.locator(".av-slot").first()).toContainText("Busy");
-    await expect.poll(() => guest.evaluate(() => window.calendarTestTools.size)).toBe(3);
+    await expectGuestTools();
     const after = await tools();
     expect(after).toEqual(before);
     expect(edits).toHaveLength(0);
