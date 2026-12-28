@@ -1,3 +1,7 @@
+# Anveio Calendar
+
+Run `vp run @guardian/anveio-web#calendar` from the workspace root for a loopback-only preview of `/calendar`. See [Anveio Calendar](../../../docs/calendar/README.md) for local use, tested scope, API coverage and release gaps.
+
 # Anveio deck
 
 In production, `/deck` redirects permanently to the homepage. The Vite dev

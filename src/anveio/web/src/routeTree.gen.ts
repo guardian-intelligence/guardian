@@ -15,9 +15,12 @@ import { Route as DeckRouteImport } from './routes/deck'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as LivezRouteImport } from './routes/livez'
+import { Route as CalendarIndexRouteImport } from './routes/calendar/index'
+import { Route as CalendarSplatRouteImport } from './routes/calendar/$'
 import { Route as ContactOpRouteImport } from './routes/contact.$op'
 import { Route as UploadIndexRouteImport } from './routes/upload/index'
 import { Route as UploadApiOpRouteImport } from './routes/upload/api.$op'
+import { Route as CalendarApiV2SplatRouteImport } from './routes/calendar/api.v2.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -50,6 +53,16 @@ const LivezRoute = LivezRouteImport.update({
   path: '/livez',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarIndexRoute = CalendarIndexRouteImport.update({
+  id: '/calendar/',
+  path: '/calendar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarSplatRoute = CalendarSplatRouteImport.update({
+  id: '/calendar/$',
+  path: '/calendar/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactOpRoute = ContactOpRouteImport.update({
   id: '/contact/$op',
   path: '/contact/$op',
@@ -65,6 +78,11 @@ const UploadApiOpRoute = UploadApiOpRouteImport.update({
   path: '/upload/api/$op',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalendarApiV2SplatRoute = CalendarApiV2SplatRouteImport.update({
+  id: '/calendar/api/v2/$',
+  path: '/calendar/api/v2/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -73,9 +91,12 @@ export interface FileRoutesByFullPath {
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
+  '/calendar/$': typeof CalendarSplatRoute
   '/contact/$op': typeof ContactOpRoute
+  '/calendar/': typeof CalendarIndexRoute
   '/upload/': typeof UploadIndexRoute
   '/upload/api/$op': typeof UploadApiOpRoute
+  '/calendar/api/v2/$': typeof CalendarApiV2SplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -84,9 +105,12 @@ export interface FileRoutesByTo {
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
+  '/calendar/$': typeof CalendarSplatRoute
   '/contact/$op': typeof ContactOpRoute
+  '/calendar': typeof CalendarIndexRoute
   '/upload': typeof UploadIndexRoute
   '/upload/api/$op': typeof UploadApiOpRoute
+  '/calendar/api/v2/$': typeof CalendarApiV2SplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -96,9 +120,12 @@ export interface FileRoutesById {
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
+  '/calendar/$': typeof CalendarSplatRoute
   '/contact/$op': typeof ContactOpRoute
+  '/calendar/': typeof CalendarIndexRoute
   '/upload/': typeof UploadIndexRoute
   '/upload/api/$op': typeof UploadApiOpRoute
+  '/calendar/api/v2/$': typeof CalendarApiV2SplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -109,9 +136,12 @@ export interface FileRouteTypes {
     | '/design'
     | '/healthz'
     | '/livez'
+    | '/calendar/$'
     | '/contact/$op'
+    | '/calendar/'
     | '/upload/'
     | '/upload/api/$op'
+    | '/calendar/api/v2/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -120,9 +150,12 @@ export interface FileRouteTypes {
     | '/design'
     | '/healthz'
     | '/livez'
+    | '/calendar/$'
     | '/contact/$op'
+    | '/calendar'
     | '/upload'
     | '/upload/api/$op'
+    | '/calendar/api/v2/$'
   id:
     | '__root__'
     | '/'
@@ -131,9 +164,12 @@ export interface FileRouteTypes {
     | '/design'
     | '/healthz'
     | '/livez'
+    | '/calendar/$'
     | '/contact/$op'
+    | '/calendar/'
     | '/upload/'
     | '/upload/api/$op'
+    | '/calendar/api/v2/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -143,9 +179,12 @@ export interface RootRouteChildren {
   DesignRoute: typeof DesignRoute
   HealthzRoute: typeof HealthzRoute
   LivezRoute: typeof LivezRoute
+  CalendarSplatRoute: typeof CalendarSplatRoute
   ContactOpRoute: typeof ContactOpRoute
+  CalendarIndexRoute: typeof CalendarIndexRoute
   UploadIndexRoute: typeof UploadIndexRoute
   UploadApiOpRoute: typeof UploadApiOpRoute
+  CalendarApiV2SplatRoute: typeof CalendarApiV2SplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +231,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LivezRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendar/': {
+      id: '/calendar/'
+      path: '/calendar'
+      fullPath: '/calendar/'
+      preLoaderRoute: typeof CalendarIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar/$': {
+      id: '/calendar/$'
+      path: '/calendar/$'
+      fullPath: '/calendar/$'
+      preLoaderRoute: typeof CalendarSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact/$op': {
       id: '/contact/$op'
       path: '/contact/$op'
@@ -213,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UploadApiOpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calendar/api/v2/$': {
+      id: '/calendar/api/v2/$'
+      path: '/calendar/api/v2/$'
+      fullPath: '/calendar/api/v2/$'
+      preLoaderRoute: typeof CalendarApiV2SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -223,9 +283,12 @@ const rootRouteChildren: RootRouteChildren = {
   DesignRoute: DesignRoute,
   HealthzRoute: HealthzRoute,
   LivezRoute: LivezRoute,
+  CalendarSplatRoute: CalendarSplatRoute,
   ContactOpRoute: ContactOpRoute,
+  CalendarIndexRoute: CalendarIndexRoute,
   UploadIndexRoute: UploadIndexRoute,
   UploadApiOpRoute: UploadApiOpRoute,
+  CalendarApiV2SplatRoute: CalendarApiV2SplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

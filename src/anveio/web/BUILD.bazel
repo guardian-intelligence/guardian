@@ -1,7 +1,7 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load")
 load("@npm//:defs.bzl", "npm_link_all_packages")
 
-# The Anveio investor deck, served at anveio.com/deck.
+# The Anveio site serves the deck and personal calendar.
 npm_link_all_packages()
 
 filegroup(
@@ -32,6 +32,7 @@ genrule(
         "//:vp_linux_binding",
         "//:vp_node",
         "//:workspace_sources",
+        "//docs:calendar_test_inputs",
         # tsc type-checks @guardian/brand's sources in place, which needs its
         # own node_modules reachable by walk-up (see //src/privatecut/web).
         "//src/shared/ts/brand:node_modules",
@@ -55,7 +56,7 @@ export CI=true
 # node_modules stays under pnpm's control and only declared inputs are seen.
 work="$$(mktemp -d)"
 trap 'rm -rf "$$work"' EXIT
-for f in $(locations //:workspace_sources); do
+for f in $(locations //:workspace_sources) $(locations //docs:calendar_test_inputs); do
   mkdir -p "$$work/$$(dirname "$$f")"
   cp "$$f" "$$work/$$f"
 done
@@ -70,7 +71,7 @@ cd "$$work/src/anveio/web"
 # package.json's build gate (typecheck, test, build), with tsc at its
 # Bazel-resolved path rather than `vp exec tsc` (see //src/privatecut/web).
 "$$node" "$$tsc" -p tsconfig.json
-"$$node" "$$vp" test run
+CALENDAR_COVERAGE=check "$$node" "$$vp" test run
 "$$node" "$$vp" build
 test -s .output/server/index.mjs
 # Nitro's output carries the only nondeterminism in the image: nitro.json
@@ -143,7 +144,7 @@ fi
 oci_image(
     name = "image",
     annotations = {
-        "org.opencontainers.image.description": "Anveio investor deck (anveio.com/deck)",
+        "org.opencontainers.image.description": "Anveio web and personal calendar (anveio.com/calendar)",
         "org.opencontainers.image.source": "https://github.com/guardian-intelligence/guardian",
         "org.opencontainers.image.title": "guardian-anveio-web",
     },

@@ -46,15 +46,28 @@ catalog:
   "@types/node": ^26.6.12
   "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
+  "@valibot/to-json-schema": 1.8.1
   "@vitejs/plugin-react": ^6.3.1
+  ajv: 8.20.0
+  ajv-formats: 3.0.1
+  axe-core: 4.14.1
   d3-scale: 4.0.3
   d3-shape: 3.2.1
   fflate: 0.8.4
+  ical.js: 2.2.1
+  image-size: 2.4.0
+  "@cf-wasm/photon": 0.4.2
   lucide-react: 1.94.0
   marked: 18.4.2
   mediabunny: 1.66.8
   nitro: 3.0.261211-rc
   opentype.js: 2.0.2
+  prosemirror-commands: 1.7.3
+  prosemirror-history: 1.5.3
+  prosemirror-keymap: 1.2.3
+  prosemirror-model: 1.26.0
+  prosemirror-state: 1.4.4
+  prosemirror-view: 1.45.0
   # react and react-dom must be the exact same version — TanStack Start's SSR
   # runtime asserts equality at boot, so a split bump crashloops the server.
   react: 19.3.1
@@ -73,6 +86,7 @@ catalog:
   web-vitals: 6.2.3
   playwright: 1.66.1
   postgres: 4.3.0
+  qr: 0.7.2
 
 catalogMode: prefer
 dangerouslyAllowAllBuilds: false

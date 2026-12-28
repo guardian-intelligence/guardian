@@ -27,6 +27,17 @@ const stripRouteManifestPaths = {
 // Keep local deck previews, deck assets and the design editor unlisted.
 const unlisted = { headers: { "x-robots-tag": "noindex, nofollow, noarchive" } } as const;
 
+// The browser can start fetching styles before it parses the referrer meta
+// tag. Cover all shells, including unknown and expired invitation URLs.
+const calendarPages = {
+  headers: {
+    ...unlisted.headers,
+    "cache-control": "private, no-store",
+    "referrer-policy": "no-referrer",
+    "x-content-type-options": "nosniff",
+  },
+} as const;
+
 // The built chunks stay under /deck/assets, which reaches this app under any
 // anveio.com ingress. The home page is served at / with its media in
 // public/home; the contact card (anveio-cal) lives at /agent.
@@ -126,6 +137,28 @@ export default defineConfig(({ command, mode }) => ({
       experimental: { attachDebugInfo: "none" },
     },
   },
+  // Keep route splitting from turning shared calendar icons into individual
+  // requests. Include the icon factory to avoid a cycle with shared UI code.
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                {
+                  name: "calendar-icons",
+                  test: /\/lucide-react\/dist\/esm\//,
+                  minShareCount: 2,
+                  includeDependenciesRecursively: false,
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
   server: {
     host: "127.0.0.1",
     port: 4254,
@@ -150,6 +183,8 @@ export default defineConfig(({ command, mode }) => ({
               "/deck": command === "build" ? { redirect: { to: "/", status: 308 } } : unlisted,
               "/deck/**": unlisted,
               "/design": unlisted,
+              "/calendar": calendarPages,
+              "/calendar/**": calendarPages,
             },
           }),
         ],

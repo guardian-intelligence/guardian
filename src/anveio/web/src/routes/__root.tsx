@@ -3,7 +3,7 @@ import "~/styles/app.css";
 
 export const Route = createRootRoute({
   component: RootComponent,
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
@@ -11,11 +11,11 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/deck/favicon.svg" },
-      ...[
-        "Geist-Variable",
-        "InstrumentSerif-Italic",
-        "NotoSerifDisplay-ExtraCondensedSemiBold",
-      ].map((font) => ({
+      // The calendar uses Geist without the deck's two display faces.
+      ...(matches.some(({ routeId }) => routeId.startsWith("/calendar/"))
+        ? ["Geist-Variable"]
+        : ["Geist-Variable", "InstrumentSerif-Italic", "NotoSerifDisplay-ExtraCondensedSemiBold"]
+      ).map((font) => ({
         rel: "preload",
         href: `/deck/fonts/${font}.woff2`,
         as: "font",

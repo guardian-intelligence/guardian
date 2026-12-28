@@ -101,7 +101,8 @@ export default {
       {
         // anveio.com/upload renders in the browser only (ssr: false): its
         // link, queue and receipts all live on the uploader's phone.
-        files: ["src/anveio/web/src/upload/**"],
+        // Calendar is also client-rendered. Its form and zone follow the visitor.
+        files: ["src/anveio/web/src/upload/**", "src/anveio/web/src/calendar/**"],
         rules: {
           "no-restricted-globals": "off",
           "no-restricted-imports": "off",
@@ -111,6 +112,7 @@ export default {
   },
   test: {
     include: [
+      "src/anveio/web/scripts/calendar.test.mjs",
       "src/anveio/web/**/*.test.ts",
       "src/anveio/web/**/*.test.tsx",
       "src/chunkies/testkit/ts/**/*.test.ts",

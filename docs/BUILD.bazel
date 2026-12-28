@@ -4,6 +4,16 @@ filegroup(
     visibility = ["//src/infrastructure/tests:__pkg__"],
 )
 
+filegroup(
+    name = "calendar_test_inputs",
+    srcs = [
+        "calendar/anveio-v2.json",
+        "calendar/cal-personal.tsv",
+        "calendar/cal-v2.tsv",
+    ],
+    visibility = ["//src/anveio/web:__pkg__"],
+)
+
 exports_files([
     "TRIBAL_KNOWLEDGE.md",
     "github-apps.md",

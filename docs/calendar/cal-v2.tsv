@@ -1,0 +1,492 @@
+group	method	cal_path	local_counterpart
+Allowlists	GET	/v2/allowlists	gap
+Allowlists	GET	/v2/allowlists/{service}	gap
+Api Keys	POST	/v2/api-keys/refresh	gap
+Bookings - Email Verification	GET	/v2/bookings/verification/email/check	gap
+Bookings - Email Verification	POST	/v2/bookings/verification/email/send-code	gap
+Bookings - Email Verification	POST	/v2/bookings/verification/email/verify-code	gap
+Bookings / Attendees	GET	/v2/bookings/{bookingUid}/attendees	partial-tested
+Bookings / Attendees	GET	/v2/bookings/{bookingUid}/attendees/{attendeeId}	partial-tested
+Bookings / Attendees	POST	/v2/bookings/{bookingUid}/attendees	partial-tested
+Bookings / Guests	POST	/v2/bookings/{bookingUid}/guests	partial-tested
+Bookings / Routing Trace	GET	/v2/bookings/{bookingUid}/routing-trace	partial-tested
+Bookings	GET	/v2/bookings	partial-tested
+Bookings	GET	/v2/bookings/{bookingUid}	partial-tested
+Bookings	GET	/v2/bookings/{bookingUid}/availability-overrides	partial-tested
+Bookings	GET	/v2/bookings/{bookingUid}/calendar-links	partial-tested
+Bookings	GET	/v2/bookings/{bookingUid}/conferencing-sessions	gap
+Bookings	GET	/v2/bookings/{bookingUid}/reassignment-options	partial-tested
+Bookings	GET	/v2/bookings/{bookingUid}/recordings	gap
+Bookings	GET	/v2/bookings/{bookingUid}/references	partial-tested
+Bookings	GET	/v2/bookings/{bookingUid}/transcripts	gap
+Bookings	GET	/v2/bookings/by-seat/{seatUid}	partial-tested
+Bookings	PATCH	/v2/bookings/{bookingUid}/location	partial-tested
+Bookings	POST	/v2/bookings	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/cancel	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/confirm	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/decline	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/mark-absent	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/reassign	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/reassign/{userId}	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/request-reschedule	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/reschedule	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/seats/confirm	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/seats/decline	partial-tested
+Bookings	POST	/v2/bookings/{bookingUid}/video-tokens	gap
+Bookings	POST	/v2/bookings/force/{hostUserId}	partial-tested
+Bookings	POST	/v2/bookings/force/{hostUserId}/{bookingUid}/reschedule	partial-tested
+Bookings	POST	/v2/bookings/with-host/{hostUserId}	partial-tested
+Bookings	POST	/v2/bookings/with-host/{hostUserId}/{bookingUid}/reschedule	partial-tested
+Cal Unified Calendars	GET	/v2/calendars/{calendar}/event/{eventUid}	partial-tested
+Cal Unified Calendars	PATCH	/v2/calendars/{calendar}/events/{eventUid}	partial-tested
+Calendars	GET	/v2/calendars	partial-tested
+Calendars	GET	/v2/calendars/{calendar}/check	partial-tested
+Calendars	GET	/v2/calendars/{calendar}/connect	gap
+Calendars	GET	/v2/calendars/{calendar}/save	gap
+Calendars	GET	/v2/calendars/busy-times	partial-tested
+Calendars	GET	/v2/calendars/ics-feed/check	partial-tested
+Calendars	POST	/v2/calendars/{calendar}/credentials	gap
+Calendars	POST	/v2/calendars/{calendar}/disconnect	partial-tested
+Calendars	POST	/v2/calendars/ics-feed/save	partial-tested
+Conferencing	DELETE	/v2/conferencing/{app}/disconnect	gap
+Conferencing	GET	/v2/conferencing	gap
+Conferencing	GET	/v2/conferencing/{app}/oauth/auth-url	gap
+Conferencing	GET	/v2/conferencing/{app}/oauth/callback	gap
+Conferencing	GET	/v2/conferencing/default	gap
+Conferencing	POST	/v2/conferencing/{app}/connect	gap
+Conferencing	POST	/v2/conferencing/{app}/default	gap
+Contacts	DELETE	/v2/contacts/{id}	partial-tested
+Contacts	DELETE	/v2/contacts/{id}/tags/{tagId}	partial-tested
+Contacts	GET	/v2/contacts	partial-tested
+Contacts	GET	/v2/contacts/{id}/history	partial-tested
+Contacts	GET	/v2/contacts/{id}/note	partial-tested
+Contacts	GET	/v2/contacts/recently-met	partial-tested
+Contacts	GET	/v2/contacts/suggestions	partial-tested
+Contacts	GET	/v2/contacts/tags	partial-tested
+Contacts	PATCH	/v2/contacts/{id}	partial-tested
+Contacts	POST	/v2/contacts	partial-tested
+Contacts	POST	/v2/contacts/{id}/tags	partial-tested
+Contacts	POST	/v2/contacts/suggestions/dismissals	partial-tested
+Contacts	POST	/v2/contacts/tags	partial-tested
+Credits	GET	/v2/credits/available	gap
+Credits	POST	/v2/credits/charge	gap
+Deprecated: Platform / Managed Users	DELETE	/v2/oauth-clients/{clientId}/users/{userId}	gap
+Deprecated: Platform / Managed Users	GET	/v2/oauth-clients/{clientId}/users	gap
+Deprecated: Platform / Managed Users	GET	/v2/oauth-clients/{clientId}/users/{userId}	gap
+Deprecated: Platform / Managed Users	PATCH	/v2/oauth-clients/{clientId}/users/{userId}	gap
+Deprecated: Platform / Managed Users	POST	/v2/oauth-clients/{clientId}/users	gap
+Deprecated: Platform / Managed Users	POST	/v2/oauth-clients/{clientId}/users/{userId}/force-refresh	gap
+Deprecated: Platform / Managed Users	POST	/v2/oauth/{clientId}/refresh	gap
+Deprecated: Platform / Webhooks	DELETE	/v2/oauth-clients/{clientId}/webhooks	gap
+Deprecated: Platform / Webhooks	DELETE	/v2/oauth-clients/{clientId}/webhooks/{webhookId}	gap
+Deprecated: Platform / Webhooks	GET	/v2/oauth-clients/{clientId}/webhooks	gap
+Deprecated: Platform / Webhooks	GET	/v2/oauth-clients/{clientId}/webhooks/{webhookId}	gap
+Deprecated: Platform / Webhooks	PATCH	/v2/oauth-clients/{clientId}/webhooks/{webhookId}	gap
+Deprecated: Platform / Webhooks	POST	/v2/oauth-clients/{clientId}/webhooks	gap
+Deprecated: Platform OAuth Clients	DELETE	/v2/oauth-clients/{clientId}	gap
+Deprecated: Platform OAuth Clients	GET	/v2/oauth-clients	gap
+Deprecated: Platform OAuth Clients	GET	/v2/oauth-clients/{clientId}	gap
+Deprecated: Platform OAuth Clients	PATCH	/v2/oauth-clients/{clientId}	gap
+Deprecated: Platform OAuth Clients	POST	/v2/oauth-clients	gap
+Destination Calendars	PUT	/v2/destination-calendars	partial-tested
+Discover	GET	/v2/discover/favorites	partial-tested
+Discover	GET	/v2/discover/listings	partial-tested
+Discover	GET	/v2/discover/listings/search	partial-tested
+Discover	POST	/v2/discover/booking-jobs	gap
+Discover	POST	/v2/discover/business-calls	gap
+Discover	POST	/v2/discover/service-requests	partial-tested
+Event Type Sequences	GET	/v2/event-type-sequences/{uid}	partial-tested
+Event Type Sequences	GET	/v2/event-type-sequences/{uid}/slots	partial-tested
+Event Type Sequences	POST	/v2/event-type-sequences/{uid}/bookings	partial-tested
+Event Types / Webhooks	DELETE	/v2/event-types/{eventTypeId}/webhooks	partial-tested
+Event Types / Webhooks	DELETE	/v2/event-types/{eventTypeId}/webhooks/{webhookId}	partial-tested
+Event Types / Webhooks	GET	/v2/event-types/{eventTypeId}/webhooks	partial-tested
+Event Types / Webhooks	GET	/v2/event-types/{eventTypeId}/webhooks/{webhookId}	partial-tested
+Event Types / Webhooks	PATCH	/v2/event-types/{eventTypeId}/webhooks/{webhookId}	partial-tested
+Event Types / Webhooks	POST	/v2/event-types/{eventTypeId}/webhooks	partial-tested
+Event Types Private Links	DELETE	/v2/event-types/{eventTypeId}/private-links/{linkId}	partial-tested
+Event Types Private Links	GET	/v2/event-types/{eventTypeId}/private-links	partial-tested
+Event Types Private Links	PATCH	/v2/event-types/{eventTypeId}/private-links/{linkId}	partial-tested
+Event Types Private Links	POST	/v2/event-types/{eventTypeId}/private-links	partial-tested
+Event Types	DELETE	/v2/event-types/{eventTypeId}	partial-tested
+Event Types	DELETE	/v2/event-types/{eventTypeId}/booking-fields/{slug}	partial-tested
+Event Types	GET	/v2/event-types	partial-tested
+Event Types	GET	/v2/event-types/{eventTypeId}	partial-tested
+Event Types	GET	/v2/event-types/{eventTypeId}/booking-fields	partial-tested
+Event Types	GET	/v2/event-types/{eventTypeId}/calendar-invites	partial-tested
+Event Types	GET	/v2/event-types/{eventTypeId}/crm-sync-errors	gap
+Event Types	GET	/v2/event-types/{eventTypeId}/history	partial-tested
+Event Types	GET	/v2/event-types/{eventTypeId}/scheduling-config	partial-tested
+Event Types	PATCH	/v2/event-types/{eventTypeId}	partial-tested
+Event Types	PATCH	/v2/event-types/{eventTypeId}/booking-fields	partial-tested
+Event Types	PATCH	/v2/event-types/{eventTypeId}/calendar-invites	partial-tested
+Event Types	POST	/v2/event-types	partial-tested
+Event Types	POST	/v2/event-types/{eventTypeId}/booking-fields	partial-tested
+Event Types	PUT	/v2/event-types/{eventTypeId}/booking-fields	partial-tested
+Events	DELETE	/v2/events/{uuid}	partial-tested
+Events	DELETE	/v2/events/{uuid}/co-hosts/{coHostId}	partial-tested
+Events	DELETE	/v2/events/{uuid}/cover-image	partial-tested
+Events	DELETE	/v2/events/{uuid}/locations/{locationId}	partial-tested
+Events	DELETE	/v2/events/{uuid}/registrations/{registrationId}/check-in	partial-tested
+Events	DELETE	/v2/events/{uuid}/sessions/{sessionId}	partial-tested
+Events	GET	/v2/events	partial-tested
+Events	GET	/v2/events/{eventUuid}/history	partial-tested
+Events	GET	/v2/events/{uuid}	partial-tested
+Events	GET	/v2/events/{uuid}/bookings	partial-tested
+Events	GET	/v2/events/{uuid}/co-hosts	partial-tested
+Events	GET	/v2/events/{uuid}/coordinates	partial-tested
+Events	GET	/v2/events/{uuid}/host-candidates	partial-tested
+Events	GET	/v2/events/{uuid}/locations	partial-tested
+Events	GET	/v2/events/{uuid}/messages	partial-tested
+Events	GET	/v2/events/{uuid}/registrations/counts	partial-tested
+Events	GET	/v2/events/{uuid}/sessions	partial-tested
+Events	GET	/v2/events/{uuid}/sessions/{sessionId}	partial-tested
+Events	PATCH	/v2/events/{uuid}	partial-tested
+Events	PATCH	/v2/events/{uuid}/co-hosts/order	partial-tested
+Events	PATCH	/v2/events/{uuid}/coordinates	partial-tested
+Events	PATCH	/v2/events/{uuid}/locations/{locationId}	partial-tested
+Events	PATCH	/v2/events/{uuid}/sessions/{sessionId}	partial-tested
+Events	POST	/v2/events	partial-tested
+Events	POST	/v2/events/{uuid}/cancel	partial-tested
+Events	POST	/v2/events/{uuid}/check-ins	partial-tested
+Events	POST	/v2/events/{uuid}/co-hosts	partial-tested
+Events	POST	/v2/events/{uuid}/cover-image	partial-tested
+Events	POST	/v2/events/{uuid}/invitations	partial-tested
+Events	POST	/v2/events/{uuid}/invitations/phone	partial-tested
+Events	POST	/v2/events/{uuid}/locations	partial-tested
+Events	POST	/v2/events/{uuid}/messages	partial-tested
+Events	POST	/v2/events/{uuid}/messages/{messageId}/cancel	partial-tested
+Events	POST	/v2/events/{uuid}/person-avatar	partial-tested
+Events	POST	/v2/events/{uuid}/publish	partial-tested
+Events	POST	/v2/events/{uuid}/registrations/{registrationId}/approve	partial-tested
+Events	POST	/v2/events/{uuid}/registrations/{registrationId}/check-in	partial-tested
+Events	POST	/v2/events/{uuid}/registrations/{registrationId}/decline	partial-tested
+Events	POST	/v2/events/{uuid}/registrations/approve-all	partial-tested
+Events	POST	/v2/events/{uuid}/sessions	partial-tested
+Events	POST	/v2/events/{uuid}/sessions/{sessionId}/cancel	partial-tested
+Feedback	POST	/v2/feedback	gap
+Insights	POST	/v2/insights/booking-limits/usage	partial-tested
+Insights	POST	/v2/insights/bookings/average-duration	partial-tested
+Insights	POST	/v2/insights/bookings/event-trends	partial-tested
+Insights	POST	/v2/insights/bookings/kpi-stats	partial-tested
+Insights	POST	/v2/insights/bookings/members	partial-tested
+Insights	POST	/v2/insights/routings/failed-bookings-by-field	partial-tested
+Insights	POST	/v2/insights/routings/form-field-options	partial-tested
+Insights	POST	/v2/insights/routings/form-response-headers	partial-tested
+Insights	POST	/v2/insights/routings/form-responses	partial-tested
+Insights	POST	/v2/insights/routings/forms-by-status	partial-tested
+Insights	POST	/v2/insights/routings/routed-to-per-period	partial-tested
+Links	DELETE	/v2/links/{linkUid}	partial-tested
+Links	GET	/v2/links/{linkUid}	partial-tested
+Managed Orgs	DELETE	/v2/organizations/{orgId}/organizations/{managedOrganizationId}	gap
+Managed Orgs	GET	/v2/organizations/{orgId}/organizations	gap
+Managed Orgs	GET	/v2/organizations/{orgId}/organizations/{managedOrganizationId}	gap
+Managed Orgs	PATCH	/v2/organizations/{orgId}/organizations/{managedOrganizationId}	gap
+Managed Orgs	POST	/v2/organizations/{orgId}/organizations	gap
+Me	DELETE	/v2/me/booking-limits	partial-tested
+Me	GET	/v2/me	partial-tested
+Me	GET	/v2/me/booking-limits	partial-tested
+Me	GET	/v2/me/onboarding	partial-tested
+Me	PATCH	/v2/me	partial-tested
+Me	PATCH	/v2/me/booking-limits	partial-tested
+Me	PATCH	/v2/me/onboarding	partial-tested
+Notifications	DELETE	/v2/notifications/subscriptions/app-push	gap
+Notifications	DELETE	/v2/notifications/subscriptions/imessage	gap
+Notifications	DELETE	/v2/notifications/subscriptions/slack	gap
+Notifications	DELETE	/v2/notifications/subscriptions/telegram	gap
+Notifications	GET	/v2/notifications/agent-channels	gap
+Notifications	PATCH	/v2/notifications/agent-channels/{channel}	gap
+Notifications	POST	/v2/notifications/subscriptions/app-push	gap
+Notifications	POST	/v2/notifications/subscriptions/imessage/link-intents	gap
+Notifications	POST	/v2/notifications/subscriptions/slack/link-intents	gap
+Notifications	POST	/v2/notifications/subscriptions/telegram/link-intents	gap
+OAuth2	GET	/v2/auth/oauth2/clients/{clientId}	gap
+OAuth2	POST	/v2/auth/oauth2/token	gap
+Organization Event Types	DELETE	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}	gap
+Organization Event Types	DELETE	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/booking-fields/{slug}	gap
+Organization Event Types	GET	/v2/organizations/{orgId}/teams/{teamId}/event-types	gap
+Organization Event Types	GET	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}	gap
+Organization Event Types	GET	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/booking-fields	gap
+Organization Event Types	GET	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/calendar-invites	gap
+Organization Event Types	GET	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/hosts/location-options	gap
+Organization Event Types	GET	/v2/organizations/{orgId}/teams/event-types	gap
+Organization Event Types	PATCH	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}	gap
+Organization Event Types	PATCH	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/booking-fields	gap
+Organization Event Types	PATCH	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/calendar-invites	gap
+Organization Event Types	POST	/v2/organizations/{orgId}/teams/{teamId}/event-types	gap
+Organization Event Types	POST	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/booking-fields	gap
+Organization Event Types	POST	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/create-phone-call	gap
+Organization Event Types	POST	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/duplicate	gap
+Organization Event Types	PUT	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/booking-fields	gap
+Organization Team Verified Resources	GET	/v2/organizations/{orgId}/teams/{teamId}/verified-resources/emails	gap
+Organization Team Verified Resources	GET	/v2/organizations/{orgId}/teams/{teamId}/verified-resources/emails/{id}	gap
+Organization Team Verified Resources	GET	/v2/organizations/{orgId}/teams/{teamId}/verified-resources/phones	gap
+Organization Team Verified Resources	GET	/v2/organizations/{orgId}/teams/{teamId}/verified-resources/phones/{id}	gap
+Organization Team Verified Resources	POST	/v2/organizations/{orgId}/teams/{teamId}/verified-resources/emails/verification-code/request	gap
+Organization Team Verified Resources	POST	/v2/organizations/{orgId}/teams/{teamId}/verified-resources/emails/verification-code/verify	gap
+Organization Team Verified Resources	POST	/v2/organizations/{orgId}/teams/{teamId}/verified-resources/phones/verification-code/request	gap
+Organization Team Verified Resources	POST	/v2/organizations/{orgId}/teams/{teamId}/verified-resources/phones/verification-code/verify	gap
+Organizations	GET	/v2/organizations/{orgId}/video-embed-origins	gap
+Organizations	PATCH	/v2/organizations/{orgId}/video-embed-origins	gap
+Orgs / Attributes / Options	DELETE	/v2/organizations/{orgId}/attributes/{attributeId}/options/{optionId}	gap
+Orgs / Attributes / Options	DELETE	/v2/organizations/{orgId}/attributes/options/{userId}/{attributeOptionId}	gap
+Orgs / Attributes / Options	GET	/v2/organizations/{orgId}/attributes/{attributeId}/options	gap
+Orgs / Attributes / Options	GET	/v2/organizations/{orgId}/attributes/{attributeId}/options/assigned	gap
+Orgs / Attributes / Options	GET	/v2/organizations/{orgId}/attributes/assignments/{userId}/history	gap
+Orgs / Attributes / Options	GET	/v2/organizations/{orgId}/attributes/options/{userId}	gap
+Orgs / Attributes / Options	GET	/v2/organizations/{orgId}/attributes/slugs/{attributeSlug}/options/assigned	gap
+Orgs / Attributes / Options	PATCH	/v2/organizations/{orgId}/attributes/{attributeId}/options/{optionId}	gap
+Orgs / Attributes / Options	PATCH	/v2/organizations/{orgId}/attributes/options/{userId}/{attributeOptionId}	gap
+Orgs / Attributes / Options	POST	/v2/organizations/{orgId}/attributes/{attributeId}/options	gap
+Orgs / Attributes / Options	POST	/v2/organizations/{orgId}/attributes/options/{userId}	gap
+Orgs / Attributes / Sync History	GET	/v2/organizations/{orgId}/attributes/sync-history	gap
+Orgs / Attributes / Sync History	GET	/v2/organizations/{orgId}/attributes/sync-history/user/{userId}	gap
+Orgs / Attributes	DELETE	/v2/organizations/{orgId}/attributes/{attributeId}	gap
+Orgs / Attributes	GET	/v2/organizations/{orgId}/attributes	gap
+Orgs / Attributes	GET	/v2/organizations/{orgId}/attributes/{attributeId}	gap
+Orgs / Attributes	PATCH	/v2/organizations/{orgId}/attributes/{attributeId}	gap
+Orgs / Attributes	POST	/v2/organizations/{orgId}/attributes	gap
+Orgs / Bookings	GET	/v2/organizations/{orgId}/bookings	gap
+Orgs / Bookings	POST	/v2/organizations/{orgId}/bookings/block	gap
+Orgs / Bookings	POST	/v2/organizations/{orgId}/bookings/report	gap
+Orgs / Calendar Invites	GET	/v2/organizations/{orgId}/calendar-invites	partial-tested
+Orgs / Calendar Invites	PATCH	/v2/organizations/{orgId}/calendar-invites	partial-tested
+Orgs / Delegation Credentials	DELETE	/v2/organizations/{orgId}/delegation-credentials/{credentialId}	gap
+Orgs / Delegation Credentials	GET	/v2/organizations/{orgId}/delegation-credentials	gap
+Orgs / Delegation Credentials	GET	/v2/organizations/{orgId}/delegation-credentials/{credentialId}	gap
+Orgs / Delegation Credentials	PATCH	/v2/organizations/{orgId}/delegation-credentials/{credentialId}	gap
+Orgs / Delegation Credentials	POST	/v2/organizations/{orgId}/delegation-credentials	gap
+Orgs / Delegation Credentials	POST	/v2/organizations/{orgId}/delegation-credentials/{credentialId}/reset-rotation	gap
+Orgs / Delegation Credentials	POST	/v2/organizations/{orgId}/delegation-credentials/{credentialId}/verify	gap
+Orgs / Memberships	DELETE	/v2/organizations/{orgId}/memberships/{membershipId}	gap
+Orgs / Memberships	GET	/v2/organizations/{orgId}/memberships	gap
+Orgs / Memberships	GET	/v2/organizations/{orgId}/memberships/{membershipId}	gap
+Orgs / Memberships	PATCH	/v2/organizations/{orgId}/memberships/{membershipId}	gap
+Orgs / Memberships	POST	/v2/organizations/{orgId}/memberships	gap
+Orgs / OAuth Delegations	DELETE	/v2/organizations/{orgId}/oauth-delegations/{delegationId}	gap
+Orgs / OAuth Delegations	GET	/v2/organizations/{orgId}/oauth-delegations	gap
+Orgs / OAuth Delegations	POST	/v2/organizations/{orgId}/oauth-delegations	gap
+Orgs / Roles / Permissions	DELETE	/v2/organizations/{orgId}/roles/{roleId}/permissions	gap
+Orgs / Roles / Permissions	DELETE	/v2/organizations/{orgId}/roles/{roleId}/permissions/{permission}	gap
+Orgs / Roles / Permissions	GET	/v2/organizations/{orgId}/roles/{roleId}/permissions	gap
+Orgs / Roles / Permissions	POST	/v2/organizations/{orgId}/roles/{roleId}/permissions	gap
+Orgs / Roles / Permissions	PUT	/v2/organizations/{orgId}/roles/{roleId}/permissions	gap
+Orgs / Roles	DELETE	/v2/organizations/{orgId}/roles/{roleId}	gap
+Orgs / Roles	GET	/v2/organizations/{orgId}/roles	gap
+Orgs / Roles	GET	/v2/organizations/{orgId}/roles/{roleId}	gap
+Orgs / Roles	PATCH	/v2/organizations/{orgId}/roles/{roleId}	gap
+Orgs / Roles	POST	/v2/organizations/{orgId}/roles	gap
+Orgs / Routing forms	GET	/v2/organizations/{orgId}/routing-forms	gap
+Orgs / Routing forms	GET	/v2/organizations/{orgId}/routing-forms/{routingFormId}/responses	gap
+Orgs / Routing forms	PATCH	/v2/organizations/{orgId}/routing-forms/{routingFormId}/responses/{responseId}	gap
+Orgs / Routing forms	POST	/v2/organizations/{orgId}/routing-forms/{routingFormId}/responses	gap
+Orgs / Schedules	GET	/v2/organizations/{orgId}/schedules	gap
+Orgs / Secondary Domains	DELETE	/v2/organizations/{orgId}/secondary-domains/{domainId}	gap
+Orgs / Secondary Domains	GET	/v2/organizations/{orgId}/secondary-domains	gap
+Orgs / Secondary Domains	GET	/v2/organizations/{orgId}/secondary-domains/{domainId}	gap
+Orgs / Secondary Domains	POST	/v2/organizations/{orgId}/secondary-domains	gap
+Orgs / Secondary Domains	POST	/v2/organizations/{orgId}/secondary-domains/{domainId}/verify	gap
+Orgs / Teams / Bookings	GET	/v2/organizations/{orgId}/teams/{teamId}/bookings	gap
+Orgs / Teams / Bookings	GET	/v2/organizations/{orgId}/teams/{teamId}/bookings/{bookingUid}/references	partial-tested
+Orgs / Teams / Conferencing	DELETE	/v2/organizations/{orgId}/conferencing/{app}/disconnect	gap
+Orgs / Teams / Conferencing	DELETE	/v2/organizations/{orgId}/teams/{teamId}/conferencing/{app}/disconnect	gap
+Orgs / Teams / Conferencing	GET	/v2/organizations/{orgId}/conferencing	gap
+Orgs / Teams / Conferencing	GET	/v2/organizations/{orgId}/conferencing/{app}/oauth/auth-url	gap
+Orgs / Teams / Conferencing	GET	/v2/organizations/{orgId}/conferencing/{app}/oauth/callback	gap
+Orgs / Teams / Conferencing	GET	/v2/organizations/{orgId}/teams/{teamId}/conferencing	gap
+Orgs / Teams / Conferencing	GET	/v2/organizations/{orgId}/teams/{teamId}/conferencing/{app}/oauth/auth-url	gap
+Orgs / Teams / Conferencing	GET	/v2/organizations/{orgId}/teams/{teamId}/conferencing/{app}/oauth/callback	gap
+Orgs / Teams / Conferencing	GET	/v2/organizations/{orgId}/teams/{teamId}/conferencing/default	gap
+Orgs / Teams / Conferencing	POST	/v2/organizations/{orgId}/teams/{teamId}/conferencing/{app}/connect	gap
+Orgs / Teams / Conferencing	POST	/v2/organizations/{orgId}/teams/{teamId}/conferencing/{app}/default	gap
+Orgs / Teams / Event Type Sequences	DELETE	/v2/organizations/{orgId}/teams/{teamId}/event-type-sequences/{uid}	partial-tested
+Orgs / Teams / Event Type Sequences	GET	/v2/organizations/{orgId}/teams/{teamId}/event-type-sequences	partial-tested
+Orgs / Teams / Event Type Sequences	GET	/v2/organizations/{orgId}/teams/{teamId}/event-type-sequences/{uid}	partial-tested
+Orgs / Teams / Event Type Sequences	PATCH	/v2/organizations/{orgId}/teams/{teamId}/event-type-sequences/{uid}	partial-tested
+Orgs / Teams / Event Type Sequences	POST	/v2/organizations/{orgId}/teams/{teamId}/event-type-sequences	partial-tested
+Orgs / Teams / Event Types / Private Links	DELETE	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/private-links/{linkId}	partial-tested
+Orgs / Teams / Event Types / Private Links	GET	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/private-links	partial-tested
+Orgs / Teams / Event Types / Private Links	PATCH	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/private-links/{linkId}	partial-tested
+Orgs / Teams / Event Types / Private Links	POST	/v2/organizations/{orgId}/teams/{teamId}/event-types/{eventTypeId}/private-links	partial-tested
+Orgs / Teams / Invite	POST	/v2/organizations/{orgId}/teams/{teamId}/invite	gap
+Orgs / Teams / Memberships	DELETE	/v2/organizations/{orgId}/teams/{teamId}/memberships/{membershipId}	gap
+Orgs / Teams / Memberships	GET	/v2/organizations/{orgId}/teams/{teamId}/memberships	gap
+Orgs / Teams / Memberships	GET	/v2/organizations/{orgId}/teams/{teamId}/memberships/{membershipId}	gap
+Orgs / Teams / Memberships	PATCH	/v2/organizations/{orgId}/teams/{teamId}/memberships/{membershipId}	gap
+Orgs / Teams / Memberships	POST	/v2/organizations/{orgId}/teams/{teamId}/memberships	gap
+Orgs / Teams / Roles / Permissions	DELETE	/v2/organizations/{orgId}/teams/{teamId}/roles/{roleId}/permissions	gap
+Orgs / Teams / Roles / Permissions	DELETE	/v2/organizations/{orgId}/teams/{teamId}/roles/{roleId}/permissions/{permission}	gap
+Orgs / Teams / Roles / Permissions	GET	/v2/organizations/{orgId}/teams/{teamId}/roles/{roleId}/permissions	gap
+Orgs / Teams / Roles / Permissions	POST	/v2/organizations/{orgId}/teams/{teamId}/roles/{roleId}/permissions	gap
+Orgs / Teams / Roles / Permissions	PUT	/v2/organizations/{orgId}/teams/{teamId}/roles/{roleId}/permissions	gap
+Orgs / Teams / Roles	DELETE	/v2/organizations/{orgId}/teams/{teamId}/roles/{roleId}	gap
+Orgs / Teams / Roles	GET	/v2/organizations/{orgId}/teams/{teamId}/roles	gap
+Orgs / Teams / Roles	GET	/v2/organizations/{orgId}/teams/{teamId}/roles/{roleId}	gap
+Orgs / Teams / Roles	PATCH	/v2/organizations/{orgId}/teams/{teamId}/roles/{roleId}	gap
+Orgs / Teams / Roles	POST	/v2/organizations/{orgId}/teams/{teamId}/roles	gap
+Orgs / Teams / Routing forms / Responses	GET	/v2/organizations/{orgId}/teams/{teamId}/routing-forms/{routingFormId}/responses	gap
+Orgs / Teams / Routing forms / Responses	PATCH	/v2/organizations/{orgId}/teams/{teamId}/routing-forms/{routingFormId}/responses/{responseId}	gap
+Orgs / Teams / Routing forms / Responses	POST	/v2/organizations/{orgId}/teams/{teamId}/routing-forms/{routingFormId}/responses	gap
+Orgs / Teams / Routing forms	GET	/v2/organizations/{orgId}/teams/{teamId}/routing-forms	gap
+Orgs / Teams / Routing forms	GET	/v2/organizations/{orgId}/teams/{teamId}/routing-forms/{routingFormId}	gap
+Orgs / Teams / Routing forms	GET	/v2/organizations/{orgId}/teams/{teamId}/routing-forms/{routingFormId}/history	gap
+Orgs / Teams / Routing forms	PATCH	/v2/organizations/{orgId}/teams/{teamId}/routing-forms/{routingFormId}/fields	gap
+Orgs / Teams / Routing forms	PATCH	/v2/organizations/{orgId}/teams/{teamId}/routing-forms/{routingFormId}/routes	gap
+Orgs / Teams / Routing forms	POST	/v2/organizations/{orgId}/teams/{teamId}/routing-forms	gap
+Orgs / Teams / Schedules	GET	/v2/organizations/{orgId}/teams/{teamId}/schedules	partial-tested
+Orgs / Teams / Stripe	GET	/v2/organizations/{orgId}/teams/{teamId}/stripe/check	gap
+Orgs / Teams / Stripe	GET	/v2/organizations/{orgId}/teams/{teamId}/stripe/connect	gap
+Orgs / Teams / Stripe	GET	/v2/organizations/{orgId}/teams/{teamId}/stripe/save	gap
+Orgs / Teams / Users / Schedules	GET	/v2/organizations/{orgId}/teams/{teamId}/users/{userId}/schedules	partial-tested
+Orgs / Teams / Workflows	DELETE	/v2/organizations/{orgId}/teams/{teamId}/workflows/{workflowId}	gap
+Orgs / Teams / Workflows	DELETE	/v2/organizations/{orgId}/teams/{teamId}/workflows/{workflowId}/routing-form	gap
+Orgs / Teams / Workflows	GET	/v2/organizations/{orgId}/teams/{teamId}/workflows	gap
+Orgs / Teams / Workflows	GET	/v2/organizations/{orgId}/teams/{teamId}/workflows/{workflowId}	gap
+Orgs / Teams / Workflows	GET	/v2/organizations/{orgId}/teams/{teamId}/workflows/{workflowId}/condition-fields	gap
+Orgs / Teams / Workflows	GET	/v2/organizations/{orgId}/teams/{teamId}/workflows/{workflowId}/routing-form	gap
+Orgs / Teams / Workflows	GET	/v2/organizations/{orgId}/teams/{teamId}/workflows/routing-form	gap
+Orgs / Teams / Workflows	PATCH	/v2/organizations/{orgId}/teams/{teamId}/workflows/{workflowId}	gap
+Orgs / Teams / Workflows	PATCH	/v2/organizations/{orgId}/teams/{teamId}/workflows/{workflowId}/routing-form	gap
+Orgs / Teams / Workflows	POST	/v2/organizations/{orgId}/teams/{teamId}/workflows	gap
+Orgs / Teams / Workflows	POST	/v2/organizations/{orgId}/teams/{teamId}/workflows/routing-form	gap
+Orgs / Teams	DELETE	/v2/organizations/{orgId}/teams/{teamId}	partial-tested
+Orgs / Teams	GET	/v2/organizations/{orgId}/teams	partial-tested
+Orgs / Teams	GET	/v2/organizations/{orgId}/teams/{teamId}	partial-tested
+Orgs / Teams	GET	/v2/organizations/{orgId}/teams/me	partial-tested
+Orgs / Teams	PATCH	/v2/organizations/{orgId}/teams/{teamId}	partial-tested
+Orgs / Teams	POST	/v2/organizations/{orgId}/teams	partial-tested
+Orgs / Users / Bookings	GET	/v2/organizations/{orgId}/users/{userId}/bookings	gap
+Orgs / Users / Conferencing	GET	/v2/organizations/{orgId}/users/{userId}/conferencing	gap
+Orgs / Users / Conferencing	POST	/v2/organizations/{orgId}/users/{userId}/conferencing/default	gap
+Orgs / Users / OOO	DELETE	/v2/organizations/{orgId}/users/{userId}/ooo/{oooId}	gap
+Orgs / Users / OOO	GET	/v2/organizations/{orgId}/ooo	gap
+Orgs / Users / OOO	GET	/v2/organizations/{orgId}/users/{userId}/ooo	gap
+Orgs / Users / OOO	PATCH	/v2/organizations/{orgId}/users/{userId}/ooo/{oooId}	gap
+Orgs / Users / OOO	POST	/v2/organizations/{orgId}/users/{userId}/ooo	gap
+Orgs / Users / Schedules	DELETE	/v2/organizations/{orgId}/users/{userId}/schedules/{scheduleId}	gap
+Orgs / Users / Schedules	GET	/v2/organizations/{orgId}/users/{userId}/schedules	gap
+Orgs / Users / Schedules	GET	/v2/organizations/{orgId}/users/{userId}/schedules/{scheduleId}	gap
+Orgs / Users / Schedules	PATCH	/v2/organizations/{orgId}/users/{userId}/schedules/{scheduleId}	gap
+Orgs / Users / Schedules	POST	/v2/organizations/{orgId}/users/{userId}/schedules	gap
+Orgs / Users	DELETE	/v2/organizations/{orgId}/users/{userId}	gap
+Orgs / Users	GET	/v2/organizations/{orgId}/users	gap
+Orgs / Users	PATCH	/v2/organizations/{orgId}/users/{userId}	gap
+Orgs / Users	POST	/v2/organizations/{orgId}/users	gap
+Orgs / Webhooks	DELETE	/v2/organizations/{orgId}/webhooks/{webhookId}	gap
+Orgs / Webhooks	GET	/v2/organizations/{orgId}/webhooks	gap
+Orgs / Webhooks	GET	/v2/organizations/{orgId}/webhooks/{webhookId}	gap
+Orgs / Webhooks	PATCH	/v2/organizations/{orgId}/webhooks/{webhookId}	gap
+Orgs / Webhooks	POST	/v2/organizations/{orgId}/webhooks	gap
+Out of Office	DELETE	/v2/me/ooo/{oooId}	partial-tested
+Out of Office	GET	/v2/me/ooo	partial-tested
+Out of Office	PATCH	/v2/me/ooo/{oooId}	partial-tested
+Out of Office	POST	/v2/me/ooo	partial-tested
+Routing forms	POST	/v2/routing-forms/{routingFormId}/calculate-host-override-slots/{hostUserId}	partial-tested
+Routing forms	POST	/v2/routing-forms/{routingFormId}/calculate-slots	partial-tested
+Routing forms	POST	/v2/routing-forms/{routingFormId}/calculate-slots/with-host/{hostUserId}	partial-tested
+Saved views	DELETE	/v2/saved-views/{savedViewId}	partial-tested
+Saved views	GET	/v2/saved-views	partial-tested
+Saved views	GET	/v2/saved-views/ai-filters/availability	partial-tested
+Saved views	GET	/v2/saved-views/default	partial-tested
+Saved views	GET	/v2/saved-views/teams	partial-tested
+Saved views	PATCH	/v2/saved-views/{savedViewId}	partial-tested
+Saved views	POST	/v2/saved-views	partial-tested
+Saved views	POST	/v2/saved-views/ai-filters	partial-tested
+Saved views	POST	/v2/saved-views/share-links	partial-tested
+Saved views	POST	/v2/saved-views/share-links/resolve	partial-tested
+Saved views	PUT	/v2/saved-views/default	partial-tested
+Schedules	DELETE	/v2/schedules/{scheduleId}	partial-tested
+Schedules	GET	/v2/schedules	partial-tested
+Schedules	GET	/v2/schedules/{scheduleId}	partial-tested
+Schedules	GET	/v2/schedules/default	partial-tested
+Schedules	PATCH	/v2/schedules/{scheduleId}	partial-tested
+Schedules	POST	/v2/schedules	partial-tested
+Selected Calendars	DELETE	/v2/selected-calendars	partial-tested
+Selected Calendars	POST	/v2/selected-calendars	partial-tested
+Slots	DELETE	/v2/slots/reservations/{uid}	partial-tested
+Slots	GET	/v2/slots	partial-tested
+Slots	GET	/v2/slots/host-override-options/{eventTypeId}	partial-tested
+Slots	GET	/v2/slots/host-overrides/{hostUserId}	partial-tested
+Slots	GET	/v2/slots/reservations/{uid}	partial-tested
+Slots	GET	/v2/slots/with-host/{hostUserId}	partial-tested
+Slots	PATCH	/v2/slots/reservations/{uid}	partial-tested
+Slots	POST	/v2/slots/reservations	partial-tested
+Stripe	GET	/v2/stripe/check	gap
+Stripe	GET	/v2/stripe/connect	gap
+Stripe	GET	/v2/stripe/save	gap
+Team Event Types	DELETE	/v2/teams/{teamId}/event-types/{eventTypeId}	partial-tested
+Team Event Types	DELETE	/v2/teams/{teamId}/event-types/{eventTypeId}/booking-fields/{slug}	partial-tested
+Team Event Types	GET	/v2/teams/{teamId}/event-types	partial-tested
+Team Event Types	GET	/v2/teams/{teamId}/event-types/{eventTypeId}	partial-tested
+Team Event Types	GET	/v2/teams/{teamId}/event-types/{eventTypeId}/booking-fields	partial-tested
+Team Event Types	GET	/v2/teams/{teamId}/event-types/{eventTypeId}/calendar-invites	partial-tested
+Team Event Types	PATCH	/v2/teams/{teamId}/event-types/{eventTypeId}	partial-tested
+Team Event Types	PATCH	/v2/teams/{teamId}/event-types/{eventTypeId}/booking-fields	partial-tested
+Team Event Types	PATCH	/v2/teams/{teamId}/event-types/{eventTypeId}/calendar-invites	partial-tested
+Team Event Types	POST	/v2/teams/{teamId}/event-types	partial-tested
+Team Event Types	POST	/v2/teams/{teamId}/event-types/{eventTypeId}/booking-fields	partial-tested
+Team Event Types	POST	/v2/teams/{teamId}/event-types/{eventTypeId}/create-phone-call	gap
+Team Event Types	PUT	/v2/teams/{teamId}/event-types/{eventTypeId}/booking-fields	partial-tested
+Teams / Booking limit pools	DELETE	/v2/teams/{teamId}/booking-limit-pools/{poolId}	partial-tested
+Teams / Booking limit pools	DELETE	/v2/teams/{teamId}/booking-limit-pools/{poolId}/hosts/{userId}	partial-tested
+Teams / Booking limit pools	GET	/v2/teams/{teamId}/booking-limit-pools	partial-tested
+Teams / Booking limit pools	GET	/v2/teams/{teamId}/booking-limit-pools/{poolId}/hosts	partial-tested
+Teams / Booking limit pools	PATCH	/v2/teams/{teamId}/booking-limit-pools/{poolId}	partial-tested
+Teams / Booking limit pools	PATCH	/v2/teams/{teamId}/booking-limit-pools/{poolId}/hosts/{userId}	partial-tested
+Teams / Booking limit pools	POST	/v2/teams/{teamId}/booking-limit-pools	partial-tested
+Teams / Booking limit pools	PUT	/v2/teams/{teamId}/booking-limit-pools/{poolId}/hosts/{userId}	partial-tested
+Teams / Bookings	GET	/v2/teams/{teamId}/bookings	partial-tested
+Teams / Event Types / Webhooks	DELETE	/v2/teams/{teamId}/event-types/{eventTypeId}/webhooks	partial-tested
+Teams / Event Types / Webhooks	DELETE	/v2/teams/{teamId}/event-types/{eventTypeId}/webhooks/{webhookId}	partial-tested
+Teams / Event Types / Webhooks	GET	/v2/teams/{teamId}/event-types/{eventTypeId}/webhooks	partial-tested
+Teams / Event Types / Webhooks	GET	/v2/teams/{teamId}/event-types/{eventTypeId}/webhooks/{webhookId}	partial-tested
+Teams / Event Types / Webhooks	PATCH	/v2/teams/{teamId}/event-types/{eventTypeId}/webhooks/{webhookId}	partial-tested
+Teams / Event Types / Webhooks	POST	/v2/teams/{teamId}/event-types/{eventTypeId}/webhooks	partial-tested
+Teams / Events	GET	/v2/teams/{teamId}/events	partial-tested
+Teams / Events	POST	/v2/teams/{teamId}/events	partial-tested
+Teams / Invite	POST	/v2/teams/{teamId}/invite	gap
+Teams / Memberships	DELETE	/v2/teams/{teamId}/memberships/{membershipId}	gap
+Teams / Memberships	GET	/v2/teams/{teamId}/memberships	gap
+Teams / Memberships	GET	/v2/teams/{teamId}/memberships/{membershipId}	gap
+Teams / Memberships	PATCH	/v2/teams/{teamId}/memberships/{membershipId}	gap
+Teams / Memberships	POST	/v2/teams/{teamId}/memberships	gap
+Teams / Routing forms / Responses	POST	/v2/teams/{teamId}/routing-forms/{routingFormId}/responses	gap
+Teams / Schedules	GET	/v2/teams/{teamId}/schedules	partial-tested
+Teams / Users / OOO	DELETE	/v2/teams/{teamId}/users/{userId}/ooo/{oooId}	partial-tested
+Teams / Users / OOO	GET	/v2/teams/{teamId}/users/{userId}/ooo	partial-tested
+Teams / Users / OOO	PATCH	/v2/teams/{teamId}/users/{userId}/ooo/{oooId}	partial-tested
+Teams / Users / OOO	POST	/v2/teams/{teamId}/users/{userId}/ooo	partial-tested
+Teams Verified Resources	GET	/v2/teams/{teamId}/verified-resources/emails	gap
+Teams Verified Resources	GET	/v2/teams/{teamId}/verified-resources/emails/{id}	gap
+Teams Verified Resources	GET	/v2/teams/{teamId}/verified-resources/phones	gap
+Teams Verified Resources	GET	/v2/teams/{teamId}/verified-resources/phones/{id}	gap
+Teams Verified Resources	POST	/v2/teams/{teamId}/verified-resources/emails/verification-code/request	gap
+Teams Verified Resources	POST	/v2/teams/{teamId}/verified-resources/emails/verification-code/verify	gap
+Teams Verified Resources	POST	/v2/teams/{teamId}/verified-resources/phones/verification-code/request	gap
+Teams Verified Resources	POST	/v2/teams/{teamId}/verified-resources/phones/verification-code/verify	gap
+Teams	DELETE	/v2/teams/{teamId}	partial-tested
+Teams	GET	/v2/teams	partial-tested
+Teams	GET	/v2/teams/{teamId}	partial-tested
+Teams	PATCH	/v2/teams/{teamId}	partial-tested
+Timezones	GET	/v2/timezones	partial-tested
+Verified Resources	GET	/v2/verified-resources/emails	gap
+Verified Resources	GET	/v2/verified-resources/emails/{id}	gap
+Verified Resources	GET	/v2/verified-resources/phones	gap
+Verified Resources	GET	/v2/verified-resources/phones/{id}	gap
+Verified Resources	POST	/v2/verified-resources/emails/verification-code/request	gap
+Verified Resources	POST	/v2/verified-resources/emails/verification-code/verify	gap
+Verified Resources	POST	/v2/verified-resources/phones/verification-code/request	gap
+Verified Resources	POST	/v2/verified-resources/phones/verification-code/verify	gap
+Webhooks	DELETE	/v2/webhooks/{webhookId}	partial-tested
+Webhooks	GET	/v2/webhooks	partial-tested
+Webhooks	GET	/v2/webhooks/{webhookId}	partial-tested
+Webhooks	GET	/v2/webhooks/{webhookId}/deliveries	partial-tested
+Webhooks	GET	/v2/webhooks/{webhookId}/deliveries/{deliveryId}/attempts	gap
+Webhooks	PATCH	/v2/webhooks/{webhookId}	partial-tested
+Webhooks	POST	/v2/webhooks	partial-tested
+Workflows	DELETE	/v2/workflows/{workflowId}	partial-tested
+Workflows	GET	/v2/workflows	partial-tested
+Workflows	GET	/v2/workflows/{workflowId}	partial-tested
+Workflows	GET	/v2/workflows/{workflowId}/condition-fields	partial-tested
+Workflows	PATCH	/v2/workflows/{workflowId}	partial-tested
+Workflows	POST	/v2/workflows	partial-tested
