@@ -6,7 +6,11 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    type: Recreate
+    # Keep the previous kit available if a download or startup check fails.
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
   selector:
     matchLabels:
       app.kubernetes.io/name: coset
@@ -95,6 +99,16 @@ spec:
               readOnly: true
             - name: kit
               mountPath: /kit
+              readOnly: true
+            # f4 supplies its own environment. Use the interpreter's site
+            # path so even isolated Python sees the read-only wheels.
+            - name: kit
+              mountPath: /usr/local/lib/f4
+              subPath: python
+              readOnly: true
+            - name: config
+              mountPath: /usr/local/lib/python3.14/site-packages/f4.pth
+              subPath: f4.pth
               readOnly: true
             # The emptyDir root is group-writable under fsGroup. Expose the
             # private 0700 subdirectory under / for Dropbear's parent checks.

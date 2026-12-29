@@ -52,6 +52,7 @@
       "/^src/company/deploy/cms/directus\\.yaml$/",
       "/^src/company/deploy/cms/directus-provisioner\\.yaml$/",
       "/^src/infrastructure/deployments/guardian/imageops/renovate\\.yaml$/",
+      "/^src/infrastructure/deployments/guardian/system/coset/base/worker\\.yaml$/",
     ],
   },
 
@@ -105,6 +106,25 @@
   labels: ["dependencies"],
 
   packageRules: [
+    // Treat the two compute pools as one tested Python environment.
+    {
+      matchManagers: ["pip_requirements"],
+      matchFileNames: ["src/infrastructure/deployments/guardian/system/coset/requirements.txt"],
+      groupName: "F4 compute wheels",
+      automerge: false,
+      prBodyNotes: [
+        "Verify the Linux amd64 wheel hashes and dependency resolution in the pinned worker image. Run coset/smoke.py before and after rollout on both pools.",
+      ],
+    },
+    {
+      matchManagers: ["kubernetes"],
+      matchFileNames: ["src/infrastructure/deployments/guardian/system/coset/base/worker.yaml"],
+      automerge: false,
+      prBodyNotes: [
+        "Allow the new Python digest alongside the previous digest in registry-prefixes.txt. Keep the interpreter path, f4.pth mount and wheel hashes in sync. See docs/dependency-management.md.",
+      ],
+    },
+
     // Majors are one dashboard click away, never an unprompted PR.
     {
       matchUpdateTypes: ["major"],
