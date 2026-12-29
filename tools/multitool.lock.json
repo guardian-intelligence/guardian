@@ -293,14 +293,14 @@
     "binaries": [
       {
         "kind": "file",
-        "url": "https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl",
+        "url": "https://dl.k8s.io/release/v1.38.0/bin/linux/amd64/kubectl",
         "sha256": "dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8",
         "os": "linux",
         "cpu": "x86_64"
       },
       {
         "kind": "file",
-        "url": "https://dl.k8s.io/release/v1.37.4/bin/darwin/arm64/kubectl",
+        "url": "https://dl.k8s.io/release/v1.38.0/bin/darwin/arm64/kubectl",
         "sha256": "8d1fa50cc2f7d4bce004a0fd91c3e4d25cb4f8af4ba72c0ca2f6087c594b4e70",
         "os": "macos",
         "cpu": "arm64"
