@@ -9,6 +9,9 @@ configMapGenerator:
     namespace: coset-compute
     files:
       - authorized_keys
+      - f4.pth
       - passwd
+      - requirements.txt
+      - smoke.py
       - setup.sh
       - start.sh
