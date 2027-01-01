@@ -1,16 +1,16 @@
 export const posts = [
   {
-    slug: "what-if-life-was-never-the-same-after-this",
-    title: "What if life was never the same after this?",
+    slug: "the-last-days-of-normal-life",
+    title: "The last days of normal life?",
     date: "2026-12-31",
-    description: "Some reminders to myself going into 2027.",
+    description:
+      "If they may be useful, these are the things I'm reminding myself if going into 2027:",
     body: (
       <>
-        {" "}
         <ul>
           <li>
-            Ask: if these were the final few hundreds days when life was still normal, and I were
-            looking back on it all: 30 years from now, how would I like to remember this moment?
+            If these were the final few hundreds days when life was still normal, and looking back
+            on it all 30 years from now, how would I like to remember this moment?
           </li>
           <li>
             Ultimately the cure for loneliness is not the company of other people. It's to remember
@@ -29,15 +29,16 @@ export const posts = [
             Loving the mission of my life and believing in my work is my responsibility and mine
             alone. The lifeboats are not coming.
           </li>
+          <li>There is something to enjoy even in boredom, guilt, shame, and uncertainty.</li>
           <li>
-            I must enjoy the process. There's something to enjoy even in boredom, guilt, fear, and
-            uncertainty."
+            "Are you climbing a mountain for the world to see you? Or for you to see the world?" -
+            Epictetus
           </li>
-          <li>Don't roll your own meta-ethics.</li>
         </ul>
         <p>
-          Something to ponder: "Are you climbing a mountain for the world to see you? Or for you to
-          see the world?" - Epictetus
+          {
+            "Thank you to the wonderful people I met this year who made it what it is,  I hope you know who you are. And if you don't know, I will do my best in the coming year to rectify that. I remain optimistic that life will be more beautiful for us and for future generations than we ever thought possible."
+          }
         </p>
       </>
     ),
