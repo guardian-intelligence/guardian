@@ -16,6 +16,8 @@ import { Route as DeckRouteImport } from './routes/deck'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as HealthzRouteImport } from './routes/healthz'
 import { Route as LivezRouteImport } from './routes/livez'
+import { Route as BlogIndexRouteImport } from './routes/blog/index'
+import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CalendarIndexRouteImport } from './routes/calendar/index'
 import { Route as CalendarSplatRouteImport } from './routes/calendar/$'
 import { Route as ContactOpRouteImport } from './routes/contact.$op'
@@ -59,6 +61,16 @@ const LivezRoute = LivezRouteImport.update({
   path: '/livez',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CalendarIndexRoute = CalendarIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -98,8 +110,10 @@ export interface FileRoutesByFullPath {
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/calendar/$': typeof CalendarSplatRoute
   '/contact/$op': typeof ContactOpRoute
+  '/blog/': typeof BlogIndexRoute
   '/calendar/': typeof CalendarIndexRoute
   '/upload/': typeof UploadIndexRoute
   '/upload/api/$op': typeof UploadApiOpRoute
@@ -112,8 +126,10 @@ export interface FileRoutesByTo {
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/calendar/$': typeof CalendarSplatRoute
   '/contact/$op': typeof ContactOpRoute
+  '/blog': typeof BlogIndexRoute
   '/calendar': typeof CalendarIndexRoute
   '/upload': typeof UploadIndexRoute
   '/upload/api/$op': typeof UploadApiOpRoute
@@ -128,8 +144,10 @@ export interface FileRoutesById {
   '/design': typeof DesignRoute
   '/healthz': typeof HealthzRoute
   '/livez': typeof LivezRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/calendar/$': typeof CalendarSplatRoute
   '/contact/$op': typeof ContactOpRoute
+  '/blog/': typeof BlogIndexRoute
   '/calendar/': typeof CalendarIndexRoute
   '/upload/': typeof UploadIndexRoute
   '/upload/api/$op': typeof UploadApiOpRoute
@@ -145,8 +163,10 @@ export interface FileRouteTypes {
     | '/design'
     | '/healthz'
     | '/livez'
+    | '/blog/$slug'
     | '/calendar/$'
     | '/contact/$op'
+    | '/blog/'
     | '/calendar/'
     | '/upload/'
     | '/upload/api/$op'
@@ -159,8 +179,10 @@ export interface FileRouteTypes {
     | '/design'
     | '/healthz'
     | '/livez'
+    | '/blog/$slug'
     | '/calendar/$'
     | '/contact/$op'
+    | '/blog'
     | '/calendar'
     | '/upload'
     | '/upload/api/$op'
@@ -174,8 +196,10 @@ export interface FileRouteTypes {
     | '/design'
     | '/healthz'
     | '/livez'
+    | '/blog/$slug'
     | '/calendar/$'
     | '/contact/$op'
+    | '/blog/'
     | '/calendar/'
     | '/upload/'
     | '/upload/api/$op'
@@ -190,7 +214,9 @@ export interface RootRouteChildren {
   DesignRoute: typeof DesignRoute
   HealthzRoute: typeof HealthzRoute
   LivezRoute: typeof LivezRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   ContactOpRoute: typeof ContactOpRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   UploadIndexRoute: typeof UploadIndexRoute
   UploadApiOpRoute: typeof UploadApiOpRoute
 }
@@ -244,6 +270,20 @@ declare module '@tanstack/react-router' {
       path: '/livez'
       fullPath: '/livez'
       preLoaderRoute: typeof LivezRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calendar/': {
@@ -315,7 +355,9 @@ const rootRouteChildren: RootRouteChildren = {
   DesignRoute: DesignRoute,
   HealthzRoute: HealthzRoute,
   LivezRoute: LivezRoute,
+  BlogSlugRoute: BlogSlugRoute,
   ContactOpRoute: ContactOpRoute,
+  BlogIndexRoute: BlogIndexRoute,
   UploadIndexRoute: UploadIndexRoute,
   UploadApiOpRoute: UploadApiOpRoute,
 }

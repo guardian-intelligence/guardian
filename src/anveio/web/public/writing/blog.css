@@ -1,0 +1,126 @@
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("/writing/CrimsonPro-Variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --wine: #84352e;
+  --line: #dfdcd2;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #fcfaf5;
+  color: #292720;
+}
+body {
+  font:
+    450 1.375rem/1.55 "Crimson Pro",
+    Georgia,
+    serif;
+  width: min(46rem, 88vw);
+  overflow-wrap: anywhere;
+  margin: auto;
+}
+header,
+footer,
+nav,
+time {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font: 500 14px/1.5 var(--sans);
+}
+header {
+  justify-content: space-between;
+  padding: 32px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+header > a {
+  font:
+    600 25px "Crimson Pro",
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+a {
+  color: var(--wine);
+  text-decoration: none;
+}
+a:hover,
+a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+main {
+  margin: clamp(48px, 8vh, 92px) 0;
+}
+time {
+  gap: 12px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--wine);
+}
+time:before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: currentColor;
+}
+h1,
+h2 {
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.5rem, 5.3vw, 4.25rem);
+  margin: 22px 0 34px;
+}
+h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  margin: 18px 0;
+}
+h2 a {
+  color: inherit;
+}
+main > h1 ~ article {
+  padding: 36px 0 0;
+  border-top: 1px solid var(--line);
+}
+p {
+  margin: 0 0 1em;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+ul {
+  padding-left: 1.1em;
+  margin: 1em 0;
+}
+li {
+  margin-bottom: 1em;
+  padding-left: 0.28em;
+}
+li::marker {
+  color: var(--wine);
+  font-size: 0.8em;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 56px;
+}
+::selection {
+  background: #f1d8c7;
+}
+@media (max-width: 420px) {
+  header,
+  nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  header > a {
+    font-size: 21px;
+  }
+}
