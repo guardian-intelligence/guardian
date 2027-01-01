@@ -70,6 +70,10 @@ article :is(h1, h2) {
   max-width: 11em;
   margin-bottom: 0;
 }
+article > h1 {
+  margin-inline: auto;
+  text-align: center;
+}
 h1,
 h2 {
   font-weight: 500;
