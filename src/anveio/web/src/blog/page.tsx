@@ -12,11 +12,16 @@ const headers = {
 
 type Post = (typeof posts)[number];
 
-function DateLine({ date }: { date: string }) {
+function Byline({ date }: { date: string }) {
   return (
-    <time dateTime={date}>
-      {new Date(date).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}
-    </time>
+    <div className="byline">
+      <a rel="author" href="https://x.com/anveio">
+        Shovon Hasan
+      </a>
+      <time dateTime={date}>
+        {new Date(date).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}
+      </time>
+    </div>
   );
 }
 
@@ -49,7 +54,7 @@ function Page({ post }: { post: Post | undefined }) {
         <meta name="twitter:image" content={image} />
         <meta name="twitter:image:alt" content={title} />
         {post && <meta property="article:published_time" content={post.date} />}
-        <link rel="stylesheet" href="/writing/blog.css?v=2" />
+        <link rel="stylesheet" href="/writing/blog.css?v=3" />
       </head>
       <body>
         <header>
@@ -62,6 +67,7 @@ function Page({ post }: { post: Post | undefined }) {
           {post ? (
             <article>
               <h1>{post.title}</h1>
+              <Byline date={post.date} />
               <p>{post.description}</p>
               {post.body}
             </article>
@@ -73,8 +79,8 @@ function Page({ post }: { post: Post | undefined }) {
                   <h2>
                     <a href={`/blog/${entry.slug}`}>{entry.title}</a>
                   </h2>
+                  <Byline date={entry.date} />
                   <p>{entry.description}</p>
-                  <DateLine date={entry.date} />
                 </article>
               ))}
             </>
@@ -82,8 +88,7 @@ function Page({ post }: { post: Post | undefined }) {
         </main>
         {post && (
           <footer>
-            <a href="/blog">← All posts</a>
-            <DateLine date={post.date} />
+            <a href="/blog">All posts</a>
           </footer>
         )}
       </body>

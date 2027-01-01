@@ -17,11 +17,9 @@ test("the index and each permalink serve a full-sized social card and support HE
     expect(html).toContain(`rel="canonical" href="${url}"`);
     expect(html).not.toContain("blog.shovonhasan.com");
     expect(html).toMatch(/<header><a href="\/"><svg.*<\/svg>Anveio<\/a><\/header>/);
-    if (slug) {
-      expect(html).toContain("<time");
-      expect(html.indexOf("<time")).toBeGreaterThan(html.indexOf("<footer>"));
-      expect(html.indexOf("<footer>")).toBeGreaterThan(html.indexOf("</article>"));
-    }
+    expect(html).toContain('<a rel="author" href="https://x.com/anveio">Shovon Hasan</a>');
+    expect(html.indexOf("<time")).toBeGreaterThan(html.indexOf(slug ? "</h1>" : "</h2>"));
+    expect(html.indexOf("<time")).toBeLessThan(html.indexOf("<p>"));
     const file = `${slug ?? "blog"}.png`;
     for (const tag of ["og:image", "twitter:image"])
       expect(html).toContain(`"${tag}" content="https://anveio.com/writing/${file}?v=2"`);

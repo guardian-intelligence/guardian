@@ -51,12 +51,24 @@ a:focus-visible {
 main {
   margin-block: clamp(42px, 7vh, 76px);
 }
-time,
+.byline,
 footer {
   font: 500 0.875rem/1.5 var(--sans);
 }
-time {
-  color: #605750;
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 1.25em;
+  margin: 18px 0 32px;
+}
+.byline a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+article :is(h1, h2) {
+  max-width: 8.5em;
+  margin-bottom: 0;
 }
 h1,
 h2 {
@@ -99,10 +111,6 @@ li::marker {
   font-size: 0.8em;
 }
 footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: space-between;
   border-top: 1px solid var(--line);
   padding: 24px 0 56px;
 }
