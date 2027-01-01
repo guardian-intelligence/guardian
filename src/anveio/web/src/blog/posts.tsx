@@ -4,12 +4,12 @@ export const posts = [
     title: "Celebrating the last days of normal life",
     date: "2026-12-31",
     description:
-      "If they may be useful, these are the things I'm reminding myself if going into 2027:",
+      "If they may be useful, these are the things I'm reminding myself of going into 2027:",
     body: (
       <>
         <ul>
           <li>
-            If these were the final few hundreds days when life was still normal, and looking back
+            If these were the final few hundred days when life was still normal, and looking back
             on it all 30 years from now, how would I like to remember this moment?
           </li>
           <li>

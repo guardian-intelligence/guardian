@@ -54,7 +54,7 @@ function Page({ post }: { post: Post | undefined }) {
         <meta name="twitter:image" content={image} />
         <meta name="twitter:image:alt" content={title} />
         {post && <meta property="article:published_time" content={post.date} />}
-        <link rel="stylesheet" href="/writing/blog.css?v=4" />
+        <link rel="stylesheet" href="/writing/blog.css?v=5" />
       </head>
       <body>
         <header>
