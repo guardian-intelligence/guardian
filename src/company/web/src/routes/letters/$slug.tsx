@@ -120,6 +120,7 @@ export const Route = createFileRoute("/letters/$slug")({
         type: "article",
         path: `/letters/${letter.slug}`,
         imageFormat: "png",
+        imageVersion: letter.publishedAt,
       }),
       links: [canonicalLink(`/letters/${letter.slug}`)],
       scripts: letterJsonLd(letter),
