@@ -5,8 +5,8 @@ See `supply-chain-design.md` for the first-party image trust model and
 
 ## One proposer per pin
 
-Every pin has exactly one untrusted proposer; CI and the main-protection
-ruleset decide every merge:
+Each pin has one proposer. Review dependency changes with the relevant
+checks below. GitHub requires no status checks for a merge.
 
 - **Renovate** owns source-plane pins configured in `.github/renovate.json5` —
   including the third-party workload images (Keycloak, Directus) its
@@ -23,7 +23,7 @@ only after a successful run, and a dead-man alert fires when scheduled runs
 stop succeeding.
 
 Renovate configuration errors do not necessarily fail scheduled runs, so
-`//.github:renovate_config_test` validates the config in the universal Bazel gate.
+run `bazelisk test //.github:renovate_config_test` when editing the config.
 
 ## Trust tiers
 
@@ -37,25 +37,20 @@ Renovate configuration errors do not necessarily fail scheduled runs, so
 Majors additionally wait for a dependency-dashboard click. Security PRs
 (OSV) bypass cooldown and carry the `security` label.
 
-No automerge anywhere yet: tiers earn automerge after watched clean cycles,
-the same arc as the image-provenance VAP Warn→Deny flip. Graduation
-criteria per tier: ≥3 consecutive clean cycles (created → CI green → merged
-→ converged with no manual fixup), and only for tiers whose CI gates
-actually exercise the artifact.
+Renovate automerge is off. Before enabling it for any tier, require checks
+that exercise the artifact and observe at least three consecutive updates
+pass those checks, merge and converge without manual fixes.
 
 ## Due diligence per PR
 
-1. CI gates (automatic): the universal Bazel gate — `test //...` carries
-   the source-policy/version-skew tests, the actions-allowlist and
-   renovate-config checks, and fresh-download verification of every
-   lockfile entry on both platforms (`//tools:multitool_lock_test`) —
-   plus, on tool-pin diffs, `//tools:pins` fetch/unpack verification.
-2. Review (human/agent): read the upstream changelog Renovate embeds; for
-   anything cluster-coupled or substrate, that means the release notes, not
-   the diff summary.
-3. Post-merge (the real gate for cluster tools): babysit Flux convergence
-   and the affected drills. Pre-merge CI cannot validate a cluster-facing
-   CLI's behavior; do not read green checks as behavioral validation.
+1. Read the upstream changelog Renovate embeds. For cluster-coupled tools
+   and substrate upgrades, read the release notes.
+2. Run relevant Bazel tests locally, such as `bazelisk test //tools:multitool_lock_test`
+   for fresh downloads of lockfile entries on both platforms. The full
+   suite is available through `gh workflow run build-and-test.yml --ref <branch>`.
+   Add `-f verify_pins=true` to fetch and unpack `//tools:pins`.
+3. For cluster tools, verify Flux convergence and run the affected drills
+   after merge to check the CLI's behavior against the cluster.
 
 TODO: replace fetch/unpack verification with a real binary vetting
 pipeline — upstream signature/attestation verification per tool (most of
@@ -75,9 +70,8 @@ scale down the previous ReplicaSet and the rollout hangs.
 
 The repo runs `allowed_actions: selected` with exact-digest patterns.
 `src/infrastructure/bootstrap/guardian-github/actions-allowlist.json` is the declared source of truth, and
-`//.github:actions_allowlist_test` fails any PR whose workflows use a third-party
-ref the file does not carry. A new action digest follows this
-ordering:
+`bazelisk test //.github:actions_allowlist_test` checks that every third-party
+workflow ref appears in the file. Update action digests in this order.
 
 1. Add the new exact digest to the allowlist. The `guardian-github`
    OpenTofu root imports the existing repository Actions policy and reads

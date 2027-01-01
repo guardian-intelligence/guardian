@@ -19,15 +19,15 @@ gh api apps/<app-slug>
 | App                                                                      |                 App ID |          Installation ID | Repository access     | Purpose                                                                                                                                                                                       |
 | ------------------------------------------------------------------------ | ---------------------: | -----------------------: | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Guardian Promotions](https://github.com/apps/guardian-promotions)       |              `4206397` |              `144138265` | Selected repositories | Gives Flux image automation a distinct bot identity for pushing promotion commits.                                                                                                            |
-| [guardian-renovate](https://github.com/apps/guardian-renovate)           |              `4260384` |              `145549950` | Selected repositories | Runs Renovate as a distinct bot identity so dependency commits and PRs trigger the normal validation workflows.                                                                               |
+| [guardian-renovate](https://github.com/apps/guardian-renovate)           |              `4260384` |              `145549950` | Selected repositories | Gives Renovate a distinct bot identity for dependency commits and PRs.                                                                                                                       |
 | [guardian-platform-app](https://github.com/apps/guardian-platform-app)   |              `4276780` |              `145993975` | Selected repositories | Shared non-human identity for GitHub API automation that does not need its own installation boundary. Consumers mint short-lived installation tokens instead of using personal access tokens. |
 
 ## Guardian Promotions
 
 Flux image automation uses this App to push workload pin commits straight
-to main through the ruleset's bypass grant. Every digest such a commit can carry has already
-passed the merge gate; the conformance suite re-checks the result
-loud-after-merge on main.
+to main through the ruleset's bypass grant. It tracks the `edge` digests
+published by the `images` workflow. Pin commits do not trigger a rebuild
+or the repository-wide test suite.
 
 - [Flux image automation](../src/infrastructure/deployments/guardian/imageops/)
 - [Supply-chain design](supply-chain-design.md)

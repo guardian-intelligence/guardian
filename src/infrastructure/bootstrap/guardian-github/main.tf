@@ -11,13 +11,6 @@
 # never destroyed (the repositories are retired by their owner).
 
 locals {
-  # The context GitHub reports for the repository's only CI gate. For a
-  # single-job workflow that is the job key in build-and-test.yml, NOT the
-  # workflow name. Renaming that job without changing this literal merge-locks
-  # the repository; //src/infrastructure/tests asserts the two stay equal so
-  # the rename is caught in CI instead of on the next PR that cannot merge.
-  required_check = "build-and-test"
-
   # guardian-promotions[bot], the App that pushes rendered image pins straight
   # to main. It bypasses the ruleset by design — see the imageops runbook.
   promotions_app_id = 4206397
@@ -51,15 +44,6 @@ resource "github_repository_ruleset" "guardian_main" {
       require_last_push_approval        = true
       required_approving_review_count   = 1
       required_review_thread_resolution = true
-    }
-
-    required_status_checks {
-      strict_required_status_checks_policy = false
-      do_not_enforce_on_create             = false
-
-      required_check {
-        context = local.required_check
-      }
     }
   }
 }

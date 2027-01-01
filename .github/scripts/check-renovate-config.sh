@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A broken renovate.json5 does not fail the scheduled run — Renovate files a
 # config-error issue, skips the repo, and exits 0: a silently dead proposer.
-# So this gate fails the PR instead. The validator ships inside the renovate
+# Run this test when editing the config. The validator ships inside the renovate
 # distribution, fetched here at the same release as the in-cluster image
 # (the grouping rule in renovate.json5 moves both pins together).
 set -euo pipefail

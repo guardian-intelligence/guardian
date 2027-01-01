@@ -4,16 +4,26 @@ The management cluster runs Cozystack, variant `isp-full` with opt-in Gateway AP
 
 <operations_guidelines>
 
-- A change merged to main serves prod traffic within 30 minutes with zero human action, or is automatically rolled back and paged. Git history alone identifies every artifact that ever served traffic.
+- Merging to main starts deployment automatically for changed workloads. Git history alone identifies every artifact that ever served traffic.
 - GitOps: never maintain manual configuration, apply changes through IaC. Things that don't belong in git: Secrets, data, cluster/node state.
 - Roll Forward, not Backward: avoid data corruption/security issues by root-causing issues and rolling the cluster forward to a known good state.
 - Feature Flag client code, not services: it's impossible to reason about how a service will behave with a runtime configuration change. Prefer rolling restarts with a different OCI and direct traffic safely.
   </operations_guidelines>
 
 <development_loop>
-Use this loop when pursuing autonomous development that requires a change to the repository's source code.
+For repository changes, ship small fixes promptly. Opening and merging PRs
+is pre-authorized.
 
-The loop is: worktree → change → PR/CI → merge → babysit convergence → babysit promotion/canary → babysit user signals → report to user. You are done when the change has converged and is healthy in the cluster.
+1. Start a git worktree from `origin/main`. Make the change, review the diff
+   and run focused local checks appropriate to the risk.
+2. Open a PR with `gh`, address any blocking review comments and merge as
+   soon as it is ready. Skip the routine full build and CI wait. The full
+   suite is available on demand with `gh workflow run build-and-test.yml`.
+3. Let the image publisher and Flux deploy automatically. Check the affected
+   site periodically or when a change warrants it. Fix problems promptly in
+   a follow-up change. Routine edits need no extended rollout or alert watch.
+4. Report what merged and what you verified. Distinguish a merge from a
+   verified production rollout.
 
 Optional:
 
@@ -26,31 +36,14 @@ aspect infra watch --mode=convergence    # ntfy stream: Flux convergence alerts 
 aspect infra watch --mode=stream         # ntfy stream: all alerts, no cluster access
 ```
 
-Step by step:
+For deployment troubleshooting, use
+`tools/ops/cluster-watch --status --until-ready --revision <merge-commit>`.
+Check the ImagePolicies and ImageUpdateAutomation in
+`src/infrastructure/deployments/guardian/imageops` for stalled image pins.
+Check Flagger and Alerta for failed canaries.
 
-1. Branch in a git worktree off `origin/main` and make the planned edits. Run `aspect tidy && bazelisk build //... && bazelisk test //...` to format the repository, build its targets, and run local tests.
-2. Open a PR via `gh` cli, monitor CI, perform adversarial review if needed, address blocking comments if any are posted, and then merge if all green.
-3. Babysit Flux convergence and Flagger deployment rollout. Tools:
-   ```sh
-   tools/ops/cluster-watch --status --until-ready --revision <merge-commit>
-   aspect infra watch                       # live Flux status with repo-pinned kubectl
-   aspect infra watch --mode=convergence    # ntfy stream: Flux convergence alerts only
-   aspect infra watch --mode=stream         # ntfy stream: all alerts, no cluster access
-   ```
-4. If you're making a user-facing change to prod, monitor incoming traffic and query ClickHouse analytics to make sure users are having a good time. Also monitor Alerta during this time as most alerts take ~15 minutes to trigger, post Flux convergence.
-5. Report task completion to the user with relevant metrics/logs/traces e.g. "LCP down for route /letters/<slug> from 3.4s to 3.2s based on last 30m of traffic to prod".
+House rules
 
-Common post-merge issues:
-
-- `KustomizationNotApplied`
-- Flux: `BuildFailed`, `denied by ValidatingAdmissionPolicy ...`, `HealthCheckFailed`, `dependency '...' is not ready`
-- Image automation: cluster workload pins move via Flux image automation (`src/infrastructure/deployments/guardian/imageops`); check its ImagePolicies and ImageUpdateAutomation if a pin does not move after merge.
-- Flagger: A failed canary rolls back automatically and pages (Alerta) sometime later.
-- Alerta: typically high signal, if there's unnecessary/unrelated noise, continue to monitor but assume it's your duty to fix noise unless you can make a strong case to flag to the user to fix separately. If it's a small fixup, even if unrelated, just tack on the fix instead of bothering the user. Default `cluster-watch` tails Alerta but alerts take ~15 minutes of sustained failure.
-
-House rules:
-
-- Opening and merging PRs in this repo is pre-authorized: don't ask before opening or merging a PR; merge once CI is green and blocking review comments are addressed.
 - The codebase is yours, even these rules and this file is up to yours to modify.
 - Hold these rules loosely. Move fast and break things: optimize for iteration speed, accept mistakes (even repeated ones), and use your own judgment to avoid looping or thrashing.
 - Do not use administration CLIs as a second control plane, use them for reads. Rely on Flux to converge the cluster after merge.

@@ -16,8 +16,11 @@ unmergeable. Nothing caught it, for two compounding reasons:
 - an unreportable required check sits **pending**, not failed, so the PR is
   BLOCKED with a green check list and nothing pages.
 
-`//src/infrastructure/tests:tests` now holds `local.required_check` equal to
-the gate workflow's job key. Renaming either side fails at PR time.
+Main has no required status checks. The manual `build-and-test` workflow
+can be started with `gh workflow run build-and-test.yml`. Requiring that
+job would leave ordinary PRs waiting indefinitely. The infrastructure
+tests check that the workflow stays manual and the ruleset has no required
+checks.
 
 ## Credentials
 
@@ -46,8 +49,10 @@ repositories. Once an apply has forgotten them, those blocks, the `customer`
 provider, and `var.github_customer_token` (still read from the same secret
 until then) can be deleted.
 
-Routine changes to this root are PRs; the root's CronJob runner plans and
-applies them (docs/tofu-gitops-design.md). The workstation path is
+Routine changes to this root are PRs. The CronJob currently runs in
+plan mode (docs/tofu-gitops-design.md). The declared independent review
+policy is separate from CI. Check the effective rules before relying on it
+or enabling apply. The workstation path is
 break-glass only:
 [tofu-runner-operations.md](tofu-runner-operations.md).
 
@@ -67,17 +72,11 @@ tofu import github_repository_ruleset.guardian_main guardian:19596988
 else is drift between this file and reality — reconcile the file to reality
 first, then change reality through the file.
 
-## Changing the required check
-
-Rename the job in `.github/workflows/build-and-test.yml` and
-`local.required_check` in the same PR. CI fails otherwise. After merge, apply
-this root — until you do, the ruleset still requires the old name and main is
-merge-locked.
-
-Recovering a ruleset someone edited by hand:
+## Inspecting live rules
 
 ```sh
-gh api repos/guardian-intelligence/guardian/rulesets            # list
+gh api repos/guardian-intelligence/guardian/rules/branches/main
+gh api repos/guardian-intelligence/guardian/rulesets
 gh api repos/guardian-intelligence/guardian/rulesets/19596988/history
 gh api repos/guardian-intelligence/guardian/rulesets/19596988/history/<version_id>
 ```

@@ -1,8 +1,6 @@
 load("@rules_python//python:defs.bzl", "py_test")
 load("@rules_shell//shell:sh_test.bzl", "sh_test")
 
-# //src/infrastructure/tests holds the gate workflow's job key against the
-# status check main's ruleset requires.
 filegroup(
     name = "workflows",
     srcs = glob(["workflows/*.yml"]),
