@@ -55,7 +55,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: ghcr.io/guardian-intelligence/anveio-web:edge@sha256:6071a2e5f939c7b5b6cf2ab7edcf2ac38b86743f9d39fd41e174227b0e090443 # {"$imagepolicy": "guardian-imageops:anveio-web"}
+          image: ghcr.io/guardian-intelligence/anveio-web:edge@sha256:b94c814c2a64d3c2f5ff92cf2a4f4dc68ccb389fbdf584a88c305e216d07bf91 # {"$imagepolicy": "guardian-imageops:anveio-web"}
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: profile-contact
