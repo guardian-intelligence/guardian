@@ -25,6 +25,7 @@ export interface OGMetaInput {
   // "png" serves the pre-rendered public/og-png artifact (required for
   // X/Twitter and Facebook); "svg" (default) serves the live endpoint.
   readonly imageFormat?: "svg" | "png";
+  readonly imageVersion?: string;
 }
 
 export interface MetaTag {
@@ -36,7 +37,10 @@ export interface MetaTag {
 
 export function ogMeta(input: OGMetaInput): MetaTag[] {
   const png = input.imageFormat === "png";
-  const imageURL = png ? `${SITE_URL}/og-png/${input.slug}.png` : `${SITE_URL}/og/${input.slug}`;
+  const version = input.imageVersion ? `?v=${encodeURIComponent(input.imageVersion)}` : "";
+  const imageURL = png
+    ? `${SITE_URL}/og-png/${input.slug}.png${version}`
+    : `${SITE_URL}/og/${input.slug}`;
   const tags: MetaTag[] = [
     { title: input.title },
     { name: "description", content: input.description },
