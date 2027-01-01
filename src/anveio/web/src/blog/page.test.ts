@@ -37,12 +37,19 @@ test("unknown posts return 404", () => {
 });
 
 test("shared links to the earlier title still reach the revised article", () => {
-  const slug = "what-if-life-was-never-the-same-after-this";
-  for (const method of ["GET", "HEAD"]) {
-    const response = blogResponse(new Request(`https://anveio.com/blog/${slug}`, { method }), slug);
-    expect(response.status).toBe(308);
-    expect(response.headers.get("location")).toBe(
-      "https://anveio.com/blog/the-last-days-of-normal-life",
-    );
+  for (const slug of [
+    "what-if-life-was-never-the-same-after-this",
+    "the-last-days-of-normal-life",
+  ]) {
+    for (const method of ["GET", "HEAD"]) {
+      const response = blogResponse(
+        new Request(`https://anveio.com/blog/${slug}`, { method }),
+        slug,
+      );
+      expect(response.status).toBe(308);
+      expect(response.headers.get("location")).toBe(
+        "https://anveio.com/blog/celebrating-the-last-days-of-normal-life",
+      );
+    }
   }
 });
