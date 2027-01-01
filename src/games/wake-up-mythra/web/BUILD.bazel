@@ -1,5 +1,6 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load")
 load("@npm//:defs.bzl", "npm_link_all_packages")
+load("//tools/js:web.bzl", "web_output_layer")
 
 npm_link_all_packages()
 
@@ -21,81 +22,16 @@ filegroup(
     visibility = ["//visibility:public"],
 )
 
-genrule(
+web_output_layer(
     name = "tanstack_output_layer",
-    srcs = [
-        ":node_modules",
-        ":node_modules/vite-plus",
-        ":sources",
-        "//:vp_linux_binding",
-        "//:vp_node",
-        "//:workspace_sources",
-        # tsc resolves the workspace packages' package.json "exports" straight
-        # to their SOURCE (no prebuilt .d.ts), so typechecking the app
-        # type-checks those sources in place -- which needs each package's own
-        # node_modules (react/web-vitals) reachable by directory walk-up from
-        # its location in this sandbox, not just the app's.
-        "//src/chunkies/host/ts:node_modules",
-        "//src/chunkies/transport/ts:node_modules",
-        "//src/games/wake-up-mythra/client:node_modules",
-        "//src/shared/ts/telemetry:node_modules",
-        ":node_modules/typescript",
+    deps = [
+        "src/chunkies/host/ts",
+        "src/chunkies/transport/ts",
+        "src/games/wake-up-mythra/client",
+        "src/shared/ts/telemetry",
     ],
-    outs = ["wake-up-mythra-web-output.tar"],
-    cmd = """
-set -euo pipefail
-execroot="$$(pwd)"
-node="$$execroot/$(location //:vp_node)"
-app_node_modules="$$execroot/$(BINDIR)/src/games/wake-up-mythra/web/node_modules"
-vp="$$app_node_modules/vite-plus/bin/vp"
-tsc="$$app_node_modules/typescript/bin/tsc"
-test -x "$$vp"
-test -f "$$tsc"
-export PATH="$$(dirname "$$node"):$${PATH:-/usr/bin:/bin}"
-export NODE_OPTIONS="--preserve-symlinks-main $${NODE_OPTIONS:-}"
-export NODE_PATH="$$app_node_modules$${NODE_PATH:+:$$NODE_PATH}"
-export CI=true
-# The build runs in a scratch copy of the workspace with the Bazel-linked
-# node_modules symlinked in at each package level. The source tree is never
-# touched: its node_modules stays entirely under pnpm's control (`vp dev`
-# keeps working while and after this builds), and the build still sees only
-# Bazel-declared inputs.
-work="$$(mktemp -d)"
-trap 'rm -rf "$$work"' EXIT
-for f in $(locations //:workspace_sources); do
-  mkdir -p "$$work/$$(dirname "$$f")"
-  cp "$$f" "$$work/$$f"
-done
-# Each node_modules is a real directory of per-entry symlinks, not a symlink
-# to the bindir tree: vp writes its .vite task-cache next to the modules it
-# resolves, and a directory symlink would route those writes into bazel-out,
-# mutating this action's own declared inputs.
-link_node_modules() {
-  mkdir -p "$$2"
-  find "$$1" -mindepth 1 -maxdepth 1 -exec ln -s {} "$$2/" \\;
-}
-mkdir -p "$$work/node_modules"
-link_node_modules "$$app_node_modules" "$$work/src/games/wake-up-mythra/web/node_modules"
-link_node_modules "$$execroot/$(BINDIR)/src/shared/ts/telemetry/node_modules" "$$work/src/shared/ts/telemetry/node_modules"
-link_node_modules "$$execroot/$(BINDIR)/src/chunkies/host/ts/node_modules" "$$work/src/chunkies/host/ts/node_modules"
-link_node_modules "$$execroot/$(BINDIR)/src/chunkies/transport/ts/node_modules" "$$work/src/chunkies/transport/ts/node_modules"
-link_node_modules "$$execroot/$(BINDIR)/src/games/wake-up-mythra/client/node_modules" "$$work/src/games/wake-up-mythra/client/node_modules"
-cd "$$work/src/games/wake-up-mythra/web"
-# Mirrors package.json's own "build" script (single source of truth:
-# typecheck + test + build, in that order) -- a developer running
-# `pnpm run build` locally gets the identical gate CI enforces here, and a
-# real type error or test regression fails the image build itself rather
-# than shipping silently through Vite's transpile-only bundler. tsc is
-# invoked via its exact Bazel-resolved path, NOT `vp exec tsc` (which
-# package.json's own script uses) -- `vp exec` spawns external binaries via
-# PATH lookup, and this scratch tree's node_modules has no .bin/ symlink
-# farm (unlike a real `pnpm install`, which is what makes `vp exec` safe to
-# use from package.json); a real run on a GitHub Actions runner proved this
-# the hard way, resolving a stray broken global `tsc` shim on the runner
-# image instead of the correct local one.
-"$$node" "$$tsc" -p tsconfig.json
-"$$node" "$$vp" test run
-"$$node" "$$vp" build
+    out = "wake-up-mythra-web-output.tar",
+    package_cmd = """
 test -s .output/server/index.mjs
 # Nitro's output carries the only nondeterminism in the image: nitro.json
 # stamps the build wall-clock, the server bundle embeds static-asset "mtime"
@@ -158,10 +94,6 @@ fi
   --transform 's#^\\./#app/#' \
   -cf "$$execroot/$@" -C .output .
 """,
-    tags = [
-        "no-remote",
-        "no-sandbox",
-    ],
 )
 
 oci_image(
