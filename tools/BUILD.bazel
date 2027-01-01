@@ -10,8 +10,8 @@ exports_files(
 )
 
 # Every pinned tool artifact, buildable as one target. Tagged manual to stay
-# out of the `//...` CI wildcard: the archive set is multi-GB and fetched
-# lazily, so CI builds this explicitly only on diffs that can move a pin.
+# out of the `//...` wildcard. The archive set is multi-GB. Request it with
+# verify_pins on the manual build-and-test workflow when changing pins.
 # (A few tools are real data deps of targets inside `//...` — k6/doggo via
 # edge_health — and fetch on every run regardless; the tag covers everything
 # reachable only through here.)

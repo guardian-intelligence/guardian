@@ -1,11 +1,9 @@
 # Supply chain: provenance, inventory, and promotion
 
-The root of trust is Git plus CI as the only builder. The only path to an
-`edge` tag on `ghcr.io/guardian-intelligence/*` is a merge to reviewed main
-history (the `images` workflow publishes on main pushes only), and admission
-requires every image the cluster runs to be digest-pinned from an allowlisted
-registry. Nothing is signed: every consumer pins digests that came from Git, so
-a signature would restate what the pin already says.
+The `images` workflow publishes `edge` tags on `ghcr.io/guardian-intelligence/*`
+only from pushes to main. Admission requires images in the workload
+namespaces below to be digest-pinned from an allowlisted registry.
+Consumers use the digests recorded in Git. The images are unsigned.
 
 ## Image inventory
 
@@ -15,7 +13,7 @@ only what no repo manifest renders (bootstrap artifacts, Talos/k8s system
 images, operator-spawned workloads, Go-tool-referenced job images), and
 `//src/infrastructure/cmd/imageset` derives the complete **union lock** by
 adding every digest-pinned image ref extracted from the manifest trees. The
-derivation is a pure function of the checkout — CI, drive builds, and
+derivation is a pure function of the checkout — local tests, drive builds, and
 offline operators all reproduce identical bytes from the same revision.
 
 The union is revision-exact by design: it contains what the checkout
@@ -38,41 +36,28 @@ custody: it travels with the operator who also holds the seal key.
 
 ## Promotion: how digests move
 
-Deployment pins are decoupled from content changes. A content PR never
-moves a pin; when it merges, CI on main builds and pushes the new `edge`
-digest, which makes it _eligible_ for promotion — nothing more. Every
-digest behind `edge` came from reviewed main history by construction
-(`images.yml` publishes on main pushes only), so a pin move needs no
-per-digest verification.
+On a push to main, `images.yml` builds and publishes the images whose
+inputs changed. Publication makes the new digests eligible for promotion.
+The repository-wide `build-and-test` workflow runs only on manual dispatch.
+Neither merging nor publishing waits for it.
 
 First-party workload pins move by Flux image automation
 (deployments/guardian/imageops): an ImagePolicy with digest reflection
 follows each `edge` tag, and the ImageUpdateAutomation commits the
 tag@digest bump straight to main as the `guardian-promotions` GitHub App,
-through the main-protection ruleset's bypass. Post-push, the conformance
-suite still runs on main (loud-after-merge), the admission policy enforces
+through the main-protection ruleset's bypass. The admission policy enforces
 digest pinning at apply time, and Flagger gates the rollout where a Canary
 exists. Third-party workload images are ordinary dependencies: Renovate
 proposes their bumps as reviewed PRs.
 
-The ruleset (required checks + the bot bypass) is the enforcement's
-load-bearing half and lives outside Git — it is described and applied by
-the `guardian-github` OpenTofu root, with required check `build-and-test`
-and the guardian-promotions App as bypass actor.
-
-This deliberately weakens the old invariant "pin == the digest CI builds
-from this same commit" to "pin ∈ digests published from main history".
-What is bought: content merges stop requiring a round-trip repin commit,
-and promotion becomes an automatable, independently-gated step per
-service. What is given up: Git alone no longer proves the pin is the
-_latest_ build — freshness is the automation's job — and pinning an older
-published digest (rollback) remains a legitimate one-line operation rather
-than a violation.
+The `guardian-github` OpenTofu root declares the main ruleset and the
+guardian-promotions App bypass. It requires no status checks. Git records
+the digest selected for deployment. Flux tracks whether a newer build
+is available.
 
 ## Admission backstop (ValidatingAdmissionPolicy)
 
-Git-side enforcement covers what the repo renders; the in-cluster backstop
-covers what actually reaches the apiserver. `guardian-image-provenance`
+The cluster enforces image policy at the API server. `guardian-image-provenance`
 (base/admission/image-provenance.yaml) requires every container
 image in the rendered workload namespaces (tenant-guardian*,
 guardian-analytics) to be digest-pinned and to start with

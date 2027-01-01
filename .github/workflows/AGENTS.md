@@ -1,27 +1,16 @@
-Workflows in this directory are the repo's only foothold on
-GitHub-administered compute, and the set is closed by design: the cluster,
-not GitHub, is the control plane (see the root AGENTS.md coding
-guidelines). A workflow earns a file here for exactly one of two reasons:
+Keep GitHub Actions limited to these two workflows.
 
-1. **The merge-time gate** — singular. `build-and-test.yml` builds and tests
-   `//...` and nothing else, plus the tool-pin fresh-fetch build that
-   Bazel's own caching would otherwise defeat. A new check belongs in the
-   Bazel graph as a test reachable from `//...`, never as a step here and
-   never as a second `pull_request`-triggered workflow. A check that cannot
-   be a Bazel target — because it needs a runtime, a packed image, or a
-   live dependency — belongs after merge or in a prod canary, not in front
-   of the merge button: merge cadence is the scarce resource.
-2. **Trusted publisher** — the post-merge job that builds and pushes images
-   (`images.yml`).
+- `images.yml` publishes changed images on pushes to main. Keep the
+  main-only publish condition and exclude promotion commits from triggers.
+  Flux picks up the published digests and commits the pins.
+- `build-and-test.yml` runs on demand. Use `gh workflow run build-and-test.yml`
+  for a full Bazel build and test, adding `-f verify_pins=true` to fetch and
+  unpack the tool archives. Keep this workflow manual and out of required
+  status checks. Add new tests to the Bazel graph.
 
-Nothing else: schedulers, preview environments, promotion glue, and any
-form of cluster administration run in-cluster. YAML residents of that
-class are migration debt, not precedent.
+Treat code from an arbitrary ref as untrusted. Keep manual checks read-only,
+without cluster or registry credentials, and save caches only on main.
+Never use `pull_request_target` to run a PR head. Only the main push
+publisher needs package write access.
 
-The threat model that separates the two classes: `pull_request`-triggered
-steps execute the PR head's code — treat every such step as running
-attacker-controlled code. PR-time jobs do only untrusted operations: no
-secrets beyond the default read-only `GITHUB_TOKEN`, no cluster or
-registry credentials, no cache writes (the Bazel cache restores on every
-run but only main pushes save), and never `pull_request_target` with a
-PR-head checkout. Trusted operations — pushing, App tokens — run only on `push` to main, on code that has already passed the gate.
+Schedulers, previews, promotion and cluster administration run in-cluster.

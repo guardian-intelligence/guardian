@@ -1,6 +1,6 @@
 # The workflow pins and the GitHub setting share one reviewed declaration.
 # A new action needs this policy reconciled before a workflow can use it:
-# GitHub rejects disallowed refs before starting any steps, including the gate.
+# GitHub rejects disallowed refs before starting any steps.
 locals {
   actions_allowlist = jsondecode(file("${path.module}/actions-allowlist.json"))
 }

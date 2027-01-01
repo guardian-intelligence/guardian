@@ -2,7 +2,7 @@
 # The repo runs with `allowed_actions: selected`, so a workflow step using a
 # third-party action ref that the GitHub-side allowlist does not carry dies as
 # a `startup_failure`: no jobs, no logs, and no in-workflow failure page ever
-# fires. This check keeps that failure at PR time instead — every third-party
+# fires. Run this check before updating workflows. Every third-party
 # `uses:` ref must appear verbatim in guardian-github/actions-allowlist.json, the
 # declared source of truth for the GitHub setting.
 #
