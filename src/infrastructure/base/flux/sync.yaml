@@ -19,7 +19,7 @@ metadata:
   name: guardian
   namespace: cozy-fluxcd
 spec:
-  interval: 10s
+  interval: 5s
   url: https://github.com/guardian-intelligence/guardian
   ref:
     branch: main
@@ -794,9 +794,20 @@ spec:
       # always create guardian-source; a missing one should fail loudly.
       - kind: ConfigMap
         name: guardian-source
+  # Web releases use existing infrastructure while Flux processes the
+  # new Git revision. Its default same-revision check adds a 30s retry per
+  # layer even when no prerequisite changed. Require a successful apply of
+  # the current dependency generation. Allow the two transient sync states,
+  # but block bootstrap, failed applies and failed health checks.
   dependsOn:
     - name: guardian-system
+      readyExpr: &webDependency >-
+        has(dep.status) && has(dep.status.lastAppliedRevision) &&
+        has(dep.status.observedGeneration) && dep.status.observedGeneration == dep.metadata.generation &&
+        has(dep.status.conditions) && dep.status.conditions.exists(c,
+          c.type == 'Ready' && (c.status == 'True' || c.reason in ['DependencyNotReady', 'Progressing']))
     - name: guardian-iam-prod
+      readyExpr: *webDependency
   prune: true
   wait: true
   timeout: 10m
@@ -818,13 +829,21 @@ spec:
       # Required, not optional — see guardian-company-prod above.
       - kind: ConfigMap
         name: guardian-source
+  # Use the same web dependency rule as guardian-company-prod above.
   dependsOn:
     - name: guardian-system
+      readyExpr: &webDependency >-
+        has(dep.status) && has(dep.status.lastAppliedRevision) &&
+        has(dep.status.observedGeneration) && dep.status.observedGeneration == dep.metadata.generation &&
+        has(dep.status.conditions) && dep.status.conditions.exists(c,
+          c.type == 'Ready' && (c.status == 'True' || c.reason in ['DependencyNotReady', 'Progressing']))
     # The origin-pull CA Secret and the iam-prod-openbao ClusterSecretStore
     # this stage's ExternalSecret reads through both land with the company
     # and iam stages.
     - name: guardian-company-prod
+      readyExpr: *webDependency
     - name: guardian-iam-prod
+      readyExpr: *webDependency
   prune: true
   wait: true
   timeout: 10m
@@ -851,13 +870,21 @@ spec:
       # Required, not optional — see guardian-company-prod above.
       - kind: ConfigMap
         name: guardian-source
+  # Use the same web dependency rule as guardian-company-prod above.
   dependsOn:
     - name: guardian-system
+      readyExpr: &webDependency >-
+        has(dep.status) && has(dep.status.lastAppliedRevision) &&
+        has(dep.status.observedGeneration) && dep.status.observedGeneration == dep.metadata.generation &&
+        has(dep.status.conditions) && dep.status.conditions.exists(c,
+          c.type == 'Ready' && (c.status == 'True' || c.reason in ['DependencyNotReady', 'Progressing']))
     # The origin-pull CA Secret and the iam-prod-openbao ClusterSecretStore
     # this stage's ExternalSecret reads through both land with the company
     # and iam stages.
     - name: guardian-company-prod
+      readyExpr: *webDependency
     - name: guardian-iam-prod
+      readyExpr: *webDependency
   prune: true
   wait: true
   timeout: 10m
@@ -1185,8 +1212,14 @@ spec:
     substituteFrom:
       - kind: ConfigMap
         name: guardian-source
+  # Use the same web dependency rule as guardian-company-prod above.
   dependsOn:
     - name: guardian-mgmt-base
+      readyExpr: >-
+        has(dep.status) && has(dep.status.lastAppliedRevision) &&
+        has(dep.status.observedGeneration) && dep.status.observedGeneration == dep.metadata.generation &&
+        has(dep.status.conditions) && dep.status.conditions.exists(c,
+          c.type == 'Ready' && (c.status == 'True' || c.reason in ['DependencyNotReady', 'Progressing']))
   prune: true
   wait: false
   healthChecks:

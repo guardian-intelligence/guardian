@@ -3,7 +3,8 @@
 # digest behind it on the policy's own interval, so the Setters markers
 # write tag@digest pins — the admission policy's digest-pinning requirement
 # holds. The alphabetical policy is vacuous over a single tag; the digest
-# comes from reflection.
+# comes from reflection. Web policies check the digest every 10s. Keep
+# full tag scans at one minute since the tag name stays the same.
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
 metadata:
@@ -31,7 +32,7 @@ spec:
     alphabetical:
       order: asc
   digestReflectionPolicy: Always
-  interval: 1m0s
+  interval: 10s
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
@@ -118,7 +119,7 @@ spec:
     alphabetical:
       order: asc
   digestReflectionPolicy: Always
-  interval: 1m0s
+  interval: 10s
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
@@ -147,7 +148,7 @@ spec:
     alphabetical:
       order: asc
   digestReflectionPolicy: Always
-  interval: 1m0s
+  interval: 10s
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
@@ -176,7 +177,7 @@ spec:
     alphabetical:
       order: asc
   digestReflectionPolicy: Always
-  interval: 1m0s
+  interval: 10s
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
@@ -292,7 +293,7 @@ spec:
     alphabetical:
       order: asc
   digestReflectionPolicy: Always
-  interval: 1m0s
+  interval: 10s
 ---
 apiVersion: image.toolkit.fluxcd.io/v1
 kind: ImageRepository
