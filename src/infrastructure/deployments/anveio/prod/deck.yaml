@@ -21,7 +21,7 @@ spec:
     type: RollingUpdate
     rollingUpdate:
       maxUnavailable: 0
-      maxSurge: 1
+      maxSurge: 100%
   selector:
     matchLabels:
       app.kubernetes.io/name: anveio-web
@@ -69,9 +69,9 @@ spec:
             httpGet:
               path: /healthz
               port: http
-            periodSeconds: 5
+            periodSeconds: 2
             timeoutSeconds: 2
-            failureThreshold: 3
+            failureThreshold: 7
           livenessProbe:
             httpGet:
               path: /livez
