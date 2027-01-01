@@ -1,5 +1,6 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load")
 load("@npm//:defs.bzl", "npm_link_all_packages")
+load("//tools/js:web.bzl", "web_output_layer")
 
 # The Anveio site serves the deck and personal calendar.
 npm_link_all_packages()
@@ -23,56 +24,14 @@ filegroup(
     visibility = ["//visibility:public"],
 )
 
-genrule(
+web_output_layer(
     name = "tanstack_output_layer",
-    srcs = [
-        ":node_modules",
-        ":node_modules/vite-plus",
-        ":sources",
-        "//:vp_linux_binding",
-        "//:vp_node",
-        "//:workspace_sources",
-        "//docs:calendar_test_inputs",
-        # tsc type-checks @guardian/brand's sources in place, which needs its
-        # own node_modules reachable by walk-up (see //src/privatecut/web).
-        "//src/shared/ts/brand:node_modules",
-        ":node_modules/typescript",
+    data = ["//docs:calendar_test_inputs"],
+    deps = [
+        "src/shared/ts/brand",
     ],
-    outs = ["anveio-web-output.tar"],
-    cmd = """
-set -euo pipefail
-execroot="$$(pwd)"
-node="$$execroot/$(location //:vp_node)"
-app_node_modules="$$execroot/$(BINDIR)/src/anveio/web/node_modules"
-vp="$$app_node_modules/vite-plus/bin/vp"
-tsc="$$app_node_modules/typescript/bin/tsc"
-test -x "$$vp"
-test -f "$$tsc"
-export PATH="$$(dirname "$$node"):$${PATH:-/usr/bin:/bin}"
-export NODE_OPTIONS="--preserve-symlinks-main $${NODE_OPTIONS:-}"
-export NODE_PATH="$$app_node_modules$${NODE_PATH:+:$$NODE_PATH}"
-export CI=true
-# Same scratch-tree build as //src/privatecut/web: the source tree's
-# node_modules stays under pnpm's control and only declared inputs are seen.
-work="$$(mktemp -d)"
-trap 'rm -rf "$$work"' EXIT
-for f in $(locations //:workspace_sources) $(locations //docs:calendar_test_inputs); do
-  mkdir -p "$$work/$$(dirname "$$f")"
-  cp "$$f" "$$work/$$f"
-done
-link_node_modules() {
-  mkdir -p "$$2"
-  find "$$1" -mindepth 1 -maxdepth 1 -exec ln -s {} "$$2/" \\;
-}
-mkdir -p "$$work/node_modules"
-link_node_modules "$$app_node_modules" "$$work/src/anveio/web/node_modules"
-link_node_modules "$$execroot/$(BINDIR)/src/shared/ts/brand/node_modules" "$$work/src/shared/ts/brand/node_modules"
-cd "$$work/src/anveio/web"
-# package.json's build gate (typecheck, test, build), with tsc at its
-# Bazel-resolved path rather than `vp exec tsc` (see //src/privatecut/web).
-"$$node" "$$tsc" -p tsconfig.json
-CALENDAR_COVERAGE=check "$$node" "$$vp" test run
-"$$node" "$$vp" build
+    out = "anveio-web-output.tar",
+    package_cmd = """
 test -s .output/server/index.mjs
 # Nitro's output carries the only nondeterminism in the image: nitro.json
 # stamps the build wall-clock, the server bundle embeds static-asset "mtime"
@@ -135,16 +94,13 @@ fi
   --transform 's#^\\./#app/#' \
   -cf "$$execroot/$@" -C .output .
 """,
-    tags = [
-        "no-remote",
-        "no-sandbox",
-    ],
+    test_env = "CALENDAR_COVERAGE=check",
 )
 
 oci_image(
     name = "image",
     annotations = {
-        "org.opencontainers.image.description": "Anveio web and personal calendar (anveio.com/calendar)",
+        "org.opencontainers.image.description": "Anveio home, blog, deck and calendar (anveio.com)",
         "org.opencontainers.image.source": "https://github.com/guardian-intelligence/guardian",
         "org.opencontainers.image.title": "guardian-anveio-web",
     },

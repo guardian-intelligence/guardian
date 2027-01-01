@@ -34,6 +34,7 @@ on:
       - "package.json"
       - "patches/**"
       - "vite.config.ts"
+      - "tools/js/web.bzl"
       - ".github/scripts/classify_images.py"
       - "src/proto/**"
       - "go.mod"

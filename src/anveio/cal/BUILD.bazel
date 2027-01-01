@@ -1,5 +1,6 @@
 load("@rules_oci//oci:defs.bzl", "oci_image", "oci_load")
 load("@npm//:defs.bzl", "npm_link_all_packages")
+load("//tools/js:web.bzl", "web_output_layer")
 
 npm_link_all_packages()
 
@@ -23,51 +24,10 @@ filegroup(
     visibility = ["//visibility:public"],
 )
 
-genrule(
+web_output_layer(
     name = "static_output_layer",
-    srcs = [
-        ":node_modules",
-        ":node_modules/vite-plus",
-        ":sources",
-        "//:vp_linux_binding",
-        "//:vp_node",
-        "//:workspace_sources",
-        ":node_modules/typescript",
-    ],
-    outs = ["anveio-cal-output.tar"],
-    cmd = """
-set -euo pipefail
-execroot="$$(pwd)"
-node="$$execroot/$(location //:vp_node)"
-app_node_modules="$$execroot/$(BINDIR)/src/anveio/cal/node_modules"
-vp="$$app_node_modules/vite-plus/bin/vp"
-tsc="$$app_node_modules/typescript/bin/tsc"
-test -x "$$vp"
-test -f "$$tsc"
-export PATH="$$(dirname "$$node"):$${PATH:-/usr/bin:/bin}"
-export NODE_OPTIONS="--preserve-symlinks-main $${NODE_OPTIONS:-}"
-export NODE_PATH="$$app_node_modules$${NODE_PATH:+:$$NODE_PATH}"
-export CI=true
-# Same scratch-tree build as the other web images: the source tree's
-# node_modules stays under pnpm's control and the build sees only
-# Bazel-declared inputs.
-work="$$(mktemp -d)"
-trap 'rm -rf "$$work"' EXIT
-for f in $(locations //:workspace_sources); do
-  mkdir -p "$$work/$$(dirname "$$f")"
-  cp "$$f" "$$work/$$f"
-done
-link_node_modules() {
-  mkdir -p "$$2"
-  find "$$1" -mindepth 1 -maxdepth 1 -exec ln -s {} "$$2/" \\;
-}
-mkdir -p "$$work/node_modules"
-link_node_modules "$$app_node_modules" "$$work/src/anveio/cal/node_modules"
-cd "$$work/src/anveio/cal"
-# Mirrors package.json's "build" script (typecheck, then build); tsc by its
-# Bazel-resolved path for the same reason as privatecut-web's genrule.
-"$$node" "$$tsc" -p tsconfig.json
-"$$node" "$$vp" build
+    out = "anveio-cal-output.tar",
+    package_cmd = """
 test -s dist/index.html
 test -s dist/oauth/google.html
 test -s dist/privacy.html
@@ -89,10 +49,7 @@ fi
   --transform 's#^\\./#app/#' \
   -cf "$$execroot/$@" -C "$$stage" .
 """,
-    tags = [
-        "no-remote",
-        "no-sandbox",
-    ],
+    run_tests = False,
 )
 
 oci_image(

@@ -11,18 +11,23 @@ there.
 ```bash
 vp install
 vp dev
-vp run ready   # pre-merge gate: lint + test + typecheck + build
+vp run ready   # optional lint, tests, type checks and build
 ```
 
 ## Build / ship
 
-The shippable image builds through Bazel — `vp build` runs as a reproducible
-genrule inside the OCI image target, so `bazelisk build //...` covers it and no
-separate build system ships:
+The `images` workflow builds and pushes changed images on main. Each
+web image runs `vp build` and checks its packaged output. TypeScript and
+the package tests run separately in `:web_checks` during a full Bazel
+build or on demand. For example, use these targets for Anveio.
 
 ```bash
-bazelisk build //src/company/web/site:image
+bazelisk build //src/anveio/web:web_checks
+bazelisk build //src/anveio/web/site:image
 ```
 
-CI's `images` workflow builds and publishes that target. `pnpm run build` runs the
-same vite build for local inspection.
+Flux checks web image digests every ten seconds and commits updated pins.
+Web releases can use previously provisioned dependencies while those
+dependencies reconcile a new revision. If a release needs a new secret,
+route or service from a different Kustomization, deploy that prerequisite
+first and verify it before shipping the dependent change.
