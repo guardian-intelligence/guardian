@@ -54,7 +54,7 @@ function Page({ post }: { post: Post | undefined }) {
         <meta name="twitter:image" content={image} />
         <meta name="twitter:image:alt" content={title} />
         {post && <meta property="article:published_time" content={post.date} />}
-        <link rel="stylesheet" href="/writing/blog.css?v=3" />
+        <link rel="stylesheet" href="/writing/blog.css?v=4" />
       </head>
       <body>
         <header>
@@ -97,8 +97,14 @@ function Page({ post }: { post: Post | undefined }) {
 }
 
 export function blogResponse(request: Request, slug?: string) {
-  if (slug === "what-if-life-was-never-the-same-after-this") {
-    return Response.redirect("https://anveio.com/blog/the-last-days-of-normal-life", 308);
+  if (
+    slug === "the-last-days-of-normal-life" ||
+    slug === "what-if-life-was-never-the-same-after-this"
+  ) {
+    return Response.redirect(
+      "https://anveio.com/blog/celebrating-the-last-days-of-normal-life",
+      308,
+    );
   }
   const post = posts.find((entry) => entry.slug === slug);
   const head = request.method === "HEAD";

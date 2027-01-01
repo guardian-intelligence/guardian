@@ -1,7 +1,7 @@
 export const posts = [
   {
-    slug: "the-last-days-of-normal-life",
-    title: "The last days of normal life?",
+    slug: "celebrating-the-last-days-of-normal-life",
+    title: "Celebrating the last days of normal life",
     date: "2026-12-31",
     description:
       "If they may be useful, these are the things I'm reminding myself if going into 2027:",

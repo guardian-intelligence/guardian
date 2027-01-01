@@ -67,7 +67,7 @@ footer {
   text-decoration-thickness: 1px;
 }
 article :is(h1, h2) {
-  max-width: 8.5em;
+  max-width: 11em;
   margin-bottom: 0;
 }
 h1,
@@ -78,7 +78,7 @@ h2 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2.5rem, 5.3vw, 4.25rem);
+  font-size: clamp(2rem, 9vw, 4.25rem);
   margin: 0 0 34px;
 }
 h2 {
