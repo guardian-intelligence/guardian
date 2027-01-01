@@ -5,44 +5,42 @@
   font-display: swap;
 }
 :root {
-  --wine: #84352e;
-  --line: #dfdcd2;
+  --line: #ddcfc3;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #fcfaf5;
-  color: #292720;
+  background: #fff4ea;
+  color: #201e1b;
 }
 body {
   font:
     450 1.375rem/1.55 "Crimson Pro",
     Georgia,
     serif;
-  width: min(46rem, 88vw);
+
   overflow-wrap: anywhere;
-  margin: auto;
+  margin: 0;
 }
-header,
-footer,
-nav,
-time {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  font: 500 14px/1.5 var(--sans);
+main,
+footer {
+  width: min(46rem, 88vw);
+  margin-inline: auto;
 }
 header {
-  justify-content: space-between;
-  padding: 32px 0 22px;
-  border-bottom: 1px solid var(--line);
+  background: #000;
+  display: flex;
+  justify-content: center;
 }
-header > a {
-  font:
-    600 25px "Crimson Pro",
-    Georgia,
-    serif;
-  letter-spacing: -0.025em;
+header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  color: #fff;
+  font: 800 0.875rem/1 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
 }
 a {
-  color: var(--wine);
+  color: inherit;
   text-decoration: none;
 }
 a:hover,
@@ -51,20 +49,14 @@ a:focus-visible {
   text-underline-offset: 0.16em;
 }
 main {
-  margin: clamp(48px, 8vh, 92px) 0;
+  margin-block: clamp(42px, 7vh, 76px);
+}
+time,
+footer {
+  font: 500 0.875rem/1.5 var(--sans);
 }
 time {
-  gap: 12px;
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: var(--wine);
-}
-time:before {
-  content: "";
-  width: 32px;
-  height: 1px;
-  background: currentColor;
+  color: #605750;
 }
 h1,
 h2 {
@@ -75,11 +67,11 @@ h2 {
 }
 h1 {
   font-size: clamp(2.5rem, 5.3vw, 4.25rem);
-  margin: 22px 0 34px;
+  margin: 0 0 34px;
 }
 h2 {
   font-size: clamp(32px, 4vw, 46px);
-  margin: 18px 0;
+  margin: 0 0 18px;
 }
 h2 a {
   color: inherit;
@@ -104,23 +96,16 @@ li {
   padding-left: 0.28em;
 }
 li::marker {
-  color: var(--wine);
   font-size: 0.8em;
 }
 footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
   border-top: 1px solid var(--line);
   padding: 24px 0 56px;
 }
 ::selection {
   background: #f1d8c7;
-}
-@media (max-width: 420px) {
-  header,
-  nav {
-    gap: 14px;
-    font-size: 13px;
-  }
-  header > a {
-    font-size: 21px;
-  }
 }

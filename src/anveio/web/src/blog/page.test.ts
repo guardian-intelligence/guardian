@@ -4,9 +4,9 @@ import { expect, test } from "vitest";
 import { blogResponse } from "./page";
 import { posts } from "./posts";
 
-test("the blog links to every post and keeps the previous archive accessible", async () => {
+test("the blog links to every post without the old archive", async () => {
   const index = await blogResponse(new Request("https://anveio.com/blog")).text();
-  expect(index).toContain('href="https://blog.shovonhasan.com/"');
+  expect(index).not.toContain("blog.shovonhasan.com");
   for (const { slug } of posts) expect(index).toContain(`href="/blog/${slug}"`);
 });
 
@@ -15,9 +15,16 @@ test("the index and each permalink serve a full-sized social card and support HE
     const url = slug ? `https://anveio.com/blog/${slug}` : "https://anveio.com/blog";
     const html = await blogResponse(new Request(url), slug).text();
     expect(html).toContain(`rel="canonical" href="${url}"`);
+    expect(html).not.toContain("blog.shovonhasan.com");
+    expect(html).toMatch(/<header><a href="\/"><svg.*<\/svg>Anveio<\/a><\/header>/);
+    if (slug) {
+      expect(html).toContain("<time");
+      expect(html.indexOf("<time")).toBeGreaterThan(html.indexOf("<footer>"));
+      expect(html.indexOf("<footer>")).toBeGreaterThan(html.indexOf("</article>"));
+    }
     const file = `${slug ?? "blog"}.png`;
     for (const tag of ["og:image", "twitter:image"])
-      expect(html).toContain(`"${tag}" content="https://anveio.com/writing/${file}"`);
+      expect(html).toContain(`"${tag}" content="https://anveio.com/writing/${file}?v=2"`);
     expect(
       imageSize(readFileSync(new URL(`../../public/writing/${file}`, import.meta.url))),
     ).toMatchObject({ width: 1200, height: 630, type: "png" });

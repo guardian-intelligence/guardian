@@ -1,3 +1,4 @@
+import { WingsArgent } from "@guardian/brand/components/wings";
 import { renderToStaticMarkup } from "react-dom/server";
 import { posts } from "./posts";
 
@@ -20,10 +21,10 @@ function DateLine({ date }: { date: string }) {
 }
 
 function Page({ post }: { post: Post | undefined }) {
-  const title = post?.title ?? "Blog — Shovon Hasan";
+  const title = post?.title ?? "Blog — Anveio";
   const url = post ? `https://anveio.com/blog/${post.slug}` : "https://anveio.com/blog";
   const description = post?.description ?? "Writing by Shovon Hasan.";
-  const image = `https://anveio.com/writing/${post?.slug ?? "blog"}.png`;
+  const image = `https://anveio.com/writing/${post?.slug ?? "blog"}.png?v=2`;
   return (
     <html lang="en">
       <head>
@@ -34,7 +35,7 @@ function Page({ post }: { post: Post | undefined }) {
         <meta name="author" content="Shovon Hasan" />
         <meta name="description" content={description} />
         <meta property="og:type" content={post ? "article" : "website"} />
-        <meta property="og:site_name" content="Shovon Hasan" />
+        <meta property="og:site_name" content="Anveio" />
         <meta property="og:url" content={url} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -48,20 +49,18 @@ function Page({ post }: { post: Post | undefined }) {
         <meta name="twitter:image" content={image} />
         <meta name="twitter:image:alt" content={title} />
         {post && <meta property="article:published_time" content={post.date} />}
-        <link rel="stylesheet" href="/writing/blog.css" />
+        <link rel="stylesheet" href="/writing/blog.css?v=2" />
       </head>
       <body>
         <header>
-          <a href="/">Shovon Hasan</a>
-          <nav>
-            <a href="/blog">Blog</a>
-            <a href="https://blog.shovonhasan.com/">Archive ↗</a>
-          </nav>
+          <a href="/">
+            <WingsArgent viewBoxMode="cropped" width="20" height="24" />
+            Anveio
+          </a>
         </header>
         <main>
           {post ? (
             <article>
-              <DateLine date={post.date} />
               <h1>{post.title}</h1>
               <p>{post.description}</p>
               {post.body}
@@ -71,23 +70,22 @@ function Page({ post }: { post: Post | undefined }) {
               <h1>Blog</h1>
               {posts.map((entry) => (
                 <article key={entry.slug}>
-                  <DateLine date={entry.date} />
                   <h2>
                     <a href={`/blog/${entry.slug}`}>{entry.title}</a>
                   </h2>
                   <p>{entry.description}</p>
+                  <DateLine date={entry.date} />
                 </article>
               ))}
             </>
           )}
         </main>
-        <footer>
-          {post ? (
+        {post && (
+          <footer>
             <a href="/blog">← All posts</a>
-          ) : (
-            <a href="https://blog.shovonhasan.com/">Earlier posts on blog.shovonhasan.com ↗</a>
-          )}
-        </footer>
+            <DateLine date={post.date} />
+          </footer>
+        )}
       </body>
     </html>
   );
